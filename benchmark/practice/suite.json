@@ -1,0 +1,95 @@
+{
+  "mode": "practice",
+  "author": "example",
+  "reviewer": "unreviewed",
+  "cases": [
+    {
+      "id": "1",
+      "jurisdiction": "GB",
+      "industry": "insurance",
+      "structure": "paragraph",
+      "obligation": "deadline",
+      "origin": "synthetic",
+      "rule": {
+        "family": "fiction-0-rule",
+        "file": "fiction-0-rule.txt",
+        "location": "line 1",
+        "text": "Insurers must acknowledge claims within 8 days."
+      },
+      "policy": {
+        "family": "fiction-0-policy",
+        "file": "fiction-0-policy.txt",
+        "location": "line 1",
+        "text": "We acknowledge claims within 6 days."
+      },
+      "expected": "consistent",
+      "basis": "Shorter deadline for the same action."
+    },
+    {
+      "id": "2",
+      "jurisdiction": "CA",
+      "industry": "telecom",
+      "structure": "table",
+      "obligation": "retention",
+      "origin": "synthetic",
+      "rule": {
+        "family": "fiction-1-rule",
+        "file": "fiction-1-rule.txt",
+        "location": "line 1",
+        "text": "Records | retain for at least 9 months"
+      },
+      "policy": {
+        "family": "fiction-1-policy",
+        "file": "fiction-1-policy.txt",
+        "location": "line 1",
+        "text": "Records | retain for 4 months"
+      },
+      "expected": "conflict",
+      "basis": "Retention falls below the minimum."
+    },
+    {
+      "id": "3",
+      "jurisdiction": "AU",
+      "industry": "energy",
+      "structure": "footnote",
+      "obligation": "exception",
+      "origin": "synthetic",
+      "rule": {
+        "family": "fiction-2-rule",
+        "file": "fiction-2-rule.txt",
+        "location": "line 1",
+        "text": "Refunds require written notice unless Schedule B applies."
+      },
+      "policy": {
+        "family": "fiction-2-policy",
+        "file": "fiction-2-policy.txt",
+        "location": "line 1",
+        "text": "We issue refunds without written notice under Schedule B."
+      },
+      "expected": "unknown",
+      "basis": "Schedule B was omitted."
+    },
+    {
+      "id": "4",
+      "jurisdiction": "SG",
+      "industry": "banking",
+      "structure": "list",
+      "obligation": "disclosure",
+      "origin": "synthetic",
+      "rule": {
+        "family": "fiction-3-rule",
+        "file": "fiction-3-rule.txt",
+        "location": "line 1",
+        "text": "1. Providers must disclose the annual fee."
+      },
+      "policy": {
+        "family": "fiction-3-policy",
+        "file": "fiction-3-policy.txt",
+        "location": "line 1",
+        "text": "1. Providers may disclose the annual fee."
+      },
+      "expected": "conflict",
+      "basis": "Disclosure became discretionary."
+    }
+  ]
+}
