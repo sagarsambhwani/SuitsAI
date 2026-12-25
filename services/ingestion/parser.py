@@ -287,7 +287,7 @@ class DocumentParser:
                             obligation_type=legacy_type,
                             conditions=conditions,
                             exceptions=exceptions,
-                            applies_to=["Commercial Banks", "Digital Lending Entities", "Payment Processors"],
+                            applies_to=[],
                             risk_category=risk,
                             page_number=sec.page_number,
                         )
@@ -308,7 +308,7 @@ class DocumentParser:
                             thresholds=[t.strip() for t in thresholds],
                             deadlines=[d.strip() for d in deadlines],
                             reporting_requirements=[],
-                            applies_to=["Commercial Banks", "Digital Lending Entities", "Payment Processors"],
+                            applies_to=[],
                             risk_category=risk,
                             page_number=sec.page_number,
                         )
@@ -322,7 +322,7 @@ class DocumentParser:
             doc_code=default_code,
             regulator=default_regulator,
             jurisdiction=default_jurisdiction,
-            effective_date=effective_date or datetime.utcnow(),
+            effective_date=effective_date,
         )
 
         return ParsedDocument(
@@ -331,8 +331,8 @@ class DocumentParser:
             doc_type=doc_type,
             regulator=default_regulator,
             jurisdiction=default_jurisdiction,
-            publication_date=publication_date or datetime.utcnow(),
-            effective_date=effective_date or datetime.utcnow(),
+            publication_date=publication_date,
+            effective_date=effective_date,
             sections=sections,
             provisions=provisions,
             obligations=obligations,
@@ -349,7 +349,7 @@ class DocumentParser:
         doc_code: str,
         regulator: str,
         jurisdiction: str,
-        effective_date: datetime,
+        effective_date: Optional[datetime],
         target_words_per_chunk: int = 350,
         overlap_words: int = 40,
     ) -> List[HierarchicalChunk]:

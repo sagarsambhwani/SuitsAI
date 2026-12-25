@@ -91,7 +91,7 @@ async def health_check():
         "app_name": settings.APP_NAME,
         "version": settings.APP_VERSION,
         "environment": settings.ENVIRONMENT,
-        "neo4j_mode": "mock" if settings.NEO4J_MOCK_MODE else "connected",
+        "neo4j_mode": "neo4j",
     }
 
 

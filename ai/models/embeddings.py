@@ -86,7 +86,6 @@ class BedrockCohereEmbeddingGateway(BaseEmbeddingGateway):
         self.model_id = model_id or settings.BEDROCK_EMBEDDING_MODEL_ID
         self.region = region or settings.BEDROCK_REGION
         self.batch_size = batch_size or settings.EMBEDDING_BATCH_SIZE
-        self.fallback = MockEmbeddingGateway(dimension=settings.EMBEDDING_DIMENSION)
 
     async def embed_documents(
         self,
@@ -97,34 +96,29 @@ class BedrockCohereEmbeddingGateway(BaseEmbeddingGateway):
             return []
 
         all_embeddings: List[List[float]] = []
-        try:
-            import boto3
-            client = boto3.client("bedrock-runtime", region_name=self.region)
+        import boto3
+        client = boto3.client("bedrock-runtime", region_name=self.region)
 
-            # Chunk texts into batches of up to self.batch_size (default 96)
-            for i in range(0, len(texts), self.batch_size):
-                batch = texts[i : i + self.batch_size]
-                body = {
-                    "texts": batch,
-                    "input_type": input_type,
-                    "truncate": "END",
-                }
+        # Chunk texts into batches of up to self.batch_size (default 96)
+        for i in range(0, len(texts), self.batch_size):
+            batch = texts[i : i + self.batch_size]
+            body = {
+                "texts": batch,
+                "input_type": input_type,
+                "truncate": "END",
+            }
 
-                response = client.invoke_model(
-                    modelId=self.model_id,
-                    body=json.dumps(body),
-                )
-                response_body = json.loads(response["body"].read())
-                embeddings = response_body.get("embeddings", [])
-                all_embeddings.extend(embeddings)
-
-            return all_embeddings
-        except Exception as e:
-            logger.warning(
-                f"[Bedrock Embedding] Invocation failed for {self.model_id}: {e}. "
-                f"Falling back to local mock embedding gateway."
+            response = client.invoke_model(
+                modelId=self.model_id,
+                body=json.dumps(body),
             )
-            return await self.fallback.embed_documents(texts, input_type)
+            response_body = json.loads(response["body"].read())
+            embeddings = response_body["embeddings"]
+            if len(embeddings) != len(batch) or not all(embeddings):
+                raise ValueError("Incomplete embedding batch")
+            all_embeddings.extend(embeddings)
+
+        return all_embeddings
 
     async def embed_query(
         self,
@@ -132,7 +126,7 @@ class BedrockCohereEmbeddingGateway(BaseEmbeddingGateway):
         input_type: str = "search_query",
     ) -> List[float]:
         results = await self.embed_documents([text], input_type=input_type)
-        return results[0] if results else [0.0] * settings.EMBEDDING_DIMENSION
+        return results[0]
 
 
 class BaseRerankerGateway(ABC):
@@ -184,7 +178,6 @@ class BedrockCohereRerankerGateway(BaseRerankerGateway):
     ):
         self.model_id = model_id or settings.BEDROCK_RERANK_MODEL_ID
         self.region = region or settings.BEDROCK_REGION
-        self.fallback = MockRerankerGateway()
 
     async def rerank(
         self,
@@ -196,51 +189,44 @@ class BedrockCohereRerankerGateway(BaseRerankerGateway):
             return []
 
         doc_texts = [d.get("text", "") or d.get("content", "") for d in documents]
-        try:
-            import boto3
-            client = boto3.client("bedrock-runtime", region_name=self.region)
-            body = {
-                "query": query,
-                "documents": doc_texts,
-                "top_n": min(top_n, len(documents)),
-                "return_documents": False,
-            }
+        import boto3
+        client = boto3.client("bedrock-runtime", region_name=self.region)
+        body = {
+            "query": query,
+            "documents": doc_texts,
+            "top_n": min(top_n, len(documents)),
+            "return_documents": False,
+        }
 
-            response = client.invoke_model(
-                modelId=self.model_id,
-                body=json.dumps(body),
-            )
-            response_body = json.loads(response["body"].read())
-            results = response_body.get("results", [])
+        response = client.invoke_model(
+            modelId=self.model_id,
+            body=json.dumps(body),
+        )
+        response_body = json.loads(response["body"].read())
+        results = response_body["results"]
 
-            reranked = []
-            for item in results:
-                doc_idx = item["index"]
-                score = item.get("relevance_score", 0.0)
-                original_doc = documents[doc_idx]
-                reranked.append({
-                    **original_doc,
-                    "relevance_score": score,
-                    "original_rank": doc_idx,
-                })
-            return reranked
-        except Exception as e:
-            logger.warning(
-                f"[Bedrock Rerank] Invocation failed for {self.model_id}: {e}. "
-                f"Falling back to local mock reranker."
-            )
-            return await self.fallback.rerank(query, documents, top_n)
+        reranked = []
+        for item in results:
+            doc_idx = item["index"]
+            score = item["relevance_score"]
+            original_doc = documents[doc_idx]
+            reranked.append({
+                **original_doc,
+                "relevance_score": score,
+                "original_rank": doc_idx,
+            })
+        return reranked
 
 
 def get_embedding_gateway(provider: Optional[str] = None) -> BaseEmbeddingGateway:
     selected = provider or settings.DEFAULT_EMBEDDING_PROVIDER
     if selected == "bedrock":
         return BedrockCohereEmbeddingGateway()
-    return MockEmbeddingGateway(dimension=settings.EMBEDDING_DIMENSION)
+    raise ValueError(f"Unsupported embedding provider: {selected}")
 
 
 def get_reranker_gateway(provider: Optional[str] = None) -> BaseRerankerGateway:
     selected = provider or settings.DEFAULT_EMBEDDING_PROVIDER
     if selected == "bedrock":
         return BedrockCohereRerankerGateway()
-    return MockRerankerGateway()
+    raise ValueError(f"Unsupported reranking provider: {selected}")

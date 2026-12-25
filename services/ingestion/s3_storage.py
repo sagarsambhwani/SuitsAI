@@ -27,18 +27,15 @@ class DocumentLakeStorage:
 
     def _init_client(self):
         if settings.AWS_ACCESS_KEY_ID and settings.AWS_SECRET_ACCESS_KEY:
-            try:
-                import boto3
-                self._s3_client = boto3.client(
-                    "s3",
-                    region_name=settings.AWS_REGION,
-                    aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
-                    aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
-                    endpoint_url=settings.S3_ENDPOINT_URL,
-                )
-                logger.info("Initialized S3 client for Document Lake")
-            except Exception as e:
-                logger.warning(f"Failed to connect to S3: {e}. Using local storage directory.")
+            import boto3
+            self._s3_client = boto3.client(
+                "s3",
+                region_name=settings.AWS_REGION,
+                aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+                aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+                endpoint_url=settings.S3_ENDPOINT_URL,
+            )
+            logger.info("Initialized S3 client for Document Lake")
 
     def store_document(
         self,
@@ -50,7 +47,7 @@ class DocumentLakeStorage:
         """Stores a document immutably in the lake and returns its storage URI."""
         key = f"{folder}/{entity_path}/{filename}".replace("\\", "/")
         
-        # Always write to local storage lake directory as resilient cache / fallback
+        # Local storage is the explicit backend when S3 is not configured.
         local_target_path = os.path.join(self.local_dir, key)
         os.makedirs(os.path.dirname(local_target_path), exist_ok=True)
         
@@ -61,16 +58,13 @@ class DocumentLakeStorage:
 
         # Also upload to S3 if configured
         if self._s3_client:
-            try:
-                body = content.encode("utf-8") if isinstance(content, str) else content
-                self._s3_client.put_object(
-                    Bucket=self.bucket,
-                    Key=key,
-                    Body=body,
-                )
-                return f"s3://{self.bucket}/{key}"
-            except Exception as e:
-                logger.error(f"S3 upload error for {key}: {e}")
+            body = content.encode("utf-8") if isinstance(content, str) else content
+            self._s3_client.put_object(
+                Bucket=self.bucket,
+                Key=key,
+                Body=body,
+            )
+            return f"s3://{self.bucket}/{key}"
 
         return f"file://{local_target_path}"
 
@@ -82,12 +76,9 @@ class DocumentLakeStorage:
                 with open(local_path, "rb") as f:
                     return f.read()
         elif storage_uri.startswith("s3://") and self._s3_client:
-            try:
-                path = storage_uri.replace(f"s3://{self.bucket}/", "")
-                response = self._s3_client.get_object(Bucket=self.bucket, Key=path)
-                return response["Body"].read()
-            except Exception as e:
-                logger.error(f"Error fetching from S3 ({storage_uri}): {e}")
+            path = storage_uri.replace(f"s3://{self.bucket}/", "")
+            response = self._s3_client.get_object(Bucket=self.bucket, Key=path)
+            return response["Body"].read()
 
         return None
 

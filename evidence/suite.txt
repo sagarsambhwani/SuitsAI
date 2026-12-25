@@ -1,0 +1,9 @@
+=========================== short test summary info ===========================
+FAILED tests/test_api_endpoints.py::test_regulation_ingest_and_policy_flow - ...
+FAILED tests/test_defensibility_and_replay.py::test_end_to_end_replay_and_tenant_isolation
+FAILED tests/test_golden_evaluation_benchmark.py::test_async_ingestion_job_lifecycle
+FAILED tests/test_golden_evaluation_benchmark.py::test_maker_checker_4_eyes_workflow_and_rbac
+FAILED tests/test_graph_traversals.py::test_graph_impact_traversal - neo4j.ex...
+FAILED tests/test_langgraph_workflow.py::test_full_compliance_state_graph - n...
+FAILED tests/test_multi_format_ingestion.py::test_hybrid_search_and_retriever_pipeline
+7 failed, 25 passed in 23.31s

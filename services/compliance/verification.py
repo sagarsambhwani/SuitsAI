@@ -147,7 +147,7 @@ class IndependentComplianceValidator:
         now = datetime.utcnow()
 
         # Gate 1: Evidence Gate (Cryptographic Hash Integrity)
-        hash_match = document_sha256.lower() == expected_sha256.lower() if expected_sha256 else True
+        hash_match = document_sha256.lower() == expected_sha256.lower() if expected_sha256 else False
         gates["evidence_gate"] = GateResult(
             gate_name="Evidence Cryptographic Integrity",
             passed=hash_match,
@@ -184,9 +184,7 @@ class IndependentComplianceValidator:
 
         # Gate 4: Applicability Gate
         app_match = (
-            len(regulation_applies_to) == 0
-            or any(tenant_entity_type.lower() in app.lower() for app in regulation_applies_to)
-            or "commercial banks" in [a.lower() for a in regulation_applies_to]
+            any(tenant_entity_type.lower() in app.lower() for app in regulation_applies_to)
         )
         gates["applicability_gate"] = GateResult(
             gate_name="Entity Applicability Scope",
@@ -218,7 +216,7 @@ class IndependentComplianceValidator:
 
         uncovered = list(item_codes - addressed_codes) if item_codes else []
         coverage_pct = round((len(addressed_codes) / max(total_items, 1)) * 100.0, 1)
-        cov_passed = len(uncovered) == 0 or total_items == 0 or len(proposed_amendments) == 0
+        cov_passed = total_items > 0 and len(addressed_codes) == total_items
         gates["coverage_gate"] = GateResult(
             gate_name="Obligation & Requirement Coverage Gate",
             passed=cov_passed,
@@ -252,7 +250,7 @@ class IndependentComplianceValidator:
 
         # Gate 7: Citation Gate (Verbatim Sentence-Level Evidence Match)
         citation_results = cls.verify_sentence_citations(citations, raw_document_text)
-        citations_valid = all(c.is_valid for c in citation_results) if citation_results else True
+        citations_valid = all(c.is_valid for c in citation_results) if citation_results else False
         gates["citation_gate"] = GateResult(
             gate_name="Sentence-Level Citation Evidence",
             passed=citations_valid,

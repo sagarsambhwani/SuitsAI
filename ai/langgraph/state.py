@@ -14,7 +14,18 @@ class ChangeImpactType(str, Enum):
     MULTIPLE = "MULTIPLE"
 
 
+class VerificationEvidence(BaseModel):
+    expected_sha256: str = Field(min_length=1)
+    publication_date: datetime
+    effective_date: datetime
+    superseded_date: Optional[datetime]
+    policy_jurisdiction: str = Field(min_length=1)
+    regulation_applies_to: List[str] = Field(min_length=1)
+    tenant_entity_type: str = Field(min_length=1)
+
+
 class ComplianceState(BaseModel):
+    evidence: Optional[VerificationEvidence] = None
     # Tenant & Execution Context
     tenant_id: str
     workflow_run_id: str

@@ -17,8 +17,8 @@ class GraphRelationship(BaseModel):
     source_evidence_id: Optional[str] = None  # DocumentVersion or Section ID
     extraction_run_id: Optional[str] = None  # RUN-ID that created this relationship
     method: str = "LLM"  # LLM, DETERMINISTIC_RULE, MANUAL_OVERRIDE
-    confidence: float = 1.0
-    reviewer_status: str = "VERIFIED"  # VERIFIED, DERIVED_UNVERIFIED
+    confidence: Optional[float] = None
+    reviewer_status: str = "DERIVED_UNVERIFIED"  # VERIFIED, DERIVED_UNVERIFIED
     properties: Dict[str, Any] = Field(default_factory=dict)
 
 
@@ -48,5 +48,5 @@ class RegulatoryImpactPath(BaseModel):
     
     # Traceability & Provenance
     source_evidence_id: Optional[str] = None
-    provenance_status: str = "VERIFIED"
+    provenance_status: str = "DERIVED_UNVERIFIED"
     path_nodes: List[str] = Field(default_factory=list)
