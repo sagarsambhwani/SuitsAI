@@ -1,0 +1,4 @@
+{"source": "rbi-atm", "bank": "union", "page": 4, "retrieved": [14, 14, 15], "terms_in_first": true, "status": "insufficient", "model": "unknown", "starts": [0, 959]}
+{"source": "rbi-atm", "bank": "indusind", "page": 4, "retrieved": [14, 13, 15], "terms_in_first": true, "status": "insufficient", "model": "unknown", "starts": [0, 1080]}
+{"source": "rbi-liability", "bank": "union", "page": 5, "retrieved": [22, 22, 21], "terms_in_first": true, "status": "insufficient", "model": "unknown", "starts": [480, 1065]}
+{"source": "rbi-liability", "bank": "indusind", "page": 5, "retrieved": [5, 16, 5], "terms_in_first": false, "status": "insufficient", "model": "unknown", "starts": [480, 1048]}
