@@ -5,7 +5,7 @@ import time
 
 import httpx
 
-from benchmark.holdout import cases
+from benchmark.us_pairs import cases
 from services.review.models import DeliberateModels, LocalModels
 from services.review.scope import mismatch
 from services.review.workflow import Citation, evaluate
