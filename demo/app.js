@@ -66,6 +66,8 @@ function render(){
   $("queue").setAttribute("aria-pressed",String(!log));
   $("log").setAttribute("aria-pressed",String(log));
   const main=$("detail"), f=findings[selected], ids=visible(), n=ids.indexOf(selected);
+  main.className="";
+  main.scrollTop=0;
   if(log){
     main.innerHTML='<h1>Review log</h1><p class="summary">Sample decisions stay in this tab until you reset or reload.</p>';
     if(!decisions.size) main.innerHTML+='<div class="panel empty">No decisions yet. <button class="link" id="start">Open the first finding</button></div>';
@@ -81,8 +83,8 @@ function render(){
     main.innerHTML='<div class="panel empty">No findings in this view. <button class="link" id="all">View all findings</button></div>';
     $("all").onclick=()=>{filter="All";show(0)};
   }else{
-    main.className=f.type;
-    main.innerHTML=`<div class="row meta"><span>${f.area} &nbsp; / &nbsp; Finding ${String(selected+1).padStart(2,"0")}</span>
+    main.className="review-pane "+f.type;
+    main.innerHTML=`<div class="reading" tabindex="0" role="region" aria-label="Finding details"><div class="row meta"><span>${f.area} &nbsp; / &nbsp; Finding ${String(selected+1).padStart(2,"0")}</span>
       <div class="step"><button id="prev" aria-label="Previous finding" ${n<=0?"disabled":""}>${icon("prev")}</button>
       <button id="next" aria-label="Next finding" ${n>=ids.length-1?"disabled":""}>${icon("next")}</button></div></div>
       <div class="row title"><h1>${f.title}</h1>${status(f.type,true)}</div><p class="summary">${f.summary}</p>
@@ -92,7 +94,7 @@ function render(){
       <div class="inline">${icon(i?"file":"book",18)}${i?(f.synthetic?"Simulated policy":"Bank policy"):"Regulatory rule"}</div><p>${quote(f[k])}</p>
       <button class="link" data-source="${i}">${f.refs[i]} ${icon("go",14)}</button></article>`).join("")}</div>
       <section class="panel next"><span class="tile">${icon("edit",19)}</span><div><h3>Recommended action</h3><p>${f.action}</p></div></section>
-      <div class="actions"><small>${decisions.has(selected)?"Reviewed · "+decisions.get(selected).choice:"Written policy only · Execution unverified"}</small>
+      </div><div class="actions"><small>${decisions.has(selected)?"Reviewed · "+decisions.get(selected).choice:"Written policy only · Execution unverified"}</small>
       <button class="outline" id="scope">View scope</button>
       <button class="primary" id="review">${icon("check")}${decisions.has(selected)?"Edit decision":"Review finding"}</button></div>`;
     $("prev").onclick=()=>show(ids[n-1]);
@@ -104,6 +106,7 @@ function render(){
     });
     $("review").onclick=review;
   }
+  $("list").querySelector('[aria-current="true"]')?.scrollIntoView({block:"nearest"});
   document.querySelectorAll("[data-index]").forEach(b=>b.onclick=()=>{
     const i=Number(b.dataset.index);if(!visible().includes(i)) filter="All";show(i);
   });
