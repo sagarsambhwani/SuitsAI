@@ -1,0 +1,210 @@
+{
+  "prior": {
+    "median_seconds": 12.328000000000001,
+    "blocked": 1,
+    "raw": {
+      "n": 4,
+      "correct": 3,
+      "conflicts": 2,
+      "detected": 2,
+      "false_clear": 0,
+      "unsupported": 1,
+      "false_alarm": 0,
+      "outcomes": {
+        "consistent": 2,
+        "conflict": 2
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "conflict": {
+          "consistent": 0,
+          "conflict": 2,
+          "unknown": 0,
+          "error": 0
+        },
+        "unknown": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        }
+      }
+    },
+    "accepted": {
+      "n": 4,
+      "correct": 3,
+      "conflicts": 2,
+      "detected": 2,
+      "false_clear": 0,
+      "unsupported": 1,
+      "false_alarm": 0,
+      "outcomes": {
+        "consistent": 2,
+        "conflict": 2
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "conflict": {
+          "consistent": 0,
+          "conflict": 2,
+          "unknown": 0,
+          "error": 0
+        },
+        "unknown": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        }
+      }
+    },
+    "workflow": {
+      "n": 4,
+      "correct": 3,
+      "conflicts": 2,
+      "detected": 1,
+      "false_clear": 0,
+      "unsupported": 0,
+      "false_alarm": 0,
+      "outcomes": {
+        "consistent": 1,
+        "conflict": 1,
+        "unknown": 2
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "conflict": {
+          "consistent": 0,
+          "conflict": 1,
+          "unknown": 1,
+          "error": 0
+        },
+        "unknown": {
+          "consistent": 0,
+          "conflict": 0,
+          "unknown": 1,
+          "error": 0
+        }
+      }
+    }
+  },
+  "trial": {
+    "median_seconds": 29.0155,
+    "blocked": 1,
+    "raw": {
+      "n": 4,
+      "correct": 3,
+      "conflicts": 2,
+      "detected": 2,
+      "false_clear": 0,
+      "unsupported": 1,
+      "false_alarm": 0,
+      "outcomes": {
+        "consistent": 2,
+        "conflict": 2
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "conflict": {
+          "consistent": 0,
+          "conflict": 2,
+          "unknown": 0,
+          "error": 0
+        },
+        "unknown": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        }
+      }
+    },
+    "accepted": {
+      "n": 4,
+      "correct": 3,
+      "conflicts": 2,
+      "detected": 2,
+      "false_clear": 0,
+      "unsupported": 1,
+      "false_alarm": 0,
+      "outcomes": {
+        "consistent": 2,
+        "conflict": 2
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "conflict": {
+          "consistent": 0,
+          "conflict": 2,
+          "unknown": 0,
+          "error": 0
+        },
+        "unknown": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        }
+      }
+    },
+    "workflow": {
+      "n": 4,
+      "correct": 3,
+      "conflicts": 2,
+      "detected": 1,
+      "false_clear": 0,
+      "unsupported": 0,
+      "false_alarm": 0,
+      "outcomes": {
+        "consistent": 1,
+        "conflict": 1,
+        "unknown": 2
+      },
+      "confusion": {
+        "consistent": {
+          "consistent": 1,
+          "conflict": 0,
+          "unknown": 0,
+          "error": 0
+        },
+        "conflict": {
+          "consistent": 0,
+          "conflict": 1,
+          "unknown": 1,
+          "error": 0
+        },
+        "unknown": {
+          "consistent": 0,
+          "conflict": 0,
+          "unknown": 1,
+          "error": 0
+        }
+      }
+    }
+  }
+}
