@@ -167,3 +167,20 @@ kbd{font:12px "Segoe UI",sans-serif;padding:3px 7px;border:1px solid #ffffff66;b
  .replay .doc:not(.unpaired){border-color:#91a4ea}
  @keyframes brainPulse{50%{transform:scale(1.06);filter:url(#cutout) drop-shadow(0 0 10px #188aff88)}}
 }
+#workspace.replay{min-height:calc(100svh - 72px);display:grid;align-content:center;padding:22px 14px}
+.replay .intro,.replay #canvas section,.replay #edges{display:none}
+.replay #canvas{display:grid;grid-template-columns:1fr;width:100%;margin:0 auto 12px;padding:15px 0}
+.replay #hub{width:clamp(110px,22vh,182px)}
+#playing .eyebrow{text-transform:uppercase;font-size:12px;font-weight:650;letter-spacing:.12em;color:var(--blue)}
+#stage{font:normal clamp(24px,4vw,42px)/1.2 Georgia,serif;letter-spacing:-.035em}
+#playbar{margin:8px 0 4px;accent-color:var(--blue)}
+#playbar::-webkit-progress-value{background:var(--blue)}
+#skip{color:var(--soft);font-size:13px}
+@media(prefers-reduced-motion:reduce){.replay *{animation:none!important;transition:none!important}}
+@media(max-height:500px){.replay #hub{width:74px}.replay #canvas{padding:0}#playing{gap:6px}}
+.replay #hub:before,.replay #hub:after{content:"";position:absolute;top:50%;height:2px;width:clamp(38px,15vw,190px);background:linear-gradient(90deg,transparent,#9bb5fb);right:100%}
+.replay #hub:after{left:100%;transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference){
+ .replay #hub:before,.replay #hub:after{background:linear-gradient(90deg,transparent,#5279f0,transparent) 0 0/50% 100%;animation:flow 1s linear infinite}
+ @keyframes flow{to{background-position:100% 0}}
+}
