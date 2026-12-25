@@ -64,3 +64,13 @@ A changed circular can affect an obligation, business unit, policy clause, opera
 - Humans own decisions. The eventual extent of autonomous analysis remains open.
 
 [Current local preview](RECOVERY.md) · [Release evidence](benchmark/FIRST_RUN.md)
+
+### Hybrid reasoning and independent verification
+
+**Target architecture** · The application currently controls the order of checks. The next design also lets the model request checks while reasoning.
+
+1. **The model can ask for help.** It may call `check_scope`, `compare_values` or `verify_citation` to investigate a question before proposing a finding. Each tool returns the evidence it used, the result and any missing inputs.
+2. **The application must verify the proposal.** It independently runs every applicable check against the original evidence, even when the model skipped a tool or supplied incorrect arguments. The model cannot waive a check or override its result.
+3. **A human decides.** Missing evidence, unresolved exceptions or disagreement between the model and the checks must be visible to the reviewer and block automatic clearance. Every proposed change requires human approval.
+
+**Example** · For a minimum of ₹100 per day, the comparison tool can flag a ₹50 daily shortfall in a proposed ₹50 rate. The application must still confirm that the same event, conditions, currency and time basis apply. The calculation alone cannot establish compliance.
