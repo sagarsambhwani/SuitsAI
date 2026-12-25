@@ -121,11 +121,16 @@ async function run(){
   $("playing").hidden=false;
   $("workspace").classList.add("replay");
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
-  for(const [i,msg] of ["Reading saved excerpts","Matching document pairs","Preparing the review queue"].entries()){
+  const duration=3000;
+  const stages=["Reading saved excerpts","Comparing policy clauses","Preparing the review queue"];
+  const start=performance.now();
+  $("playbar").max=stages.length;
+  for(const [i,msg] of stages.entries()){
     if(!playing || id!==replayId) return;
     $("stage").textContent=msg;
     $("playbar").value=i+1;
-    await new Promise(resolve=>setTimeout(resolve,650));
+    const deadline=start+duration*(i+1)/stages.length;
+    await new Promise(resolve=>setTimeout(resolve,Math.max(0,deadline-performance.now())));
   }
   if(id===replayId) finish();
 }
