@@ -134,13 +134,15 @@ async def node_applicability_analysis(state: ComplianceState) -> Dict[str, Any]:
     """Step 3: Multi-Factor Applicability Evaluation per Obligation."""
     logger.info(f"[LangGraph] Step 3: Determining applicability for {len(state.extracted_obligations)} obligations (Tenant: {state.tenant_id})")
     
+    if not state.evidence or not state.extracted_obligations:
+        raise ValueError("Missing applicability evidence or obligations")
     applicabilities = []
     for obl in state.extracted_obligations:
         app_res = ComplianceRulesEngine.evaluate_applicability(
             obligation_applies_to=obl.get("applies_to", []),
             obligation_jurisdiction=state.jurisdiction,
-            tenant_entity_type="Commercial Bank",
-            tenant_jurisdiction=state.jurisdiction,
+            tenant_entity_type=state.evidence.tenant_entity_type,
+            tenant_jurisdiction=state.evidence.policy_jurisdiction,
         )
         applicabilities.append({
             "obligation_code": obl.get("obligation_code"),
@@ -232,10 +234,10 @@ async def node_impact_and_risk_assessment(state: ComplianceState) -> Dict[str, A
     logger.info(f"[LangGraph] Step 5: Synthesizing evidence-driven impact assessment and risk scoring")
 
     # 1. Evaluate Applicability Verdicts
-    is_applicable = True
-    if state.applicability_assessments:
-        verdicts = [a.get("status") for a in state.applicability_assessments]
-        is_applicable = any(v in ("APPLICABLE", "PARTIALLY_APPLICABLE", "UNDER_REVIEW") for v in verdicts)
+    if not state.applicability_assessments:
+        raise ValueError("Missing applicability results")
+    verdicts = [a.get("status") for a in state.applicability_assessments]
+    is_applicable = any(v in ("APPLICABLE", "PARTIALLY_APPLICABLE", "UNDER_REVIEW") for v in verdicts)
 
     if not is_applicable:
         return {
@@ -262,15 +264,17 @@ async def node_impact_and_risk_assessment(state: ComplianceState) -> Dict[str, A
 
     # 2. Evidence-driven comparison between obligations and current internal baseline
     canonical_obligations = state.extracted_obligations or state.extracted_requirements
+    if not canonical_obligations:
+        raise ValueError("Missing obligations")
     has_mandate = any(
         o.get("obligation_type") in ("MANDATE", "PROHIBITION", "DEADLINE", "MANDATORY", "PROHIBITED")
         for o in canonical_obligations
-    ) if canonical_obligations else True
+    )
 
     has_tech_delta = any(
         any(term in str(o).lower() for term in ("key", "api", "crypto", "tls", "vault", "token", "password", "algorithm"))
         for o in canonical_obligations
-    ) if canonical_obligations else False
+    )
 
     # Check if internal policies exist and whether their text covers the mandate
     has_policy_baseline = len(state.affected_policies) > 0
@@ -306,7 +310,7 @@ async def node_impact_and_risk_assessment(state: ComplianceState) -> Dict[str, A
     impact_assessment_data = {
         "tenant_id": state.tenant_id,
         "impacted_processes": state.affected_processes,
-        "impacted_business_units": [p.get("business_unit", "Compliance") for p in state.affected_policies] or ["Compliance & Risk"],
+        "impacted_business_units": [p["business_unit"] for p in state.affected_policies if p.get("business_unit")],
         "impacted_systems": state.affected_systems,
         "impacted_controls": state.affected_controls,
         "impacted_documents": state.affected_documents,
@@ -353,43 +357,17 @@ async def node_identify_policy_gaps(state: ComplianceState) -> Dict[str, Any]:
         temperature=0.1,
     )
 
-    try:
-        gaps = json.loads(response.content)
-        if isinstance(gaps, dict):
-            gaps = [gaps]
-        elif not isinstance(gaps, list):
-            raise ValueError("Gaps must be a list")
-    except Exception:
-        # Construct evidence-derived gaps from actual state items rather than static text
-        gaps = []
-        target_policy_code = state.affected_policies[0].get("policy_code", "POL-BASE-001") if state.affected_policies else "POL-BASE-001"
-        target_clause = state.affected_policies[0].get("clause_number", "Clause 1.0") if state.affected_policies else "General Provision"
-        
-        for item in canonical_items:
-            obl_code = item.get("obligation_code") or item.get("req_code", "OBL-01")
-            obl_text = item.get("requirement_text") or item.get("text", "Compliance requirement")
-            gaps.append({
-                "policy_code": target_policy_code,
-                "clause_number": target_clause,
-                "gap_description": f"Internal policy and controls not yet updated for obligation {obl_code}: {obl_text[:120]}...",
-                "severity": "HIGH" if item.get("obligation_type") == "MANDATE" else "MEDIUM",
-                "gap_type": "POLICY_GAP" if state.policy_change_required else "CONTROL_GAP",
-            })
-        
-        if not gaps:
-            gaps = [{
-                "policy_code": target_policy_code,
-                "clause_number": target_clause,
-                "gap_description": "Requirement baseline delta identified between regulatory source and current controls.",
-                "severity": "MEDIUM",
-                "gap_type": "POLICY_GAP",
-            }]
-
+    gaps = json.loads(response.content)
+    if not isinstance(gaps, list):
+        raise ValueError("Expected a JSON array of gaps")
+    for gap in gaps:
+        if not all(gap.get(k) for k in ("policy_code", "gap_description", "severity", "gap_type")):
+            raise ValueError("Incomplete model gap")
     # Calculate deterministic risk assessments for each gap
     risk_assessments = []
     for gap in gaps:
         risk_res = ComplianceRulesEngine.calculate_risk_and_materiality(
-            regulatory_severity=gap.get("severity", "HIGH"),
+            regulatory_severity=gap["severity"],
             customer_impact="MEDIUM",
             financial_impact="HIGH",
             operational_impact="MEDIUM",
@@ -413,9 +391,9 @@ async def node_generate_remediation_plan(state: ComplianceState) -> Dict[str, An
     for idx, gap in enumerate(state.compliance_gaps or state.identified_gaps):
         remediations.append({
             "action_type": "POLICY_REVISION" if state.policy_change_required else "PROCEDURE_UPDATE",
-            "title": f"Remediate {gap.get('gap_type', 'Compliance Gap')}: {gap.get('policy_code', 'POL-001')}",
-            "description": gap.get("gap_description", "Update internal operational controls to match regulatory circular."),
-            "priority": gap.get("severity", "HIGH"),
+            "title": f"Remediate {gap['gap_type']}: {gap['policy_code']}",
+            "description": gap["gap_description"],
+            "priority": gap["severity"],
             "owner_id": "Head of Information Security",
             "accountable_id": "Chief Compliance Officer",
             "status": "OPEN",
@@ -453,55 +431,12 @@ async def node_generate_proposed_changes(state: ComplianceState) -> Dict[str, An
         temperature=0.1,
     )
 
-    try:
-        changes = json.loads(response.content)
-        if isinstance(changes, dict):
-            changes = [changes] if "proposed_text" in changes else [
-                {
-                    "policy_code": "POL-INF-001",
-                    "clause_number": "Clause 4.2.1",
-                    "change_type": "AMENDMENT",
-                    "original_text": "API keys shall be rotated every 180 days.",
-                    "proposed_text": "All API keys and credentials shall be rotated at least every 90 calendar days.",
-                    "justification": "Aligned with circular Section 4.1 requiring 90-day rotation.",
-                    "citations": [
-                        {
-                            "doc": state.regulation_code,
-                            "section": "Section 4.1",
-                            "quote": "cryptographic keys and API tokens are rotated at intervals not exceeding 90 days",
-                            "page": 1,
-                        }
-                    ],
-                }
-            ]
-        if not isinstance(changes, list):
-            raise ValueError("Changes must be a list")
-    except Exception:
-        # Dynamic evidence-derived proposed change
-        target_policy_code = state.affected_policies[0].get("policy_code", "POL-BASE-001") if state.affected_policies else "POL-BASE-001"
-        target_clause = state.affected_policies[0].get("clause_number", "Clause 1.0") if state.affected_policies else "Clause 1.0"
-        canonical_items = state.extracted_obligations or state.extracted_requirements
-        sample_quote = state.raw_document_text[:120].strip() if state.raw_document_text else "shall comply with regulatory directions"
-        
-        changes = [
-            {
-                "policy_code": target_policy_code,
-                "clause_number": target_clause,
-                "change_type": "AMENDMENT",
-                "original_text": "Existing policy clause baseline.",
-                "proposed_text": f"Regulated entities shall ensure compliance with {state.regulation_code}: {canonical_items[0].get('requirement_text', 'Operational standards enforced.') if canonical_items else 'Standards enforced.'}",
-                "justification": f"Aligned with {state.regulation_code} mandatory requirements.",
-                "citations": [
-                    {
-                        "doc": state.regulation_code,
-                        "section": "Section 4.1",
-                        "quote": sample_quote,
-                        "page": 1,
-                    }
-                ],
-            }
-        ]
-
+    changes = json.loads(response.content)
+    if not isinstance(changes, list) or not changes:
+        raise ValueError("Expected a nonempty JSON array of amendments")
+    for change in changes:
+        if not all(change.get(k) for k in ("policy_code", "proposed_text", "citations")):
+            raise ValueError("Incomplete model amendment")
     # Collect citations and claim lineages
     all_citations = []
     claim_lineages = []
@@ -510,11 +445,11 @@ async def node_generate_proposed_changes(state: ComplianceState) -> Dict[str, An
         all_citations.extend(cits)
         for cit in cits:
             claim_lineages.append({
-                "claim_text": change.get("proposed_text", ""),
-                "source_verbatim_quote": cit.get("quote", ""),
-                "page_number": cit.get("page", 1),
-                "section": cit.get("section", "Section 4.1"),
-                "document_version_id": state.document_version_id or state.regulatory_change_id,
+                "claim_text": change["proposed_text"],
+                "source_verbatim_quote": cit["quote"],
+                "page_number": cit["page"],
+                "section": cit["section"],
+                "document_version_id": state.document_version_id,
             })
 
     return {
@@ -528,17 +463,13 @@ async def node_verify_compliance(state: ComplianceState) -> Dict[str, Any]:
     """Step 9: Execute Deterministic Verification Framework against Canonical Obligations."""
     logger.info(f"[LangGraph] Step 9: Running Deterministic Verification Framework")
 
+    if not state.evidence:
+        raise ValueError("Independent verification evidence is missing")
     scorecard = IndependentComplianceValidator.evaluate_all_gates(
         document_sha256=state.document_sha256,
-        expected_sha256=state.document_sha256,
+        **state.evidence.model_dump(),
         raw_document_text=state.raw_document_text,
-        publication_date=datetime.utcnow(),
-        effective_date=datetime.utcnow(),
-        superseded_date=None,
         regulation_jurisdiction=state.jurisdiction,
-        policy_jurisdiction=state.jurisdiction,
-        regulation_applies_to=["Commercial Banks", "NBFCs"],
-        tenant_entity_type="Commercial Banks",
         all_obligations=state.extracted_obligations,
         all_requirements=state.extracted_requirements,
         proposed_amendments=state.proposed_changes,

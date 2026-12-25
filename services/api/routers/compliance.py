@@ -1,7 +1,7 @@
 import uuid
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import null, select
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 from datetime import datetime
@@ -40,13 +40,13 @@ class ClaimLineageDTO(BaseModel):
     source_verbatim_quote: str
     page_number: int
     verification_status: str
-    similarity_score: float
+    similarity_score: Optional[float]
 
 
 class PolicyChangeDTO(BaseModel):
     id: Optional[str] = None
     policy_code: str
-    clause_number: str
+    clause_number: Optional[str]
     change_type: str
     original_text: Optional[str]
     proposed_text: str
@@ -126,7 +126,9 @@ async def run_assessment_pipeline(
             select(DocumentVersion).where(DocumentVersion.regulation_id == regulation_id).order_by(DocumentVersion.created_at.desc())
         )
         doc_version = doc_ver_res.scalars().first()
-        raw_text = doc_version.raw_content if doc_version else regulation.title
+        if not doc_version or not doc_version.raw_content:
+            raise ValueError("Missing source document")
+        raw_text = doc_version.raw_content
         doc_sha = doc_version.sha256_hash if doc_version else ""
 
         # 2. Load Requirements
@@ -165,7 +167,6 @@ async def run_assessment_pipeline(
             extracted_requirements=[
                 {
                     "req_code": r.req_code,
-                    "section_number": "Section 4.1",
                     "obligation_text": r.obligation_text,
                     "obligation_type": r.obligation_type,
                     "conditions": r.conditions or [],
@@ -199,39 +200,41 @@ async def run_assessment_pipeline(
 
         # 6. Save Proposed Changes & Sentence-Level Lineages
         for change_data in final_state.proposed_changes:
-            pol_code = change_data.get("policy_code", "POL-INF-001")
-            pol = next((p for p in policies if p.policy_code == pol_code), policies[0] if policies else None)
+            pol_code = change_data["policy_code"]
+            pol = next((p for p in policies if p.policy_code == pol_code), None)
+            if pol is None:
+                raise ValueError("Unknown target policy")
 
             pol_change = PolicyChange(
                 assessment_id=assessment.id,
-                policy_id=pol.id if pol else regulation_id,
+                policy_id=pol.id,
                 change_type=change_data.get("change_type", "AMENDMENT"),
                 original_text=change_data.get("original_text", ""),
                 proposed_text=change_data.get("proposed_text", ""),
                 justification=change_data.get("justification", ""),
                 citations=change_data.get("citations", []),
                 citation_verified=final_state.all_gates_passed,
-                coverage_verified=True,
-                rule_check_passed=True,
-                exceptions_preserved=True,
+                coverage_verified=final_state.verification_scorecard["gates"]["coverage_gate"]["passed"],
+                rule_check_passed=final_state.all_gates_passed,
+                exceptions_preserved=final_state.verification_scorecard["gates"]["exception_preservation_gate"]["passed"],
                 status="PENDING_REVIEW" if final_state.all_gates_passed else "GATES_FAILED",
             )
             db.add(pol_change)
             await db.flush()
 
             # Record Claim Lineages
-            req_item = reqs[0] if reqs else None
-            if req_item and doc_version:
+            req_item = next((r for r in reqs if r.req_code == change_data.get("req_code")), None)
+            if doc_version:
                 for cit in change_data.get("citations", []):
                     lineage = ClaimLineage(
                         policy_change_id=pol_change.id,
-                        requirement_version_id=req_item.id,
+                        requirement_version_id=req_item.id if req_item else None,
                         document_version_id=doc_version.id,
                         claim_text=pol_change.proposed_text,
                         source_verbatim_quote=cit.get("quote", ""),
-                        page_number=cit.get("page", 1),
+                        page_number=cit["page"],
                         verification_status="VERIFIED" if final_state.all_gates_passed else "UNVERIFIED",
-                        similarity_score=1.0,
+                        similarity_score=null(),
                     )
                     db.add(lineage)
 
@@ -246,7 +249,7 @@ async def run_assessment_pipeline(
             prompt_version="compliance-policy-v2.1",
             workflow_version="langgraph-orchestrator-v3.0",
             input_state=initial_state.model_dump(),
-            retrieved_chunks=[{"text": raw_text[:500]}],
+            retrieved_chunks=[],
             graph_query_snapshot=final_state.graph_impact_paths,
             intermediate_steps={"gaps": final_state.identified_gaps},
             verification_scorecard=final_state.verification_scorecard,
@@ -352,8 +355,8 @@ async def analyze_compliance_impact(
             changes_dto.append(
                 PolicyChangeDTO(
                     id=ch.id,
-                    policy_code="POL-INF-001",
-                    clause_number="Clause 4.2.1",
+                    policy_code=(await db.get(Policy, ch.policy_id)).policy_code,
+                    clause_number=None,
                     change_type=ch.change_type,
                     original_text=ch.original_text,
                     proposed_text=ch.proposed_text,

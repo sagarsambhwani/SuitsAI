@@ -27,11 +27,9 @@ class Settings(BaseSettings):
     NEO4J_USER: str = "neo4j"
     NEO4J_PASSWORD: str = "password"
     NEO4J_DATABASE: str = "neo4j"
-    NEO4J_MOCK_MODE: bool = True  # Allows running standalone with built-in graph engine if Neo4j is offline
 
     # Redis Cache & Task Queue
     REDIS_URL: str = "redis://localhost:6379/0"
-    REDIS_MOCK_MODE: bool = True
 
     # S3 / Object Storage
     S3_BUCKET_NAME: str = "compliance-platform-lake"
@@ -42,13 +40,12 @@ class Settings(BaseSettings):
     LOCAL_STORAGE_DIR: str = "./storage/lake"
 
     # LLM Settings & Provider Selection
-    DEFAULT_LLM_PROVIDER: str = "mock"  # "bedrock", "openai", "azure", "mock"
+    DEFAULT_LLM_PROVIDER: str = "bedrock"
     BEDROCK_REGION: str = "us-east-1"
     OPENAI_API_KEY: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
 
-    # Embedding & Reranking Settings (Bedrock Cohere / Titan / Mock)
-    DEFAULT_EMBEDDING_PROVIDER: str = "mock"  # "bedrock", "openai", "mock"
+    DEFAULT_EMBEDDING_PROVIDER: str = "bedrock"
     BEDROCK_EMBEDDING_MODEL_ID: str = "cohere.embed-multilingual-v3"  # or "cohere.embed-english-v3", "cohere.embed-v4"
     BEDROCK_RERANK_MODEL_ID: str = "cohere.rerank-v3-5:0"
     EMBEDDING_DIMENSION: int = 1024

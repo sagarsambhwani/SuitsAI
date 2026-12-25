@@ -197,8 +197,8 @@ class IngestionJobManager:
                         source_evidence_id=sha,
                         extraction_run_id=job.job_id,
                         method="ASYNC_WORKER",
-                        confidence=1.0,
-                        reviewer_status="VERIFIED",
+                        confidence=None,
+                        reviewer_status="DERIVED_UNVERIFIED",
                     )
                 )
 

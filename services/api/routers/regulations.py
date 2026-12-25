@@ -30,8 +30,8 @@ class RegulationIngestRequest(BaseModel):
     regulator_acronym: str = "RBI"
     jurisdiction: str = "IN"  # IN, US, UK, SG, EU
     doc_type: str = "Circular"  # Circular, Master Direction, Law
-    publication_date: Optional[datetime] = None
-    effective_date: Optional[datetime] = None
+    publication_date: datetime
+    effective_date: datetime
     raw_text: str
 
 
@@ -82,8 +82,8 @@ async def list_regulations(
 
         req_count = 0
         sha = "N/A"
-        pub_date = datetime.utcnow()
-        eff_date = datetime.utcnow()
+        if not latest_ver:
+            raise ValueError("Missing regulation version")
 
         if latest_ver:
             req_res = await db.execute(
@@ -143,8 +143,8 @@ async def ingest_regulation(
     )
 
     # 3. Create Regulation & DocumentVersion
-    pub_date = payload.publication_date or datetime.utcnow()
-    eff_date = payload.effective_date or datetime.utcnow()
+    pub_date = payload.publication_date
+    eff_date = payload.effective_date
 
     reg_query = select(Regulation).where(Regulation.code == payload.code)
     reg_res = await db.execute(reg_query)
@@ -260,8 +260,8 @@ async def ingest_regulation(
                 source_evidence_id=doc_version.id,
                 extraction_run_id=f"INGEST-{sha_hash[:8]}",
                 method="LLM_PARSER",
-                confidence=1.0,
-                reviewer_status="VERIFIED",
+                confidence=None,
+                reviewer_status="DERIVED_UNVERIFIED",
             )
         )
 

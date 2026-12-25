@@ -93,9 +93,7 @@ class DomainIndex:
             if node.embedding:
                 v_score = self._cosine_similarity(query_embed, node.embedding)
             else:
-                # Fallback to local deterministic generator if node has no precomputed vector
-                local_emb = self._simple_embed(node.text)
-                v_score = self._cosine_similarity(query_embed, local_emb)
+                raise ValueError("Missing document embedding")
 
             # BM25 / Keyword overlap score
             doc_tokens = node.bm25_tokens or self._tokenize(node.text)
@@ -123,54 +121,15 @@ class DomainIndex:
         filters: Optional[Dict[str, Any]] = None,
         top_k: int = 5,
     ) -> List[IndexedDocumentNode]:
-        """Synchronous search wrapper using fast deterministic local vectors for backwards compatibility."""
-        query_embed = self._simple_embed(query)
-        query_tokens = set(self._tokenize(query))
-        candidates = list(self.nodes.values())
-
-        if filters:
-            filtered = []
-            for node in candidates:
-                match = True
-                for k, v in filters.items():
-                    if k in node.metadata and node.metadata[k] != v:
-                        match = False
-                        break
-                if match:
-                    filtered.append(node)
-            candidates = filtered
-
-        scored = []
-        for node in candidates:
-            emb = node.embedding or self._simple_embed(node.text)
-            v_score = self._cosine_similarity(query_embed, emb)
-            doc_tokens = node.bm25_tokens or self._tokenize(node.text)
-            b_score = len(query_tokens.intersection(doc_tokens)) / max(len(query_tokens), 1)
-            h_score = (self.hybrid_alpha * v_score) + ((1.0 - self.hybrid_alpha) * b_score)
-            scored.append((h_score, node))
-
-        scored.sort(key=lambda x: x[0], reverse=True)
-        return [item[1] for item in scored[:top_k]]
+        raise NotImplementedError("Local vector emulation disabled. Use search_hybrid.")
 
     @staticmethod
     def _tokenize(text: str) -> List[str]:
         return [w.lower() for w in re.findall(r"\w+", text) if len(w) > 2]
 
-    def _simple_embed(self, text: str, dim: int = 64) -> List[float]:
-        vec = [0.0] * dim
-        words = text.lower().split()
-        for idx, word in enumerate(words):
-            h = hash(word)
-            pos = abs(h) % dim
-            vec[pos] += 1.0 / (idx + 1)
-        norm = math.sqrt(sum(x * x for x in vec))
-        if norm > 0:
-            vec = [x / norm for x in vec]
-        return vec
-
     def _cosine_similarity(self, a: List[float], b: List[float]) -> float:
         if not a or not b or len(a) != len(b):
-            return 0.0
+            raise ValueError("Missing or incompatible embeddings")
         dot = sum(x * y for x, y in zip(a, b))
         return float(dot)
 
@@ -193,7 +152,7 @@ class DomainIndexRegistry:
             return self.policy_index
         elif index_name == "ControlIndex":
             return self.control_index
-        return self.regulation_index
+        raise KeyError(index_name)
 
 
 _index_registry = None
