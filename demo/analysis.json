@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "documents": {
+    "rbi-atm": {
+      "role": "rule",
+      "title": "Failed transactions",
+      "description": "RBI · Turnaround times",
+      "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NT6720092019.pdf"
+    },
+    "rbi-liability": {
+      "role": "rule",
+      "title": "Customer liability",
+      "description": "RBI · Electronic banking",
+      "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF"
+    },
+    "1005": {
+      "role": "rule",
+      "title": "Regulation E",
+      "description": "US · Transfer errors",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title12-vol8/pdf/CFR-2024-title12-vol8-sec1005-11.pdf"
+    },
+    "1026": {
+      "role": "rule",
+      "title": "Regulation Z",
+      "description": "US · Billing errors",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title12-vol9/pdf/CFR-2024-title12-vol9-sec1026-13.pdf"
+    },
+    "union": {
+      "role": "bank",
+      "title": "Union Bank of India",
+      "description": "Compensation policy",
+      "url": "https://www.unionbankofindia.bank.in/pdf/compensation-policy-2026-27.pdf"
+    },
+    "indusind": {
+      "role": "bank",
+      "title": "IndusInd Bank",
+      "description": "Customer compensation",
+      "url": "https://www.indusind.bank.in/content/dam/regulatoryDisclosure/customer-policy/Customer-Compensation-Policy.pdf"
+    },
+    "chase": {
+      "role": "bank",
+      "title": "Chase",
+      "description": "Deposit account agreement",
+      "url": "https://www.chase.com/content/dam/chase-ux/documents/personal/checking/deposit-account-agreement.pdf"
+    },
+    "bofa": {
+      "role": "bank",
+      "title": "Bank of America",
+      "description": "Billing rights",
+      "url": "https://secure.bankofamerica.com/content/documents/CG2/Billing%20Rights/en_us/BillingRightsNTECreditCard.pdf"
+    }
+  },
+  "findings": [
+    {
+      "id": "union",
+      "source": "rbi-atm",
+      "bank": "union",
+      "pages": [
+        4,
+        14
+      ],
+      "run": "lfm-challenge.jsonl",
+      "rule": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "policy": "1 Automated Teller Machines (ATMs) including Micro-ATMs 1a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "status": "bounds_consistent",
+      "title": "ATM reversal window",
+      "summary": "The recorded review found matching limits. Scope still needs human verification.",
+      "action": "Confirm the event, time basis and compensation terms against the full documents.",
+      "synthetic": false,
+      "values": [
+        5,
+        5
+      ],
+      "unit": "days"
+    },
+    {
+      "id": "indusind",
+      "source": "rbi-atm",
+      "bank": "indusind",
+      "pages": [
+        4,
+        14
+      ],
+      "run": "lfm-challenge.jsonl",
+      "rule": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "policy": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "status": "insufficient",
+      "title": "ATM reversal window",
+      "summary": "The figures match, but the model could not establish equivalent obligations.",
+      "action": "Confirm the event, time basis and compensation terms against the full documents.",
+      "synthetic": false,
+      "values": [
+        5,
+        5
+      ],
+      "unit": "days"
+    },
+    {
+      "id": "late",
+      "source": "rbi-atm",
+      "bank": "union",
+      "pages": [
+        4,
+        14
+      ],
+      "run": "lfm-challenge.jsonl",
+      "rule": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "policy": "1 Automated Teller Machines (ATMs) including Micro-ATMs 1a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 7 days. ₹ 100/- per day of delay beyond T + 7 days, to the credit of the account holder.",
+      "status": "possible_gap",
+      "title": "Delayed ATM reversals",
+      "summary": "The test clause moves the reversal deadline and compensation trigger two days later.",
+      "action": "Restore the five-day limit in the test draft and check both timing references.",
+      "synthetic": true,
+      "values": [
+        5,
+        7
+      ],
+      "unit": "days"
+    },
+    {
+      "id": "half",
+      "source": "rbi-atm",
+      "bank": "indusind",
+      "pages": [
+        4,
+        14
+      ],
+      "run": "lfm-challenge.jsonl",
+      "rule": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "policy": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 50/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "status": "possible_gap",
+      "title": "Reduced compensation",
+      "summary": "The test clause halves the daily payment to the account holder.",
+      "action": "Restore the daily amount in the test draft and verify the recipient.",
+      "synthetic": true,
+      "values": [
+        100,
+        50
+      ],
+      "unit": "₹/day"
+    },
+    {
+      "id": "exception",
+      "source": "rbi-atm",
+      "bank": "union",
+      "pages": [
+        4,
+        14
+      ],
+      "run": "lfm-challenge.jsonl",
+      "rule": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "policy": "1 Automated Teller Machines (ATMs) including Micro-ATMs 1a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder. Note: This compensation is payable only if the customer files a written claim within 24 hours.",
+      "status": "insufficient",
+      "title": "Written claim required",
+      "summary": "The test adds a claim deadline. The workflow deferred this condition for review.",
+      "action": "Check whether a written claim can be required before compensation.",
+      "synthetic": true,
+      "values": null,
+      "unit": "days"
+    },
+    {
+      "id": "exclusion",
+      "source": "rbi-atm",
+      "bank": "indusind",
+      "pages": [
+        4,
+        14
+      ],
+      "run": "lfm-challenge.jsonl",
+      "rule": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder.",
+      "policy": "1 Automated Teller Machines (ATMs) including Micro-ATMs a Customer’s account debited but cash not dispensed. Pro-active reversal (R) of failed transaction within a maximum of T + 5 days. ₹ 100/- per day of delay beyond T + 5 days, to the credit of the account holder. The daily compensation applies to all terminals except Micro-ATMs.",
+      "status": "insufficient",
+      "title": "Micro-ATM exclusion",
+      "summary": "The test removes a class of terminals. The workflow blocked the comparison.",
+      "action": "Verify the covered terminals before accepting the exclusion.",
+      "synthetic": true,
+      "values": null,
+      "unit": "days"
+    },
+    {
+      "id": "credit-union",
+      "source": "rbi-liability",
+      "bank": "union",
+      "pages": [
+        5,
+        22
+      ],
+      "run": "scoped-pairs.jsonl",
+      "rule": "9. On being notified by the customer, the bank shall credit (shadow reversal) the amount involved in the unauthorised electronic transaction to the customer’s account within 10 working days from the date of such notification by the customer (without waiting for settlement of insurance claim, if any). Banks may also at their discretion decide to waive off any customer liability in case of unauthorised electronic banking transactions even in cases of customer negligence. The credit shall be value dated to be as of the date of the unauthorised transaction.",
+      "policy": "a. The Bank shall afford shadow credit to the customer account within 10 working days from the date of reporting in all cases as per above statements. Within 90 days of date of reporting, the Bank shall either establish customer negligence or provide final credit to customer. Customer will be given value dated credit (b ased on date of unauthorized transaction) when customer becomes eligible to be compensated. In case of Debit Card/ Bank Account, the customer shall not suffer loss of interest and in case of Credit Card; customer shall not bear any additional burden of interest for such credit.",
+      "status": "insufficient",
+      "title": "Provisional credit",
+      "summary": "Resolve the referenced conditions, exclusions or amendments before comparing.",
+      "action": "Read the linked conditions and confirm which transactions qualify.",
+      "synthetic": false,
+      "values": null,
+      "unit": "days"
+    },
+    {
+      "id": "credit-indusind",
+      "source": "rbi-liability",
+      "bank": "indusind",
+      "pages": [
+        5,
+        null
+      ],
+      "run": "scoped-pairs.jsonl",
+      "rule": "9. On being notified by the customer, the bank shall credit (shadow reversal) the amount involved in the unauthorised electronic transaction to the customer’s account within 10 working days from the date of such notification by the customer (without waiting for settlement of insurance claim, if any). Banks may also at their discretion decide to waive off any customer liability in case of unauthorised electronic banking transactions even in cases of customer negligence. The credit shall be value dated to be as of the date of the unauthorised transaction.",
+      "policy": "",
+      "status": "insufficient",
+      "title": "Provisional credit",
+      "summary": "No matching event candidate",
+      "action": "Search the full policy for alternate terminology. Retrieval failure cannot prove a missing obligation.",
+      "synthetic": false,
+      "values": null,
+      "unit": "days"
+    },
+    {
+      "id": "ordinary",
+      "source": "1005",
+      "bank": "chase",
+      "pages": [
+        1,
+        14
+      ],
+      "run": "us-results.jsonl",
+      "rule": "shall determine whether an error occurred within 10 business days of receiving a notice of error.",
+      "policy": "We will determine whether an error occurred within 10 business days after we hear from you and will correct any error promptly.",
+      "status": "bounds_consistent",
+      "title": "Error investigation",
+      "summary": "The selected excerpts share the ordinary ten-business-day limit.",
+      "action": "Check the full provision, cross-references and effective dates before drawing a conclusion.",
+      "synthetic": false,
+      "values": null,
+      "unit": "days"
+    },
+    {
+      "id": "extension",
+      "source": "1005",
+      "bank": "chase",
+      "pages": [
+        2,
+        14
+      ],
+      "run": "us-results.jsonl",
+      "rule": "The applicable time is 20 business days in place of 10 business days under paragraphs (c)(1) and (2) of this section if the notice of error involves an electronic fund transfer to or from the account within 30 days after the first deposit to the account was made.",
+      "policy": "If your first account deposit is less than 30 days before the date of the suspected error, the 10-business-day period is extended to 20 business days.",
+      "status": "insufficient",
+      "title": "New account extension",
+      "summary": "The applicable extension depends on the first deposit date and linked conditions.",
+      "action": "Check the full provision, cross-references and effective dates before drawing a conclusion.",
+      "synthetic": false,
+      "values": null,
+      "unit": "days"
+    },
+    {
+      "id": "notice",
+      "source": "1026",
+      "bank": "bofa",
+      "pages": [
+        2,
+        1
+      ],
+      "run": "us-results.jsonl",
+      "rule": "The creditor shall mail or deliver written acknowledgment to the consumer within 30 days of receiving a billing error notice, unless the creditor has complied with the appropriate resolution procedures of paragraphs (e) and (f) of this section, as applicable, within the 30-day period;",
+      "policy": "Within 30 days of receiving your letter, we must tell you that we received your letter.",
+      "status": "insufficient",
+      "title": "Written acknowledgment",
+      "summary": "The form of acknowledgment and the linked exception need review.",
+      "action": "Check the full provision, cross-references and effective dates before drawing a conclusion.",
+      "synthetic": false,
+      "values": null,
+      "unit": "days"
+    },
+    {
+      "id": "cycles",
+      "source": "1026",
+      "bank": "bofa",
+      "pages": [
+        2,
+        1
+      ],
+      "run": "us-results.jsonl",
+      "rule": "The creditor shall comply with the appropriate resolution procedures of paragraphs (e) and (f) of this section, as applicable, within 2 complete billing cycles (but in no event later than 90 days) after receiving a billing error notice.",
+      "policy": "Within 90 days of receiving your letter, we must either correct the error or explain to you why we believe the bill is correct.",
+      "status": "insufficient",
+      "title": "Billing dispute resolution",
+      "summary": "The excerpt gives a day limit without establishing the billing-cycle limit.",
+      "action": "Check the full provision, cross-references and effective dates before drawing a conclusion.",
+      "synthetic": false,
+      "values": null,
+      "unit": "days"
+    }
+  ]
+}
