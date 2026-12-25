@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a fictional policy review with SuitsAI. Compare clauses and record a sample decision in your browser.">
+<title>SuitsAI · Policy review</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#3559df" d="M16 1 31 9 16 17 1 9zM1 14l15 8 15-8v6l-15 8-15-8z"/><path fill="#859dfa" d="m1 23 15 8 15-8v3l-15 8-15-8z"/></svg>SuitsAI</div>
+  <nav><button id="queue" aria-pressed="true">Policy review</button><button id="log" aria-pressed="false">Review log</button></nav>
+  <div class="tools"><button id="about">Interactive demo <span data-icon="info"></span></button><button id="reset" aria-label="Reset demo" title="Reset demo" data-icon="reset"></button></div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="row"><h2>Findings <span id="count"></span></h2><button id="collapse" aria-expanded="false">Show list</button></div>
+    <div id="drawer">
+      <div id="filters" aria-label="Filter findings"></div>
+      <div id="list"></div>
+      <div class="progress"><div class="row"><b>Review progress</b><span id="progress"></span></div><progress max="5" value="0" aria-label="Review progress"></progress></div>
+    </div>
+  </aside>
+  <main id="detail" tabindex="-1"></main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button data-icon="close" id="close" aria-label="Close"></button></div><div id="body"></div></dialog>
+</body></html>
