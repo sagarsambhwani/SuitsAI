@@ -2,24 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore a fictional policy review with SuitsAI. Compare clauses and record a sample decision in your browser.">
+<meta name="description" content="Explore recorded policy comparisons with SuitsAI. Compare clauses and record a sample decision in your browser.">
 <title>SuitsAI · Policy review</title>
 <link rel="stylesheet" href="./style.css">
 <script defer src="./app.js"></script>
+<script defer src="./workspace.js"></script>
 </head>
 <body>
 <header>
   <div class="brand"><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path fill="#3559df" d="M16 1 31 9 16 17 1 9zM1 14l15 8 15-8v6l-15 8-15-8z"/><path fill="#859dfa" d="m1 23 15 8 15-8v3l-15 8-15-8z"/></svg>SuitsAI</div>
-  <nav><button id="queue" aria-pressed="true">Policy review</button><button id="log" aria-pressed="false">Review log</button></nav>
+  <nav hidden><button id="new">New analysis</button><button id="queue" aria-pressed="true">Policy review</button><button id="log" aria-pressed="false">Review log</button></nav>
   <div class="tools"><button id="about">Interactive demo <span data-icon="info"></span></button><button id="reset" aria-label="Reset demo" title="Reset demo" data-icon="reset"></button></div>
 </header>
-<div class="layout">
+<main id="workspace">
+  <div class="intro">
+    <div class="eyebrow">Policy workspace</div>
+    <h1>What would you like to analyse?</h1>
+    <p>Connect regulations to bank policies to explore potential gaps.</p>
+  </div>
+  <div id="canvas">
+    <svg id="edges" aria-hidden="true"></svg>
+    <section id="rule"></section>
+    <div id="hub" aria-hidden="true"><svg viewBox="0 0 32 32" width="31" fill="currentColor"><path d="M13 5Q15 17 26 18Q15 20 13 31Q11 20 1 18Q11 17 13 5M25 1Q26 7 32 8Q26 9 25 15Q24 9 18 8Q24 7 25 1"/></svg></div>
+    <section id="bank"></section>
+  </div>
+  <div id="setup">
+    <p id="coverage" role="status">Loading recorded comparisons…</p>
+    <label id="scenario"><input id="simulate" type="checkbox" checked> Include simulated policy changes</label>
+    <button class="primary" id="run" disabled>Run analysis <kbd>Enter ↵</kbd></button>
+    <p class="disclaimer">Demo only · Replays saved analyses of historical documents.<br>No live model, operational assessment or legal advice.</p>
+  </div>
+  <div id="playing" role="status" hidden><h2 id="stage"></h2><progress id="playbar" max="3"></progress><p>Playing back saved results</p><button id="skip">Skip replay</button></div>
+</main>
+<div class="layout" hidden>
   <aside>
     <div class="row"><h2>Findings <span id="count"></span></h2><button id="collapse" aria-expanded="false">Show list</button></div>
     <div id="drawer">
-      <div id="filters" aria-label="Filter findings"></div>
+      <div id="totals"></div><div id="filters" aria-label="Filter findings"></div>
       <div id="list"></div>
-      <div class="progress"><div class="row"><b>Review progress</b><span id="progress"></span></div><progress max="5" value="0" aria-label="Review progress"></progress></div>
+      <div class="progress"><div class="row"><b>Review progress</b><span id="progress"></span></div><progress id="completion" max="1" value="0" aria-label="Review progress"></progress></div>
     </div>
   </aside>
   <main id="detail" tabindex="-1"></main>
