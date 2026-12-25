@@ -1,5 +1,7 @@
 # Recovery preview · release blocked
 
+[VoyagerAI product board](PRODUCT_BOARD.md) · [Evidence isolation results](benchmark/SCOPE.md)
+
 Use the [local review guide](RECOVERY.md) for this branch. The new workflow is isolated from the historical platform below. Use public test data only.
 
 [Evaluation results](benchmark/FIRST_RUN.md) · [Latest suite](benchmark/latest-suite.txt) · [Reproduction](benchmark/README.md)
