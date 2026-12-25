@@ -162,3 +162,8 @@ kbd{font:12px "Segoe UI",sans-serif;padding:3px 7px;border:1px solid #ffffff66;b
  .preview{min-height:78px;padding-block:11px}
 }
 @media(min-width:761px){aside{position:sticky;top:0;align-self:start;height:calc(100vh - 72px);overflow:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .replay #hub img{animation:brainPulse 1.5s ease-in-out 2}
+ .replay .doc:not(.unpaired){border-color:#91a4ea}
+ @keyframes brainPulse{50%{transform:scale(1.06);filter:url(#cutout) drop-shadow(0 0 10px #188aff88)}}
+}
