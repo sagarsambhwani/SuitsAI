@@ -359,14 +359,10 @@ class IndependentComplianceValidator:
         proposed_amendments: List[Dict[str, Any]],
         regulation_text: str,
     ) -> List[str]:
-        contradictions = []
-        reg_lower = regulation_text.lower()
+        from services.review.compare import conflicts
 
-        for amendment in proposed_amendments:
-            prop_text = amendment.get("proposed_text", "").lower()
-            if "optional" in prop_text and ("mandatory" in reg_lower or "shall" in reg_lower):
-                contradictions.append(
-                    f"Clause {amendment.get('clause_number', 'N/A')}: Proposed text allows optional compliance while regulation mandates strict adherence."
-                )
-
-        return contradictions
+        return [
+            f"Clause {item.get('clause_number', 'N/A')}: {issue}"
+            for item in proposed_amendments
+            for issue in conflicts(regulation_text, item.get("proposed_text", ""))
+        ]
