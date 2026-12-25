@@ -24,7 +24,7 @@ for(const width of [1440,390,768,320]){
   await page.evaluate(()=>document.activeElement.blur());
   const start=Date.now();
   await page.keyboard.press("Enter");
-  if(width!==1440)await click("#skip");
+  if(width!==1440)await click("#skip");else await screen("loading");
   await page.waitForSelector("#detail h1");
   const elapsed=Date.now()-start;
   console.log(width,"replay ms",elapsed);
@@ -56,10 +56,15 @@ for(const width of [1440,390,768,320]){
   await fits();
   await page.emulateMedia({reducedMotion:"reduce"});
   await click("#run");
+  await page.waitForTimeout(450);
+  assert.ok(await page.isVisible("#stage"));
+  assert.equal(await page.locator("#hub img").evaluate(el=>getComputedStyle(el).animationName),"none");
+  assert.ok((await page.locator("#stage").boundingBox()).y<940);
+  await page.waitForSelector("#detail h1");
   assert.equal(await text("#count"),"2");
   await click("#new");await click("#bank .add");await click('[data-pick="bofa"]');
   await click("#rule .add");await click('[data-pick="1026"]');
-  await fits();await click("#run");assert.equal(await text("#count"),"4");
+  await fits();await click("#run");await click("#skip");assert.equal(await text("#count"),"4");
   assert.deepEqual(errors,[]);console.log(width,"ok");await page.close();
 }
 }finally{await browser.close()}

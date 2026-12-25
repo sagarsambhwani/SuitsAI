@@ -120,7 +120,10 @@ async function run(){
   $("setup").hidden=true;
   $("playing").hidden=false;
   $("workspace").classList.add("replay");
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+  $("replayPairs").textContent=[...new Set(current.map(r=>r.source+"/"+r.bank))].length;
+  $("replayLabel").textContent=$("replayPairs").textContent==="1"?"document pair":"document pairs";
+  window.scrollTo(0,0);
+  $("skip").focus({preventScroll:true});
   const duration=3000;
   const stages=["Reading saved excerpts","Comparing policy clauses","Preparing the review queue"];
   const start=performance.now();
@@ -150,7 +153,7 @@ $("simulate").onchange=build;
 $("run").onclick=run;
 $("skip").onclick=finish;
 document.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.repeat&&!$("modal").open&&!e.target.closest("button,input,textarea,select,a")) run();
+  if(e.key==="Enter"&&!e.repeat&&!$("modal").open&&!e.target.closest("button,input,textarea,select,a")) {e.preventDefault();run()}
 });
 new ResizeObserver(draw).observe($("canvas"));
 async function loadArchive(){

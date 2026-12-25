@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore recorded policy comparisons with SuitsAI. Compare clauses and record a sample decision in your browser.">
 <title>SuitsAI · Policy review</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=18">
 <script defer src="./app.js"></script>
-<script defer src="./workspace.js"></script>
+<script defer src="./workspace.js?v=18"></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,9 @@
     <button class="primary" id="run" disabled>Run analysis <kbd>Enter ↵</kbd></button>
     <p class="disclaimer">Demo only · Replays saved analyses of historical documents.<br>No live model, operational assessment or legal advice.</p>
   </div>
-  <div id="playing" role="status" hidden><h2 id="stage"></h2><progress id="playbar" max="3"></progress><p>Demo · Precomputed analysis</p><button id="skip">Skip replay</button></div>
+  <div id="playing" hidden>
+    <div class="eyebrow">Policy analysis · <span id="replayPairs"></span> <span id="replayLabel"></span></div>
+    <h2 id="stage" role="status"></h2><progress id="playbar" aria-label="Replay progress" max="3"></progress><p>Demo · Precomputed analysis</p><button id="skip">Skip replay</button></div>
 </main>
 <div class="layout" hidden>
   <aside>
