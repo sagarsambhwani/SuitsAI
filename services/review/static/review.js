@@ -43,6 +43,14 @@ function source(label) {
     $("hits").replaceChildren();
     area.value = doc?.pages[Number(page.value)-1]?.text || "";
     panel.querySelector("span").textContent = doc ? " / " + doc.pages.length : "";
+    const rows = (doc?.choices || []).filter(c => c.page === Number(page.value));
+    panel.querySelector(".choices").replaceChildren(...rows.map(c => {
+      const b = node("button", [c.event, ...c.bounds].join(" · "));
+      b.type = "button";
+      b.onclick = () => selectSpan({document: doc.id, ...c,
+        text: Array.from(doc.pages[c.page - 1].text).slice(c.start, c.end).join("")});
+      return b;
+    }));
   }
   async function load() {
     doc = null;
@@ -62,6 +70,15 @@ function source(label) {
     list.value = result.id;
     await load();
   });
+  function selectSpan(c) {
+    if (c.document !== doc?.id) throw new Error("Policy changed");
+    page.value = c.page;
+    render();
+    const raw = doc.pages[c.page - 1].text;
+    const start = Array.from(raw).slice(0, c.start).join("").replace(/\r\n?/g,"\n").length;
+    area.focus();
+    area.setSelectionRange(start, start + c.text.replace(/\r\n?/g,"\n").length);
+  }
   return {
     populate(items) {
       const old = list.value;
@@ -69,15 +86,7 @@ function source(label) {
       list.value = old;
     },
     id: () => doc?.id,
-    select(c) {
-      if (c.document !== doc?.id) throw new Error("Policy changed");
-      page.value = c.page;
-      render();
-      const raw = doc.pages[c.page - 1].text;
-      const start = Array.from(raw).slice(0, c.start).join("").replace(/\r\n?/g,"\n").length;
-      area.focus();
-      area.setSelectionRange(start, start + c.text.replace(/\r\n?/g,"\n").length);
-    },
+    select: selectSpan,
     citation() {
       const text = area.value.slice(area.selectionStart, area.selectionEnd);
       if (!doc || !text.trim() || Array.from(text).length > 1400)
@@ -113,6 +122,10 @@ $("leave").onclick = () => location.reload();
 $("find").onclick = action(async () => {
   if (!policy.id()) throw new Error("Select a policy");
   const hits = await api("/search", {rule: rule.citation(), policy: policy.id()});
+  if (!hits.length) {
+    $("hits").replaceChildren(node("p","No single matching event found. Check the scope and select a clause manually. This does not establish a gap."));
+    return;
+  }
   $("hits").replaceChildren(...hits.map(hit => {
     const b = node("button", "Page " + hit.page + " · " + hit.text.slice(0,120) + "…");
     b.onclick = action(() => policy.select(hit));
@@ -125,11 +138,18 @@ async function show(run) {
   current = r.run;
   const report = $("report");
   report.replaceChildren(node("h2",r.finding.status.replaceAll("_"," ")), node("p",r.finding.reasons.join(" ")));
-  for (const [name, c] of [["Rule",r.rule],["Policy",r.policy]]) {
+  if (r.shared_bounds?.length) {
+    report.append(node("p","Values appearing in both excerpts · " + r.shared_bounds.join(" · ")));
+  }
+  for (const [index, [name, c]] of [["Rule",r.rule],["Policy",r.policy]].entries()) {
     const d = await api("/documents/" + c.document);
+    const scope = r.scope?.[index];
+    if (scope) report.append(node("p", [...scope.events, ...(scope.triggers || []), ...scope.bounds, ...scope.qualifications].join(" · ")));
     report.append(node("strong",name + " · " + d.name + " · p. " + c.page), node("blockquote",c.text));
   }
-  report.append(node("p", r.model + " · " + r.opinion.relation + " · " + r.opinion.reason));
+  report.append(node("p", r.opinion ? r.model + " · " + r.opinion.relation + " · " + r.opinion.reason :
+    "Scope check stopped the comparison before model inference."));
+  report.append(node("small", "Policy text only · Operational compliance has not been assessed."));
   report.append(node("small", r.time + " · " + r.actor));
   if (decision) report.append(node("p",decision.status + " · " + decision.comment + " · " + decision.time));
   $("decision").hidden = !!decision || role !== "checker";

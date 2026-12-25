@@ -20,6 +20,7 @@ from .core import Base, Document, Event
 from .documents import ingest, MAX_BYTES
 from .models import LocalModels
 from .search import rank
+from .scope import describe, units
 from .workflow import Citation, decide, review
 
 STATIC = Path(__file__).parent / "static"
@@ -125,7 +126,15 @@ def create_app():
             doc = await db.get(Document, key)
             if not doc:
                 raise HTTPException(404)
-            return dict(name=doc.name, id=key, digest=doc.digest, pages=doc.read())
+            pages = doc.read()
+            choices = []
+            for page in pages:
+                for p in units(page):
+                    profile = describe(p.text)
+                    if len(profile.events) == 1 and (profile.actions or profile.bounds):
+                        choices.append(dict(page=p.page, start=p.start, end=p.end,
+                                            event=profile.events[0], bounds=profile.bounds))
+            return dict(name=doc.name, id=key, digest=doc.digest, pages=pages, choices=choices)
 
     @app.post("/search")
     async def search(body: Search, actor=require("analyst")):

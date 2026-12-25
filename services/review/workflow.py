@@ -7,8 +7,9 @@ from uuid import uuid4
 
 from .core import Document, Event
 from .documents import ingest
-from .compare import assess
+from .compare import assess, Finding
 from .models import Opinion
+from .scope import describe, mismatch, shared_bounds
 
 
 @dataclass(frozen=True)
@@ -41,13 +42,27 @@ async def validate(db, rule, policy):
         citation.verify(await db.get(Document, citation.document))
 
 
+def evaluate(rule, policy, opinion):
+    problem = mismatch(rule.text, policy.text)
+    if problem:
+        return Finding("insufficient", [problem])
+    if opinion is None:
+        raise ValueError("Missing model opinion")
+    return assess(rule.text, policy.text, opinion)
+
+
 async def review(db, models, actor, rule, policy):
     await validate(db, rule, policy)
-    opinion = await models.compare(rule.text, policy.text)
-    finding = assess(rule.text, policy.text, opinion)
+    opinion = None
+    if not mismatch(rule.text, policy.text):
+        opinion = await models.compare(rule.text, policy.text)
+    finding = evaluate(rule, policy, opinion)
     row = event(uuid4().hex, 0, actor, status="pending", rule=asdict(rule),
                 policy=asdict(policy), finding=asdict(finding),
-                opinion=opinion.model_dump(), model=models.model)
+                scope=[asdict(describe(c.text)) for c in (rule, policy)],
+                shared_bounds=shared_bounds(rule.text, policy.text),
+                opinion=opinion.model_dump() if opinion else None,
+                model=models.model if opinion else None)
     db.add(row)
     await db.flush()
     return json.loads(row.payload)
@@ -62,9 +77,15 @@ async def decide(db, actor, run, decision, comment):
         raise PermissionError("A second reviewer is required")
     rule, policy = Citation(**first["rule"]), Citation(**first["policy"])
     await validate(db, rule, policy)
-    finding = assess(rule.text, policy.text, Opinion(**first["opinion"]))
+    opinion = Opinion(**first["opinion"]) if first["opinion"] else None
+    finding = evaluate(rule, policy, opinion)
     if asdict(finding) != first["finding"]:
         raise ValueError("Finding changed since review")
+    if "scope" in first and (
+        first["scope"] != [asdict(describe(c.text)) for c in (rule, policy)]
+        or first["shared_bounds"] != shared_bounds(rule.text, policy.text)
+    ):
+        raise ValueError("Evidence interpretation changed since review")
     if decision == "accept" and finding.status == "insufficient":
         raise ValueError("Insufficient evidence cannot be approved")
     row = event(run, 1, actor, status=decision, comment=comment)

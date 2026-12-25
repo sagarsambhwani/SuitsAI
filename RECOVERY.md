@@ -1,5 +1,7 @@
 # SuitsAI • local evidence review
 
+See the [product board](PRODUCT_BOARD.md) for the intended decision boundaries. For supported events, choose a suggested row above either page or select text manually. Include the event heading and all conditions. A search with no matching event is inconclusive. Check for longer, split or differently worded clauses before interpreting the result. Values shown together are observations, never proof of operational compliance.
+
 **Experimental. Release blocked.** Use public test documents only. The new entry point runs independently of the older demo API. The legacy endpoints remain for regression testing and are not mounted here.
 
 ## Local preview
