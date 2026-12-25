@@ -14,6 +14,7 @@ for(const width of [1440,390,768,320]){
   const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+width);
   await page.goto(process.argv[2]||"http://127.0.0.1:17482/");
   await page.waitForSelector("#run:enabled");
+  await page.locator("#hub img").evaluate(img=>img.decode());
   await fits();await screen("workspace");
   assert.equal(await page.locator("#edges path").count(),4);
   await click("#rule .preview >> nth=0");
