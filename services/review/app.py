@@ -18,7 +18,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .core import Base, Document, Event
 from .documents import ingest, MAX_BYTES
-from .models import LocalModels
+from .models import DeliberateModels, LocalModels
 from .search import rank
 from .scope import describe, units
 from .workflow import Citation, decide, review
@@ -44,7 +44,7 @@ class Decision(BaseModel):
 def create_app():
     engine = create_async_engine(os.getenv("REVIEW_DATABASE", "sqlite+aiosqlite:///./review.db"))
     session = async_sessionmaker(engine, expire_on_commit=False)
-    models = LocalModels()
+    models = DeliberateModels() if os.getenv("REVIEW_LFM_TRIAL") == "1" else LocalModels()
     lock = asyncio.Lock()
     keys = {role: os.environ.get("REVIEW_" + role.upper(), "") for role in ("analyst", "checker")}
     if any(not key.isascii() or len(key) < 24 for key in keys.values()) or len(set(keys.values())) != 2:
