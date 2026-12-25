@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from uuid import uuid4
 
-from sqlalchemy import Column, Integer, String, Text, UniqueConstraint, select
+from sqlalchemy import Column, Integer, LargeBinary, String, Text, UniqueConstraint, select
 from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
@@ -20,6 +20,7 @@ class Document(Base):
     __tablename__ = "review_documents"
     id = Column(String, primary_key=True)
     name = Column(String, nullable=False)
+    raw = Column(LargeBinary, nullable=False)
     digest = Column(String, nullable=False)
     pages = Column(Text, nullable=False)
 
@@ -29,7 +30,7 @@ class Document(Base):
             raise ValueError("Missing source or unreadable page")
         if [p.number for p in pages] != list(range(1, len(pages) + 1)):
             raise ValueError("Incomplete page sequence")
-        return cls(id=uuid4().hex, name=name, digest=sha256(raw).hexdigest(),
+        return cls(id=uuid4().hex, name=name, raw=raw, digest=sha256(raw).hexdigest(),
                    pages=json.dumps([p.text for p in pages], ensure_ascii=False))
 
     def read(self):
