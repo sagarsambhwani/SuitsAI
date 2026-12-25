@@ -1,0 +1,9 @@
+{
+  "tp": 8,
+  "tn": 4,
+  "fp": 0,
+  "fn": 0,
+  "errors": [],
+  "abstentions": 0,
+  "cases": 12
+}
