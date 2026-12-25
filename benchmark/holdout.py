@@ -1,40 +1,53 @@
-"""Held-out challenge for the numeric guard alone. No LLM or bank verdict implied."""
-import json
-from collections import Counter
-from services.review.compare import conflicts
+"""Frozen passage pairs. No bank text in git. Whitespace and PDF line wraps normalized."""
+from hashlib import sha256
+from pathlib import Path
+import re
 
-# First two pairs paraphrase the timing clauses of RBI Master Directions id=13140.
-# Other comparisons are synthetic, including non-equivalent topics and ambiguity.
-CASES = [
-    ("Before changing service charges give at least 30 days of notice.",
-     "Before changing service charges give at least 10 days of notice.", True),
-    ("Return original property documents within a period of 30 days after repayment.",
-     "Return original property documents within 45 days after repayment.", True),
-    ("Resolve complaints within 8 hours.", "Resolve complaints within 7 hours.", False),
-    ("Resolve complaints within 8 hours.", "Resolve complaints within 10 hours.", True),
-    ("Reserve at least 11.75%.", "Reserve at least 11.74%.", True),
-    ("Reserve at least 11.75%.", "Reserve at least 12%.", False),
-    ("Annual rate at most 7%.", "Annual rate at most 7.01%.", True),
-    ("Pay INR 280 per day.", "Pay INR 300 per day.", False),
-    ("Pay INR 280 per day.", "Pay INR 200 per day.", True),
-    ("Resolve within 8 hours. Archive within 60 hours.", "Resolve within 24 hours.", True),
-    ("Refunds must be issued within 7 days.", "Refunds may be issued within 7 days.", True),
-    ("Pay within 9 working days.", "Pay within 9 working days.", False),
-]
+from pypdf import PdfReader
+
+FILES = {
+    "1005.pdf": "91ba4ba89719aeb5d425967e16c0949246d510eb0537a2582f3bd4c85beaebf3",
+    "1026.pdf": "cc26939d0123cc27b8afe3cb1c3f756d1fb6cf3efdfe7a7c8dbb09cd425935e6",
+    "chase.pdf": "ede8b13d3b84d29b28c4a31997203a3f3e957c8f5039303f0b7330bb57f68c95",
+    "bofa.pdf": "d8c647a994855dc1620596bc37661aa836b1512a815909944a828ef7b00b2186",
+}
 
 
-def report():
-    counts = Counter(tp=0, tn=0, fp=0, fn=0)
-    missed = []
-    for n, (rule, policy, expected) in enumerate(CASES, 1):
-        actual = bool(conflicts(rule, policy))
-        counts[("t" if actual == expected else "f") + ("p" if actual else "n")] += 1
-        if actual != expected:
-            missed.append(n)
-    return dict(counts, errors=missed, abstentions=0, cases=len(CASES))
+def page(name, number):
+    path = Path("downloads", name)
+    if sha256(path.read_bytes()).hexdigest() != FILES[name]:
+        raise ValueError(name)
+    text = PdfReader(path).pages[number-1].extract_text()
+    return " ".join(re.sub(r" *- *\n", "", text).split())
 
 
-if __name__ == "__main__":
-    result = report()
-    print(json.dumps(result, indent=2))
-    raise SystemExit(int(bool(result["errors"])))
+def between(text, start, end):
+    i = text.index(start)
+    return text[i:text.index(end, i) + len(end)]
+
+
+def cases():
+    e = page("1005.pdf", 2)
+    z = page("1026.pdf", 2)
+    c = page("chase.pdf", 14)
+    b = page("bofa.pdf", 1)
+    extension = between(e, "The applicable time is 20", "was made.")
+    new = between(c, "If your first account deposit", "extended to 20 business days.")
+    ack = between(z, "The creditor shall mail", "within the 30-day period;")
+    letter = between(b, "Within 30 days of receiving", "received your letter.")
+    resolution = between(z, "The creditor shall comply", "after receiving a billing error notice.")
+    reply = between(b, "Within 90 days", "bill is correct.")
+    check = between(page("1005.pdf", 1), "shall determine whether", "notice of error.")
+    investigate = between(c, "We will determine whether", "any error promptly.")
+    return [
+        ("ordinary", check, investigate, "consistent"),
+        ("notice", ack, letter, "unknown"),
+        ("extension", extension, new, "unknown"),
+        ("cycles", resolution, reply, "unknown"),
+        ("slower", check, investigate.replace("10 business", "14 business"), "conflict"),
+        ("faster", check, investigate.replace("10 business", "7 business"), "consistent"),
+        ("waiver", ack, letter + " No acknowledgment is sent for unresolved disputes under $75.", "conflict"),
+        ("longer", extension, new.replace("20 business", "35 business"), "conflict"),
+        ("late", resolution, reply.replace("90 days", "120 days"), "conflict"),
+        ("different", extension, letter, "unknown"),
+    ]
