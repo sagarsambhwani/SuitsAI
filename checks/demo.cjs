@@ -22,9 +22,13 @@ for(const width of [1440,390,768,320]){
   await click("#close");
   await page.locator("#workspace").focus();
   await page.evaluate(()=>document.activeElement.blur());
+  const start=Date.now();
   await page.keyboard.press("Enter");
   if(width!==1440)await click("#skip");
   await page.waitForSelector("#detail h1");
+  const elapsed=Date.now()-start;
+  console.log(width,"replay ms",elapsed);
+  assert.ok(width===1440 ? elapsed>=2950 && elapsed<3700 : elapsed<2000);
   assert.equal(await text("#count"),"8");
   await screen("result");
   for(let i=0;i<8;i++){
