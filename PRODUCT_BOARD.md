@@ -1,0 +1,66 @@
+# VoyagerAI · Product board
+
+**Source of truth for SuitsAI**  ·  Human approval required
+
+> Help a compliance officer explain what a rule requires, where the bank falls short and which change the evidence supports.
+
+| Build first | Design toward | Access through |
+| --- | --- | --- |
+| Policy comparison and cited gaps | Enterprise controls, evidence and continuous monitoring | A regulatory copilot over the same findings |
+
+### Five questions every review must answer
+
+1. **Requirement** — What does the regulator require, and when?
+2. **Applicability** — Which jurisdiction, entity, product and event does it cover?
+3. **Current practice** — What does policy promise? What do operational records prove?
+4. **Gap** — Which obligation is unmet, contradicted or still unproven?
+5. **Change** — What should change, who owns it and why?
+
+### Delivery board
+
+| Focus | Work |
+| --- | --- |
+| Now | Isolate obligations and compare evidence for the same event. Preserve ambiguity. |
+| Next | Resolve exceptions, amendments and entity scope across pages and versions. |
+| Then | Trace affected controls, prioritize risk and propose changes for human review. |
+| Release | Require independent evaluation, passing integrations and human sign-off. Keep failed cases visible. |
+
+### The unit of reasoning
+
+Extract both sides independently. Retain actor, trigger, condition, required action, deadline, time basis, compensation, exceptions and source version. Link each claim to a document, page, exact quotation and location.
+
+**Example** · When an ATM debits an account without dispensing cash, compare that event's reversal deadline and daily compensation together. A card transfer or merchant purchase in the next row belongs to a separate review.
+
+### How evidence becomes a decision
+
+**Read** → preserve tables, headings, footnotes, references and versions.  
+**Interpret** → identify obligations, scope, exceptions and equivalent terms.  
+**Compare** → match like events, then test amounts, units, dates and dependencies.  
+**Verify** → challenge conclusions independently and ask for missing evidence.  
+**Act** → assess impact, propose remediation, obtain approval and preserve history.
+
+A changed circular can affect an obligation, business unit, policy clause, operational control, system and evidence record. Track these links before introducing graph infrastructure.
+
+### Verdicts and proof
+
+| Verdict | Required basis |
+| --- | --- |
+| Compliant | Evidence covers every applicable requirement in the stated scope. |
+| Partially compliant | Evidence establishes both satisfied and unmet parts. |
+| Non-compliant | A specific applicable requirement is demonstrably violated. |
+| Conflicting evidence | Relevant sources disagree and precedence is unresolved. |
+| Insufficient evidence | The available material cannot support a conclusion. |
+| Not applicable | Evidence establishes exclusion from scope. |
+
+**Policy alignment and operational compliance are separate findings.** A written promise cannot prove execution. These verdicts describe the target product. A matching number alone is only a preliminary observation.
+
+### Guardrails
+
+- Retrieval proposes candidates. Model agreement and similarity scores cannot prove compliance.
+- Use language models for interpretation and explicit rules for checkable constraints. Never invent evidence, missing dates or successful results.
+- Compare individual obligations. Preserve scope and ask for more evidence when necessary.
+- Keep benchmarks independent. Preserve original failures and report abstentions separately.
+- Add agents or infrastructure only for a demonstrated need. Never publish automatically.
+- Humans own decisions. The eventual extent of autonomous analysis remains open.
+
+[Current local preview](RECOVERY.md) · [Release evidence](benchmark/FIRST_RUN.md)
