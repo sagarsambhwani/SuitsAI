@@ -35,7 +35,7 @@ def chunks(text):
 
 async def model_digest(client):
     import httpx
-    async with httpx.AsyncClient(trust_env=False) as session:
+    async with httpx.AsyncClient(timeout=120, trust_env=False) as session:
         tags = (await session.get(client.url + "tags")).json()["models"]
     return next(m["digest"] for m in tags if m["name"] == client.embedder)
 
