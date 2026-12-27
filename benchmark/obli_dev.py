@@ -46,4 +46,3 @@ if __name__ == "__main__":
     search = bm25([r["Passage"] for r in rows])
     ranks = [list(search(q["Question"])) for q in qs]
     print(diagnose(rows, qs, ranks))
-
