@@ -1,0 +1,110 @@
+{"id": "6a77827d-a4c3-42b0-bb88-7535f5e6b3e4", "arm": "bm25", "missing": ["de447883-e2c4-48c1-a3e1-3ccaadb62d8e"]}
+{"id": "6a77827d-a4c3-42b0-bb88-7535f5e6b3e4", "arm": "semantic", "missing": ["de447883-e2c4-48c1-a3e1-3ccaadb62d8e"]}
+{"id": "6a77827d-a4c3-42b0-bb88-7535f5e6b3e4", "arm": "fusion", "missing": ["de447883-e2c4-48c1-a3e1-3ccaadb62d8e"]}
+{"id": "ed6a8712-6bdc-494a-8e00-114fb01990fa", "arm": "bm25", "missing": ["ac70dcf0-7928-4d1c-9561-1b88ff273cb9"]}
+{"id": "5a7121d2-c4b4-4c1c-9979-86b6ca997d25", "arm": "semantic", "missing": ["f0c3d08f-8696-42f8-b449-86c97c8f6d4d"]}
+{"id": "56a3e3a6-2cec-4e1b-9f73-cd3648d2245c", "arm": "semantic", "missing": ["222973de-8e0c-49c7-b3ab-b3cf500b4552"]}
+{"id": "56a3e3a6-2cec-4e1b-9f73-cd3648d2245c", "arm": "fusion", "missing": ["222973de-8e0c-49c7-b3ab-b3cf500b4552"]}
+{"id": "026f571b-91ec-4d9b-97a6-ba7f1574a0ea", "arm": "bm25", "missing": ["433e8567-f781-4b66-8bbf-dddaa27d1f87"]}
+{"id": "026f571b-91ec-4d9b-97a6-ba7f1574a0ea", "arm": "semantic", "missing": ["433e8567-f781-4b66-8bbf-dddaa27d1f87"]}
+{"id": "026f571b-91ec-4d9b-97a6-ba7f1574a0ea", "arm": "fusion", "missing": ["433e8567-f781-4b66-8bbf-dddaa27d1f87"]}
+{"id": "e54bfed9-be62-4b35-97b2-e5837750be3a", "arm": "bm25", "missing": ["b9d9174c-0deb-44b7-9045-c9b445c120d6"]}
+{"id": "e54bfed9-be62-4b35-97b2-e5837750be3a", "arm": "semantic", "missing": ["b9d9174c-0deb-44b7-9045-c9b445c120d6"]}
+{"id": "e54bfed9-be62-4b35-97b2-e5837750be3a", "arm": "fusion", "missing": ["b9d9174c-0deb-44b7-9045-c9b445c120d6"]}
+{"id": "33c7b210-b2e8-40cd-bc2e-61d1b699939e", "arm": "bm25", "missing": ["84a45634-9099-4d6a-b623-2bdddb42ef6f"]}
+{"id": "faa25dbd-d145-48f4-93b2-7f27da1082eb", "arm": "bm25", "missing": ["17c74df6-6eb8-4a8b-a1ff-040505d34f62"]}
+{"id": "faa25dbd-d145-48f4-93b2-7f27da1082eb", "arm": "semantic", "missing": ["17c74df6-6eb8-4a8b-a1ff-040505d34f62"]}
+{"id": "faa25dbd-d145-48f4-93b2-7f27da1082eb", "arm": "fusion", "missing": ["17c74df6-6eb8-4a8b-a1ff-040505d34f62"]}
+{"id": "801bd5ef-825b-41a8-842c-3e30d4815958", "arm": "bm25", "missing": ["0ea96919-201c-4181-8de7-1f85dc100f01"]}
+{"id": "801bd5ef-825b-41a8-842c-3e30d4815958", "arm": "semantic", "missing": ["0ea96919-201c-4181-8de7-1f85dc100f01"]}
+{"id": "801bd5ef-825b-41a8-842c-3e30d4815958", "arm": "fusion", "missing": ["0ea96919-201c-4181-8de7-1f85dc100f01"]}
+{"id": "54e7b543-0dbe-405b-9d9a-1ced55263f33", "arm": "bm25", "missing": ["b5c87306-4404-4dcf-bb21-78fbf1c7cbbe"]}
+{"id": "54e7b543-0dbe-405b-9d9a-1ced55263f33", "arm": "semantic", "missing": ["b5c87306-4404-4dcf-bb21-78fbf1c7cbbe"]}
+{"id": "54e7b543-0dbe-405b-9d9a-1ced55263f33", "arm": "fusion", "missing": ["b5c87306-4404-4dcf-bb21-78fbf1c7cbbe"]}
+{"id": "142d6652-8fb6-41aa-a233-bea31ab449bb", "arm": "bm25", "missing": ["68928687-1f11-4594-a726-b46abf2bbc21", "ede81d1e-a10a-4370-8a6a-ac53d9818471"]}
+{"id": "142d6652-8fb6-41aa-a233-bea31ab449bb", "arm": "semantic", "missing": ["68928687-1f11-4594-a726-b46abf2bbc21", "ede81d1e-a10a-4370-8a6a-ac53d9818471"]}
+{"id": "142d6652-8fb6-41aa-a233-bea31ab449bb", "arm": "fusion", "missing": ["68928687-1f11-4594-a726-b46abf2bbc21", "ede81d1e-a10a-4370-8a6a-ac53d9818471"]}
+{"id": "6997c67a-0165-4e87-a86e-0ab1bf23c02e", "arm": "bm25", "missing": ["a98f72d2-df4c-4139-a174-fc21c0160141"]}
+{"id": "6997c67a-0165-4e87-a86e-0ab1bf23c02e", "arm": "semantic", "missing": ["06936741-ee7c-4307-b4eb-c86c1a6f83af", "a98f72d2-df4c-4139-a174-fc21c0160141"]}
+{"id": "6997c67a-0165-4e87-a86e-0ab1bf23c02e", "arm": "fusion", "missing": ["06936741-ee7c-4307-b4eb-c86c1a6f83af", "a98f72d2-df4c-4139-a174-fc21c0160141"]}
+{"id": "f8085616-0ee3-42a8-a6f0-bdc4ad278155", "arm": "semantic", "missing": ["c58f02e6-0701-4d82-899f-a693d180b776"]}
+{"id": "f8085616-0ee3-42a8-a6f0-bdc4ad278155", "arm": "fusion", "missing": ["c58f02e6-0701-4d82-899f-a693d180b776"]}
+{"id": "6a2875d7-6505-42d0-8ff7-79acb5415ba1", "arm": "bm25", "missing": ["1704c81d-9c40-4bdf-8b51-294ca5a8fe7c"]}
+{"id": "6a2875d7-6505-42d0-8ff7-79acb5415ba1", "arm": "fusion", "missing": ["1704c81d-9c40-4bdf-8b51-294ca5a8fe7c"]}
+{"id": "0d6079b1-3503-41ab-ac8b-9b033e58d545", "arm": "bm25", "missing": ["cb40cc9f-1271-40bd-8bc6-2f4e6fce615a"]}
+{"id": "0d6079b1-3503-41ab-ac8b-9b033e58d545", "arm": "semantic", "missing": ["cb40cc9f-1271-40bd-8bc6-2f4e6fce615a"]}
+{"id": "0d6079b1-3503-41ab-ac8b-9b033e58d545", "arm": "fusion", "missing": ["cb40cc9f-1271-40bd-8bc6-2f4e6fce615a"]}
+{"id": "b2c1e20e-fa70-4632-8624-a5cbbde45c40", "arm": "semantic", "missing": ["b95ead43-aedd-439b-8d95-3e8e02221062"]}
+{"id": "b2c1e20e-fa70-4632-8624-a5cbbde45c40", "arm": "fusion", "missing": ["b95ead43-aedd-439b-8d95-3e8e02221062"]}
+{"id": "f2f97f0b-e2bb-4ac4-963b-c359e8d27226", "arm": "semantic", "missing": ["231b153e-9b89-4c12-9017-62f03e2f72c6"]}
+{"id": "186d8673-b726-4e67-b5db-85c671c92daf", "arm": "bm25", "missing": ["f0c3d08f-8696-42f8-b449-86c97c8f6d4d"]}
+{"id": "186d8673-b726-4e67-b5db-85c671c92daf", "arm": "semantic", "missing": ["f0c3d08f-8696-42f8-b449-86c97c8f6d4d"]}
+{"id": "186d8673-b726-4e67-b5db-85c671c92daf", "arm": "fusion", "missing": ["f0c3d08f-8696-42f8-b449-86c97c8f6d4d"]}
+{"id": "392f4c44-18a5-4370-b6f9-cb7e014b5042", "arm": "bm25", "missing": ["6e80f22b-bf9d-4a1e-af29-3e473a1398b2"]}
+{"id": "392f4c44-18a5-4370-b6f9-cb7e014b5042", "arm": "semantic", "missing": ["6e80f22b-bf9d-4a1e-af29-3e473a1398b2"]}
+{"id": "392f4c44-18a5-4370-b6f9-cb7e014b5042", "arm": "fusion", "missing": ["6e80f22b-bf9d-4a1e-af29-3e473a1398b2"]}
+{"id": "b3efcf01-a5af-4371-9347-e563a4e88506", "arm": "semantic", "missing": ["cd2f1868-d4d9-426a-870d-d6db36a41b35", "d914b015-4e54-4b57-8fc9-46a42b19d5d1"]}
+{"id": "6767c914-e918-451d-b894-91161a05ff9e", "arm": "bm25", "missing": ["179c5d98-abdb-4865-a65a-b878a7984cae", "89b6dbe5-021e-456b-83de-5dd8f78e4af1"]}
+{"id": "6767c914-e918-451d-b894-91161a05ff9e", "arm": "semantic", "missing": ["179c5d98-abdb-4865-a65a-b878a7984cae", "89b6dbe5-021e-456b-83de-5dd8f78e4af1"]}
+{"id": "6767c914-e918-451d-b894-91161a05ff9e", "arm": "fusion", "missing": ["179c5d98-abdb-4865-a65a-b878a7984cae", "89b6dbe5-021e-456b-83de-5dd8f78e4af1"]}
+{"id": "7c140755-f464-4f79-90b2-33e09f0a413a", "arm": "bm25", "missing": ["0d002bb9-e5a2-4f76-95ce-19a7a9624c0c", "246aa96d-4111-4210-b1cd-e3e5022eea36", "cf426df4-008a-42c9-8b7b-39ce575f1910", "e08fb228-d087-4358-a896-a8de8ada6d16"]}
+{"id": "7c140755-f464-4f79-90b2-33e09f0a413a", "arm": "semantic", "missing": ["0d002bb9-e5a2-4f76-95ce-19a7a9624c0c", "246aa96d-4111-4210-b1cd-e3e5022eea36", "cf426df4-008a-42c9-8b7b-39ce575f1910", "e08fb228-d087-4358-a896-a8de8ada6d16"]}
+{"id": "7c140755-f464-4f79-90b2-33e09f0a413a", "arm": "fusion", "missing": ["0d002bb9-e5a2-4f76-95ce-19a7a9624c0c", "246aa96d-4111-4210-b1cd-e3e5022eea36", "cf426df4-008a-42c9-8b7b-39ce575f1910", "e08fb228-d087-4358-a896-a8de8ada6d16"]}
+{"id": "b4ae60b1-c6ca-43fe-8d07-ff2db12edcb0", "arm": "bm25", "missing": ["fc56f0a0-fa75-4e58-a1c8-883e8e6c25df"]}
+{"id": "b4ae60b1-c6ca-43fe-8d07-ff2db12edcb0", "arm": "semantic", "missing": ["fc56f0a0-fa75-4e58-a1c8-883e8e6c25df"]}
+{"id": "b4ae60b1-c6ca-43fe-8d07-ff2db12edcb0", "arm": "fusion", "missing": ["fc56f0a0-fa75-4e58-a1c8-883e8e6c25df"]}
+{"id": "cb7428b2-e5bc-4844-9d17-2842306c319d", "arm": "semantic", "missing": ["6f7d14b4-7a0f-41d5-b1e2-06dcbe3f38ed"]}
+{"id": "37ea5e9b-3803-4247-964f-c73b4d472776", "arm": "bm25", "missing": ["7f2e27f5-7d23-4a96-933a-9150ab6f27be"]}
+{"id": "37ea5e9b-3803-4247-964f-c73b4d472776", "arm": "semantic", "missing": ["7f2e27f5-7d23-4a96-933a-9150ab6f27be"]}
+{"id": "37ea5e9b-3803-4247-964f-c73b4d472776", "arm": "fusion", "missing": ["7f2e27f5-7d23-4a96-933a-9150ab6f27be"]}
+{"id": "9b801f73-9f92-488e-a85e-aee9382c4608", "arm": "semantic", "missing": ["27bed461-5cd0-4786-bc85-deac504885a0"]}
+{"id": "2f0a888a-a0c1-425a-bab8-b46a745d8082", "arm": "bm25", "missing": ["a36f4440-6971-45f7-93eb-f0b641186b5f"]}
+{"id": "e81b0983-8fbe-4ce4-ae2e-b9edf2e73ddf", "arm": "semantic", "missing": ["c031f75a-640a-4978-ad7b-0aa0eadf466e"]}
+{"id": "125699de-4ef1-4301-85cd-08ef3f68b503", "arm": "bm25", "missing": ["c01fa951-e6de-4ca7-afe5-4a2ab4fcbe27", "cb2b9e90-74f0-4f59-8727-0596db814a53"]}
+{"id": "125699de-4ef1-4301-85cd-08ef3f68b503", "arm": "semantic", "missing": ["c01fa951-e6de-4ca7-afe5-4a2ab4fcbe27", "cb2b9e90-74f0-4f59-8727-0596db814a53"]}
+{"id": "125699de-4ef1-4301-85cd-08ef3f68b503", "arm": "fusion", "missing": ["c01fa951-e6de-4ca7-afe5-4a2ab4fcbe27", "cb2b9e90-74f0-4f59-8727-0596db814a53"]}
+{"id": "4413dda3-7280-4853-b190-48609a0f5c84", "arm": "semantic", "missing": ["822de53e-5622-4c40-96da-888e0a50964c"]}
+{"id": "e61a4af8-19ac-475e-95e1-901ad33ac9c9", "arm": "bm25", "missing": ["2bc2230a-60a5-4cba-9a88-8ee839415da7"]}
+{"id": "e61a4af8-19ac-475e-95e1-901ad33ac9c9", "arm": "semantic", "missing": ["2bc2230a-60a5-4cba-9a88-8ee839415da7", "dfa45708-1a93-4a14-95c8-b7032fe81192"]}
+{"id": "e61a4af8-19ac-475e-95e1-901ad33ac9c9", "arm": "fusion", "missing": ["2bc2230a-60a5-4cba-9a88-8ee839415da7"]}
+{"id": "120c4c2d-6d08-4df2-8f7d-df8d0c5f71e8", "arm": "bm25", "missing": ["dbaeb2f5-c967-4fa8-8852-c690e33786de"]}
+{"id": "8c07448b-bbc6-43f0-9e07-4f5f713c09b3", "arm": "bm25", "missing": ["d3d352f2-8ad4-4a13-b4ba-760c90ae5f06", "f2bc48f1-f922-43ed-bcf6-5d3bac53c862"]}
+{"id": "8c07448b-bbc6-43f0-9e07-4f5f713c09b3", "arm": "semantic", "missing": ["d3d352f2-8ad4-4a13-b4ba-760c90ae5f06", "f2bc48f1-f922-43ed-bcf6-5d3bac53c862"]}
+{"id": "8c07448b-bbc6-43f0-9e07-4f5f713c09b3", "arm": "fusion", "missing": ["d3d352f2-8ad4-4a13-b4ba-760c90ae5f06", "f2bc48f1-f922-43ed-bcf6-5d3bac53c862"]}
+{"id": "f3435719-329b-46e3-bc20-868c41f9713c", "arm": "bm25", "missing": ["1e5db18d-fbc0-405c-8422-2128ba817cd2", "8b5742f3-857d-40e5-980a-9d518dc215be", "c01fa951-e6de-4ca7-afe5-4a2ab4fcbe27"]}
+{"id": "f3435719-329b-46e3-bc20-868c41f9713c", "arm": "semantic", "missing": ["1e5db18d-fbc0-405c-8422-2128ba817cd2", "8b5742f3-857d-40e5-980a-9d518dc215be"]}
+{"id": "f3435719-329b-46e3-bc20-868c41f9713c", "arm": "fusion", "missing": ["8b5742f3-857d-40e5-980a-9d518dc215be"]}
+{"id": "d3c5017b-e729-482c-9303-0cdfd855c912", "arm": "bm25", "missing": ["2a4b02c0-a768-4f7b-a465-5d8118fabe5e"]}
+{"id": "d3c5017b-e729-482c-9303-0cdfd855c912", "arm": "semantic", "missing": ["2a4b02c0-a768-4f7b-a465-5d8118fabe5e"]}
+{"id": "d3c5017b-e729-482c-9303-0cdfd855c912", "arm": "fusion", "missing": ["2a4b02c0-a768-4f7b-a465-5d8118fabe5e"]}
+{"id": "852309fb-d936-4cbe-b825-4512c069ebfa", "arm": "bm25", "missing": ["f5976b64-5513-4a82-b98d-41932074cc19"]}
+{"id": "39115a1f-55a6-4882-af52-ed91ade8f591", "arm": "bm25", "missing": ["3b2bb936-2033-46b3-bce0-ba15a1a12aa7"]}
+{"id": "39115a1f-55a6-4882-af52-ed91ade8f591", "arm": "semantic", "missing": ["3b2bb936-2033-46b3-bce0-ba15a1a12aa7"]}
+{"id": "39115a1f-55a6-4882-af52-ed91ade8f591", "arm": "fusion", "missing": ["3b2bb936-2033-46b3-bce0-ba15a1a12aa7"]}
+{"id": "2ac99fa3-c3df-4a51-8a8f-fe68d8ccf0e2", "arm": "semantic", "missing": ["ba05a777-8f56-415a-b324-1cbc35d13eab"]}
+{"id": "1f817c77-f122-45a7-88cd-ac21dd9f9a14", "arm": "semantic", "missing": ["68fe5f62-1056-4537-9c8a-8d813da62a34"]}
+{"id": "1f817c77-f122-45a7-88cd-ac21dd9f9a14", "arm": "fusion", "missing": ["68fe5f62-1056-4537-9c8a-8d813da62a34"]}
+{"id": "d5845301-c8d7-4801-a885-6f1258e05ba9", "arm": "bm25", "missing": ["cb40cc9f-1271-40bd-8bc6-2f4e6fce615a"]}
+{"id": "d5845301-c8d7-4801-a885-6f1258e05ba9", "arm": "semantic", "missing": ["cb40cc9f-1271-40bd-8bc6-2f4e6fce615a"]}
+{"id": "d5845301-c8d7-4801-a885-6f1258e05ba9", "arm": "fusion", "missing": ["cb40cc9f-1271-40bd-8bc6-2f4e6fce615a"]}
+{"id": "efa91d85-b784-4355-a526-76a2faac8f44", "arm": "semantic", "missing": ["222973de-8e0c-49c7-b3ab-b3cf500b4552"]}
+{"id": "17515296-8a75-4733-85f9-bc564b790808", "arm": "bm25", "missing": ["c4729282-9dd7-4ab4-89e2-4b67422ee831"]}
+{"id": "17515296-8a75-4733-85f9-bc564b790808", "arm": "semantic", "missing": ["6046607c-6b8b-4ac4-a183-7c6a4c0888b0", "c4729282-9dd7-4ab4-89e2-4b67422ee831"]}
+{"id": "17515296-8a75-4733-85f9-bc564b790808", "arm": "fusion", "missing": ["6046607c-6b8b-4ac4-a183-7c6a4c0888b0", "c4729282-9dd7-4ab4-89e2-4b67422ee831"]}
+{"id": "b146b39f-6e5a-4af4-a723-cd032521db99", "arm": "bm25", "missing": ["43d77fdc-01a2-414b-b5b3-29bfbfa327a9"]}
+{"id": "b146b39f-6e5a-4af4-a723-cd032521db99", "arm": "semantic", "missing": ["43d77fdc-01a2-414b-b5b3-29bfbfa327a9", "b00aceeb-3f20-4488-9a82-a8be3aa6d027"]}
+{"id": "b146b39f-6e5a-4af4-a723-cd032521db99", "arm": "fusion", "missing": ["43d77fdc-01a2-414b-b5b3-29bfbfa327a9"]}
+{"id": "07165c15-63a9-43cb-ac74-9f08f77f7415", "arm": "bm25", "missing": ["3722af1f-e180-4153-a0a5-ad1d608ed077"]}
+{"id": "273e1e02-32bc-46fd-988c-f0b411ddf113", "arm": "semantic", "missing": ["91cd8922-2b83-43f1-b258-40ea02eecce8"]}
+{"id": "273e1e02-32bc-46fd-988c-f0b411ddf113", "arm": "fusion", "missing": ["91cd8922-2b83-43f1-b258-40ea02eecce8"]}
+{"id": "6cde3f68-4972-4766-ba54-c336c278c01f", "arm": "bm25", "missing": ["726a7101-d094-4454-93b6-5e5561582705", "b2806cf3-5ff8-43bc-9eb3-8d2fa28c39e0"]}
+{"id": "6cde3f68-4972-4766-ba54-c336c278c01f", "arm": "semantic", "missing": ["726a7101-d094-4454-93b6-5e5561582705", "b2806cf3-5ff8-43bc-9eb3-8d2fa28c39e0"]}
+{"id": "6cde3f68-4972-4766-ba54-c336c278c01f", "arm": "fusion", "missing": ["726a7101-d094-4454-93b6-5e5561582705", "b2806cf3-5ff8-43bc-9eb3-8d2fa28c39e0"]}
+{"id": "d19e3798-7779-4b77-b7dc-f6a5e231cc90", "arm": "semantic", "missing": ["a5118140-500d-49f4-85a9-6a18ef85d7f2"]}
+{"id": "d19e3798-7779-4b77-b7dc-f6a5e231cc90", "arm": "fusion", "missing": ["a5118140-500d-49f4-85a9-6a18ef85d7f2"]}
+{"id": "1b306830-1b5c-4d3d-a4a5-efb18edd5ed0", "arm": "semantic", "missing": ["737c3487-346b-4104-8b50-78dd337bed22"]}
+{"id": "b47c5944-88c6-49f7-acfd-a8d0d3fd12e8", "arm": "bm25", "missing": ["c5bd51cb-ab8c-4470-b10d-80ce6a7989c8"]}
+{"id": "b47c5944-88c6-49f7-acfd-a8d0d3fd12e8", "arm": "semantic", "missing": ["c5bd51cb-ab8c-4470-b10d-80ce6a7989c8"]}
+{"id": "137c99d4-5c72-4890-a337-72aeae4981f4", "arm": "bm25", "missing": ["34341e37-396a-4853-b4e1-12826632b6d7", "e62e6687-ca42-4084-a244-0448a3e95738"]}
+{"id": "137c99d4-5c72-4890-a337-72aeae4981f4", "arm": "semantic", "missing": ["018a6005-5c40-4006-b29d-5671e75408e9", "34341e37-396a-4853-b4e1-12826632b6d7", "e62e6687-ca42-4084-a244-0448a3e95738"]}
+{"id": "137c99d4-5c72-4890-a337-72aeae4981f4", "arm": "fusion", "missing": ["34341e37-396a-4853-b4e1-12826632b6d7", "e62e6687-ca42-4084-a244-0448a3e95738"]}
