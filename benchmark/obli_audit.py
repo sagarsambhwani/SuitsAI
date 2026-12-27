@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 import math
+import sys
 import re
 
 import numpy as np
@@ -85,6 +86,10 @@ def audit():
 
 if __name__ == "__main__":
     failures = audit()
-    if "--write" in __import__("sys").argv:
-        OUT.with_name("obli-misses.jsonl").write_text("".join(json.dumps(f)+"\n" for f in failures))
-
+    path = OUT.with_name("obli-misses.jsonl")
+    if "--write" in sys.argv:
+        with path.open("x") as f:
+            for row in failures:
+                print(json.dumps(row), file=f)
+    elif list(map(json.loads, path.read_text().splitlines())) != failures:
+        raise ValueError("Archived misses differ")
