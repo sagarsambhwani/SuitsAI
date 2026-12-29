@@ -1,0 +1,363 @@
+{
+  "fresh": [
+    [
+      "dbcc5431",
+      1,
+      "withdrawn",
+      [
+        "Withdrawn"
+      ]
+    ],
+    [
+      "dbcc5431",
+      1,
+      "scope",
+      [
+        "Scheduled Commercial Banks",
+        "Excluding RRBs"
+      ]
+    ],
+    [
+      "eae11970",
+      1,
+      "us-rate",
+      [
+        "Account-opening disclosures",
+        "finance charge"
+      ]
+    ],
+    [
+      "eae11970",
+      1,
+      "billing",
+      [
+        "Statement of billing rights",
+        "creditor"
+      ]
+    ],
+    [
+      "da7f7657",
+      1,
+      "timing",
+      [
+        "Initial disclosures",
+        "Timing of disclosures"
+      ]
+    ],
+    [
+      "da7f7657",
+      1,
+      "fees",
+      [
+        "Fees",
+        "electronic fund transfers"
+      ]
+    ],
+    [
+      "0a862441",
+      1,
+      "grievance",
+      [
+        "Customer Grievance Redressal Policy",
+        "March 20, 2026"
+      ]
+    ],
+    [
+      "0a862441",
+      1,
+      "access",
+      [
+        "made available in public domain",
+        "website and branches"
+      ]
+    ],
+    [
+      "a9770f42",
+      1,
+      "withdrawal",
+      [
+        "withdraw consent",
+        "any fee"
+      ]
+    ],
+    [
+      "a9770f42",
+      2,
+      "delivery",
+      [
+        "your application is submitted",
+        "delivered by Email"
+      ]
+    ],
+    [
+      "d31c8905",
+      1,
+      "monthly",
+      [
+        "Monthly Maintenance Fee",
+        "$12.00",
+        "February 19, 2027",
+        "$15.00"
+      ]
+    ],
+    [
+      "d31c8905",
+      1,
+      "atm-fee",
+      [
+        "Non-Bank of America ATMs",
+        "$2.50",
+        "$5.00"
+      ]
+    ],
+    [
+      "3cd2884b",
+      1,
+      "remittance",
+      [
+        "Resident Individual",
+        "NRI Customers",
+        "INR 750",
+        "INR 500"
+      ]
+    ],
+    [
+      "3cd2884b",
+      2,
+      "tax",
+      [
+        "18% is considered",
+        "understanding only"
+      ]
+    ],
+    [
+      "25e0944f",
+      1,
+      "index",
+      [
+        "1.6",
+        "Mandatory Documents required"
+      ]
+    ],
+    [
+      "25e0944f",
+      2,
+      "escalation",
+      [
+        "4.8",
+        "Grievance Redressal & Escalation Matrix"
+      ]
+    ]
+  ],
+  "tables": [
+    [
+      "0ed79",
+      3,
+      "ATM",
+      [
+        "cash not dispensed",
+        "T + 5 days",
+        "100/- per day"
+      ]
+    ],
+    [
+      "0ed79",
+      4,
+      "card",
+      [
+        "card to card transfer",
+        "T + 1 day",
+        "100/- per day"
+      ]
+    ],
+    [
+      "0ed79",
+      4,
+      "PoS",
+      [
+        "Point of Sale",
+        "T + 5 days",
+        "100/- per day"
+      ]
+    ],
+    [
+      "3cd2884b",
+      1,
+      "online",
+      [
+        "All currencies other than USD",
+        "INR 750",
+        "INR 500"
+      ]
+    ],
+    [
+      "3cd2884b",
+      2,
+      "wire",
+      [
+        "USD",
+        "USD 20",
+        "USD 5"
+      ]
+    ],
+    [
+      "3cd2884b",
+      2,
+      "yen",
+      [
+        "JPY",
+        "JPY 2200",
+        "JPY 375"
+      ]
+    ],
+    [
+      "25e0944f",
+      1,
+      "index",
+      [
+        "1.6",
+        "Mandatory Documents required"
+      ]
+    ],
+    [
+      "25e0944f",
+      2,
+      "index-next",
+      [
+        "4.8",
+        "Grievance Redressal & Escalation Matrix"
+      ]
+    ]
+  ],
+  "wrong": [
+    [
+      "0ed79",
+      3,
+      "ATM-short",
+      [
+        "cash not dispensed",
+        "T + 1 day",
+        "100/- per day"
+      ]
+    ],
+    [
+      "0ed79",
+      4,
+      "card-long",
+      [
+        "card to card transfer",
+        "T + 5 days",
+        "100/- per day"
+      ]
+    ],
+    [
+      "3cd2884b",
+      1,
+      "columns-swapped",
+      [
+        "All currencies other than USD",
+        "INR 500",
+        "INR 750"
+      ]
+    ],
+    [
+      "3cd2884b",
+      2,
+      "USD-yen",
+      [
+        "USD",
+        "USD 20",
+        "JPY 375"
+      ]
+    ],
+    [
+      "25e0944f",
+      2,
+      "index-mixed",
+      [
+        "4.6",
+        "Grievance Redressal & Escalation Matrix"
+      ]
+    ]
+  ],
+  "notes": [
+    [
+      "f01ba",
+      7,
+      "upi",
+      [
+        "UPI Lite",
+        "1",
+        "AFA is not required"
+      ]
+    ],
+    [
+      "3cd2884b",
+      2,
+      "gst",
+      [
+        "18%",
+        "*",
+        "understanding only"
+      ]
+    ]
+  ],
+  "edges": [
+    [
+      "19846",
+      7,
+      "shadow",
+      [
+        "shadow reversal",
+        "within five calendar days"
+      ]
+    ],
+    [
+      "0ed79",
+      3,
+      "recipient",
+      [
+        "cash not dispensed",
+        "credit of the account holder"
+      ]
+    ],
+    [
+      "a9770f42",
+      1,
+      "consent",
+      [
+        "may not withdraw consent after",
+        "your application is submitted"
+      ]
+    ]
+  ],
+  "separate": [
+    [
+      "19846",
+      7,
+      "next-rule",
+      [
+        "shadow reversal",
+        "76S."
+      ]
+    ],
+    [
+      "0ed79",
+      3,
+      "next-row",
+      [
+        "cash not dispensed",
+        "Card Transaction"
+      ]
+    ],
+    [
+      "a9770f42",
+      1,
+      "next-topic",
+      [
+        "may not withdraw consent after",
+        "Updating Your Contact Information"
+      ]
+    ]
+  ]
+}

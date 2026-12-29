@@ -1,0 +1,54 @@
+{
+  "revision": "https://huggingface.co/datasets/opendatalab/OmniDocBench/resolve/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec/",
+  "annotation_sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496",
+  "samples": [
+    {
+      "file": "book_en_6.Complex.Analysis.-.Elias.M..Stein_page_051.png",
+      "sha256": "80466ece4ca426e3ed7f8ec478633011d8518bc781d2454d4ac414d1b1a151dd",
+      "group": "book",
+      "count": 4
+    },
+    {
+      "file": "book_en_[\u642c\u4e66\u5320#375][High Performance MySQL 3rd Edition].2012.\u82f1\u6587\u7248_page_153.png",
+      "sha256": "f8dcc7feb65afbc29cabc8d9339da4958e4b6e6d326de5ae2b28efab89825c13",
+      "group": "book",
+      "count": 6
+    },
+    {
+      "file": "book_en_[\u642c\u4e66\u5320#893][Pyomo\u2014Optimization Modeling in Python].2012.\u82f1\u6587\u7248_page_188.png",
+      "sha256": "1ebda0c9eff4df0b5814053627aa0a218cb3e5615ef79b98a09f2cdbb06e87fa",
+      "group": "book",
+      "count": 5
+    },
+    {
+      "file": "book_en_\u56fd\u5916\u6570\u5b66\u6559\u6750-An Excursion through Elementary Mathematics\uff08\u521d\u7b49\u6570\u5b66\u6f2b\u6e38\uff09-An excursion through elementary mathematics, Vol.3 (Caminha Muniz Neto A)_0242.png",
+      "sha256": "a3d221011483e58bd5e466a85efdc4438b9770aa053be9f80887a3169d2c9ac8",
+      "group": "book",
+      "count": 4
+    },
+    {
+      "file": "eastmoney_0022ae8eddb0de117978289e16ba7fe995dddd3f64aca9e147bb07c848c84aa6.pdf_8.jpg",
+      "sha256": "3b2c83e445855621f2fd51af18d2243d5532f4bcc6da013d9c3db6284a0c7674",
+      "group": "research_report",
+      "count": 4
+    },
+    {
+      "file": "eastmoney_03e39833d520af7d1abb96dd624dcd15f2b57d061969d196e80922e2f590503f.pdf_22.jpg",
+      "sha256": "0003d10d4fd76bb89f6bd2087ce624feb49c3742f32512b703c2487d7c8c281d",
+      "group": "research_report",
+      "count": 3
+    },
+    {
+      "file": "eastmoney_1885ca41425d245551f3482457304f78b48186bff625fa91e675eaf6bba5229f.pdf_0.jpg",
+      "sha256": "e3c1aa1fbd52efd8288632232b08a52ff20a015ef7cbd8c52b1ee925038079c6",
+      "group": "research_report",
+      "count": 7
+    },
+    {
+      "file": "eastmoney_34d623c64d12b5f02ffe4bff74f464b368270b1d6930192876bfe353d8fd6c30.pdf_0.jpg",
+      "sha256": "403100ebf4178f28a2a88da928dd82e18d78c3e72560e294faf566d5574961bc",
+      "group": "research_report",
+      "count": 5
+    }
+  ]
+}
