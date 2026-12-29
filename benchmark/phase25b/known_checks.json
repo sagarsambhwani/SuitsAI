@@ -1,0 +1,355 @@
+[
+  {
+    "id": "19846",
+    "page": 1,
+    "group": "anchor",
+    "label": "effective",
+    "terms": [
+      "january 1, 2027"
+    ]
+  },
+  {
+    "id": "19846",
+    "page": 6,
+    "group": "anchor",
+    "label": "third_party_start",
+    "terms": [
+      "76m.",
+      "third-party breach"
+    ]
+  },
+  {
+    "id": "19846",
+    "page": 7,
+    "group": "anchor",
+    "label": "third_party_end",
+    "terms": [
+      "within five calendar days from the date of its occurrence"
+    ]
+  },
+  {
+    "id": "19846",
+    "page": 7,
+    "group": "anchor",
+    "label": "response",
+    "terms": [
+      "76q.",
+      "45 calendar days",
+      "60 calendar days"
+    ]
+  },
+  {
+    "id": "19846",
+    "page": 7,
+    "group": "anchor",
+    "label": "credit_start",
+    "terms": [
+      "76r.",
+      "credit card",
+      "shadow reversal"
+    ]
+  },
+  {
+    "id": "19846",
+    "page": 8,
+    "group": "anchor",
+    "label": "credit_end",
+    "terms": [
+      "within five calendar days from the date of receipt of notification"
+    ]
+  },
+  {
+    "id": "0ed79",
+    "page": 1,
+    "group": "anchor",
+    "label": "effective",
+    "terms": [
+      "effective immediately"
+    ]
+  },
+  {
+    "id": "0ed79",
+    "page": 3,
+    "group": "anchor",
+    "label": "transaction_clock",
+    "terms": [
+      "4.5.",
+      "day of transaction"
+    ]
+  },
+  {
+    "id": "0ed79",
+    "page": 3,
+    "group": "anchor",
+    "label": "atm_start",
+    "terms": [
+      "cash not dispensed",
+      "t + 5",
+      "100/-"
+    ]
+  },
+  {
+    "id": "0ed79",
+    "page": 4,
+    "group": "anchor",
+    "label": "atm_end",
+    "terms": [
+      "credit of the account holder"
+    ]
+  },
+  {
+    "id": "9e198",
+    "page": 20,
+    "group": "anchor",
+    "label": "older_shadow",
+    "terms": [
+      "shadow credit",
+      "10 working days"
+    ]
+  },
+  {
+    "id": "80f9f",
+    "page": 22,
+    "group": "anchor",
+    "label": "later_shadow",
+    "terms": [
+      "shadow credit",
+      "10 working days"
+    ]
+  },
+  {
+    "id": "9e198",
+    "page": 21,
+    "group": "anchor",
+    "label": "older_response",
+    "terms": [
+      "maximum of 90 days"
+    ]
+  },
+  {
+    "id": "80f9f",
+    "page": 23,
+    "group": "anchor",
+    "label": "later_response",
+    "terms": [
+      "maximum of 90 days"
+    ]
+  },
+  {
+    "id": "774a8",
+    "page": 5,
+    "group": "anchor",
+    "label": "other_shadow",
+    "terms": [
+      "shadow credit",
+      "8 working days"
+    ]
+  },
+  {
+    "id": "461ad",
+    "page": 12,
+    "group": "anchor",
+    "label": "complaint_clock",
+    "terms": [
+      "5 calendar days from the date of receipt of the complaint"
+    ]
+  },
+  {
+    "id": "6132a",
+    "page": 8,
+    "group": "anchor",
+    "label": "complaint_clock",
+    "terms": [
+      "5 working days from the receipt of the complaint"
+    ]
+  },
+  {
+    "id": "011f3",
+    "page": 1,
+    "group": "scan",
+    "label": "phrase1",
+    "terms": [
+      "Equal Opportunity Policy"
+    ]
+  },
+  {
+    "id": "011f3",
+    "page": 1,
+    "group": "scan",
+    "label": "phrase2",
+    "terms": [
+      "Rights of Persons with Disabilities"
+    ]
+  },
+  {
+    "id": "011f3",
+    "page": 1,
+    "group": "scan",
+    "label": "phrase3",
+    "terms": [
+      "Superannuation"
+    ]
+  },
+  {
+    "id": "2656f",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase1",
+    "terms": [
+      "Document Version Date"
+    ]
+  },
+  {
+    "id": "2656f",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase2",
+    "terms": [
+      "January 2024"
+    ]
+  },
+  {
+    "id": "2656f",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase3",
+    "terms": [
+      "19.01.2024"
+    ]
+  },
+  {
+    "id": "8a36b",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase1",
+    "terms": [
+      "7 working days"
+    ]
+  },
+  {
+    "id": "8a36b",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase2",
+    "terms": [
+      "one month"
+    ]
+  },
+  {
+    "id": "8a36b",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase3",
+    "terms": [
+      "60 days"
+    ]
+  },
+  {
+    "id": "958e1",
+    "page": 20,
+    "group": "scan",
+    "label": "phrase1",
+    "terms": [
+      "Annexure 18"
+    ]
+  },
+  {
+    "id": "958e1",
+    "page": 20,
+    "group": "scan",
+    "label": "phrase2",
+    "terms": [
+      "Acquisition"
+    ]
+  },
+  {
+    "id": "958e1",
+    "page": 20,
+    "group": "scan",
+    "label": "phrase3",
+    "terms": [
+      "Page 214 of 261"
+    ]
+  },
+  {
+    "id": "d540f",
+    "page": 3,
+    "group": "scan",
+    "label": "phrase1",
+    "terms": [
+      "Scope and Commitment"
+    ]
+  },
+  {
+    "id": "d540f",
+    "page": 3,
+    "group": "scan",
+    "label": "phrase2",
+    "terms": [
+      "Universal Declaration of Human Rights"
+    ]
+  },
+  {
+    "id": "d540f",
+    "page": 3,
+    "group": "scan",
+    "label": "phrase3",
+    "terms": [
+      "Diversity, Equity and Inclusion"
+    ]
+  },
+  {
+    "id": "9b3ae",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase1",
+    "terms": [
+      "Computation of Adjusted PAT"
+    ]
+  },
+  {
+    "id": "9b3ae",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase2",
+    "terms": [
+      "minus 50 per cent"
+    ]
+  },
+  {
+    "id": "9b3ae",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase3",
+    "terms": [
+      "Section 17"
+    ]
+  },
+  {
+    "id": "b908d",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase1",
+    "terms": [
+      "Section 35 AC"
+    ]
+  },
+  {
+    "id": "b908d",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase2",
+    "terms": [
+      "conflict of interest"
+    ]
+  },
+  {
+    "id": "b908d",
+    "page": 2,
+    "group": "scan",
+    "label": "phrase3",
+    "terms": [
+      "political party sponsored projects"
+    ]
+  }
+]
