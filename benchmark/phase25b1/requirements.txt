@@ -1,0 +1,9 @@
+-r ../../services/inspection/requirements.txt
+rapidocr==3.10.1
+onnxruntime==1.32.0
+numpy==2.6.0
+pillow==13.0.0
+reportlab==5.2.0
+pyarrow==20.0.0
+rapidfuzz==3.13.0
+pytest==9.2.0

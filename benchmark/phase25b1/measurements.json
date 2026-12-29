@@ -1,0 +1,1271 @@
+{
+  "weights": {
+    "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+    "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+    "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884"
+  },
+  "versions": {
+    "pypdf": "6.14.2",
+    "pymupdf": "1.28.2",
+    "rapidocr": {
+      "package": "3.10.1",
+      "dpi": 150,
+      "runtime": "1.32.0"
+    }
+  },
+  "pages": [
+    {
+      "id": "X51005568889",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1439448,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 547,
+        "predicted": 575,
+        "insert": 45,
+        "delete": 17,
+        "replace": 6
+      },
+      "words": {
+        "reference": 100,
+        "predicted": 93,
+        "insert": 0,
+        "delete": 7,
+        "replace": 26
+      },
+      "missing": 29,
+      "extra": 22,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 18,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51005568894",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 2728440,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 974,
+        "predicted": 946,
+        "insert": 0,
+        "delete": 28,
+        "replace": 7
+      },
+      "words": {
+        "reference": 184,
+        "predicted": 179,
+        "insert": 0,
+        "delete": 5,
+        "replace": 9
+      },
+      "missing": 14,
+      "extra": 9,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 45,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51005724622",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 2065312,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 744,
+        "predicted": 754,
+        "insert": 41,
+        "delete": 31,
+        "replace": 16
+      },
+      "words": {
+        "reference": 137,
+        "predicted": 126,
+        "insert": 5,
+        "delete": 16,
+        "replace": 16
+      },
+      "missing": 28,
+      "extra": 17,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 30,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51005724626",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 2152032,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 795,
+        "predicted": 817,
+        "insert": 44,
+        "delete": 22,
+        "replace": 15
+      },
+      "words": {
+        "reference": 145,
+        "predicted": 135,
+        "insert": 4,
+        "delete": 14,
+        "replace": 17
+      },
+      "missing": 26,
+      "extra": 16,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 42,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51005764154",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1297940,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 635,
+        "predicted": 677,
+        "insert": 89,
+        "delete": 47,
+        "replace": 58
+      },
+      "words": {
+        "reference": 119,
+        "predicted": 112,
+        "insert": 10,
+        "delete": 17,
+        "replace": 39
+      },
+      "missing": 53,
+      "extra": 46,
+      "total": {
+        "reference": false,
+        "hit": false
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": false,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "unique_labels": 17,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51006388068",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1376622,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 789,
+        "predicted": 700,
+        "insert": 127,
+        "delete": 216,
+        "replace": 57
+      },
+      "words": {
+        "reference": 148,
+        "predicted": 143,
+        "insert": 16,
+        "delete": 21,
+        "replace": 65
+      },
+      "missing": 58,
+      "extra": 53,
+      "total": {
+        "reference": true,
+        "hit": false
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "unique_labels": 21,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51006389898",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1790525,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 445,
+        "predicted": 500,
+        "insert": 63,
+        "delete": 8,
+        "replace": 5
+      },
+      "words": {
+        "reference": 77,
+        "predicted": 82,
+        "insert": 8,
+        "delete": 3,
+        "replace": 9
+      },
+      "missing": 11,
+      "extra": 16,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 25,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006401940",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1088547,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 629,
+        "predicted": 604,
+        "insert": 11,
+        "delete": 36,
+        "replace": 10
+      },
+      "words": {
+        "reference": 103,
+        "predicted": 90,
+        "insert": 4,
+        "delete": 17,
+        "replace": 16
+      },
+      "missing": 33,
+      "extra": 20,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 21,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006414433",
+      "group": "scan",
+      "status": "failed",
+      "pixels": 34806376,
+      "repeat_identical": true,
+      "repeat_status": "failed",
+      "error": "ValueError",
+      "chars": {
+        "reference": 519,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 519,
+        "replace": 0
+      },
+      "words": {
+        "reference": 85,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 85,
+        "replace": 0
+      },
+      "missing": 85,
+      "extra": 0,
+      "total": {
+        "reference": true,
+        "hit": false
+      },
+      "date": {
+        "reference": false,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": true,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "unique_labels": 0,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006414512",
+      "group": "scan",
+      "status": "failed",
+      "pixels": 34806376,
+      "repeat_identical": true,
+      "repeat_status": "failed",
+      "error": "ValueError",
+      "chars": {
+        "reference": 388,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 388,
+        "replace": 0
+      },
+      "words": {
+        "reference": 64,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 64,
+        "replace": 0
+      },
+      "missing": 64,
+      "extra": 0,
+      "total": {
+        "reference": true,
+        "hit": false
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "unique_labels": 0,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006414600",
+      "group": "scan",
+      "status": "failed",
+      "pixels": 34806376,
+      "repeat_identical": true,
+      "repeat_status": "failed",
+      "error": "ValueError",
+      "chars": {
+        "reference": 742,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 742,
+        "replace": 0
+      },
+      "words": {
+        "reference": 121,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 121,
+        "replace": 0
+      },
+      "missing": 121,
+      "extra": 0,
+      "total": {
+        "reference": true,
+        "hit": false
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "unique_labels": 0,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006414632",
+      "group": "scan",
+      "status": "failed",
+      "pixels": 34806376,
+      "repeat_identical": true,
+      "repeat_status": "failed",
+      "error": "ValueError",
+      "chars": {
+        "reference": 559,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 559,
+        "replace": 0
+      },
+      "words": {
+        "reference": 88,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 88,
+        "replace": 0
+      },
+      "missing": 88,
+      "extra": 0,
+      "total": {
+        "reference": false,
+        "hit": false
+      },
+      "date": {
+        "reference": false,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": true,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": false,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "unique_labels": 0,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006502535",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 563237,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 493,
+        "predicted": 542,
+        "insert": 53,
+        "delete": 4,
+        "replace": 1
+      },
+      "words": {
+        "reference": 84,
+        "predicted": 87,
+        "insert": 5,
+        "delete": 2,
+        "replace": 6
+      },
+      "missing": 8,
+      "extra": 11,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 34,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006557169",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 729344,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 847,
+        "predicted": 915,
+        "insert": 99,
+        "delete": 31,
+        "replace": 1
+      },
+      "words": {
+        "reference": 147,
+        "predicted": 156,
+        "insert": 14,
+        "delete": 5,
+        "replace": 15
+      },
+      "missing": 19,
+      "extra": 28,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 40,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51006619345",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1902096,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 571,
+        "predicted": 564,
+        "insert": 4,
+        "delete": 11,
+        "replace": 36
+      },
+      "words": {
+        "reference": 95,
+        "predicted": 88,
+        "insert": 3,
+        "delete": 10,
+        "replace": 8
+      },
+      "missing": 15,
+      "extra": 8,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 22,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51006619507",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1455440,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 461,
+        "predicted": 526,
+        "insert": 72,
+        "delete": 7,
+        "replace": 0
+      },
+      "words": {
+        "reference": 73,
+        "predicted": 79,
+        "insert": 9,
+        "delete": 3,
+        "replace": 4
+      },
+      "missing": 6,
+      "extra": 12,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 23,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51006619569",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1761700,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 527,
+        "predicted": 549,
+        "insert": 59,
+        "delete": 37,
+        "replace": 36
+      },
+      "words": {
+        "reference": 91,
+        "predicted": 92,
+        "insert": 12,
+        "delete": 11,
+        "replace": 18
+      },
+      "missing": 14,
+      "extra": 15,
+      "total": {
+        "reference": false,
+        "hit": false
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": true,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 26,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51006619766",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 2551224,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 918,
+        "predicted": 943,
+        "insert": 189,
+        "delete": 164,
+        "replace": 15
+      },
+      "words": {
+        "reference": 169,
+        "predicted": 173,
+        "insert": 48,
+        "delete": 44,
+        "replace": 9
+      },
+      "missing": 5,
+      "extra": 9,
+      "total": {
+        "reference": false,
+        "hit": false
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": true,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 54,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51007103649",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1052568,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 597,
+        "predicted": 638,
+        "insert": 74,
+        "delete": 33,
+        "replace": 40
+      },
+      "words": {
+        "reference": 102,
+        "predicted": 108,
+        "insert": 14,
+        "delete": 8,
+        "replace": 11
+      },
+      "missing": 5,
+      "extra": 11,
+      "total": {
+        "reference": false,
+        "hit": false
+      },
+      "date": {
+        "reference": true,
+        "hit": true
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": true,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 32,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51007579719",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1087845,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 623,
+        "predicted": 630,
+        "insert": 49,
+        "delete": 42,
+        "replace": 100
+      },
+      "words": {
+        "reference": 130,
+        "predicted": 122,
+        "insert": 7,
+        "delete": 15,
+        "replace": 44
+      },
+      "missing": 23,
+      "extra": 15,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 29,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "X51007846371",
+      "group": "scan",
+      "status": "failed",
+      "pixels": 34806376,
+      "repeat_identical": true,
+      "repeat_status": "failed",
+      "error": "ValueError",
+      "chars": {
+        "reference": 593,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 593,
+        "replace": 0
+      },
+      "words": {
+        "reference": 91,
+        "predicted": 0,
+        "insert": 0,
+        "delete": 91,
+        "replace": 0
+      },
+      "missing": 91,
+      "extra": 0,
+      "total": {
+        "reference": true,
+        "hit": false
+      },
+      "date": {
+        "reference": false,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": true,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": false
+        },
+        "unique_labels": 0,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51008042779",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1356152,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 442,
+        "predicted": 498,
+        "insert": 62,
+        "delete": 6,
+        "replace": 3
+      },
+      "words": {
+        "reference": 82,
+        "predicted": 86,
+        "insert": 10,
+        "delete": 6,
+        "replace": 13
+      },
+      "missing": 19,
+      "extra": 23,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 23,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51008099047",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1622612,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 419,
+        "predicted": 471,
+        "insert": 58,
+        "delete": 6,
+        "replace": 1
+      },
+      "words": {
+        "reference": 77,
+        "predicted": 78,
+        "insert": 7,
+        "delete": 6,
+        "replace": 8
+      },
+      "missing": 14,
+      "extra": 15,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 26,
+        "order_reversal": false
+      }
+    },
+    {
+      "id": "X51009447842",
+      "group": "scan",
+      "status": "ok",
+      "pixels": 1641632,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "chars": {
+        "reference": 524,
+        "predicted": 515,
+        "insert": 7,
+        "delete": 16,
+        "replace": 0
+      },
+      "words": {
+        "reference": 94,
+        "predicted": 85,
+        "insert": 1,
+        "delete": 10,
+        "replace": 11
+      },
+      "missing": 20,
+      "extra": 11,
+      "total": {
+        "reference": true,
+        "hit": true
+      },
+      "date": {
+        "reference": true,
+        "hit": false
+      },
+      "diagnostic": {
+        "date": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": false,
+          "substring_in_output": true
+        },
+        "total": {
+          "multiword": false,
+          "phrase_in_ref": true,
+          "phrase_in_output": true,
+          "substring_in_output": true
+        },
+        "unique_labels": 21,
+        "order_reversal": true
+      }
+    },
+    {
+      "id": "H24B",
+      "group": "original",
+      "status": "ok",
+      "pixels": 2103750,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "fields": {
+        "date": "exact",
+        "loan": "exact",
+        "rate": "exact",
+        "monthly": "exact",
+        "costs": "exact",
+        "cash": "exact"
+      }
+    },
+    {
+      "id": "H24B-75",
+      "group": "low",
+      "status": "ok",
+      "pixels": 2105400,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "fields": {
+        "date": "exact",
+        "loan": "exact",
+        "rate": "exact",
+        "monthly": "exact",
+        "costs": "exact",
+        "cash": "exact"
+      }
+    },
+    {
+      "id": "H24C",
+      "group": "original",
+      "status": "ok",
+      "pixels": 2103750,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "fields": {
+        "date": "exact",
+        "loan": "exact",
+        "rate": "exact",
+        "monthly": "exact",
+        "costs": "exact",
+        "cash": "exact"
+      }
+    },
+    {
+      "id": "H24C-75",
+      "group": "low",
+      "status": "ok",
+      "pixels": 2105400,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "fields": {
+        "date": "exact",
+        "loan": "exact",
+        "rate": "exact",
+        "monthly": "exact",
+        "costs": "exact",
+        "cash": "exact"
+      }
+    },
+    {
+      "id": "H24D",
+      "group": "original",
+      "status": "ok",
+      "pixels": 2103750,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "fields": {
+        "date": "exact",
+        "loan": "exact",
+        "rate": "exact",
+        "monthly": "exact",
+        "costs": "exact",
+        "cash": "exact"
+      }
+    },
+    {
+      "id": "H24D-75",
+      "group": "low",
+      "status": "ok",
+      "pixels": 2105400,
+      "repeat_identical": true,
+      "repeat_status": "ok",
+      "fields": {
+        "date": "exact",
+        "loan": "exact",
+        "rate": "exact",
+        "monthly": "exact",
+        "costs": "exact",
+        "cash": "exact"
+      }
+    }
+  ]
+}
