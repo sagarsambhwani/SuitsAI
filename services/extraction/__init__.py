@@ -76,7 +76,7 @@ def _attempt(fn):
         return None, type(exc).__name__
 
 
-def extract_pdf(raw, *, readers=NATIVE, pages=None):
+def extract_pdf(raw, *, readers=NATIVE, pages=None, layout_roles=False):
     """Run explicitly requested readers on identical bytes in an isolated process."""
     if not raw.startswith(b"%PDF-") or not 0 < len(raw) <= MAX_BYTES:
         raise ValueError("Invalid or oversized PDF")
@@ -129,7 +129,10 @@ def extract_pdf(raw, *, readers=NATIVE, pages=None):
                 else:
                     adapter, versions[name] = instance
                     if name == "docling":
-                        adapters[name] = lambda n, f=adapter: f(raw, n)
+                        if layout_roles:
+                            adapters[name] = lambda n, f=adapter: f(raw, n, layout_roles=True)
+                        else:
+                            adapters[name] = lambda n, f=adapter: f(raw, n)
                     else:
                         adapters[name] = lambda n, f=adapter: f(b[0], n)
         result = dict(schema=1, sha256=sha256(raw).hexdigest(), versions=versions,
