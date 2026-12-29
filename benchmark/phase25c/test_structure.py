@@ -165,3 +165,29 @@ def test_real_pdf_rotation_and_no_overwrite(tmp_path, monkeypatch):
     assert "unresolved_order" in reasons(json.loads(dest.read_bytes()))
     with pytest.raises(SystemExit):
         main()
+
+
+def test_intervening_material_keeps_blocked_boundary_inspectable():
+    for kind in ("section_header", "caption", "text"):
+        data = fixture([cell("A", 0, 0), part("material", kind)], [cell("B", 0, 0)])
+        g = reconstruct(data)
+        blocked, = [i for i in g["review"] if i["reason"] == "blocked_table_boundary"]
+        assert blocked["barriers"] == ["intervening_content"]
+        assert blocked["fragments"] == ["1:docling:0", "1:docling:1", "2:docling:0"]
+        assert "possible_table_continuation" not in reasons(g)
+
+
+def test_scoring_counts_duplicates_and_penalizes_swaps_and_gaps():
+    from benchmark.phase25c.audit import ElementTree, compare, predicted, reference, measurements
+    gold = ElementTree.fromstring("""<document><table><region page="1">
+      <cell start-row="1" end-row="2" start-col="0"><content>A</content></cell>
+      <cell start-row="1" start-col="1"><content>B</content></cell>
+      <cell start-row="2" start-col="1"><content>B</content></cell>
+    </region></table></document>""")
+    ref = reference(gold, 1)
+    assert ref["neighbors"]["A", "B"] == 2
+    assert compare(ref, measurements())["neighbors"] == dict(hit=0, predicted=0, reference=2)
+    graph = reconstruct(fixture([cell("B", 0, 0), cell("A", 0, 1, height=2), cell("B", 1, 0)]))
+    scores = compare(ref, predicted(graph, 1))
+    assert scores["text"]["hit"] == scores["shape"]["hit"] == 3
+    assert scores["neighbors"]["hit"] == 0

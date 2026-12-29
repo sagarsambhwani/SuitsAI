@@ -151,14 +151,17 @@ def continuations(tables, nodes, stream, review):
     """Only propose boundaries. Matching repeated headers can also start a new table."""
     positions = {key: i for i, key in enumerate(stream)}
     for left, right in zip(tables, tables[1:]):
-        if left["page"] + 1 != right["page"] or left["conflict"] or right["conflict"]:
+        if left["page"] + 1 != right["page"]:
             continue
         a, b = left["cells"][-1], right["cells"][0]
         between = stream[positions[a]+1:positions[b]]
+        blocked = []
+        if left["conflict"] or right["conflict"]:
+            blocked.append("overlapping_cells")
         if any(nodes[i]["span"]["kind"] not in ("page_footer", "page_header") for i in between):
-            continue
+            blocked.append("intervening_content")
         if left["columns"] != right["columns"]:
-            continue
+            blocked.append("column_count")
 
         def header(t):
             return [(nodes[i]["span"]["columns"], nodes[i]["text"]) for i in t["cells"]
@@ -166,8 +169,12 @@ def continuations(tables, nodes, stream, review):
 
         first, second = header(left), header(right)
         if first and second and first != second:
-            continue
+            blocked.append("different_headers")
         before, after = left["rows"][-1]["cells"], right["rows"][0]["cells"]
+        if blocked:
+            review.append(dict(reason="blocked_table_boundary", fragments=before + between + after,
+                               barriers=blocked))
+            continue
         aligned = len(before) == len(after) and all(
             nodes[x]["span"]["columns"] == nodes[y]["span"]["columns"]
             and nodes[x]["region"] and nodes[y]["region"]
