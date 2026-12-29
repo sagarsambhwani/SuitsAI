@@ -1,0 +1,3928 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuitsAI · Pipeline atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c304a;background:#f0f4f9;font:15px/1.5 'Segoe UI',Arial,sans-serif}header,nav,.toolbar,.tools,.row,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:14px 3vw;background:#172a43;color:white}header b{font-size:20px;letter-spacing:-.5px}header span{color:#bdcde3}header a{margin-left:auto;color:white}button,a,input,select{font:inherit}button,a,select{cursor:pointer}button,select,input,.download{border:1px solid #c9d5e5;color:#233954;background:white;padding:7px 12px;border-radius:8px}button:hover,.download:hover{border-color:#426a9c;background:#eaf3ff}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3186eb}button.on{background:#214a77;color:white;border-color:#214a77}button:disabled{opacity:.5;cursor:default}a{color:#225892;text-underline-offset:3px}.download{text-decoration:none}.grow{flex:1}main{max-width:1770px;margin:auto;padding:16px 3vw}nav{margin-bottom:16px}nav button{font-weight:600}.toolbar{margin:8px auto 14px}select{max-width:100%;min-width:0}#frame{height:calc(100dvh - 237px);min-height:420px;overflow:auto;background:white;border:1px solid #c9d5e5;border-radius:12px;display:flex;align-items:flex-start;box-shadow:0 3px 15px #23375b08}#pic{display:block;flex:none;margin:auto;}#caption{color:#49607e;margin-top:9px;font-size:14px}
+#explorer{display:grid;grid-template-columns:minmax(280px,34%) 1fr;gap:18px}#explorer>*{min-width:0}article,aside{background:white;border:1px solid #d1deeb;border-radius:12px;padding:20px}aside{padding:13px}input,#filter{width:100%;margin-bottom:8px}#results{max-height:calc(100dvh - 294px);min-height:200px;overflow:auto}#results button{display:block;width:100%;text-align:left;margin-bottom:3px;border-color:transparent;overflow-wrap:anywhere;padding:8px;font-family:Consolas,monospace}#detail{overflow-wrap:anywhere}#detail h2{letter-spacing:-.65px;margin:6px 0;font-size:26px}h3{font-size:15px;margin:22px 0 8px}code,pre{font-family:Consolas,'Courier New',monospace;color:#284563}pre{margin:8px 0;padding:12px;background:#f4f7fa;white-space:pre-wrap;border-radius:8px}.chips button{font:14px Consolas,monospace;color:#1a507a;background:#eef6ff;border:1px solid #c0d9f0;padding:7px 10px;margin:0 6px 6px 0;overflow-wrap:anywhere;max-width:100%}.chips button:hover{background:#d9ebff}.flag{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:650;color:#007060}small{color:#52657d}#count{display:block;margin:4px 0 9px}details{margin-top:16px}summary{cursor:pointer;color:#246198}section[hidden]{display:none!important}
+@media(max-width:760px){header span{display:none}header b{font-size:17px}header a{font-size:13px}#explorer{grid-template-columns:1fr}#results{min-height:0;max-height:168px}.toolbar select{width:100%;order:-1}.toolbar{gap:6px}.toolbar button,.download{padding:7px 9px}nav .grow{display:none}#frame{height:63vw;min-height:0}#frame.big{height:55dvh}article{padding:15px}#detail h2{font-size:21px}nav{gap:6px}nav button{font-size:14px;padding:6px 9px}main{padding:12px}}
+</style>
+<header><b>SuitsAI &nbsp;/&nbsp; Pipeline atlas</b><span>VoyagerAI · Local evidence review</span><a href="suitsai-pipeline.excalidraw" download>↓ Editable Excalidraw atlas</a></header>
+<main>
+<nav><button id="diagrams" class="on">Diagrams</button><button id="dependencies">Function explorer</button><span class="grow"></span><small>Current 78ebb46 &nbsp;·&nbsp; Audit 71a1087 &nbsp;·&nbsp; Phase 25 design</small></nav>
+<section id="board"><div class="toolbar"><button id="back" aria-label="Previous board">←</button><select id="sheet" aria-label="Choose board"></select><button id="next" aria-label="Next board">→</button><span class="grow"></span><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button><a id="single" class="download" download>↓ Board</a><a id="png" class="download">PNG</a></div>
+<div id="frame" tabindex="0"><img id="pic" alt=""></div><div id="caption"></div><p id="summary"></p></section>
+<section id="explorer" hidden><aside><input id="query" type="search" aria-label="Search functions" placeholder="Search name, file, model or purpose">
+<select id="filter" aria-label="Filter groups"><option value="">All functions and entry points</option></select><small id="count"></small><div id="results"></div></aside><article id="detail"></article></section></main>
+<script>
+const S=[["01-compare", "From bank documents to a finding", "PIPELINE COMPARISON"], ["02-runtime", "Local workspace and API", "CURRENT   /   app.py + review.js"], ["03-evidence", "How the analyst selects evidence", "CURRENT   /   documents \u2192 scope \u2192 search"], ["04-review", "What determines the finding?", "CURRENT   /   workflow + models + compare"], ["05-structure", "Read the page before joining text", "PROPOSED   /   Phase 25"], ["06-links", "When can two fragments be linked?", "PROPOSED   /   evidence contract"], ["07-audit", "Evidence for the release decision", "BENCHMARK ONLY   /   71a1087"], ["08-dependencies", "Runtime dependencies and data contracts", "CURRENT   /   deployment boundaries"], ["09-index-service", "API and runtime", "CURRENT   /   FUNCTION INDEX"], ["10-index-browser", "Browser and selection", "CURRENT   /   FUNCTION INDEX"], ["11-index-events", "Browser actions", "CURRENT   /   FUNCTION INDEX"], ["12-index-extraction", "Ingestion and retrieval", "CURRENT   /   FUNCTION INDEX"], ["13-index-reasoning", "Comparison and review", "CURRENT   /   FUNCTION INDEX"], ["14-index-benchmark", "Benchmark readers", "BENCHMARK ONLY   /   FUNCTION INDEX"], ["15-index-verification", "Benchmark runners", "BENCHMARK ONLY   /   FUNCTION INDEX"], ["16-index-proposal", "Phase 25 interfaces", "PROPOSED   /   FUNCTION INDEX"]],D={
+  "launch": {
+    "id": "launch",
+    "name": "review_local.py",
+    "group": "service",
+    "purpose": "Demo creates two keys and a memory DB. Uvicorn serves loopback.",
+    "deps": [
+      "create_app"
+    ],
+    "line": 8,
+    "end": 16,
+    "path": "review_local.py",
+    "imports": [
+      "import os",
+      "import secrets",
+      "import uvicorn"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/review_local.py#L8",
+    "reverse": []
+  },
+  "create_app": {
+    "id": "create_app",
+    "name": "app.create_app",
+    "group": "service",
+    "purpose": "Build FastAPI, select model, bind routes and start a shared lock.",
+    "deps": [
+      "__init__",
+      "lifetime",
+      "headers",
+      "identity",
+      "require",
+      "invalid",
+      "duplicate",
+      "offline",
+      "home",
+      "dashboard",
+      "upload",
+      "document",
+      "search",
+      "compare",
+      "history",
+      "decision"
+    ],
+    "line": 44,
+    "end": 165,
+    "path": "services/review/app.py",
+    "calls": [
+      "DeliberateModels",
+      "LocalModels",
+      "RuntimeError",
+      "any",
+      "async_sessionmaker",
+      "asyncio.Lock",
+      "create_async_engine",
+      "key.isascii",
+      "keys.values",
+      "len",
+      "os.environ.get",
+      "os.getenv",
+      "role.upper",
+      "set"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L44",
+    "reverse": [
+      "launch"
+    ]
+  },
+  "lifetime": {
+    "id": "lifetime",
+    "name": "app.lifetime",
+    "group": "service",
+    "purpose": "Create tables on startup. Dispose the async engine on shutdown.",
+    "deps": [],
+    "line": 54,
+    "end": 58,
+    "path": "services/review/app.py",
+    "calls": [
+      "con.run_sync",
+      "engine.begin",
+      "engine.dispose"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L54",
+    "reverse": [
+      "create_app"
+    ]
+  },
+  "headers": {
+    "id": "headers",
+    "name": "app.headers",
+    "group": "service",
+    "purpose": "Add no-store, nosniff and local content restrictions.",
+    "deps": [],
+    "line": 64,
+    "end": 68,
+    "path": "services/review/app.py",
+    "calls": [
+      "app.middleware",
+      "call_next",
+      "response.headers.update"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L64",
+    "reverse": [
+      "create_app"
+    ]
+  },
+  "identity": {
+    "id": "identity",
+    "name": "app.identity",
+    "group": "service",
+    "purpose": "Match the bearer key to analyst or checker, otherwise 401.",
+    "deps": [],
+    "line": 70,
+    "end": 74,
+    "path": "services/review/app.py",
+    "calls": [
+      "('Bearer ' + key).encode",
+      "HTTPException",
+      "Header",
+      "authorization.encode",
+      "hmac.compare_digest",
+      "keys.items"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L70",
+    "reverse": [
+      "create_app",
+      "check",
+      "dashboard",
+      "document",
+      "history"
+    ]
+  },
+  "require": {
+    "id": "require",
+    "name": "app.require",
+    "group": "service",
+    "purpose": "Build a FastAPI role dependency.",
+    "deps": [
+      "check"
+    ],
+    "line": 76,
+    "end": 81,
+    "path": "services/review/app.py",
+    "calls": [
+      "Depends",
+      "HTTPException"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L76",
+    "reverse": [
+      "create_app",
+      "upload",
+      "search",
+      "compare",
+      "decision"
+    ]
+  },
+  "check": {
+    "id": "check",
+    "name": "app.check",
+    "group": "service",
+    "purpose": "Enforce the required role before the handler runs, otherwise 403.",
+    "deps": [
+      "identity"
+    ],
+    "line": 77,
+    "end": 80,
+    "path": "services/review/app.py",
+    "calls": [
+      "Depends",
+      "HTTPException"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L77",
+    "reverse": [
+      "require"
+    ]
+  },
+  "invalid": {
+    "id": "invalid",
+    "name": "app.invalid",
+    "group": "service",
+    "purpose": "Return 422 on invalid evidence, input or model output.",
+    "deps": [],
+    "line": 84,
+    "end": 85,
+    "path": "services/review/app.py",
+    "calls": [
+      "JSONResponse",
+      "app.exception_handler"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L84",
+    "reverse": [
+      "create_app"
+    ]
+  },
+  "duplicate": {
+    "id": "duplicate",
+    "name": "app.duplicate",
+    "group": "service",
+    "purpose": "Return 409 on an integrity conflict with a recorded decision.",
+    "deps": [],
+    "line": 88,
+    "end": 89,
+    "path": "services/review/app.py",
+    "calls": [
+      "JSONResponse",
+      "app.exception_handler"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L88",
+    "reverse": [
+      "create_app"
+    ]
+  },
+  "offline": {
+    "id": "offline",
+    "name": "app.offline",
+    "group": "service",
+    "purpose": "HTTP client failure gives 503. Save no invented verdict.",
+    "deps": [],
+    "line": 92,
+    "end": 93,
+    "path": "services/review/app.py",
+    "calls": [
+      "JSONResponse",
+      "app.exception_handler"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L92",
+    "reverse": [
+      "create_app"
+    ]
+  },
+  "home": {
+    "id": "home",
+    "name": "app.home",
+    "group": "service",
+    "purpose": "GET / returns index.html. Static mount supplies CSS and JS.",
+    "deps": [
+      "initUI"
+    ],
+    "line": 96,
+    "end": 97,
+    "path": "services/review/app.py",
+    "calls": [
+      "FileResponse",
+      "app.get"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L96",
+    "reverse": [
+      "create_app"
+    ]
+  },
+  "dashboard": {
+    "id": "dashboard",
+    "name": "app.dashboard",
+    "group": "service",
+    "purpose": "GET /session returns role, documents and last 100 run IDs.",
+    "deps": [
+      "identity"
+    ],
+    "line": 100,
+    "end": 105,
+    "path": "services/review/app.py",
+    "calls": [
+      "(await db.execute(select(Document.id, Document.name))).all",
+      "Depends",
+      "Event.id.desc",
+      "app.get",
+      "db.execute",
+      "db.scalars",
+      "dict",
+      "select",
+      "select(Event.run).where",
+      "select(Event.run).where(Event.sequence == 0).order_by",
+      "session"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L100",
+    "reverse": [
+      "create_app",
+      "refresh"
+    ]
+  },
+  "upload": {
+    "id": "upload",
+    "name": "app.upload",
+    "group": "service",
+    "purpose": "POST /documents streams bytes, runs the reader and saves a document.",
+    "deps": [
+      "require",
+      "ingest",
+      "read"
+    ],
+    "line": 108,
+    "end": 121,
+    "path": "services/review/app.py",
+    "calls": [
+      "HTTPException",
+      "app.post",
+      "asyncio.to_thread",
+      "bytearray",
+      "bytes",
+      "db.add",
+      "dict",
+      "doc.read",
+      "len",
+      "raw.extend",
+      "request.query_params.get",
+      "request.stream",
+      "require",
+      "session.begin"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L108",
+    "reverse": [
+      "create_app",
+      "file"
+    ]
+  },
+  "document": {
+    "id": "document",
+    "name": "app.document",
+    "group": "service",
+    "purpose": "GET /documents/{key} returns pages and filtered suggestions.",
+    "deps": [
+      "identity",
+      "read",
+      "units",
+      "describe"
+    ],
+    "line": 124,
+    "end": 137,
+    "path": "services/review/app.py",
+    "calls": [
+      "Depends",
+      "HTTPException",
+      "app.get",
+      "choices.append",
+      "db.get",
+      "describe",
+      "dict",
+      "doc.read",
+      "len",
+      "session",
+      "units"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L124",
+    "reverse": [
+      "create_app",
+      "load",
+      "show"
+    ]
+  },
+  "search": {
+    "id": "search",
+    "name": "app.search",
+    "group": "service",
+    "purpose": "POST /search checks the rule against its source and ranks policy spans.",
+    "deps": [
+      "require",
+      "verify",
+      "rank"
+    ],
+    "line": 140,
+    "end": 147,
+    "path": "services/review/app.py",
+    "calls": [
+      "Citation",
+      "HTTPException",
+      "app.post",
+      "asdict",
+      "body.rule.verify",
+      "db.get",
+      "len",
+      "rank",
+      "require",
+      "session"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L140",
+    "reverse": [
+      "create_app",
+      "find"
+    ]
+  },
+  "compare": {
+    "id": "compare",
+    "name": "app.compare",
+    "group": "service",
+    "purpose": "POST /reviews runs an analyst transaction with the model lock.",
+    "deps": [
+      "require",
+      "review"
+    ],
+    "line": 150,
+    "end": 152,
+    "path": "services/review/app.py",
+    "calls": [
+      "app.post",
+      "require",
+      "review",
+      "session.begin"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L150",
+    "reverse": [
+      "create_app",
+      "submitCompare"
+    ]
+  },
+  "history": {
+    "id": "history",
+    "name": "app.history",
+    "group": "service",
+    "purpose": "GET /reviews/{run} returns the stored event sequence.",
+    "deps": [
+      "identity",
+      "events"
+    ],
+    "line": 155,
+    "end": 157,
+    "path": "services/review/app.py",
+    "calls": [
+      "Depends",
+      "Event.history",
+      "app.get",
+      "session"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L155",
+    "reverse": [
+      "create_app",
+      "show"
+    ]
+  },
+  "decision": {
+    "id": "decision",
+    "name": "app.decision",
+    "group": "service",
+    "purpose": "POST /reviews/{run} stores a checker decision.",
+    "deps": [
+      "require",
+      "decide"
+    ],
+    "line": 160,
+    "end": 162,
+    "path": "services/review/app.py",
+    "calls": [
+      "app.post",
+      "decide",
+      "require",
+      "session.begin"
+    ],
+    "imports": [
+      "import asyncio",
+      "from contextlib import asynccontextmanager",
+      "from dataclasses import asdict",
+      "import hmac",
+      "import os",
+      "from pathlib import Path",
+      "from fastapi import Depends, FastAPI, Header, HTTPException, Request",
+      "from fastapi.responses import FileResponse, JSONResponse",
+      "from fastapi.staticfiles import StaticFiles",
+      "import httpx",
+      "from pydantic import BaseModel, Field",
+      "from sqlalchemy import select",
+      "from sqlalchemy.exc import IntegrityError",
+      "from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine",
+      "from starlette.middleware.trustedhost import TrustedHostMiddleware",
+      "from .core import Base, Document, Event",
+      "from .documents import ingest, MAX_BYTES",
+      "from .models import DeliberateModels, LocalModels",
+      "from .search import rank",
+      "from .scope import describe, units",
+      "from .workflow import Citation, decide, review"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/app.py#L160",
+    "reverse": [
+      "create_app",
+      "submitDecision"
+    ]
+  },
+  "initUI": {
+    "id": "initUI",
+    "name": "js.init",
+    "group": "browser",
+    "purpose": "Create two source panels and bind form and button handlers.",
+    "deps": [
+      "sourceUI",
+      "action",
+      "connect",
+      "leave",
+      "find",
+      "loadRun",
+      "submitCompare",
+      "submitDecision"
+    ],
+    "line": 106,
+    "end": 168,
+    "path": "services/review/static/review.js",
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L106",
+    "reverse": [
+      "home"
+    ]
+  },
+  "$": {
+    "id": "$",
+    "name": "js.$",
+    "group": "browser",
+    "purpose": "Resolve an element by ID.",
+    "deps": [],
+    "line": 2,
+    "end": 2,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "document.getElementById"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L2",
+    "reverse": [
+      "busy",
+      "sourceUI",
+      "render",
+      "refresh",
+      "connect",
+      "find",
+      "show",
+      "loadRun",
+      "submitDecision"
+    ]
+  },
+  "node": {
+    "id": "node",
+    "name": "js.node",
+    "group": "browser",
+    "purpose": "Create a node and set textContent safely.",
+    "deps": [],
+    "line": 4,
+    "end": 8,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "document.createElement"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L4",
+    "reverse": [
+      "choice",
+      "find",
+      "hit",
+      "show"
+    ]
+  },
+  "api": {
+    "id": "api",
+    "name": "js.api",
+    "group": "browser",
+    "purpose": "Add the bearer key. Fetch JSON or upload a file and surface errors.",
+    "deps": [],
+    "line": 9,
+    "end": 19,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "JSON.stringify",
+      "fetch",
+      "response.json"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L9",
+    "reverse": [
+      "load",
+      "file",
+      "refresh",
+      "find",
+      "show",
+      "submitCompare",
+      "submitDecision"
+    ]
+  },
+  "action": {
+    "id": "action",
+    "name": "js.action",
+    "group": "browser",
+    "purpose": "Wrap an asynchronous handler in a busy and error state.",
+    "deps": [
+      "busy"
+    ],
+    "line": 20,
+    "end": 34,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "event.preventDefault",
+      "fn"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L20",
+    "reverse": [
+      "initUI",
+      "sourceUI",
+      "hit"
+    ]
+  },
+  "busy": {
+    "id": "busy",
+    "name": "js.event wrapper",
+    "group": "browser",
+    "purpose": "Disable interaction, await the caller and restore the form.",
+    "deps": [
+      "$"
+    ],
+    "line": 21,
+    "end": 33,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "event.preventDefault",
+      "fn"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L21",
+    "reverse": [
+      "action"
+    ]
+  },
+  "sourceUI": {
+    "id": "sourceUI",
+    "name": "js.source",
+    "group": "browser",
+    "purpose": "Clone the panel. Bind file, select and page controls.",
+    "deps": [
+      "$",
+      "action",
+      "load",
+      "render",
+      "file",
+      "selectSpan",
+      "citation",
+      "populate",
+      "id"
+    ],
+    "line": 35,
+    "end": 105,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "$(\"hits\").replaceChildren",
+      "$(\"source\").content.firstElementChild.cloneNode",
+      "$(\"sources\").append",
+      "(doc?.choices || []).filter",
+      "Array.from",
+      "Array.from(doc.pages[c.page - 1].text).slice",
+      "Array.from(raw).slice",
+      "Array.from(raw).slice(0, c.start).join",
+      "Array.from(raw).slice(0, c.start).join(\"\").replace",
+      "Number",
+      "[c.event, ...c.bounds].join",
+      "action",
+      "api",
+      "area.focus",
+      "area.setSelectionRange",
+      "area.value.slice",
+      "c.text.replace",
+      "encodeURIComponent",
+      "items.map",
+      "list.replaceChildren",
+      "load",
+      "node",
+      "offsets.push",
+      "panel.querySelector",
+      "panel.querySelector(\".choices\").replaceChildren",
+      "panel.querySelectorAll",
+      "raw.slice",
+      "raw.startsWith",
+      "refresh",
+      "render",
+      "rows.map",
+      "selectSpan",
+      "text.trim"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L35",
+    "reverse": [
+      "initUI"
+    ]
+  },
+  "render": {
+    "id": "render",
+    "name": "js.render",
+    "group": "browser",
+    "purpose": "Clear stale hits. Show the page and matching choices.",
+    "deps": [
+      "$",
+      "filter",
+      "choice"
+    ],
+    "line": 42,
+    "end": 54,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "$(\"hits\").replaceChildren",
+      "(doc?.choices || []).filter",
+      "Array.from",
+      "Array.from(doc.pages[c.page - 1].text).slice",
+      "Number",
+      "[c.event, ...c.bounds].join",
+      "node",
+      "panel.querySelector",
+      "panel.querySelector(\".choices\").replaceChildren",
+      "rows.map",
+      "selectSpan"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L42",
+    "reverse": [
+      "sourceUI",
+      "load",
+      "selectSpan"
+    ]
+  },
+  "filter": {
+    "id": "filter",
+    "name": "js.filter choice",
+    "group": "browser",
+    "purpose": "Retain only choices for the current page.",
+    "deps": [],
+    "line": 46,
+    "end": 46,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "Number"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L46",
+    "reverse": [
+      "render"
+    ]
+  },
+  "choice": {
+    "id": "choice",
+    "name": "js.map choice",
+    "group": "browser",
+    "purpose": "Create a button with the detected event and limits.",
+    "deps": [
+      "node",
+      "choose"
+    ],
+    "line": 47,
+    "end": 53,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "Array.from",
+      "Array.from(doc.pages[c.page - 1].text).slice",
+      "[c.event, ...c.bounds].join",
+      "node",
+      "selectSpan"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L47",
+    "reverse": [
+      "render"
+    ]
+  },
+  "choose": {
+    "id": "choose",
+    "name": "js.choose span",
+    "group": "browser",
+    "purpose": "Slice by code points then highlight the chosen quote.",
+    "deps": [
+      "selectSpan"
+    ],
+    "line": 50,
+    "end": 51,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "Array.from",
+      "Array.from(doc.pages[c.page - 1].text).slice",
+      "selectSpan"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L50",
+    "reverse": [
+      "choice"
+    ]
+  },
+  "load": {
+    "id": "load",
+    "name": "js.load",
+    "group": "browser",
+    "purpose": "Reset the selection and fetch the selected document.",
+    "deps": [
+      "render",
+      "api",
+      "document"
+    ],
+    "line": 55,
+    "end": 62,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "api",
+      "render"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L55",
+    "reverse": [
+      "sourceUI",
+      "file"
+    ]
+  },
+  "file": {
+    "id": "file",
+    "name": "js.upload change",
+    "group": "browser",
+    "purpose": "Upload one file. Refresh options and load the new document.",
+    "deps": [
+      "api",
+      "upload",
+      "refresh",
+      "load"
+    ],
+    "line": 65,
+    "end": 72,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "api",
+      "encodeURIComponent",
+      "load",
+      "refresh"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L65",
+    "reverse": [
+      "sourceUI"
+    ]
+  },
+  "selectSpan": {
+    "id": "selectSpan",
+    "name": "js.selectSpan",
+    "group": "browser",
+    "purpose": "Reject stale IDs. Convert offsets for textarea selection.",
+    "deps": [
+      "render"
+    ],
+    "line": 73,
+    "end": 81,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "Array.from",
+      "Array.from(raw).slice",
+      "Array.from(raw).slice(0, c.start).join",
+      "Array.from(raw).slice(0, c.start).join(\"\").replace",
+      "area.focus",
+      "area.setSelectionRange",
+      "c.text.replace",
+      "render"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L73",
+    "reverse": [
+      "sourceUI",
+      "choose",
+      "pick"
+    ]
+  },
+  "populate": {
+    "id": "populate",
+    "name": "js.populate",
+    "group": "browser",
+    "purpose": "Refill document options while preserving the prior selection.",
+    "deps": [
+      "option"
+    ],
+    "line": 83,
+    "end": 87,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "items.map",
+      "list.replaceChildren"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L83",
+    "reverse": [
+      "sourceUI",
+      "syncPanel"
+    ]
+  },
+  "option": {
+    "id": "option",
+    "name": "js.map document",
+    "group": "browser",
+    "purpose": "Create an option from document ID and name.",
+    "deps": [],
+    "line": 85,
+    "end": 85,
+    "path": "services/review/static/review.js",
+    "calls": [],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L85",
+    "reverse": [
+      "populate"
+    ]
+  },
+  "id": {
+    "id": "id",
+    "name": "js.id",
+    "group": "browser",
+    "purpose": "Return the active document ID.",
+    "deps": [],
+    "line": 88,
+    "end": 88,
+    "path": "services/review/static/review.js",
+    "calls": [],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L88",
+    "reverse": [
+      "sourceUI",
+      "find"
+    ]
+  },
+  "citation": {
+    "id": "citation",
+    "name": "js.citation",
+    "group": "browser",
+    "purpose": "Convert newline and Unicode offsets into a page-local citation.",
+    "deps": [],
+    "line": 90,
+    "end": 103,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "Array.from",
+      "Number",
+      "area.value.slice",
+      "offsets.push",
+      "raw.slice",
+      "raw.startsWith",
+      "text.trim"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L90",
+    "reverse": [
+      "sourceUI",
+      "find",
+      "submitCompare"
+    ]
+  },
+  "refresh": {
+    "id": "refresh",
+    "name": "js.refresh",
+    "group": "events",
+    "purpose": "Populate both document lists and the review picker.",
+    "deps": [
+      "api",
+      "dashboard",
+      "syncPanel",
+      "runOption",
+      "$"
+    ],
+    "line": 107,
+    "end": 112,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "$(\"history\").replaceChildren",
+      "[rule,policy].forEach",
+      "api",
+      "data.runs.map",
+      "s.populate"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L107",
+    "reverse": [
+      "file",
+      "connect",
+      "submitCompare"
+    ]
+  },
+  "syncPanel": {
+    "id": "syncPanel",
+    "name": "js.sync panel",
+    "group": "events",
+    "purpose": "Pass session documents to each panel.",
+    "deps": [
+      "populate"
+    ],
+    "line": 110,
+    "end": 110,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "s.populate"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L110",
+    "reverse": [
+      "refresh"
+    ]
+  },
+  "runOption": {
+    "id": "runOption",
+    "name": "js.map run",
+    "group": "events",
+    "purpose": "Create one history option per run ID.",
+    "deps": [],
+    "line": 111,
+    "end": 111,
+    "path": "services/review/static/review.js",
+    "calls": [],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L111",
+    "reverse": [
+      "refresh"
+    ]
+  },
+  "connect": {
+    "id": "connect",
+    "name": "js.connect submit",
+    "group": "events",
+    "purpose": "Retain the key in memory and reveal controls for the role.",
+    "deps": [
+      "$",
+      "refresh"
+    ],
+    "line": 113,
+    "end": 120,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "$(\"connect\").querySelector",
+      "refresh"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L113",
+    "reverse": [
+      "initUI"
+    ]
+  },
+  "leave": {
+    "id": "leave",
+    "name": "js.leave click",
+    "group": "events",
+    "purpose": "Reload to clear the local session.",
+    "deps": [],
+    "line": 121,
+    "end": 121,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "location.reload"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L121",
+    "reverse": [
+      "initUI"
+    ]
+  },
+  "find": {
+    "id": "find",
+    "name": "js.find click",
+    "group": "events",
+    "purpose": "Submit a selected rule and policy ID or show no candidates.",
+    "deps": [
+      "$",
+      "id",
+      "citation",
+      "api",
+      "search",
+      "node",
+      "hit"
+    ],
+    "line": 122,
+    "end": 134,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "$(\"hits\").replaceChildren",
+      "action",
+      "api",
+      "hit.text.slice",
+      "hits.map",
+      "node",
+      "policy.id",
+      "policy.select",
+      "rule.citation"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L122",
+    "reverse": [
+      "initUI"
+    ]
+  },
+  "hit": {
+    "id": "hit",
+    "name": "js.map hit",
+    "group": "events",
+    "purpose": "Create a candidate button and bind its selection.",
+    "deps": [
+      "node",
+      "action",
+      "pick"
+    ],
+    "line": 129,
+    "end": 133,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "action",
+      "hit.text.slice",
+      "node",
+      "policy.select"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L129",
+    "reverse": [
+      "find"
+    ]
+  },
+  "pick": {
+    "id": "pick",
+    "name": "js.choose hit",
+    "group": "events",
+    "purpose": "The policy panel exposes selectSpan as select.",
+    "deps": [
+      "selectSpan"
+    ],
+    "line": 131,
+    "end": 131,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "policy.select"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L131",
+    "reverse": [
+      "hit"
+    ]
+  },
+  "show": {
+    "id": "show",
+    "name": "js.show",
+    "group": "events",
+    "purpose": "Render quotes, reasons, scope, model and decision controls.",
+    "deps": [
+      "$",
+      "api",
+      "history",
+      "document",
+      "node"
+    ],
+    "line": 135,
+    "end": 157,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "$(\"decision\").querySelector",
+      "[[\"Rule\",r.rule],[\"Policy\",r.policy]].entries",
+      "api",
+      "node",
+      "r.finding.reasons.join",
+      "r.finding.status.replaceAll",
+      "r.shared_bounds.join",
+      "report.append",
+      "report.replaceChildren"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L135",
+    "reverse": [
+      "loadRun",
+      "submitCompare",
+      "submitDecision"
+    ]
+  },
+  "loadRun": {
+    "id": "loadRun",
+    "name": "js.load click",
+    "group": "events",
+    "purpose": "Open the selected run from the history list.",
+    "deps": [
+      "$",
+      "show"
+    ],
+    "line": 158,
+    "end": 158,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "show"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L158",
+    "reverse": [
+      "initUI"
+    ]
+  },
+  "submitCompare": {
+    "id": "submitCompare",
+    "name": "js.compare click",
+    "group": "events",
+    "purpose": "Submit the pair, update lists and display the new run.",
+    "deps": [
+      "citation",
+      "api",
+      "compare",
+      "refresh",
+      "show"
+    ],
+    "line": 159,
+    "end": 163,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "api",
+      "policy.citation",
+      "refresh",
+      "rule.citation",
+      "show"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L159",
+    "reverse": [
+      "initUI"
+    ]
+  },
+  "submitDecision": {
+    "id": "submitDecision",
+    "name": "js.decision submit",
+    "group": "events",
+    "purpose": "Send accept or reject with comment. Reload the recorded review.",
+    "deps": [
+      "$",
+      "api",
+      "decision",
+      "show"
+    ],
+    "line": 164,
+    "end": 168,
+    "path": "services/review/static/review.js",
+    "calls": [
+      "$",
+      "api",
+      "show"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/static/review.js#L164",
+    "reverse": [
+      "initUI"
+    ]
+  },
+  "create": {
+    "id": "create",
+    "name": "core.Document.create",
+    "group": "extraction",
+    "purpose": "Require sequential, nonblank pages. Save digest, name, raw bytes and JSON.",
+    "deps": [],
+    "line": 28,
+    "end": 34,
+    "path": "services/review/core.py",
+    "calls": [
+      "ValueError",
+      "any",
+      "cls",
+      "json.dumps",
+      "len",
+      "list",
+      "p.text.strip",
+      "range",
+      "sha256",
+      "sha256(raw).hexdigest",
+      "uuid4"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from sqlalchemy import Column, Integer, LargeBinary, String, Text, UniqueConstraint, select",
+      "from sqlalchemy.orm import declarative_base"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/core.py#L28",
+    "reverse": [
+      "ingest",
+      "parse"
+    ]
+  },
+  "read": {
+    "id": "read",
+    "name": "core.Document.read",
+    "group": "extraction",
+    "purpose": "Decode original page text with one-based page numbers.",
+    "deps": [],
+    "line": 36,
+    "end": 37,
+    "path": "services/review/core.py",
+    "calls": [
+      "Page",
+      "enumerate",
+      "json.loads"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from sqlalchemy import Column, Integer, LargeBinary, String, Text, UniqueConstraint, select",
+      "from sqlalchemy.orm import declarative_base"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/core.py#L36",
+    "reverse": [
+      "upload",
+      "document",
+      "passages",
+      "candidates",
+      "verify",
+      "parse"
+    ]
+  },
+  "events": {
+    "id": "events",
+    "name": "core.Event.history",
+    "group": "extraction",
+    "purpose": "Query events by run, order by sequence and decode their payloads.",
+    "deps": [],
+    "line": 49,
+    "end": 51,
+    "path": "services/review/core.py",
+    "calls": [
+      "db.scalars",
+      "json.loads",
+      "select",
+      "select(cls).where",
+      "select(cls).where(cls.run == run).order_by"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from sqlalchemy import Column, Integer, LargeBinary, String, Text, UniqueConstraint, select",
+      "from sqlalchemy.orm import declarative_base"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/core.py#L49",
+    "reverse": [
+      "history",
+      "decide"
+    ]
+  },
+  "ingest": {
+    "id": "ingest",
+    "name": "documents.ingest",
+    "group": "extraction",
+    "purpose": "Reject unsafe sizes and encrypted files. Parse PDF or UTF-8 text.",
+    "deps": [
+      "create"
+    ],
+    "line": 22,
+    "end": 36,
+    "path": "services/review/documents.py",
+    "calls": [
+      "BytesIO",
+      "Document.create",
+      "Page",
+      "PdfReader",
+      "ValueError",
+      "enumerate",
+      "len",
+      "name.lower",
+      "name.lower().endswith",
+      "p.extract_text",
+      "raw.decode",
+      "raw.startswith",
+      "sum"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from io import BytesIO",
+      "import re",
+      "from pypdf import PdfReader",
+      "from .core import Document, Page"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/documents.py#L22",
+    "reverse": [
+      "upload",
+      "verify",
+      "parse"
+    ]
+  },
+  "passages": {
+    "id": "passages",
+    "name": "documents.passages",
+    "group": "extraction",
+    "purpose": "Separate helper for overlapping windows with headings and markers.",
+    "deps": [
+      "read"
+    ],
+    "line": 39,
+    "end": 59,
+    "path": "services/review/documents.py",
+    "calls": [
+      "Passage",
+      "doc.read",
+      "len",
+      "line.start",
+      "max",
+      "min",
+      "range",
+      "re.findall",
+      "re.finditer",
+      "re.match",
+      "starts.append",
+      "text[a:b].strip",
+      "text[a:b].strip().splitlines",
+      "tuple",
+      "zip"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from io import BytesIO",
+      "import re",
+      "from pypdf import PdfReader",
+      "from .core import Document, Page"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/documents.py#L39",
+    "reverse": [
+      "obligations"
+    ]
+  },
+  "obligations": {
+    "id": "obligations",
+    "name": "documents.obligations",
+    "group": "extraction",
+    "purpose": "Separate helper for cue words and quantities. Outside live review.",
+    "deps": [
+      "passages"
+    ],
+    "line": 62,
+    "end": 68,
+    "path": "services/review/documents.py",
+    "calls": [
+      "' '.join",
+      "passage.text.split",
+      "passages",
+      "re.findall"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from io import BytesIO",
+      "import re",
+      "from pypdf import PdfReader",
+      "from .core import Document, Page"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/documents.py#L62",
+    "reverse": []
+  },
+  "describe": {
+    "id": "describe",
+    "name": "scope.describe",
+    "group": "extraction",
+    "purpose": "Extract event, limits, qualification, action and trigger vocabulary.",
+    "deps": [
+      "clean",
+      "limits"
+    ],
+    "line": 42,
+    "end": 57,
+    "path": "services/review/scope.py",
+    "calls": [
+      "EVENTS.items",
+      "EXCEPTION.finditer",
+      "Profile",
+      "clean",
+      "dict.fromkeys",
+      "limits",
+      "limits(value).items",
+      "list",
+      "m.group",
+      "re.findall",
+      "re.search",
+      "sorted",
+      "triggers.append"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "import re",
+      "from .compare import clean, limits, SCOPE",
+      "from .documents import Passage"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/scope.py#L42",
+    "reverse": [
+      "document",
+      "mismatch",
+      "shared_bounds",
+      "units",
+      "candidates",
+      "review",
+      "decide"
+    ]
+  },
+  "mismatch": {
+    "id": "mismatch",
+    "name": "scope.mismatch",
+    "group": "extraction",
+    "purpose": "Block mixed events, unresolved scope or incompatible triggers.",
+    "deps": [
+      "describe",
+      "subjects"
+    ],
+    "line": 60,
+    "end": 81,
+    "path": "services/review/scope.py",
+    "calls": [
+      "a.intersection",
+      "clean",
+      "describe",
+      "len",
+      "re.findall",
+      "set",
+      "subjects"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "import re",
+      "from .compare import clean, limits, SCOPE",
+      "from .documents import Passage"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/scope.py#L60",
+    "reverse": [
+      "shared_bounds",
+      "evaluate",
+      "review"
+    ]
+  },
+  "subjects": {
+    "id": "subjects",
+    "name": "scope.subjects",
+    "group": "extraction",
+    "purpose": "Check shared terms if neither side has a recognized event.",
+    "deps": [
+      "clean"
+    ],
+    "line": 73,
+    "end": 77,
+    "path": "services/review/scope.py",
+    "calls": [
+      "clean",
+      "re.findall",
+      "set"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "import re",
+      "from .compare import clean, limits, SCOPE",
+      "from .documents import Passage"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/scope.py#L73",
+    "reverse": [
+      "mismatch"
+    ]
+  },
+  "shared_bounds": {
+    "id": "shared_bounds",
+    "name": "scope.shared_bounds",
+    "group": "extraction",
+    "purpose": "Return overlapping limits only for one compatible event.",
+    "deps": [
+      "describe",
+      "mismatch"
+    ],
+    "line": 84,
+    "end": 89,
+    "path": "services/review/scope.py",
+    "calls": [
+      "describe",
+      "len",
+      "mismatch"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "import re",
+      "from .compare import clean, limits, SCOPE",
+      "from .documents import Passage"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/scope.py#L84",
+    "reverse": [
+      "review",
+      "decide"
+    ]
+  },
+  "units": {
+    "id": "units",
+    "name": "scope.units",
+    "group": "extraction",
+    "purpose": "Split numbered blocks, retain selected row titles and exact offsets.",
+    "deps": [
+      "limits",
+      "clean",
+      "describe"
+    ],
+    "line": 92,
+    "end": 115,
+    "path": "services/review/scope.py",
+    "calls": [
+      "Passage",
+      "SCOPE.search",
+      "START.finditer",
+      "body.splitlines",
+      "clean",
+      "describe",
+      "len",
+      "limits",
+      "m.start",
+      "re.match",
+      "re.search",
+      "sorted",
+      "text.index",
+      "text[a:b].strip",
+      "tuple",
+      "zip"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "import re",
+      "from .compare import clean, limits, SCOPE",
+      "from .documents import Passage"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/scope.py#L92",
+    "reverse": [
+      "document",
+      "candidates",
+      "index"
+    ]
+  },
+  "candidates": {
+    "id": "candidates",
+    "name": "scope.candidates",
+    "group": "extraction",
+    "purpose": "Filter policy windows by event list plus an action or a bound.",
+    "deps": [
+      "read",
+      "describe",
+      "units"
+    ],
+    "line": 118,
+    "end": 129,
+    "path": "services/review/scope.py",
+    "calls": [
+      "describe",
+      "doc.read",
+      "len",
+      "units"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "import re",
+      "from .compare import clean, limits, SCOPE",
+      "from .documents import Passage"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/scope.py#L118",
+    "reverse": [
+      "rank"
+    ]
+  },
+  "rank": {
+    "id": "rank",
+    "name": "search.rank",
+    "group": "extraction",
+    "purpose": "Embed at most 1,200 candidates. Return the top three dot products.",
+    "deps": [
+      "candidates",
+      "embed"
+    ],
+    "line": 5,
+    "end": 21,
+    "path": "services/review/search.py",
+    "calls": [
+      "ValueError",
+      "candidates",
+      "len",
+      "list",
+      "models.embed",
+      "results.append",
+      "rule.strip",
+      "sorted",
+      "sum",
+      "zip"
+    ],
+    "imports": [
+      "from .scope import candidates"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/search.py#L5",
+    "reverse": [
+      "search"
+    ]
+  },
+  "__init__": {
+    "id": "__init__",
+    "name": "models.LocalModels.__init__",
+    "group": "extraction",
+    "purpose": "Use loopback Ollama on REVIEW_PORT or 11434.",
+    "deps": [],
+    "line": 27,
+    "end": 28,
+    "path": "services/review/models.py",
+    "calls": [
+      "int",
+      "os.getenv"
+    ],
+    "imports": [
+      "import json",
+      "import math",
+      "import os",
+      "from typing import Literal",
+      "import httpx",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/models.py#L27",
+    "reverse": [
+      "create_app"
+    ]
+  },
+  "call": {
+    "id": "call",
+    "name": "models.LocalModels.call",
+    "group": "extraction",
+    "purpose": "HTTPX POST with environment proxies off. Raise for HTTP errors.",
+    "deps": [],
+    "line": 30,
+    "end": 34,
+    "path": "services/review/models.py",
+    "calls": [
+      "client.post",
+      "httpx.AsyncClient",
+      "response.json",
+      "response.raise_for_status"
+    ],
+    "imports": [
+      "import json",
+      "import math",
+      "import os",
+      "from typing import Literal",
+      "import httpx",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/models.py#L30",
+    "reverse": [
+      "embed",
+      "default",
+      "trial"
+    ]
+  },
+  "embed": {
+    "id": "embed",
+    "name": "models.LocalModels.embed",
+    "group": "extraction",
+    "purpose": "Nomic batches of 16. Reject missing, zero or mismatched vectors.",
+    "deps": [
+      "call"
+    ],
+    "line": 36,
+    "end": 48,
+    "path": "services/review/models.py",
+    "calls": [
+      "ValueError",
+      "len",
+      "math.hypot",
+      "math.isfinite",
+      "range",
+      "self.call",
+      "vectors.append"
+    ],
+    "imports": [
+      "import json",
+      "import math",
+      "import os",
+      "from typing import Literal",
+      "import httpx",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/models.py#L36",
+    "reverse": [
+      "rank"
+    ]
+  },
+  "default": {
+    "id": "default",
+    "name": "models.LocalModels.compare",
+    "group": "extraction",
+    "purpose": "Qwen 2.5 1.5B validates a strict LegacyOpinion response.",
+    "deps": [
+      "call"
+    ],
+    "line": 50,
+    "end": 61,
+    "path": "services/review/models.py",
+    "calls": [
+      "LegacyOpinion.model_json_schema",
+      "LegacyOpinion.model_validate_json",
+      "ValueError",
+      "json.dumps",
+      "len",
+      "max",
+      "reply.get",
+      "self.call"
+    ],
+    "imports": [
+      "import json",
+      "import math",
+      "import os",
+      "from typing import Literal",
+      "import httpx",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/models.py#L50",
+    "reverse": [
+      "review"
+    ]
+  },
+  "trial": {
+    "id": "trial",
+    "name": "models.DeliberateModels.compare",
+    "group": "extraction",
+    "purpose": "REVIEW_LFM_TRIAL=1 enables LFM3 with a structured analysis.",
+    "deps": [
+      "call",
+      "opinion"
+    ],
+    "line": 99,
+    "end": 110,
+    "path": "services/review/models.py",
+    "calls": [
+      "Analysis.model_json_schema",
+      "Analysis.model_validate_json",
+      "ValueError",
+      "data.encode",
+      "json.dumps",
+      "len",
+      "max",
+      "reply.get",
+      "self.call"
+    ],
+    "imports": [
+      "import json",
+      "import math",
+      "import os",
+      "from typing import Literal",
+      "import httpx",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/models.py#L99",
+    "reverse": [
+      "review"
+    ]
+  },
+  "opinion": {
+    "id": "opinion",
+    "name": "models.Analysis.opinion",
+    "group": "extraction",
+    "purpose": "Check applicability and explanation before returning Opinion.",
+    "deps": [],
+    "line": 72,
+    "end": 77,
+    "path": "services/review/models.py",
+    "calls": [
+      "Opinion",
+      "ValueError",
+      "len",
+      "self.reason.endswith"
+    ],
+    "imports": [
+      "import json",
+      "import math",
+      "import os",
+      "from typing import Literal",
+      "import httpx",
+      "from pydantic import BaseModel, ConfigDict, Field"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/models.py#L72",
+    "reverse": [
+      "trial"
+    ]
+  },
+  "clean": {
+    "id": "clean",
+    "name": "compare.clean",
+    "group": "reasoning",
+    "purpose": "Case-fold and normalize whitespace.",
+    "deps": [],
+    "line": 26,
+    "end": 27,
+    "path": "services/review/compare.py",
+    "calls": [
+      "' '.join",
+      "text.casefold",
+      "text.casefold().split"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from decimal import Decimal",
+      "import re"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/compare.py#L26",
+    "reverse": [
+      "describe",
+      "subjects",
+      "units",
+      "limits",
+      "scoped_bound",
+      "conflicts",
+      "assess"
+    ]
+  },
+  "limits": {
+    "id": "limits",
+    "name": "compare.limits",
+    "group": "reasoning",
+    "purpose": "Extract timing, currency and percentage bounds into Decimal sets.",
+    "deps": [
+      "clean"
+    ],
+    "line": 30,
+    "end": 38,
+    "path": "services/review/compare.py",
+    "calls": [
+      "Decimal",
+      "TIME.findall",
+      "clean",
+      "re.findall",
+      "set",
+      "values.setdefault",
+      "values.setdefault((unit, direction), set()).add"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from decimal import Decimal",
+      "import re"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/compare.py#L30",
+    "reverse": [
+      "describe",
+      "units",
+      "scoped_bound",
+      "conflicts",
+      "assess"
+    ]
+  },
+  "scoped_bound": {
+    "id": "scoped_bound",
+    "name": "compare.scoped_bound",
+    "group": "reasoning",
+    "purpose": "Use shared action topics to select one bound from several.",
+    "deps": [
+      "topics",
+      "clean",
+      "limits"
+    ],
+    "line": 41,
+    "end": 54,
+    "path": "services/review/compare.py",
+    "calls": [
+      "TIME.sub",
+      "candidates.update",
+      "clean",
+      "iter",
+      "len",
+      "limits",
+      "limits(sentence).get",
+      "next",
+      "re.findall",
+      "re.split",
+      "set",
+      "source.lower",
+      "topics"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from decimal import Decimal",
+      "import re"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/compare.py#L41",
+    "reverse": [
+      "conflicts"
+    ]
+  },
+  "topics": {
+    "id": "topics",
+    "name": "compare.topics",
+    "group": "reasoning",
+    "purpose": "Strip timing phrases and generic words before comparison.",
+    "deps": [],
+    "line": 43,
+    "end": 47,
+    "path": "services/review/compare.py",
+    "calls": [
+      "TIME.sub",
+      "re.findall",
+      "set"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from decimal import Decimal",
+      "import re"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/compare.py#L43",
+    "reverse": [
+      "scoped_bound"
+    ]
+  },
+  "conflicts": {
+    "id": "conflicts",
+    "name": "compare.conflicts",
+    "group": "reasoning",
+    "purpose": "Detect weakened mandates, lower minima or higher maxima.",
+    "deps": [
+      "limits",
+      "clean",
+      "scoped_bound"
+    ],
+    "line": 57,
+    "end": 75,
+    "path": "services/review/compare.py",
+    "calls": [
+      "MANDATE.search",
+      "WEAK.search",
+      "clean",
+      "issues.append",
+      "iter",
+      "left.keys",
+      "len",
+      "limits",
+      "max",
+      "min",
+      "next",
+      "right.keys",
+      "scoped_bound",
+      "sorted"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from decimal import Decimal",
+      "import re"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/compare.py#L57",
+    "reverse": [
+      "assess"
+    ]
+  },
+  "assess": {
+    "id": "assess",
+    "name": "compare.assess",
+    "group": "reasoning",
+    "purpose": "Apply scope, bounds, ambiguity and opinion checks in order.",
+    "deps": [
+      "clean",
+      "limits",
+      "conflicts"
+    ],
+    "line": 84,
+    "end": 100,
+    "path": "services/review/compare.py",
+    "calls": [
+      "Finding",
+      "SCOPE.search",
+      "any",
+      "clean",
+      "conflicts",
+      "left.keys",
+      "left.values",
+      "len",
+      "limits",
+      "right.keys",
+      "right.values"
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from decimal import Decimal",
+      "import re"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/compare.py#L84",
+    "reverse": [
+      "evaluate"
+    ]
+  },
+  "verify": {
+    "id": "verify",
+    "name": "workflow.Citation.verify",
+    "group": "reasoning",
+    "purpose": "Match document ID and SHA-256, reparse, then verify exact offsets.",
+    "deps": [
+      "ingest",
+      "read"
+    ],
+    "line": 23,
+    "end": 30,
+    "path": "services/review/workflow.py",
+    "calls": [
+      "ValueError",
+      "ingest",
+      "ingest(doc.name, doc.raw).read",
+      "len",
+      "self.text.strip",
+      "sha256",
+      "sha256(doc.raw).hexdigest"
+    ],
+    "imports": [
+      "from dataclasses import asdict, dataclass",
+      "from datetime import datetime, timezone",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from .core import Document, Event",
+      "from .documents import ingest",
+      "from .compare import assess, Finding",
+      "from .models import Opinion",
+      "from .scope import describe, mismatch, shared_bounds"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/workflow.py#L23",
+    "reverse": [
+      "search",
+      "validate",
+      "as_citation"
+    ]
+  },
+  "event": {
+    "id": "event",
+    "name": "workflow.event",
+    "group": "reasoning",
+    "purpose": "Serialize run, sequence, actor, UTC timestamp and evidence.",
+    "deps": [],
+    "line": 33,
+    "end": 35,
+    "path": "services/review/workflow.py",
+    "calls": [
+      "Event",
+      "datetime.now",
+      "datetime.now(timezone.utc).isoformat",
+      "dict",
+      "json.dumps"
+    ],
+    "imports": [
+      "from dataclasses import asdict, dataclass",
+      "from datetime import datetime, timezone",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from .core import Document, Event",
+      "from .documents import ingest",
+      "from .compare import assess, Finding",
+      "from .models import Opinion",
+      "from .scope import describe, mismatch, shared_bounds"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/workflow.py#L33",
+    "reverse": [
+      "review",
+      "decide"
+    ]
+  },
+  "validate": {
+    "id": "validate",
+    "name": "workflow.validate",
+    "group": "reasoning",
+    "purpose": "Require distinct digests and verify both cited documents.",
+    "deps": [
+      "verify"
+    ],
+    "line": 38,
+    "end": 42,
+    "path": "services/review/workflow.py",
+    "calls": [
+      "ValueError",
+      "citation.verify",
+      "db.get"
+    ],
+    "imports": [
+      "from dataclasses import asdict, dataclass",
+      "from datetime import datetime, timezone",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from .core import Document, Event",
+      "from .documents import ingest",
+      "from .compare import assess, Finding",
+      "from .models import Opinion",
+      "from .scope import describe, mismatch, shared_bounds"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/workflow.py#L38",
+    "reverse": [
+      "review",
+      "decide"
+    ]
+  },
+  "evaluate": {
+    "id": "evaluate",
+    "name": "workflow.evaluate",
+    "group": "reasoning",
+    "purpose": "Stop on mismatch or require a model opinion before assessment.",
+    "deps": [
+      "mismatch",
+      "assess"
+    ],
+    "line": 45,
+    "end": 51,
+    "path": "services/review/workflow.py",
+    "calls": [
+      "Finding",
+      "ValueError",
+      "assess",
+      "mismatch"
+    ],
+    "imports": [
+      "from dataclasses import asdict, dataclass",
+      "from datetime import datetime, timezone",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from .core import Document, Event",
+      "from .documents import ingest",
+      "from .compare import assess, Finding",
+      "from .models import Opinion",
+      "from .scope import describe, mismatch, shared_bounds"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/workflow.py#L45",
+    "reverse": [
+      "review",
+      "decide"
+    ]
+  },
+  "review": {
+    "id": "review",
+    "name": "workflow.review",
+    "group": "reasoning",
+    "purpose": "Validate, optionally infer, then store a pending finding and scope.",
+    "deps": [
+      "validate",
+      "mismatch",
+      "default",
+      "trial",
+      "evaluate",
+      "event",
+      "describe",
+      "shared_bounds"
+    ],
+    "line": 54,
+    "end": 68,
+    "path": "services/review/workflow.py",
+    "calls": [
+      "asdict",
+      "db.add",
+      "db.flush",
+      "describe",
+      "evaluate",
+      "event",
+      "json.loads",
+      "mismatch",
+      "models.compare",
+      "opinion.model_dump",
+      "shared_bounds",
+      "uuid4",
+      "validate"
+    ],
+    "imports": [
+      "from dataclasses import asdict, dataclass",
+      "from datetime import datetime, timezone",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from .core import Document, Event",
+      "from .documents import ingest",
+      "from .compare import assess, Finding",
+      "from .models import Opinion",
+      "from .scope import describe, mismatch, shared_bounds"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/workflow.py#L54",
+    "reverse": [
+      "compare"
+    ]
+  },
+  "decide": {
+    "id": "decide",
+    "name": "workflow.decide",
+    "group": "reasoning",
+    "purpose": "Replay with stored opinion. Check role, evidence, reason and status.",
+    "deps": [
+      "events",
+      "validate",
+      "evaluate",
+      "describe",
+      "shared_bounds",
+      "event"
+    ],
+    "line": 71,
+    "end": 94,
+    "path": "services/review/workflow.py",
+    "calls": [
+      "Citation",
+      "Event.history",
+      "Opinion",
+      "PermissionError",
+      "ValueError",
+      "asdict",
+      "comment.strip",
+      "db.add",
+      "db.flush",
+      "describe",
+      "evaluate",
+      "event",
+      "json.loads",
+      "len",
+      "shared_bounds",
+      "validate"
+    ],
+    "imports": [
+      "from dataclasses import asdict, dataclass",
+      "from datetime import datetime, timezone",
+      "from hashlib import sha256",
+      "import json",
+      "from uuid import uuid4",
+      "from .core import Document, Event",
+      "from .documents import ingest",
+      "from .compare import assess, Finding",
+      "from .models import Opinion",
+      "from .scope import describe, mismatch, shared_bounds"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/78ebb461b9fd9c201611fb3b5d531d645dba3e51/services/review/workflow.py#L71",
+    "reverse": [
+      "decision"
+    ]
+  },
+  "manifest": {
+    "id": "manifest",
+    "name": "coverage.manifest",
+    "group": "benchmark",
+    "purpose": "Load the frozen corpus or probe labels from disk.",
+    "deps": [],
+    "line": 17,
+    "end": 18,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "(HERE / (name + '.json')).read_bytes",
+      "json.loads"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L17",
+    "reverse": [
+      "samples",
+      "coverageMain",
+      "layoutMain",
+      "structureMain",
+      "notesMain"
+    ]
+  },
+  "source": {
+    "id": "source",
+    "name": "coverage.source",
+    "group": "benchmark",
+    "purpose": "Require the selected file to match its pinned SHA-256.",
+    "deps": [],
+    "line": 21,
+    "end": 25,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "ValueError",
+      "hashlib.sha256",
+      "hashlib.sha256(path.read_bytes()).hexdigest",
+      "path.read_bytes"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L21",
+    "reverse": [
+      "parse",
+      "extract",
+      "inspect",
+      "samples",
+      "notesMain"
+    ]
+  },
+  "compact": {
+    "id": "compact",
+    "name": "coverage.compact",
+    "group": "benchmark",
+    "purpose": "Normalize whitespace and case for a probe.",
+    "deps": [],
+    "line": 28,
+    "end": 29,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "re.sub",
+      "text.casefold"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L28",
+    "reverse": [
+      "contains",
+      "note_present"
+    ]
+  },
+  "contains": {
+    "id": "contains",
+    "name": "coverage.contains",
+    "group": "benchmark",
+    "purpose": "Check all specified substrings without changing digits or punctuation.",
+    "deps": [
+      "compact"
+    ],
+    "line": 32,
+    "end": 34,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "all",
+      "compact"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L32",
+    "reverse": [
+      "measure",
+      "matched_row",
+      "edge",
+      "inspect",
+      "ocrMain",
+      "notesMain"
+    ]
+  },
+  "index": {
+    "id": "index",
+    "name": "coverage.index",
+    "group": "benchmark",
+    "purpose": "Verify exact spans and add bounded review windows over omissions.",
+    "deps": [
+      "units"
+    ],
+    "line": 37,
+    "end": 55,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "ValueError",
+      "bytearray",
+      "bytes",
+      "ch.isspace",
+      "enumerate",
+      "extra.append",
+      "len",
+      "list",
+      "max",
+      "min",
+      "units"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L37",
+    "reverse": [
+      "measure"
+    ]
+  },
+  "boundary": {
+    "id": "boundary",
+    "name": "coverage.boundary",
+    "group": "benchmark",
+    "purpose": "Supply two separate slices of up to 700 characters from adjacent pages.",
+    "deps": [],
+    "line": 58,
+    "end": 62,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "ValueError",
+      "len",
+      "max",
+      "min"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L58",
+    "reverse": [
+      "edge"
+    ]
+  },
+  "measure": {
+    "id": "measure",
+    "name": "coverage.measure",
+    "group": "benchmark",
+    "purpose": "Count exposed characters and probe visibility per page.",
+    "deps": [
+      "index",
+      "contains"
+    ],
+    "line": 65,
+    "end": 74,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "any",
+      "c.isspace",
+      "contains",
+      "dict",
+      "index",
+      "len",
+      "sum"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L65",
+    "reverse": [
+      "covAudit"
+    ]
+  },
+  "parse": {
+    "id": "parse",
+    "name": "coverage.parse",
+    "group": "benchmark",
+    "purpose": "Use the app reader or PyMuPDF on the same source.",
+    "deps": [
+      "source",
+      "ingest",
+      "read",
+      "create"
+    ],
+    "line": 77,
+    "end": 83,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "Document.create",
+      "Document.create(path.name, path.read_bytes(), pages).read",
+      "Page",
+      "ingest",
+      "ingest(path.name, path.read_bytes()).read",
+      "p.get_text",
+      "path.read_bytes",
+      "pymupdf.open",
+      "source"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L77",
+    "reverse": [
+      "covAudit",
+      "inspect"
+    ]
+  },
+  "covAudit": {
+    "id": "covAudit",
+    "name": "coverage.audit",
+    "group": "benchmark",
+    "purpose": "Keep file failures and per-page observations.",
+    "deps": [
+      "parse",
+      "measure"
+    ],
+    "line": 86,
+    "end": 99,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "ValueError",
+      "dict",
+      "len",
+      "measure",
+      "parse",
+      "str"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L86",
+    "reverse": [
+      "coverageMain"
+    ]
+  },
+  "extract": {
+    "id": "extract",
+    "name": "layout.extract",
+    "group": "benchmark",
+    "purpose": "Capture Docling item text, tables, notes and conversion status.",
+    "deps": [
+      "source"
+    ],
+    "line": 17,
+    "end": 33,
+    "path": "benchmark/phase24/layout.py",
+    "calls": [
+      "converter.convert",
+      "dict",
+      "out[prov.page_no]['tables'].append",
+      "page['notes'].append",
+      "page['text'].append",
+      "range",
+      "source"
+    ],
+    "imports": [
+      "import os",
+      "import json",
+      "from pathlib import Path",
+      "from .coverage import manifest, source",
+      "from docling.document_converter import DocumentConverter, PdfFormatOption",
+      "from docling.datamodel.pipeline_options import PdfPipelineOptions, TableStructureOptions",
+      "from docling.datamodel.base_models import InputFormat"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/layout.py#L17",
+    "reverse": [
+      "layoutMain"
+    ]
+  },
+  "matched_row": {
+    "id": "matched_row",
+    "name": "structure.matched_row",
+    "group": "benchmark",
+    "purpose": "Check an ordered sequence of adjacent cells within a single row.",
+    "deps": [
+      "contains"
+    ],
+    "line": 12,
+    "end": 19,
+    "path": "benchmark/phase24/structure.py",
+    "calls": [
+      "all",
+      "contains",
+      "enumerate",
+      "len",
+      "range"
+    ],
+    "imports": [
+      "import argparse",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from .coverage import Page, boundary, compact, contains, manifest, parse, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/structure.py#L12",
+    "reverse": [
+      "inspect"
+    ]
+  },
+  "note_present": {
+    "id": "note_present",
+    "name": "structure.note_present",
+    "group": "benchmark",
+    "purpose": "Test marker and note co-presence only.",
+    "deps": [
+      "compact"
+    ],
+    "line": 22,
+    "end": 27,
+    "path": "benchmark/phase24/structure.py",
+    "calls": [
+      "any",
+      "compact",
+      "flat.split"
+    ],
+    "imports": [
+      "import argparse",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from .coverage import Page, boundary, compact, contains, manifest, parse, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/structure.py#L22",
+    "reverse": [
+      "inspect"
+    ]
+  },
+  "edge": {
+    "id": "edge",
+    "name": "structure.edge",
+    "group": "benchmark",
+    "purpose": "Test linked and unrelated phrases at a page boundary.",
+    "deps": [
+      "boundary",
+      "contains"
+    ],
+    "line": 30,
+    "end": 33,
+    "path": "benchmark/phase24/structure.py",
+    "calls": [
+      "all",
+      "boundary",
+      "contains",
+      "zip"
+    ],
+    "imports": [
+      "import argparse",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from .coverage import Page, boundary, compact, contains, manifest, parse, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/structure.py#L30",
+    "reverse": [
+      "inspect"
+    ]
+  },
+  "docling_page": {
+    "id": "docling_page",
+    "name": "structure.docling_page",
+    "group": "benchmark",
+    "purpose": "Read cached layout results. Emit no text for failed conversion.",
+    "deps": [],
+    "line": 36,
+    "end": 41,
+    "path": "benchmark/phase24/structure.py",
+    "calls": [
+      "' '.join",
+      "'\\n'.join",
+      "(folder / f'{key}-{number}.json').read_bytes",
+      "json.loads"
+    ],
+    "imports": [
+      "import argparse",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from .coverage import Page, boundary, compact, contains, manifest, parse, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/structure.py#L36",
+    "reverse": [
+      "inspect"
+    ]
+  },
+  "inspect": {
+    "id": "inspect",
+    "name": "structure.inspect",
+    "group": "benchmark",
+    "purpose": "Apply structural probes to each of three readers.",
+    "deps": [
+      "parse",
+      "source",
+      "docling_page",
+      "matched_row",
+      "edge",
+      "note_present",
+      "contains"
+    ],
+    "line": 44,
+    "end": 82,
+    "path": "benchmark/phase24/structure.py",
+    "calls": [
+      "Page",
+      "any",
+      "contains",
+      "dict",
+      "docling_page",
+      "edge",
+      "grids.get",
+      "matched_row",
+      "needed.update",
+      "note_present",
+      "notes.get",
+      "page.find_tables",
+      "pages[n].text.strip",
+      "parse",
+      "pymupdf.open",
+      "result.append",
+      "sorted",
+      "source",
+      "t.extract",
+      "tests.items"
+    ],
+    "imports": [
+      "import argparse",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from .coverage import Page, boundary, compact, contains, manifest, parse, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/structure.py#L44",
+    "reverse": [
+      "structureMain"
+    ]
+  },
+  "checked": {
+    "id": "checked",
+    "name": "ocr.checked",
+    "group": "benchmark",
+    "purpose": "Verify hashes of external annotations and images.",
+    "deps": [],
+    "line": 21,
+    "end": 25,
+    "path": "benchmark/phase24/ocr.py",
+    "calls": [
+      "(Path('downloads') / name).read_bytes",
+      "Path",
+      "ValueError",
+      "hashlib.sha256",
+      "hashlib.sha256(raw).hexdigest"
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from rapidocr import RapidOCR",
+      "from .coverage import manifest, source, contains"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/ocr.py#L21",
+    "reverse": [
+      "samples"
+    ]
+  },
+  "samples": {
+    "id": "samples",
+    "name": "ocr.samples",
+    "group": "benchmark",
+    "purpose": "Render sampled scans or read the independent annotated pages.",
+    "deps": [
+      "manifest",
+      "source",
+      "checked"
+    ],
+    "line": 28,
+    "end": 49,
+    "path": "benchmark/phase24/ocr.py",
+    "calls": [
+      "ValueError",
+      "checked",
+      "json.loads",
+      "len",
+      "manifest",
+      "page.get_pixmap",
+      "page.get_pixmap(dpi=150).tobytes",
+      "page.get_text",
+      "page.get_text().strip",
+      "pymupdf.open",
+      "s.get",
+      "source"
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from rapidocr import RapidOCR",
+      "from .coverage import manifest, source, contains"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/ocr.py#L28",
+    "reverse": [
+      "ocrMain"
+    ]
+  },
+  "links": {
+    "id": "links",
+    "name": "footnotes.links",
+    "group": "benchmark",
+    "purpose": "Yield single ordered marker and definition pairs only.",
+    "deps": [],
+    "line": 11,
+    "end": 27,
+    "path": "benchmark/phase24/footnotes.py",
+    "calls": [
+      "''.join",
+      "''.join((text for text, _ in spans)).strip",
+      "defaultdict",
+      "definitions[start[1]].append",
+      "enumerate",
+      "len",
+      "re.fullmatch",
+      "re.match",
+      "re.search",
+      "refs.items",
+      "refs['*'].append",
+      "refs[text.strip()].append",
+      "text.strip"
+    ],
+    "imports": [
+      "import json",
+      "import re",
+      "from collections import defaultdict",
+      "import pymupdf",
+      "from .coverage import contains, manifest, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/footnotes.py#L11",
+    "reverse": [
+      "observe"
+    ]
+  },
+  "observe": {
+    "id": "observe",
+    "name": "footnotes.observe",
+    "group": "benchmark",
+    "purpose": "Detect superscript spans and line evidence with PyMuPDF.",
+    "deps": [
+      "links"
+    ],
+    "line": 30,
+    "end": 33,
+    "path": "benchmark/phase24/footnotes.py",
+    "calls": [
+      "bool",
+      "links",
+      "list",
+      "page.get_text"
+    ],
+    "imports": [
+      "import json",
+      "import re",
+      "from collections import defaultdict",
+      "import pymupdf",
+      "from .coverage import contains, manifest, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/footnotes.py#L30",
+    "reverse": [
+      "notesMain"
+    ]
+  },
+  "readMeta": {
+    "id": "readMeta",
+    "name": "audit.read",
+    "group": "verification",
+    "purpose": "Read the pinned source, probe and external annotation manifests.",
+    "deps": [],
+    "line": 10,
+    "end": 11,
+    "path": "benchmark/phase24/audit.py",
+    "calls": [
+      "(HERE / (name + '.json')).read_bytes",
+      "json.loads"
+    ],
+    "imports": [
+      "import json",
+      "from collections import Counter, defaultdict",
+      "from pathlib import Path"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/audit.py#L10",
+    "reverse": [
+      "audit"
+    ]
+  },
+  "log": {
+    "id": "log",
+    "name": "audit.log",
+    "group": "verification",
+    "purpose": "Load each archived JSONL result.",
+    "deps": [],
+    "line": 14,
+    "end": 15,
+    "path": "benchmark/phase24/audit.py",
+    "calls": [
+      "(HERE / (name + '.jsonl')).read_bytes",
+      "(HERE / (name + '.jsonl')).read_bytes().splitlines",
+      "json.loads"
+    ],
+    "imports": [
+      "import json",
+      "from collections import Counter, defaultdict",
+      "from pathlib import Path"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/audit.py#L14",
+    "reverse": [
+      "audit"
+    ]
+  },
+  "summarize": {
+    "id": "summarize",
+    "name": "audit.summarize",
+    "group": "verification",
+    "purpose": "Count files, failures, empty suggestions, character coverage and hits.",
+    "deps": [],
+    "line": 18,
+    "end": 26,
+    "path": "benchmark/phase24/audit.py",
+    "calls": [
+      "dict",
+      "len",
+      "p['anchors'].values",
+      "r.get",
+      "round",
+      "sum",
+      "zip"
+    ],
+    "imports": [
+      "import json",
+      "from collections import Counter, defaultdict",
+      "from pathlib import Path"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/audit.py#L18",
+    "reverse": [
+      "audit"
+    ]
+  },
+  "audit": {
+    "id": "audit",
+    "name": "audit.audit",
+    "group": "verification",
+    "purpose": "Check expected IDs, pages, labels, structural probes and OCR data.",
+    "deps": [
+      "readMeta",
+      "log",
+      "summarize"
+    ],
+    "line": 29,
+    "end": 84,
+    "path": "benchmark/phase24/audit.py",
+    "calls": [
+      "Counter",
+      "all",
+      "defaultdict",
+      "dict",
+      "enumerate",
+      "expected.update",
+      "labels.items",
+      "len",
+      "log",
+      "p['anchors'].items",
+      "print",
+      "read",
+      "row['status'].values",
+      "stats.items",
+      "stats[kind].append",
+      "sum",
+      "summarize",
+      "zip"
+    ],
+    "imports": [
+      "import json",
+      "from collections import Counter, defaultdict",
+      "from pathlib import Path"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/audit.py#L29",
+    "reverse": [
+      "auditMain"
+    ]
+  },
+  "coverageMain": {
+    "id": "coverageMain",
+    "name": "coverage.__main__",
+    "group": "verification",
+    "purpose": "Run pypdf and PyMuPDF on each file and write coverage observations.",
+    "deps": [
+      "manifest",
+      "covAudit"
+    ],
+    "line": 102,
+    "end": 113,
+    "path": "benchmark/phase24/coverage.py",
+    "calls": [
+      "argparse.ArgumentParser",
+      "args.output.open",
+      "audit",
+      "json.dumps",
+      "manifest",
+      "parser.add_argument",
+      "parser.parse_args",
+      "print"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from services.review.core import Document, Page",
+      "from services.review.documents import ingest",
+      "from services.review.scope import units"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/coverage.py#L102",
+    "reverse": []
+  },
+  "layoutMain": {
+    "id": "layoutMain",
+    "name": "layout.__main__",
+    "group": "verification",
+    "purpose": "Run offline Heron and TableFormer on selected pages.",
+    "deps": [
+      "extract",
+      "manifest"
+    ],
+    "line": 36,
+    "end": 47,
+    "path": "benchmark/phase24/layout.py",
+    "calls": [
+      "(folder / f\"{r['id']}-{n}.json\").write_text",
+      "DocumentConverter",
+      "Path",
+      "PdfFormatOption",
+      "PdfPipelineOptions",
+      "SAMPLE.get",
+      "TableStructureOptions",
+      "data.items",
+      "extract",
+      "folder.mkdir",
+      "json.dumps",
+      "manifest",
+      "print"
+    ],
+    "imports": [
+      "import os",
+      "import json",
+      "from pathlib import Path",
+      "from .coverage import manifest, source",
+      "from docling.document_converter import DocumentConverter, PdfFormatOption",
+      "from docling.datamodel.pipeline_options import PdfPipelineOptions, TableStructureOptions",
+      "from docling.datamodel.base_models import InputFormat"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/layout.py#L36",
+    "reverse": []
+  },
+  "structureMain": {
+    "id": "structureMain",
+    "name": "structure.__main__",
+    "group": "verification",
+    "purpose": "Read structured output and write page-level test results.",
+    "deps": [
+      "manifest",
+      "inspect"
+    ],
+    "line": 85,
+    "end": 94,
+    "path": "benchmark/phase24/structure.py",
+    "calls": [
+      "argparse.ArgumentParser",
+      "args.output.open",
+      "dict",
+      "inspect",
+      "json.dumps",
+      "manifest",
+      "parser.add_argument",
+      "parser.parse_args",
+      "print"
+    ],
+    "imports": [
+      "import argparse",
+      "import json",
+      "import re",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from .coverage import Page, boundary, compact, contains, manifest, parse, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/structure.py#L85",
+    "reverse": []
+  },
+  "ocrMain": {
+    "id": "ocrMain",
+    "name": "ocr.__main__",
+    "group": "verification",
+    "purpose": "Run RapidOCR then record substring hits on both scan sets.",
+    "deps": [
+      "samples",
+      "contains"
+    ],
+    "line": 52,
+    "end": 59,
+    "path": "benchmark/phase24/ocr.py",
+    "calls": [
+      "'\\n'.join",
+      "RapidOCR",
+      "contains",
+      "dict",
+      "engine",
+      "json.dumps",
+      "len",
+      "print",
+      "samples"
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "from pathlib import Path",
+      "import pymupdf",
+      "from rapidocr import RapidOCR",
+      "from .coverage import manifest, source, contains"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/ocr.py#L52",
+    "reverse": []
+  },
+  "notesMain": {
+    "id": "notesMain",
+    "name": "footnotes.__main__",
+    "group": "verification",
+    "purpose": "Check two marker associations after inspecting the originals.",
+    "deps": [
+      "manifest",
+      "source",
+      "observe",
+      "contains"
+    ],
+    "line": 36,
+    "end": 48,
+    "path": "benchmark/phase24/footnotes.py",
+    "calls": [
+      "any",
+      "contains",
+      "dict",
+      "json.dumps",
+      "manifest",
+      "observe",
+      "print",
+      "pymupdf.open",
+      "source"
+    ],
+    "imports": [
+      "import json",
+      "import re",
+      "from collections import defaultdict",
+      "import pymupdf",
+      "from .coverage import contains, manifest, source"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/footnotes.py#L36",
+    "reverse": []
+  },
+  "auditMain": {
+    "id": "auditMain",
+    "name": "audit.__main__",
+    "group": "verification",
+    "purpose": "Reject optimized mode and audit the recorded measurements.",
+    "deps": [
+      "audit"
+    ],
+    "line": 87,
+    "end": 90,
+    "path": "benchmark/phase24/audit.py",
+    "calls": [
+      "RuntimeError",
+      "audit"
+    ],
+    "imports": [
+      "import json",
+      "from collections import Counter, defaultdict",
+      "from pathlib import Path"
+    ],
+    "url": "https://github.com/sagarsambhwani/SuitsAI/blob/71a1087254388bfe96de8cc2765d324e35815971/benchmark/phase24/audit.py#L87",
+    "reverse": []
+  },
+  "capture_source": {
+    "id": "capture_source",
+    "name": "plan.capture_source",
+    "group": "proposal",
+    "purpose": "Apply existing input limits. Keep source hash and parser versions.",
+    "deps": [],
+    "reverse": [
+      "inspect_page"
+    ]
+  },
+  "inspect_page": {
+    "id": "inspect_page",
+    "name": "plan.inspect_page",
+    "group": "proposal",
+    "purpose": "Inventory every page, image, text run and unreadable region.",
+    "deps": [
+      "capture_source"
+    ],
+    "reverse": [
+      "route_page"
+    ]
+  },
+  "route_page": {
+    "id": "route_page",
+    "name": "plan.route_page",
+    "group": "proposal",
+    "purpose": "Choose text, geometry, table and OCR readers per region.",
+    "deps": [
+      "inspect_page"
+    ],
+    "reverse": [
+      "extract_text",
+      "locate_blocks",
+      "read_tables",
+      "read_scan"
+    ]
+  },
+  "extract_text": {
+    "id": "extract_text",
+    "name": "plan.extract_text",
+    "group": "proposal",
+    "purpose": "Preserve canonical pypdf text or decoded UTF-8 with offsets.",
+    "deps": [
+      "route_page"
+    ],
+    "reverse": [
+      "align_regions"
+    ]
+  },
+  "locate_blocks": {
+    "id": "locate_blocks",
+    "name": "plan.locate_blocks",
+    "group": "proposal",
+    "purpose": "Extract bounding boxes and reading order hints via PyMuPDF.",
+    "deps": [
+      "route_page"
+    ],
+    "reverse": [
+      "align_regions"
+    ]
+  },
+  "read_tables": {
+    "id": "read_tables",
+    "name": "plan.read_tables",
+    "group": "proposal",
+    "purpose": "Run Docling only for table regions. Preserve row and column identities.",
+    "deps": [
+      "route_page"
+    ],
+    "reverse": [
+      "align_regions"
+    ]
+  },
+  "read_scan": {
+    "id": "read_scan",
+    "name": "plan.read_scan",
+    "group": "proposal",
+    "purpose": "Use RapidOCR for scanned regions and retain confidence and location.",
+    "deps": [
+      "route_page"
+    ],
+    "reverse": [
+      "align_regions"
+    ]
+  },
+  "align_regions": {
+    "id": "align_regions",
+    "name": "plan.align_regions",
+    "group": "proposal",
+    "purpose": "Reconcile coordinates and text. Preserve disagreement explicitly.",
+    "deps": [
+      "extract_text",
+      "locate_blocks",
+      "read_tables",
+      "read_scan"
+    ],
+    "reverse": [
+      "order_blocks"
+    ]
+  },
+  "order_blocks": {
+    "id": "order_blocks",
+    "name": "plan.order_blocks",
+    "group": "proposal",
+    "purpose": "Resolve column order. Mark uncertain order for review.",
+    "deps": [
+      "align_regions"
+    ],
+    "reverse": [
+      "build_page_index"
+    ]
+  },
+  "build_page_index": {
+    "id": "build_page_index",
+    "name": "plan.build_page_index",
+    "group": "proposal",
+    "purpose": "Store versioned, page-local spans separately from original text.",
+    "deps": [
+      "order_blocks"
+    ],
+    "reverse": [
+      "audit_coverage",
+      "segment_blocks",
+      "bind_headers",
+      "link_notes"
+    ]
+  },
+  "audit_coverage": {
+    "id": "audit_coverage",
+    "name": "plan.audit_coverage",
+    "group": "proposal",
+    "purpose": "Report gaps by source, page, region and parser status.",
+    "deps": [
+      "build_page_index"
+    ],
+    "reverse": [
+      "validate_links"
+    ]
+  },
+  "segment_blocks": {
+    "id": "segment_blocks",
+    "name": "plan.segment_blocks",
+    "group": "proposal",
+    "purpose": "Establish section hierarchy and paragraph boundaries.",
+    "deps": [
+      "build_page_index"
+    ],
+    "reverse": [
+      "link_pages",
+      "validate_links"
+    ]
+  },
+  "bind_headers": {
+    "id": "bind_headers",
+    "name": "plan.bind_headers",
+    "group": "proposal",
+    "purpose": "Connect data cells to validated table headers.",
+    "deps": [
+      "build_page_index"
+    ],
+    "reverse": [
+      "link_pages",
+      "validate_links"
+    ]
+  },
+  "link_notes": {
+    "id": "link_notes",
+    "name": "plan.link_notes",
+    "group": "proposal",
+    "purpose": "Require a unique marker, definition and scope.",
+    "deps": [
+      "build_page_index"
+    ],
+    "reverse": [
+      "validate_links"
+    ]
+  },
+  "link_pages": {
+    "id": "link_pages",
+    "name": "plan.link_pages",
+    "group": "proposal",
+    "purpose": "Propose adjacent fragments only with compatible structure.",
+    "deps": [
+      "segment_blocks",
+      "bind_headers"
+    ],
+    "reverse": [
+      "validate_links"
+    ]
+  },
+  "validate_links": {
+    "id": "validate_links",
+    "name": "plan.validate_links",
+    "group": "proposal",
+    "purpose": "Block collisions, new sections, unresolved references and coverage gaps.",
+    "deps": [
+      "audit_coverage",
+      "segment_blocks",
+      "bind_headers",
+      "link_notes",
+      "link_pages"
+    ],
+    "reverse": [
+      "make_bundle",
+      "queue_review"
+    ]
+  },
+  "make_bundle": {
+    "id": "make_bundle",
+    "name": "plan.make_bundle",
+    "group": "proposal",
+    "purpose": "Record ordered original spans and their relationships.",
+    "deps": [
+      "validate_links"
+    ],
+    "reverse": [
+      "verify_bundle"
+    ]
+  },
+  "verify_bundle": {
+    "id": "verify_bundle",
+    "name": "plan.verify_bundle",
+    "group": "proposal",
+    "purpose": "Check digest, parser version, coordinates and every original quotation.",
+    "deps": [
+      "make_bundle"
+    ],
+    "reverse": [
+      "queue_review",
+      "as_citation"
+    ]
+  },
+  "queue_review": {
+    "id": "queue_review",
+    "name": "plan.queue_review",
+    "group": "proposal",
+    "purpose": "Preserve uncertain, scanned or multi-span evidence for human review.",
+    "deps": [
+      "validate_links",
+      "verify_bundle"
+    ],
+    "reverse": []
+  },
+  "as_citation": {
+    "id": "as_citation",
+    "name": "plan.as_citation",
+    "group": "proposal",
+    "purpose": "Adapt only a verified, single exact span to the existing API.",
+    "deps": [
+      "verify_bundle",
+      "verify"
+    ],
+    "reverse": []
+  }
+},Q=id=>document.getElementById(id), board=Q('board'), image=Q('pic'),frame=Q('frame'),seq=Q('sheet'), groups={service:'Runtime and API',browser:'UI and document panels',events:'UI actions',extraction:'Ingestion and retrieval',reasoning:'Comparison and review',benchmark:'Phase 24 diagnostics',verification:'Phase 24 runners',proposal:'Phase 25 design'};
+const make=(tag,t,cls='')=>{const n=document.createElement(tag);n.textContent=t;n.className=cls;return n};
+let i=0,zoom=1,selected='review';
+S.forEach(([slug,name],j)=>seq.add(new Option(slug.slice(0,2)+'  /  '+name,j)));
+function size(){frame.classList.toggle('big',zoom>1);const w=Math.min(frame.clientWidth,frame.clientHeight*1840/1200);image.style.width=Math.floor(w*zoom)+'px';image.style.height=Math.floor(w*zoom*1200/1840)+'px';Q('fit').textContent=zoom===1?'Fit':Math.round(100*zoom)+'%';Q('minus').disabled=zoom<=1;Q('plus').disabled=zoom>=6}
+const summaries=[
+'The current app checks one selected quotation per document. The proposal keeps tables, notes and page continuations connected to their original locations. If a connection is uncertain, a reviewer checks it before comparison.',
+'The browser uses two document panels and one review history. Analysts upload and compare evidence. Checkers record a decision. In demo mode the operator receives both keys.',
+'Full page text can be visible even when a clause is missing from suggestions. Analysts can highlight the text manually. A search with no hits gives no evidence of a policy gap.',
+'Scope checks can stop the model call. An insufficient finding cannot be accepted. The checker replays the finding from the stored opinion without asking the model again.',
+'Proposed readers run alongside the existing app. Each region retains its page, coordinates, source hash and reader version. A disagreement stays visible.',
+'An ambiguous join stays separate. Only an exact, verified single span fits the current citation API. Multi-page evidence needs a new contract before automatic comparison.',
+'Docling matched seven of eight table rows in a small sample. Page windows also included unrelated evidence in all three negative controls with pypdf. Integration remains blocked.',
+'The local service uses SQLite by default and calls Ollama for embeddings and comparison. It does not depend on the static demo or the archived graph system.'
+];
+function show(j){i=j;Q('summary').textContent=summaries[j]||'Open the function explorer to follow dependencies in both directions and inspect the matching code on GitHub.';seq.value=i;let [slug,name,scope]=S[i];image.src=slug+'.png';image.alt=name;Q('single').href=slug+'.excalidraw';Q('png').href=image.src;Q('back').disabled=i===0;Q('next').disabled=i===S.length-1;Q('caption').textContent=(i+1)+' / '+S.length+'    ·    '+scope+'    ·    Use the arrow keys to change boards. Zoom in and scroll to inspect details.';zoom=1;size();frame.scrollTo(0,0)}
+function tab(ex){board.hidden=ex;Q('explorer').hidden=!ex;Q('diagrams').classList.toggle('on',!ex);Q('dependencies').classList.toggle('on',ex);if(!ex)size()}
+Q('back').onclick=()=>show(i-1);Q('next').onclick=()=>show(i+1);seq.onchange=()=>show(+seq.value);Q('fit').onclick=()=>{zoom=1;size()};Q('plus').onclick=()=>{zoom=Math.min(6,zoom*1.5);size()};Q('minus').onclick=()=>{zoom=Math.max(1,zoom/1.5);size()};Q('diagrams').onclick=()=>tab(false);Q('dependencies').onclick=()=>tab(true);onresize=size;
+document.addEventListener('keydown',e=>{if(board.hidden||e.target===seq||e.target===frame||zoom>1)return;if(e.key==='ArrowRight'&&i+1<S.length)show(i+1);if(e.key==='ArrowLeft'&&i>0)show(i-1)});
+for(let k in groups)Q('filter').add(new Option(groups[k],k));
+function list(){const q=Q('query').value.trim().toLowerCase(),g=Q('filter').value,items=Object.values(D).filter(r=>(!g||g===r.group)&&[r.name,r.path,r.purpose,...(r.imports||[])].join(' ').toLowerCase().includes(q));Q('count').textContent=items.length+' of '+Object.keys(D).length+' entries';Q('results').replaceChildren(...items.map(r=>{let b=make('button',r.name,selected===r.id?'on':'');b.onclick=()=>detail(r.id);return b}));if(!items.length)Q('results').append(make('small','No matching entries. Try a shorter search.'))}
+function detail(k){const r=D[k],d=Q('detail'),pro=r.group==='proposal',bench=['benchmark','verification'].includes(r.group);selected=k;list();d.replaceChildren(make('div',(pro?'Design only':bench?'Benchmark only':'Current')+'   /   '+groups[r.group],'flag'),make('h2',r.name),make('p',r.purpose));if(r.url){const a=make('a',r.path+' · line '+r.line+' ↗');a.href=r.url;a.target='_blank';a.rel='noopener';d.append(a)}
+function links(h,arr){d.append(make('h3',h));const row=make('div','','chips');for(const x of arr){let b=make('button',D[x].name);b.onclick=()=>{Q('query').value='';Q('filter').value='';detail(x);Q('results').querySelector('.on')?.scrollIntoView({block:'nearest'})};row.append(b)}if(!arr.length)row.append(make('small','None in this map.'));d.append(row)}
+links(pro?'Required inputs and helpers':'Calls or dispatches to',r.deps);links(pro?'Feeds into':'Referenced by',r.reverse);
+if(r.calls?.length||r.imports?.length){let box=make('details','');box.append(make('summary','Call expressions and module imports'));if(r.calls?.length)box.append(make('pre',r.calls.join(' · ')));if(r.imports?.length)box.append(make('pre',r.imports.join('\n')));d.append(box)}
+d.append(make('p',pro?'Proposed interfaces describe a dependency order. They are not implemented.':'Edges include registered handlers, conditional calls and callbacks. Source links open GitHub at the audited revision.','flag'));let b=make('button','Show matching reference sheet →');b.onclick=()=>{tab(false);show(8+Object.keys(groups).indexOf(r.group))};d.append(b)}
+Q('query').oninput=Q('filter').onchange=list;detail('review');show(0)
+</script></html>
