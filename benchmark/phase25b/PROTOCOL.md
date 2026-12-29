@@ -1,0 +1,9 @@
+# Phase 25B · Independent extraction
+
+Question: which facts disappear when different readers process the same page? Keep each result separate. No router, fallback, merging, voting, tuning or winner selection.
+
+* Run pypdf and PyMuPDF on all eligible pages from the 68 earlier documents, Phase 25A's six additional inputs and the newly acquired files. Count rejections and technical failures separately. Compare exact output and nonspace sequences, including punctuation, before any scoring.
+* On a matched subset also run Docling with OCR disabled and RapidOCR on a 150 DPI rendering. Use the 17 old anchor groups, the seven original scanned page probes (three phrases each) and the first page of each new eligible PDF. Match exactly the same source hashes and page numbers across all four readers. Do not infer performance on the full corpus for the two sampled readers.
+* Freeze the implementation before rendering new pages for labels. Record two visible text probes per new first page before scoring. Compare case-insensitive substrings ignoring whitespace only. Each anchor group requires all terms. Treat blank text, errors and incomplete output as misses. Never rescue the score with another reader. Retire all inspected files.
+* Require exact provenance within each reader's own output. A valid offset does not establish reading order, visual accuracy or a valid policy citation. Track image and model outputs separately. Preserve coordinates and parser settings. No bank names, wording, sample IDs or answer keys in the reader code.
+* Synthetic and metamorphic tests exercise input limits, failures, rotations, alternate labels, ordering and evidence offsets. Gate only the isolated experiment on these tests and complete error accounting. No change to the review app or the production release.
