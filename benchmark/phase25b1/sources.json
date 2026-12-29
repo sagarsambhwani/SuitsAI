@@ -1,0 +1,18 @@
+{
+  "receipts.parquet": {
+    "url": "https://huggingface.co/datasets/jsdnrs/ICDAR2019-SROIE/resolve/bffe40c26759f3376ec2b3ae9031dbba54cd587c/data/test-00000-of-00001.parquet",
+    "sha256": "04f8f31b45944cc6e6459a7a95c851a721fc93ffec0a5c29ece9ded734a684c2"
+  },
+  "H24B.pdf": {
+    "url": "https://files.consumerfinance.gov/f/201403_cfpb_loan-estimate_fixed-rate-loan-sample-H24B.pdf",
+    "sha256": "243551dbce6362e616328924eaf5b1818b734883d43ec91a73c160e5da52b385"
+  },
+  "H24C.pdf": {
+    "url": "https://files.consumerfinance.gov/f/201403_cfpb_loan-estimate_interest-only-adjustable-rate-loan-sample-H24C.pdf",
+    "sha256": "a74396afac2a929ab33c12e14ecfa42984be9544250a93dd7b2284778cabd791"
+  },
+  "H24D.pdf": {
+    "url": "https://files.consumerfinance.gov/f/201403_cfpb_loan-estimate_refinance-sample-H24D.pdf",
+    "sha256": "baadbe3d1f1254f422c6ab30b53dac91649be9d5300702cd5068bc1090be1560"
+  }
+}
