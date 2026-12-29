@@ -1,0 +1,54 @@
+[
+  {
+    "id": "2d420cbb41",
+    "observed": {
+      "text": true,
+      "image": false,
+      "paths": true
+    },
+    "pypdf": 4727,
+    "pymupdf": 4727,
+    "missing": []
+  },
+  {
+    "id": "2cbe89439f",
+    "observed": {
+      "text": true,
+      "image": true,
+      "paths": true
+    },
+    "pypdf": 155,
+    "pymupdf": 155,
+    "missing": []
+  },
+  {
+    "id": "92291ba3fb",
+    "observed": {
+      "text": true,
+      "image": true,
+      "paths": true
+    },
+    "pypdf": 810,
+    "pymupdf": 810,
+    "missing": []
+  },
+  {
+    "id": "a9d3477b64",
+    "rejected_bytes": 14248650
+  },
+  {
+    "id": "13c7772c44",
+    "rejected_bytes": 24051924
+  },
+  {
+    "id": "55096803e1",
+    "observed": {
+      "text": true,
+      "image": true,
+      "paths": false
+    },
+    "pypdf": 0,
+    "pymupdf": 80,
+    "missing": []
+  }
+]

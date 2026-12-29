@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2d420cbb41",
+    "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+    "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+    "pages": 6
+  },
+  {
+    "id": "2cbe89439f",
+    "url": "https://www.nasa.gov/wp-content/uploads/2015/01/Our_Solar_System_Lithograph_h.pdf",
+    "sha256": "2cbe89439fff6d7b2b6bbb4d4ecb860428261f9b9f2ca486a6ba26f66dd10454",
+    "pages": 2
+  },
+  {
+    "id": "92291ba3fb",
+    "url": "https://www.archives.gov/files/citizen-archivist/file/get-started-transcribing.pdf",
+    "sha256": "92291ba3fbd09b9b99cd2c8d4a712ce7fc3213fa5c32c02967270754fbcfd4ad",
+    "pages": 10
+  },
+  {
+    "id": "a9d3477b64",
+    "url": "https://www.archives.gov/files/research/jfk/releases/2023/104-10224-10001.pdf",
+    "sha256": "a9d3477b6438037eec3cbd7430b4d7b9265171013f97dc0ad97a8525b0061288",
+    "pages": 178
+  },
+  {
+    "id": "13c7772c44",
+    "url": "https://www.archives.gov/files/research/jfk/releases/2025/0318/124-10167-10499.PDF",
+    "sha256": "13c7772c448616abad0631a1d75791dfb286d997f710538780fbe260c04ebee0",
+    "pages": 194
+  },
+  {
+    "id": "55096803e1",
+    "url": "https://www.archives.gov/files/research/jfk/releases/2025/0318/177-10002-10100.PDF",
+    "sha256": "55096803e19323555717b84d902766bff8674e6e38e63b813bfa635802270776",
+    "pages": 7
+  }
+]
