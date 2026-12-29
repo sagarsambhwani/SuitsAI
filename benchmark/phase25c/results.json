@@ -1,0 +1,470 @@
+[
+  {
+    "id": "eu-018",
+    "page": 1,
+    "split": "eu",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 2,
+    "bindings": 304,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 187,
+        "reference": 201,
+        "predicted": 201
+      },
+      "shape": {
+        "hit": 186,
+        "reference": 201,
+        "predicted": 201
+      },
+      "neighbors": {
+        "hit": 166,
+        "reference": 190,
+        "predicted": 190
+      }
+    }
+  },
+  {
+    "id": "eu-012",
+    "page": 3,
+    "split": "eu",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 12,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 19,
+        "reference": 19,
+        "predicted": 19
+      },
+      "shape": {
+        "hit": 19,
+        "reference": 19,
+        "predicted": 19
+      },
+      "neighbors": {
+        "hit": 14,
+        "reference": 14,
+        "predicted": 14
+      }
+    }
+  },
+  {
+    "id": "eu-019",
+    "page": 3,
+    "split": "eu",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 90,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 88,
+        "reference": 95,
+        "predicted": 95
+      },
+      "shape": {
+        "hit": 88,
+        "reference": 95,
+        "predicted": 95
+      },
+      "neighbors": {
+        "hit": 68,
+        "reference": 76,
+        "predicted": 76
+      }
+    }
+  },
+  {
+    "id": "eu-022",
+    "page": 2,
+    "split": "eu",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 104,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 71,
+        "reference": 71,
+        "predicted": 71
+      },
+      "shape": {
+        "hit": 70,
+        "reference": 71,
+        "predicted": 71
+      },
+      "neighbors": {
+        "hit": 56,
+        "reference": 57,
+        "predicted": 56
+      }
+    }
+  },
+  {
+    "id": "eu-013",
+    "page": 3,
+    "split": "eu",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 18,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 15,
+        "reference": 15,
+        "predicted": 15
+      },
+      "shape": {
+        "hit": 15,
+        "reference": 15,
+        "predicted": 15
+      },
+      "neighbors": {
+        "hit": 11,
+        "reference": 11,
+        "predicted": 11
+      }
+    }
+  },
+  {
+    "id": "eu-026",
+    "page": 4,
+    "split": "eu",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 32,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 24,
+        "reference": 24,
+        "predicted": 24
+      },
+      "shape": {
+        "hit": 24,
+        "reference": 24,
+        "predicted": 24
+      },
+      "neighbors": {
+        "hit": 19,
+        "reference": 19,
+        "predicted": 19
+      }
+    }
+  },
+  {
+    "id": "us-033",
+    "page": 1,
+    "split": "us",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 234,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 143,
+        "reference": 144,
+        "predicted": 145
+      },
+      "shape": {
+        "hit": 143,
+        "reference": 144,
+        "predicted": 145
+      },
+      "neighbors": {
+        "hit": 129,
+        "reference": 131,
+        "predicted": 131
+      }
+    }
+  },
+  {
+    "id": "us-040",
+    "page": 2,
+    "split": "us",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 15,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 19,
+        "reference": 19,
+        "predicted": 19
+      },
+      "shape": {
+        "hit": 18,
+        "reference": 19,
+        "predicted": 19
+      },
+      "neighbors": {
+        "hit": 12,
+        "reference": 13,
+        "predicted": 12
+      }
+    }
+  },
+  {
+    "id": "us-032",
+    "page": 1,
+    "split": "us",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 14,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 15,
+        "reference": 17,
+        "predicted": 17
+      },
+      "shape": {
+        "hit": 15,
+        "reference": 17,
+        "predicted": 17
+      },
+      "neighbors": {
+        "hit": 8,
+        "reference": 10,
+        "predicted": 10
+      }
+    }
+  },
+  {
+    "id": "us-001",
+    "page": 1,
+    "split": "us",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 480,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 258,
+        "reference": 278,
+        "predicted": 278
+      },
+      "shape": {
+        "hit": 257,
+        "reference": 278,
+        "predicted": 278
+      },
+      "neighbors": {
+        "hit": 231,
+        "reference": 253,
+        "predicted": 252
+      }
+    }
+  },
+  {
+    "id": "us-026",
+    "page": 1,
+    "split": "us",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 120,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 69,
+        "reference": 81,
+        "predicted": 81
+      },
+      "shape": {
+        "hit": 69,
+        "reference": 81,
+        "predicted": 81
+      },
+      "neighbors": {
+        "hit": 48,
+        "reference": 64,
+        "predicted": 64
+      }
+    }
+  },
+  {
+    "id": "us-015",
+    "page": 2,
+    "split": "us",
+    "status": "ok",
+    "versions": {
+      "pypdf": "6.14.2",
+      "pymupdf": "1.28.2",
+      "docling": {
+        "package": "2.159.2",
+        "ocr": false,
+        "table_mode": "accurate"
+      }
+    },
+    "tables": 1,
+    "bindings": 18,
+    "readers": {
+      "docling": "ok",
+      "pymupdf": "ok",
+      "pypdf": "ok"
+    },
+    "scores": {
+      "text": {
+        "hit": 11,
+        "reference": 20,
+        "predicted": 20
+      },
+      "shape": {
+        "hit": 11,
+        "reference": 20,
+        "predicted": 20
+      },
+      "neighbors": {
+        "hit": 1,
+        "reference": 10,
+        "predicted": 10
+      }
+    }
+  }
+]

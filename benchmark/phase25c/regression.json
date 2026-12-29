@@ -1,0 +1,295 @@
+[
+  {
+    "id": "19846",
+    "pages": 4,
+    "fragments": 293,
+    "sections": 3,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_ambiguous": 12,
+      "alignment_unmatched": 8,
+      "incomplete_native_coverage": 12,
+      "verify_ocr": 4
+    }
+  },
+  {
+    "id": "0ed79",
+    "pages": 3,
+    "fragments": 338,
+    "sections": 5,
+    "tables": 3,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_unmatched": 6,
+      "alignment_ambiguous": 9,
+      "incomplete_native_coverage": 9,
+      "unresolved_order": 20,
+      "verify_ocr": 3,
+      "no_column_header": 3,
+      "blocked_table_boundary": 1
+    }
+  },
+  {
+    "id": "011f3",
+    "pages": 1,
+    "fragments": 50,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 7,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "2656f",
+    "pages": 1,
+    "fragments": 40,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 1,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "461ad",
+    "pages": 1,
+    "fragments": 70,
+    "sections": 3,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_unmatched": 2,
+      "incomplete_native_coverage": 2,
+      "unresolved_order": 4,
+      "verify_ocr": 1
+    }
+  },
+  {
+    "id": "6132a",
+    "pages": 1,
+    "fragments": 112,
+    "sections": 2,
+    "tables": 2,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_ambiguous": 2,
+      "alignment_unmatched": 2,
+      "incomplete_native_coverage": 2,
+      "verify_ocr": 1,
+      "unresolved_order": 7,
+      "no_column_header": 2
+    }
+  },
+  {
+    "id": "774a8",
+    "pages": 1,
+    "fragments": 92,
+    "sections": 2,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_unmatched": 2,
+      "alignment_ambiguous": 2,
+      "incomplete_native_coverage": 2,
+      "verify_ocr": 1,
+      "unresolved_order": 9
+    }
+  },
+  {
+    "id": "8a36b",
+    "pages": 1,
+    "fragments": 52,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 12,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "958e1",
+    "pages": 1,
+    "fragments": 55,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 7,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "9e198",
+    "pages": 2,
+    "fragments": 214,
+    "sections": 3,
+    "tables": 2,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_unmatched": 4,
+      "alignment_ambiguous": 4,
+      "incomplete_native_coverage": 5,
+      "unresolved_order": 12,
+      "verify_ocr": 2,
+      "no_column_header": 2
+    }
+  },
+  {
+    "id": "d540f",
+    "pages": 1,
+    "fragments": 45,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 9,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "80f9f",
+    "pages": 2,
+    "fragments": 201,
+    "sections": 5,
+    "tables": 1,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_unmatched": 4,
+      "incomplete_native_coverage": 4,
+      "unresolved_order": 8,
+      "alignment_ambiguous": 2,
+      "verify_ocr": 2,
+      "no_column_header": 1
+    }
+  },
+  {
+    "id": "9b3ae",
+    "pages": 1,
+    "fragments": 60,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 11,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "b908d",
+    "pages": 1,
+    "fragments": 60,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 9,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "0037dba060",
+    "pages": 1,
+    "fragments": 54,
+    "sections": 5,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_ambiguous": 3,
+      "alignment_unmatched": 2,
+      "incomplete_native_coverage": 3,
+      "verify_ocr": 1,
+      "unresolved_order": 3
+    }
+  },
+  {
+    "id": "60e0267293",
+    "pages": 1,
+    "fragments": 44,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "blank": 3,
+      "alignment_unavailable": 1,
+      "verify_ocr": 1,
+      "unresolved_order": 6,
+      "layout_unavailable": 1
+    }
+  },
+  {
+    "id": "41c43b7827",
+    "pages": 1,
+    "fragments": 100,
+    "sections": 1,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "alignment_unmatched": 2,
+      "alignment_ambiguous": 3,
+      "incomplete_native_coverage": 3,
+      "verify_ocr": 1,
+      "unresolved_order": 1
+    }
+  },
+  {
+    "id": "2eeae257c9",
+    "pages": 1,
+    "fragments": 135,
+    "sections": 0,
+    "tables": 0,
+    "notes": 0,
+    "review": {
+      "pages_not_supplied": 1,
+      "reader_failed": 1,
+      "alignment_ambiguous": 2,
+      "incomplete_native_coverage": 2,
+      "unresolved_order": 25,
+      "alignment_unmatched": 1,
+      "verify_ocr": 1,
+      "layout_unavailable": 1
+    }
+  }
+]
