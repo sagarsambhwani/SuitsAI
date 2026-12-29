@@ -37,7 +37,7 @@ def _ocr(engine, pdf, number):
     return assemble(parts, frame)
 
 
-def _layout(converter, raw, number):
+def _layout(converter, raw, number, *, layout_roles=False):
     from docling.datamodel.base_models import DocumentStream
     from docling_core.types.doc.document import ContentLayer
 
@@ -66,6 +66,8 @@ def _layout(converter, raw, number):
                             rows=[cell.start_row_offset_idx, cell.end_row_offset_idx],
                             columns=[cell.start_col_offset_idx, cell.end_col_offset_idx],
                             box_scope="table")
+                if layout_roles:
+                    info.update(column_header=cell.column_header, row_header=cell.row_header)
                 if cell.bbox:
                     cb = cell.bbox.to_top_left_origin(page_height=size.height)
                     info.update(box=[cb.l, cb.t, cb.r, cb.b], box_scope="cell")

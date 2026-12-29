@@ -12,13 +12,15 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--pages", type=int, nargs="+")
     parser.add_argument("--readers", choices=READERS, nargs="+", default=NATIVE)
+    parser.add_argument("--layout-roles", action="store_true", help="Retain Docling row and column header flags")
     parser.add_argument("--inventory", type=Path, help="Check an existing Phase 25A JSON after extraction")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Output must be a new file")
     try:
         with args.pdf.open("rb") as f:
-            report = extract_pdf(f.read(MAX_BYTES + 1), readers=args.readers, pages=args.pages)
+            report = extract_pdf(f.read(MAX_BYTES + 1), readers=args.readers, pages=args.pages,
+                                 layout_roles=args.layout_roles)
         if args.inventory:
             from .inventory import check_inventory
             report["inventory_check"] = check_inventory(json.loads(args.inventory.read_bytes()), report)
