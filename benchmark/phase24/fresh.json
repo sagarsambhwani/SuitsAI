@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dbcc5431",
+    "group": "fresh",
+    "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/82186.pdf",
+    "pages": 27,
+    "sha256": "dbcc543105bd6ab2adf18c1c978cb5af80ed545eee73deb93415b618270b11df"
+  },
+  {
+    "id": "eae11970",
+    "group": "fresh",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol9/pdf/CFR-2025-title12-vol9-sec1026-6.pdf",
+    "pages": 7,
+    "sha256": "eae11970fbd2b701cde9a1523149aea5f27cd8bfb49ca60740aadaf750275768"
+  },
+  {
+    "id": "da7f7657",
+    "group": "fresh",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol8/pdf/CFR-2025-title12-vol8-sec1005-7.pdf",
+    "pages": 2,
+    "sha256": "da7f765761733c857b4066a3658bce6208f1d0ffee04d6e38d4ce107f3d801a7"
+  },
+  {
+    "id": "a9770f42",
+    "group": "fresh",
+    "url": "https://www.bankofamerica.com/content/documents/deposits/Deposits_ECD.pdf",
+    "pages": 2,
+    "sha256": "a9770f429357605767e5d9ad25f1148397edf06201ff217b90199d9df3c522d8"
+  },
+  {
+    "id": "d31c8905",
+    "group": "fresh",
+    "url": "https://www.bankofamerica.com/content/documents/deposits/service/pdf/docrepo/BofA_CoreChecking_en_ADA.pdf",
+    "pages": 2,
+    "sha256": "d31c8905587e545e7e71de343c8239477d6a45892aa4b16ac2637bbaa8b7c0a4"
+  },
+  {
+    "id": "0a862441",
+    "group": "fresh",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/managed-assets/docs/complaint/customergrievance-redressal-policy.pdf",
+    "pages": 14,
+    "sha256": "0a86244103549e9b6b63d5ec99286eab33728f5e937ff3e738630baeeea48a58"
+  },
+  {
+    "id": "3cd2884b",
+    "group": "fresh",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/schedule-of-charges-for-overseas-money-transfer-new.pdf",
+    "pages": 3,
+    "sha256": "3cd2884bf4509af887be33aab542f5da4c7e14187be591cb964efd411980465c"
+  },
+  {
+    "id": "25e0944f",
+    "group": "fresh",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/comprehensive-policy-on-cross-border-transactions.pdf",
+    "pages": 35,
+    "sha256": "25e0944fcf5848f07082c4788a01877a6cbd844f4a0872806a4e7ecad9afe2a3"
+  }
+]

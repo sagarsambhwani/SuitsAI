@@ -1,0 +1,149 @@
+[
+  [
+    "19846",
+    1,
+    "effective",
+    [
+      "january 1, 2027"
+    ]
+  ],
+  [
+    "19846",
+    6,
+    "third_party_start",
+    [
+      "76m.",
+      "third-party breach"
+    ]
+  ],
+  [
+    "19846",
+    7,
+    "third_party_end",
+    [
+      "within five calendar days from the date of its occurrence"
+    ]
+  ],
+  [
+    "19846",
+    7,
+    "response",
+    [
+      "76q.",
+      "45 calendar days",
+      "60 calendar days"
+    ]
+  ],
+  [
+    "19846",
+    7,
+    "credit_start",
+    [
+      "76r.",
+      "credit card",
+      "shadow reversal"
+    ]
+  ],
+  [
+    "19846",
+    8,
+    "credit_end",
+    [
+      "within five calendar days from the date of receipt of notification"
+    ]
+  ],
+  [
+    "0ed79",
+    1,
+    "effective",
+    [
+      "effective immediately"
+    ]
+  ],
+  [
+    "0ed79",
+    3,
+    "transaction_clock",
+    [
+      "4.5.",
+      "day of transaction"
+    ]
+  ],
+  [
+    "0ed79",
+    3,
+    "atm_start",
+    [
+      "cash not dispensed",
+      "t + 5",
+      "100/-"
+    ]
+  ],
+  [
+    "0ed79",
+    4,
+    "atm_end",
+    [
+      "credit of the account holder"
+    ]
+  ],
+  [
+    "9e198",
+    20,
+    "older_shadow",
+    [
+      "shadow credit",
+      "10 working days"
+    ]
+  ],
+  [
+    "80f9f",
+    22,
+    "later_shadow",
+    [
+      "shadow credit",
+      "10 working days"
+    ]
+  ],
+  [
+    "9e198",
+    21,
+    "older_response",
+    [
+      "maximum of 90 days"
+    ]
+  ],
+  [
+    "80f9f",
+    23,
+    "later_response",
+    [
+      "maximum of 90 days"
+    ]
+  ],
+  [
+    "774a8",
+    5,
+    "other_shadow",
+    [
+      "shadow credit",
+      "8 working days"
+    ]
+  ],
+  [
+    "461ad",
+    12,
+    "complaint_clock",
+    [
+      "5 calendar days from the date of receipt of the complaint"
+    ]
+  ],
+  [
+    "6132a",
+    8,
+    "complaint_clock",
+    [
+      "5 working days from the receipt of the complaint"
+    ]
+  ]
+]

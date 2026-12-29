@@ -1,0 +1,10 @@
+# Phase 24 evaluation contract
+
+Hypothesis: both readers expose much more text than the current clause selector makes available. A different reader alone may leave the main failure intact.
+
+* Freeze the Phase 23 manifest by file hash. Retain all rejections. Use unchanged ingest and units on the 60 PDFs. Measure the same selector on PyMuPDF plain text. Record blank pages and validate exact span offsets. Count unique nonspace characters per reader, never interpret a reader's own denominator as recall.
+* Compare a separate review-only index of bounded overlapping spans on pypdf text, with two-source edges between consecutive pages. Preserve existing units. Inspect original page references, flag gaps and ambiguous joins. No proposal may become a verified clause by proximity.
+* Run full Docling layout and table recognition on a targeted sample including tables, footnotes and continuations. Use all the same sampled pages for both plain readers. Report differences in scope. Test OCR separately on image-only pages. Include failed conversions. Measure correctness only, no speed claims.
+* Use the 17 previous passage checks unchanged. Supplement with visually transcribed probes. Match case and whitespace insensitively, preserve digits and punctuation. Test distinct cells in the right order in one row, explicit footnote association and exact page boundaries separately from text presence. Reject mismatched rows and spurious joins. Count unresolved cases as failures. Visual transcriptions by the coding assistant are diagnostics.
+* Keep newly acquired PDFs separate from development. Freeze candidate code and labels before scoring fresh files. Include independently annotated external pages where available, separately from banking evidence. Exclude prior sources by hash. Preserve every score including misses.
+* Promotion requires better supported evidence coverage on both sets without losing existing citations or introducing wrong attachments. Require independent review of banking relationships. Missing ground truth or unresolved false joins block automatic integration. Do not change app behavior, prompts, retrieval or demo.
