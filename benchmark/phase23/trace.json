@@ -1,0 +1,138 @@
+[
+  {
+    "id": "19846",
+    "page": 1,
+    "case": "effective",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "19846",
+    "page": 6,
+    "case": "third_party_start",
+    "independent": true,
+    "text": true,
+    "suggested": false
+  },
+  {
+    "id": "19846",
+    "page": 7,
+    "case": "third_party_end",
+    "independent": true,
+    "text": true,
+    "suggested": false
+  },
+  {
+    "id": "19846",
+    "page": 7,
+    "case": "response",
+    "independent": true,
+    "text": true,
+    "suggested": false
+  },
+  {
+    "id": "19846",
+    "page": 7,
+    "case": "credit_start",
+    "independent": true,
+    "text": true,
+    "suggested": false
+  },
+  {
+    "id": "19846",
+    "page": 8,
+    "case": "credit_end",
+    "independent": true,
+    "text": true,
+    "suggested": false
+  },
+  {
+    "id": "0ed79",
+    "page": 1,
+    "case": "effective",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "0ed79",
+    "page": 3,
+    "case": "transaction_clock",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "0ed79",
+    "page": 3,
+    "case": "atm_start",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "0ed79",
+    "page": 4,
+    "case": "atm_end",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "461ad",
+    "page": 12,
+    "case": "complaint_clock",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "6132a",
+    "page": 8,
+    "case": "complaint_clock",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "774a8",
+    "page": 5,
+    "case": "other_shadow",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "9e198",
+    "page": 20,
+    "case": "older_shadow",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "9e198",
+    "page": 21,
+    "case": "older_response",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "80f9f",
+    "page": 22,
+    "case": "later_shadow",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  },
+  {
+    "id": "80f9f",
+    "page": 23,
+    "case": "later_response",
+    "independent": true,
+    "text": true,
+    "suggested": true
+  }
+]

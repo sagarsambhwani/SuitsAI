@@ -1,0 +1,48 @@
+{"source": "19846", "page": 6, "case": "third_party", "bank": "774a8", "status": "rule_not_isolated"}
+{"source": "19846", "page": 6, "case": "third_party", "bank": "461ad", "status": "rule_not_isolated"}
+{"source": "19846", "page": 6, "case": "third_party", "bank": "2f425", "status": "rule_not_isolated"}
+{"source": "19846", "page": 6, "case": "third_party", "bank": "9e198", "status": "rule_not_isolated"}
+{"source": "19846", "page": 6, "case": "third_party", "bank": "80f9f", "status": "rule_not_isolated"}
+{"source": "19846", "page": 6, "case": "third_party", "bank": "6132a", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "response", "bank": "774a8", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "response", "bank": "461ad", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "response", "bank": "2f425", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "response", "bank": "9e198", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "response", "bank": "80f9f", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "response", "bank": "6132a", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "shadow_credit", "bank": "774a8", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "shadow_credit", "bank": "461ad", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "shadow_credit", "bank": "2f425", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "shadow_credit", "bank": "9e198", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "shadow_credit", "bank": "80f9f", "status": "rule_not_isolated"}
+{"source": "19846", "page": 7, "case": "shadow_credit", "bank": "6132a", "status": "rule_not_isolated"}
+{"source": "0ed79", "page": 3, "case": "ATM", "bank": "774a8", "hits": [], "rule_start": 1642, "status": "no_candidate"}
+{"source": "0ed79", "page": 3, "case": "ATM", "bank": "461ad", "hits": [[12, 2149], [13, 2], [17, 1960]], "rule_start": 1642, "status": "insufficient", "reasons": ["The triggering conditions differ or are missing. Confirm the event on both sides."], "opinion": null}
+{"source": "0ed79", "page": 3, "case": "ATM", "bank": "2f425", "hits": [[4, 359], [3, 2380]], "rule_start": 1642, "status": "insufficient", "reasons": ["The triggering conditions differ or are missing. Confirm the event on both sides."], "opinion": null}
+{"source": "0ed79", "page": 3, "case": "ATM", "bank": "9e198", "hits": [[13, 2302], [13, 1329], [15, 1630]], "rule_start": 1642, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 3, "case": "ATM", "bank": "80f9f", "hits": [[14, 1279], [14, 479], [16, 1302]], "rule_start": 1642, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 3, "case": "ATM", "bank": "6132a", "hits": [[8, 2047], [8, 1109], [10, 2000]], "rule_start": 1642, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "card_transfer", "bank": "774a8", "hits": [], "rule_start": 32, "status": "no_candidate"}
+{"source": "0ed79", "page": 4, "case": "card_transfer", "bank": "461ad", "hits": [[13, 849]], "rule_start": 32, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "card_transfer", "bank": "2f425", "hits": [[4, 1052]], "rule_start": 32, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "card_transfer", "bank": "9e198", "hits": [[13, 2651]], "rule_start": 32, "status": "insufficient", "reasons": ["The triggering conditions differ or are missing. Confirm the event on both sides."], "opinion": null}
+{"source": "0ed79", "page": 4, "case": "card_transfer", "bank": "80f9f", "hits": [[14, 1637]], "rule_start": 32, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "card_transfer", "bank": "6132a", "hits": [[9, 215]], "rule_start": 32, "status": "insufficient", "reasons": ["Resolve the referenced conditions, exclusions or amendments before comparing."], "opinion": null}
+{"source": "0ed79", "page": 4, "case": "POS", "bank": "774a8", "hits": [], "rule_start": 310, "status": "no_candidate"}
+{"source": "0ed79", "page": 4, "case": "POS", "bank": "461ad", "hits": [[13, 1133]], "rule_start": 310, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "POS", "bank": "2f425", "hits": [[4, 1310]], "rule_start": 310, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "POS", "bank": "9e198", "hits": [[14, 136]], "rule_start": 310, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "POS", "bank": "80f9f", "hits": [[14, 1927]], "rule_start": 310, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "POS", "bank": "6132a", "hits": [[9, 535]], "rule_start": 310, "status": "insufficient", "reasons": ["Comparable obligations not established"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "IMPS", "bank": "774a8", "hits": [], "rule_start": 673, "status": "no_candidate"}
+{"source": "0ed79", "page": 4, "case": "IMPS", "bank": "461ad", "hits": [[13, 1504]], "rule_start": 673, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "IMPS", "bank": "2f425", "hits": [[4, 1690]], "rule_start": 673, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "IMPS", "bank": "9e198", "hits": [[14, 504]], "rule_start": 673, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "IMPS", "bank": "80f9f", "hits": [], "rule_start": 673, "status": "no_candidate"}
+{"source": "0ed79", "page": 4, "case": "IMPS", "bank": "6132a", "hits": [[9, 892]], "rule_start": 673, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "UPI", "bank": "774a8", "hits": [], "rule_start": 933, "status": "no_candidate"}
+{"source": "0ed79", "page": 4, "case": "UPI", "bank": "461ad", "hits": [[13, 1771]], "rule_start": 933, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "UPI", "bank": "2f425", "hits": [[5, 1618]], "rule_start": 933, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "UPI", "bank": "9e198", "hits": [[14, 776], [30, 1649], [23, 241]], "rule_start": 933, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "UPI", "bank": "80f9f", "hits": [[15, 774], [27, 1570], [24, 1924]], "rule_start": 933, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
+{"source": "0ed79", "page": 4, "case": "UPI", "bank": "6132a", "hits": [[9, 1153]], "rule_start": 933, "status": "insufficient", "reasons": ["Check scope, linked exceptions and version history"], "opinion": "unknown"}
