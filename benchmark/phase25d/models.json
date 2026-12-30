@@ -1,0 +1,29 @@
+[
+  {
+    "id": "eu-018",
+    "reader": "docling",
+    "replay": true,
+    "neighbors": "reproduced",
+    "crossed_rows": "Unsupported relationship"
+  },
+  {
+    "id": "us-033",
+    "reader": "docling",
+    "replay": true,
+    "neighbors": "reproduced",
+    "crossed_rows": "Unsupported relationship"
+  },
+  {
+    "id": "X51005568889",
+    "reader": "rapidocr",
+    "replay": true,
+    "blockers": [
+      "alignment_unavailable",
+      "incomplete_reader_evidence",
+      "layout_unavailable",
+      "noncanonical_reader",
+      "unresolved_order",
+      "verify_ocr"
+    ]
+  }
+]
