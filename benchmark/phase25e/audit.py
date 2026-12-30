@@ -30,7 +30,7 @@ def raw_check(folder, item, labels, summary):
     if "inventory_disagreements" in summary:
         info = check_inventory(inventory, report)
         assert sum(any(v != 0 for v in q["nonspace_delta"].values())
-                   for q in info["pages"]) == summary["inventory_disagreements"]
+                   for q in info) == summary["inventory_disagreements"]
     if "structure" not in summary["errors"]:
         graph = read(root / "index.json")
         assert graph == reconstruct(report)
@@ -116,6 +116,11 @@ def summarize(rows, sources, labels):
     print("mutation rejected", Counter(p.get("mutation_rejected") for p in probes))
     print("overlapping holds", Counter(k for p in probes for k in p.get("blockers", [])))
     print("pairs", pairs)
+    overlap = read(HERE / "overlap.json")
+    prior = {r["id"]: r["prior_phrase_documents"] for r in overlap["documents"]}
+    for seen in (False, True):
+        group = [p for r in rows for p in r["probes"] if bool(prior[r["id"]][p["label"]]) == seen]
+        print("phrase previously observed", seen, len(group), Counter(p["stage"] for p in group))
 
 
 def audit(trial=None):

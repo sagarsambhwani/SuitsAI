@@ -1,0 +1,138 @@
+[
+  {
+    "id": "rbi13777",
+    "page": 1,
+    "label": "revision",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "rbi13777",
+    "page": 1,
+    "label": "revised_penalty",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "rbi13740",
+    "page": 1,
+    "label": "scope",
+    "readers": []
+  },
+  {
+    "id": "rbi13740",
+    "page": 1,
+    "label": "commencement",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "rbi13740",
+    "page": 1,
+    "label": "deletion",
+    "readers": [
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "rbi13700",
+    "page": 1,
+    "label": "commencement",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "rbi13700",
+    "page": 2,
+    "label": "comparison",
+    "readers": [
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "rbi13700",
+    "page": 2,
+    "label": "eligible_party",
+    "readers": [
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "dhan",
+    "page": 6,
+    "label": "notice",
+    "readers": [
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "dhan",
+    "page": 8,
+    "label": "remedy",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "indusind",
+    "page": 3,
+    "label": "applicability",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "indusind",
+    "page": 5,
+    "label": "notice",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "indusind",
+    "page": 7,
+    "label": "complaint_timing",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "idbi",
+    "page": 1,
+    "label": "prohibition",
+    "readers": [
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "idbi",
+    "page": 1,
+    "label": "payment_window",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  },
+  {
+    "id": "idbi",
+    "page": 2,
+    "label": "daily_fee",
+    "readers": [
+      "docling",
+      "pymupdf"
+    ]
+  }
+]
