@@ -1,0 +1,39 @@
+{
+  "distinct_files": 210,
+  "blank": 40,
+  "unreadable": [],
+  "matches": {
+    "P01": {
+      "full_window": 0,
+      "focus": 0
+    },
+    "P02": {
+      "full_window": 0,
+      "focus": 0
+    },
+    "P03": {
+      "full_window": 0,
+      "focus": 0
+    },
+    "P04": {
+      "full_window": 1,
+      "focus": 3
+    },
+    "P05": {
+      "full_window": 0,
+      "focus": 2
+    },
+    "P06": {
+      "full_window": 0,
+      "focus": 0
+    },
+    "P07": {
+      "full_window": 0,
+      "focus": 44
+    },
+    "P08": {
+      "full_window": 0,
+      "focus": 2
+    }
+  }
+}

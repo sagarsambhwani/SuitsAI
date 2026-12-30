@@ -1,0 +1,2618 @@
+{
+  "primary": {
+    "lines": {
+      "n": 8,
+      "exact": 3,
+      "full_text_exact": 4,
+      "evidence": {
+        "exact": 5,
+        "invalid": 0,
+        "hit": 15,
+        "required": 15,
+        "missing": 0,
+        "extra": 6,
+        "invented": 0,
+        "positive": 8,
+        "positive_exact": 5
+      },
+      "conditions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 6,
+        "required": 7,
+        "missing": 1,
+        "extra": 9,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 2
+      },
+      "exceptions": {
+        "exact": 8,
+        "invalid": 0,
+        "hit": 4,
+        "required": 4,
+        "missing": 0,
+        "extra": 0,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 4
+      }
+    },
+    "paragraphs": {
+      "n": 8,
+      "exact": 1,
+      "full_text_exact": 6,
+      "evidence": {
+        "exact": 6,
+        "invalid": 0,
+        "hit": 15,
+        "required": 15,
+        "missing": 0,
+        "extra": 5,
+        "invented": 0,
+        "positive": 8,
+        "positive_exact": 6
+      },
+      "conditions": {
+        "exact": 1,
+        "invalid": 0,
+        "hit": 5,
+        "required": 7,
+        "missing": 2,
+        "extra": 9,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 1
+      },
+      "exceptions": {
+        "exact": 6,
+        "invalid": 0,
+        "hit": 4,
+        "required": 4,
+        "missing": 0,
+        "extra": 5,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 4
+      }
+    },
+    "separate": {
+      "n": 8,
+      "exact": 2,
+      "full_text_exact": 6,
+      "evidence": {
+        "exact": 6,
+        "invalid": 0,
+        "hit": 14,
+        "required": 15,
+        "missing": 1,
+        "extra": 4,
+        "invented": 0,
+        "positive": 8,
+        "positive_exact": 6
+      },
+      "conditions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 7,
+        "required": 7,
+        "missing": 0,
+        "extra": 10,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 3
+      },
+      "exceptions": {
+        "exact": 6,
+        "invalid": 0,
+        "hit": 4,
+        "required": 4,
+        "missing": 0,
+        "extra": 5,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 4
+      }
+    },
+    "focus": {
+      "n": 8,
+      "exact": 2,
+      "full_text_exact": 4,
+      "evidence": {
+        "exact": 4,
+        "invalid": 0,
+        "hit": 8,
+        "required": 15,
+        "missing": 7,
+        "extra": 0,
+        "invented": 0,
+        "positive": 8,
+        "positive_exact": 4
+      },
+      "conditions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 0,
+        "required": 7,
+        "missing": 7,
+        "extra": 0,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 0
+      },
+      "exceptions": {
+        "exact": 4,
+        "invalid": 0,
+        "hit": 0,
+        "required": 4,
+        "missing": 4,
+        "extra": 0,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 0
+      }
+    },
+    "window": {
+      "n": 8,
+      "exact": 0,
+      "full_text_exact": 0,
+      "evidence": {
+        "exact": 0,
+        "invalid": 0,
+        "hit": 15,
+        "required": 15,
+        "missing": 0,
+        "extra": 26,
+        "invented": 0,
+        "positive": 8,
+        "positive_exact": 0
+      },
+      "conditions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 0,
+        "required": 7,
+        "missing": 7,
+        "extra": 0,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 0
+      },
+      "exceptions": {
+        "exact": 4,
+        "invalid": 0,
+        "hit": 0,
+        "required": 4,
+        "missing": 4,
+        "extra": 0,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 0
+      }
+    }
+  },
+  "details": {
+    "lines": {
+      "P01": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 4,
+            "required": 4,
+            "missing": [],
+            "extra": [
+              1
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 3,
+            "required": 3,
+            "missing": [],
+            "extra": [
+              2
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 2
+      },
+      "P02": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P03": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 2,
+            "required": 2,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P04": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              3
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P05": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 2,
+            "required": 2,
+            "missing": [],
+            "extra": [
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              6
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 1
+      },
+      "P06": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 3,
+            "required": 3,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [
+              4
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P07": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": false,
+        "missing_lines": 3,
+        "extra_lines": 0
+      },
+      "P08": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 20
+      }
+    },
+    "paragraphs": {
+      "P01": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 4,
+            "required": 4,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 3,
+            "required": 3,
+            "missing": [],
+            "extra": [
+              2
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P02": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              3
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P03": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 2,
+            "required": 2,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P04": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              3
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P05": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 2,
+            "required": 2,
+            "missing": [],
+            "extra": [
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              6
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 1
+      },
+      "P06": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 3,
+            "required": 3,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [
+              4
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P07": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              1
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P08": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              5
+            ],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 20
+      }
+    },
+    "separate": {
+      "P01": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 4,
+            "required": 4,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 3,
+            "required": 3,
+            "missing": [],
+            "extra": [
+              2
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P02": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              3
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P03": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 2,
+            "required": 2,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P04": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              3
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P05": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 2,
+            "missing": [
+              6
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 2,
+        "extra_lines": 0
+      },
+      "P06": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 3,
+            "required": 3,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              4,
+              6
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P07": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P08": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [
+              5
+            ],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 20
+      }
+    },
+    "focus": {
+      "P01": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 4,
+            "missing": [
+              3,
+              4,
+              5
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 3,
+            "missing": [
+              3,
+              4,
+              5
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 6,
+        "extra_lines": 0
+      },
+      "P02": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              3
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P03": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 2,
+            "missing": [
+              1
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 3,
+        "extra_lines": 0
+      },
+      "P04": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P05": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 2,
+            "missing": [
+              6
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              7
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              7
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 2,
+        "extra_lines": 0
+      },
+      "P06": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 3,
+            "missing": [
+              5,
+              6
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 4,
+        "extra_lines": 0
+      },
+      "P07": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              1
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      },
+      "P08": {
+        "roles": {
+          "evidence": {
+            "exact": true,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": true,
+        "full_text_exact": true,
+        "missing_lines": 0,
+        "extra_lines": 0
+      }
+    },
+    "window": {
+      "P01": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 4,
+            "required": 4,
+            "missing": [],
+            "extra": [
+              1
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 3,
+            "missing": [
+              3,
+              4,
+              5
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 2
+      },
+      "P02": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              3
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 13
+      },
+      "P03": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 2,
+            "required": 2,
+            "missing": [],
+            "extra": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 12
+      },
+      "P04": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              4
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 6
+      },
+      "P05": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 2,
+            "required": 2,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              7
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              7
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 9
+      },
+      "P06": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 3,
+            "required": 3,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              3
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              5
+            ],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 4
+      },
+      "P07": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              2
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": false,
+            "invalid": false,
+            "hit": 0,
+            "required": 1,
+            "missing": [
+              1
+            ],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 2
+      },
+      "P08": {
+        "roles": {
+          "evidence": {
+            "exact": false,
+            "invalid": false,
+            "hit": 1,
+            "required": 1,
+            "missing": [],
+            "extra": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "invented": []
+          },
+          "conditions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          },
+          "exceptions": {
+            "exact": true,
+            "invalid": false,
+            "hit": 0,
+            "required": 0,
+            "missing": [],
+            "extra": [],
+            "invented": []
+          }
+        },
+        "exact": false,
+        "full_text_exact": false,
+        "missing_lines": 0,
+        "extra_lines": 20
+      }
+    }
+  },
+  "timing": {
+    "lines": {
+      "seconds_per_case": [
+        0.298,
+        0.303,
+        0.4964,
+        1.0232,
+        0.4274,
+        2.3061,
+        0.2475,
+        1.2467
+      ],
+      "median": 0.4619,
+      "total": 6.3483
+    },
+    "paragraphs": {
+      "seconds_per_case": [
+        0.2795,
+        0.3445,
+        1.2826,
+        0.4079,
+        0.262,
+        0.9788,
+        0.2379,
+        0.349
+      ],
+      "median": 0.3468,
+      "total": 4.1422
+    },
+    "separate": {
+      "seconds_per_case": [
+        0.8944,
+        1.3525,
+        0.6261,
+        0.6567,
+        2.0691,
+        2.7062,
+        2.4447,
+        2.4066
+      ],
+      "median": 1.7108,
+      "total": 13.1563
+    }
+  },
+  "no_prior_window_match": {
+    "lines": {
+      "n": 7,
+      "exact": 3,
+      "full_text_exact": 3,
+      "evidence": {
+        "exact": 4,
+        "invalid": 0,
+        "hit": 14,
+        "required": 14,
+        "missing": 0,
+        "extra": 6,
+        "invented": 0,
+        "positive": 7,
+        "positive_exact": 4
+      },
+      "conditions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 6,
+        "required": 7,
+        "missing": 1,
+        "extra": 8,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 2
+      },
+      "exceptions": {
+        "exact": 7,
+        "invalid": 0,
+        "hit": 4,
+        "required": 4,
+        "missing": 0,
+        "extra": 0,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 4
+      }
+    },
+    "paragraphs": {
+      "n": 7,
+      "exact": 1,
+      "full_text_exact": 5,
+      "evidence": {
+        "exact": 5,
+        "invalid": 0,
+        "hit": 14,
+        "required": 14,
+        "missing": 0,
+        "extra": 5,
+        "invented": 0,
+        "positive": 7,
+        "positive_exact": 5
+      },
+      "conditions": {
+        "exact": 1,
+        "invalid": 0,
+        "hit": 5,
+        "required": 7,
+        "missing": 2,
+        "extra": 8,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 1
+      },
+      "exceptions": {
+        "exact": 5,
+        "invalid": 0,
+        "hit": 4,
+        "required": 4,
+        "missing": 0,
+        "extra": 5,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 4
+      }
+    },
+    "separate": {
+      "n": 7,
+      "exact": 2,
+      "full_text_exact": 5,
+      "evidence": {
+        "exact": 5,
+        "invalid": 0,
+        "hit": 13,
+        "required": 14,
+        "missing": 1,
+        "extra": 4,
+        "invented": 0,
+        "positive": 7,
+        "positive_exact": 5
+      },
+      "conditions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 7,
+        "required": 7,
+        "missing": 0,
+        "extra": 9,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 3
+      },
+      "exceptions": {
+        "exact": 5,
+        "invalid": 0,
+        "hit": 4,
+        "required": 4,
+        "missing": 0,
+        "extra": 5,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 4
+      }
+    },
+    "focus": {
+      "n": 7,
+      "exact": 1,
+      "full_text_exact": 3,
+      "evidence": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 7,
+        "required": 14,
+        "missing": 7,
+        "extra": 0,
+        "invented": 0,
+        "positive": 7,
+        "positive_exact": 3
+      },
+      "conditions": {
+        "exact": 2,
+        "invalid": 0,
+        "hit": 0,
+        "required": 7,
+        "missing": 7,
+        "extra": 0,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 0
+      },
+      "exceptions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 0,
+        "required": 4,
+        "missing": 4,
+        "extra": 0,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 0
+      }
+    },
+    "window": {
+      "n": 7,
+      "exact": 0,
+      "full_text_exact": 0,
+      "evidence": {
+        "exact": 0,
+        "invalid": 0,
+        "hit": 14,
+        "required": 14,
+        "missing": 0,
+        "extra": 23,
+        "invented": 0,
+        "positive": 7,
+        "positive_exact": 0
+      },
+      "conditions": {
+        "exact": 2,
+        "invalid": 0,
+        "hit": 0,
+        "required": 7,
+        "missing": 7,
+        "extra": 0,
+        "invented": 0,
+        "positive": 5,
+        "positive_exact": 0
+      },
+      "exceptions": {
+        "exact": 3,
+        "invalid": 0,
+        "hit": 0,
+        "required": 4,
+        "missing": 4,
+        "extra": 0,
+        "invented": 0,
+        "positive": 4,
+        "positive_exact": 0
+      }
+    }
+  },
+  "review": {
+    "unavailable": {
+      "P01": "ValueError",
+      "P02": "HTTPStatusError"
+    },
+    "differences": {
+      "P03": [
+        "evidence",
+        "conditions",
+        "exceptions"
+      ],
+      "P05": [
+        "exceptions"
+      ],
+      "P06": [
+        "evidence",
+        "conditions"
+      ],
+      "P08": [
+        "evidence",
+        "conditions"
+      ]
+    },
+    "agreed": [
+      "P04",
+      "P07"
+    ],
+    "primary_on_reviewed": {
+      "lines": {
+        "n": 6,
+        "exact": 2,
+        "full_text_exact": 3,
+        "evidence": {
+          "exact": 4,
+          "invalid": 0,
+          "hit": 10,
+          "required": 10,
+          "missing": 0,
+          "extra": 5,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 4
+        },
+        "conditions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 3,
+          "required": 4,
+          "missing": 1,
+          "extra": 8,
+          "invented": 0,
+          "positive": 4,
+          "positive_exact": 2
+        },
+        "exceptions": {
+          "exact": 6,
+          "invalid": 0,
+          "hit": 3,
+          "required": 3,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 3,
+          "positive_exact": 3
+        }
+      },
+      "paragraphs": {
+        "n": 6,
+        "exact": 1,
+        "full_text_exact": 4,
+        "evidence": {
+          "exact": 4,
+          "invalid": 0,
+          "hit": 10,
+          "required": 10,
+          "missing": 0,
+          "extra": 5,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 4
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 2,
+          "required": 4,
+          "missing": 2,
+          "extra": 7,
+          "invented": 0,
+          "positive": 4,
+          "positive_exact": 1
+        },
+        "exceptions": {
+          "exact": 5,
+          "invalid": 0,
+          "hit": 3,
+          "required": 3,
+          "missing": 0,
+          "extra": 1,
+          "invented": 0,
+          "positive": 3,
+          "positive_exact": 3
+        }
+      },
+      "separate": {
+        "n": 6,
+        "exact": 2,
+        "full_text_exact": 4,
+        "evidence": {
+          "exact": 4,
+          "invalid": 0,
+          "hit": 9,
+          "required": 10,
+          "missing": 1,
+          "extra": 4,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 4
+        },
+        "conditions": {
+          "exact": 3,
+          "invalid": 0,
+          "hit": 4,
+          "required": 4,
+          "missing": 0,
+          "extra": 8,
+          "invented": 0,
+          "positive": 4,
+          "positive_exact": 3
+        },
+        "exceptions": {
+          "exact": 5,
+          "invalid": 0,
+          "hit": 3,
+          "required": 3,
+          "missing": 0,
+          "extra": 1,
+          "invented": 0,
+          "positive": 3,
+          "positive_exact": 3
+        }
+      },
+      "focus": {
+        "n": 6,
+        "exact": 2,
+        "full_text_exact": 3,
+        "evidence": {
+          "exact": 3,
+          "invalid": 0,
+          "hit": 6,
+          "required": 10,
+          "missing": 4,
+          "extra": 0,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 3
+        },
+        "conditions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 0,
+          "required": 4,
+          "missing": 4,
+          "extra": 0,
+          "invented": 0,
+          "positive": 4,
+          "positive_exact": 0
+        },
+        "exceptions": {
+          "exact": 3,
+          "invalid": 0,
+          "hit": 0,
+          "required": 3,
+          "missing": 3,
+          "extra": 0,
+          "invented": 0,
+          "positive": 3,
+          "positive_exact": 0
+        }
+      },
+      "window": {
+        "n": 6,
+        "exact": 0,
+        "full_text_exact": 0,
+        "evidence": {
+          "exact": 0,
+          "invalid": 0,
+          "hit": 10,
+          "required": 10,
+          "missing": 0,
+          "extra": 21,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 0
+        },
+        "conditions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 0,
+          "required": 4,
+          "missing": 4,
+          "extra": 0,
+          "invented": 0,
+          "positive": 4,
+          "positive_exact": 0
+        },
+        "exceptions": {
+          "exact": 3,
+          "invalid": 0,
+          "hit": 0,
+          "required": 3,
+          "missing": 3,
+          "extra": 0,
+          "invented": 0,
+          "positive": 3,
+          "positive_exact": 0
+        }
+      }
+    },
+    "second_on_reviewed": {
+      "lines": {
+        "n": 6,
+        "exact": 1,
+        "full_text_exact": 1,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 10,
+          "required": 12,
+          "missing": 2,
+          "extra": 5,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 5,
+          "required": 6,
+          "missing": 1,
+          "extra": 6,
+          "invented": 0,
+          "positive": 5,
+          "positive_exact": 2
+        },
+        "exceptions": {
+          "exact": 4,
+          "invalid": 0,
+          "hit": 1,
+          "required": 2,
+          "missing": 1,
+          "extra": 2,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 1
+        }
+      },
+      "paragraphs": {
+        "n": 6,
+        "exact": 0,
+        "full_text_exact": 2,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 10,
+          "required": 12,
+          "missing": 2,
+          "extra": 5,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 3,
+          "required": 6,
+          "missing": 3,
+          "extra": 6,
+          "invented": 0,
+          "positive": 5,
+          "positive_exact": 1
+        },
+        "exceptions": {
+          "exact": 3,
+          "invalid": 0,
+          "hit": 1,
+          "required": 2,
+          "missing": 1,
+          "extra": 3,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 1
+        }
+      },
+      "separate": {
+        "n": 6,
+        "exact": 1,
+        "full_text_exact": 2,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 9,
+          "required": 12,
+          "missing": 3,
+          "extra": 4,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 5,
+          "required": 6,
+          "missing": 1,
+          "extra": 7,
+          "invented": 0,
+          "positive": 5,
+          "positive_exact": 2
+        },
+        "exceptions": {
+          "exact": 3,
+          "invalid": 0,
+          "hit": 1,
+          "required": 2,
+          "missing": 1,
+          "extra": 3,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 1
+        }
+      },
+      "focus": {
+        "n": 6,
+        "exact": 1,
+        "full_text_exact": 2,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 4,
+          "required": 12,
+          "missing": 8,
+          "extra": 2,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 0,
+          "required": 6,
+          "missing": 6,
+          "extra": 0,
+          "invented": 0,
+          "positive": 5,
+          "positive_exact": 0
+        },
+        "exceptions": {
+          "exact": 4,
+          "invalid": 0,
+          "hit": 0,
+          "required": 2,
+          "missing": 2,
+          "extra": 0,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 0
+        }
+      },
+      "window": {
+        "n": 6,
+        "exact": 0,
+        "full_text_exact": 0,
+        "evidence": {
+          "exact": 0,
+          "invalid": 0,
+          "hit": 12,
+          "required": 12,
+          "missing": 0,
+          "extra": 19,
+          "invented": 0,
+          "positive": 6,
+          "positive_exact": 0
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 0,
+          "required": 6,
+          "missing": 6,
+          "extra": 0,
+          "invented": 0,
+          "positive": 5,
+          "positive_exact": 0
+        },
+        "exceptions": {
+          "exact": 4,
+          "invalid": 0,
+          "hit": 0,
+          "required": 2,
+          "missing": 2,
+          "extra": 0,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 0
+        }
+      }
+    },
+    "unanimous": {
+      "lines": {
+        "n": 2,
+        "exact": 1,
+        "full_text_exact": 1,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 2,
+          "required": 2,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 1,
+          "required": 1,
+          "missing": 0,
+          "extra": 1,
+          "invented": 0,
+          "positive": 1,
+          "positive_exact": 1
+        },
+        "exceptions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 0,
+          "required": 0,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 0,
+          "positive_exact": 0
+        }
+      },
+      "paragraphs": {
+        "n": 2,
+        "exact": 0,
+        "full_text_exact": 2,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 2,
+          "required": 2,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 0,
+          "invalid": 0,
+          "hit": 0,
+          "required": 1,
+          "missing": 1,
+          "extra": 1,
+          "invented": 0,
+          "positive": 1,
+          "positive_exact": 0
+        },
+        "exceptions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 0,
+          "required": 0,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 0,
+          "positive_exact": 0
+        }
+      },
+      "separate": {
+        "n": 2,
+        "exact": 1,
+        "full_text_exact": 2,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 2,
+          "required": 2,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 1,
+          "required": 1,
+          "missing": 0,
+          "extra": 1,
+          "invented": 0,
+          "positive": 1,
+          "positive_exact": 1
+        },
+        "exceptions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 0,
+          "required": 0,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 0,
+          "positive_exact": 0
+        }
+      },
+      "focus": {
+        "n": 2,
+        "exact": 1,
+        "full_text_exact": 2,
+        "evidence": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 2,
+          "required": 2,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 2
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 0,
+          "required": 1,
+          "missing": 1,
+          "extra": 0,
+          "invented": 0,
+          "positive": 1,
+          "positive_exact": 0
+        },
+        "exceptions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 0,
+          "required": 0,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 0,
+          "positive_exact": 0
+        }
+      },
+      "window": {
+        "n": 2,
+        "exact": 0,
+        "full_text_exact": 0,
+        "evidence": {
+          "exact": 0,
+          "invalid": 0,
+          "hit": 2,
+          "required": 2,
+          "missing": 0,
+          "extra": 4,
+          "invented": 0,
+          "positive": 2,
+          "positive_exact": 0
+        },
+        "conditions": {
+          "exact": 1,
+          "invalid": 0,
+          "hit": 0,
+          "required": 1,
+          "missing": 1,
+          "extra": 0,
+          "invented": 0,
+          "positive": 1,
+          "positive_exact": 0
+        },
+        "exceptions": {
+          "exact": 2,
+          "invalid": 0,
+          "hit": 0,
+          "required": 0,
+          "missing": 0,
+          "extra": 0,
+          "invented": 0,
+          "positive": 0,
+          "positive_exact": 0
+        }
+      }
+    }
+  }
+}
