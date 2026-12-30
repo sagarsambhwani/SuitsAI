@@ -21,6 +21,8 @@ def main():
     check.add_argument("proposal", type=Path)
     check.add_argument("output", type=Path)
     check.add_argument("--replay-models", action="store_true")
+    check.add_argument("--evidence-scope", action="store_true",
+                       help="Compare local quote evidence with the original page blockers")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a new output path")
@@ -38,7 +40,11 @@ def main():
             with args.source.open("rb") as source:
                 raw = source.read(MAX_BYTES + 1)
             proposal = json.loads(args.proposal.read_bytes())
-            verifier = Verifier(raw, index, replay_models=args.replay_models)
+            verifier_type = Verifier
+            if args.evidence_scope:
+                from .scope import EvidenceVerifier
+                verifier_type = EvidenceVerifier
+            verifier = verifier_type(raw, index, replay_models=args.replay_models)
             result = verifier.verify_bundle(proposal)
         data = json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2)
         with args.output.open("x", encoding="utf8") as f:
