@@ -1,0 +1,26 @@
+{
+  "rbi13685": {
+    "probes": [
+      [1, "tenor", "fresh FCNR(B) deposits of 3-5 year tenors"],
+      [1, "commencement", "These Amendment Directions shall come into force with immediate effect."]
+    ]
+  },
+  "rbi13651": {
+    "probes": [
+      [1, "deletion", "Paragraph 10(11) on disclosures on remuneration shall stand deleted."],
+      [1, "effective_date", "The above amendments shall come into force from April 1, 2027."]
+    ]
+  },
+  "idbinotice": {
+    "probes": [
+      [1, "start_date", "The following norms shall be applicable w.e.f. 01.04.2024"],
+      [1, "capitalization", "The Penal Charges will not be capitalized"]
+    ]
+  },
+  "unionpenal": {
+    "probes": [
+      [1, "rate_cap", "1% p.a. each subject to maximum of 2% p.a."],
+      [1, "exclusion", "This will not be applicable for Export facilities."]
+    ]
+  }
+}

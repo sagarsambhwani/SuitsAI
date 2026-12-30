@@ -1,0 +1,116 @@
+[
+  {
+    "id": "rbi13691",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NOTI2490377E8BE75524494AA21A321A0675EAE.PDF",
+    "sha256": "27acddaae101f45d33a73fc171481767c97a88f483feab1d0106b48baa1a5dd1",
+    "seen": false,
+    "size": 192606,
+    "pages": 2,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13685",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT243E6FCB6CC3F204053BD2E8F6FA1CE7A56.PDF",
+    "sha256": "42dc19a42770e9c5c944f8e37f5b190cc4cbdf436de17ebce97e2f6a0f11226e",
+    "seen": false,
+    "size": 231719,
+    "pages": 1,
+    "group": "rbi",
+    "selected": true
+  },
+  {
+    "id": "rbi13678",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/236NT48287D55E7B846B283FE9DD0875AD70A.PDF",
+    "sha256": "090bb70d649aad78dc18b98a694eda68edbc68c8cbd669f9e8200ff296849779",
+    "seen": false,
+    "size": 256002,
+    "pages": 2,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13664",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT222A6F1CE99F47E4043B7DBFE7B11B96548.PDF",
+    "sha256": "54a1d9ff333cc810d63a4c5ae9d8d270ea69babcccbcdad39a3a47d2d1bd6613",
+    "seen": false,
+    "size": 261307,
+    "pages": 5,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13651",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT209501B8A8B556F4EE89F16F2F264541B63.PDF",
+    "sha256": "e97849e1d619f01d223194fdb372d8258cde156eeda731290c0c8ca5d18bfeca",
+    "seen": false,
+    "size": 217444,
+    "pages": 1,
+    "group": "rbi",
+    "selected": true
+  },
+  {
+    "id": "rbi13640",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/413MD4F9FF319B5954ED1998D65025BDCBFDA.PDF",
+    "sha256": "a3792da95be193a3a472803e9f3cf4eea016e059ad8ec39f4a466b39c5cc06fd",
+    "seen": false,
+    "size": 779027,
+    "pages": 16,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13633",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/420MD29384D707EBB4C938067734D3B24D278.PDF",
+    "sha256": "835f11474bd329216c0b4e968fc4b467d0f3199443fcc1a245f102716576479a",
+    "seen": false,
+    "size": 389768,
+    "pages": 32,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13620",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/433MD144CFE8D6C744FDABF82F09A06E54704.PDF",
+    "sha256": "3ea0b283f187e8f2b54edeca4d15a05137fd68d4be0b676d5c65ad8a18719508",
+    "seen": false,
+    "size": 691358,
+    "pages": 12,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "idbinotice",
+    "url": "https://www.idbi.bank.in/pdf/Important-notification-with-respect-to-Penal-Charges.pdf",
+    "sha256": "f8a809d80a7b0dc63838b388be288df4a905f09c2bf62eefe8231d036c8a9562",
+    "seen": false,
+    "size": 114847,
+    "pages": 1,
+    "group": "bank",
+    "selected": true
+  },
+  {
+    "id": "unionpenal",
+    "url": "https://www.unionbankofindia.bank.in/pdf/penal%20charges_union%20bank%20of%20india.pdf",
+    "sha256": "ba55711a2b6f011fe1ff40d11c4fb01c125d7a73935c13c9771becf1f9de5588",
+    "seen": false,
+    "size": 146180,
+    "pages": 2,
+    "group": "bank",
+    "selected": true
+  },
+  {
+    "id": "equitas",
+    "url": "https://equitas.bank.in/strapi-dev/uploads/Customer_Compensation_Policy_Dec_2025_cc2a972fb6.pdf",
+    "error": "503 non-PDF",
+    "group": "bank",
+    "selected": false
+  },
+  {
+    "id": "boicare",
+    "url": "https://bankofindia.bank.in/documents/20121/375171/Customer_Acceptance-Care_Customer_Rights_Policy_March_2024.pdf",
+    "error": "403 non-PDF",
+    "group": "bank",
+    "selected": false
+  }
+]
