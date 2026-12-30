@@ -1,0 +1,110 @@
+[
+  {
+    "id": "rbi13714",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/FEMA23R2509202677C08DEDE2694B528FF6025930BF49F9.PDF",
+    "sha256": "d6b5a89147df89d8c6dc9d514ecd0eaae1b8db5d21cb9dde5ec6462bb964717a",
+    "seen": false,
+    "size": 157321,
+    "pages": 1,
+    "selected": true
+  },
+  {
+    "id": "rbi13699",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT25759AB959133674677945F7C4E392FD010.PDF",
+    "sha256": "c918c41a680846ead07eb8fb5a5917908a327b12c9088922c18958c204c4c7c0",
+    "seen": false,
+    "size": 277675,
+    "pages": 2,
+    "selected": false
+  },
+  {
+    "id": "rbi13680",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT23815ADAC26488C404E8C691ABFE0080326.PDF",
+    "sha256": "dcfaa778462df0b782f04fd9119b09ea6767c0ec48b81bf289dd508e22e3cde7",
+    "seen": false,
+    "size": 214895,
+    "pages": 2,
+    "selected": true
+  },
+  {
+    "id": "rbi13642",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/411MD1918998D1AD74F159D57664FB10E053F.PDF",
+    "sha256": "84872c7f4693777cc82ed2f232b8be2e586545c1ecc44b9cbfe59ee2a0923e36",
+    "seen": false,
+    "size": 415113,
+    "pages": 32,
+    "selected": true
+  },
+  {
+    "id": "rbi13635",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/418MD59AF663B94CE4CA4AED6B0F320D63F27.PDF",
+    "sha256": "a8d7b3f96d7f196c51f6892e679ab63c348355ee4d9a827aa9dc169f02142aaf",
+    "seen": false,
+    "size": 542031,
+    "pages": 10,
+    "selected": true
+  },
+  {
+    "id": "utkarsh",
+    "url": "https://www.utkarsh.bank.in/uploads/pdf/comprehensive/Cheque_Collection_Policy.pdf",
+    "error": "406 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "deutsche",
+    "url": "https://www.deutsche.bank.in/dam/india/pdf/Compensation%20Policy.pdf",
+    "sha256": "bdbc54e49d26b4f555887e79077d71dc41b795631ab29b659b0c4165e3e427be",
+    "seen": false,
+    "size": 184139,
+    "pages": 13,
+    "selected": true
+  },
+  {
+    "id": "jk",
+    "url": "https://www.jkb.bank.in/sites/default/files/2025-04/Policy-on-Collection-of-Cheques-%26-Instruments-3.0-Approved.pdf",
+    "sha256": "aa9ba38571ba3f67c122197fd2d9ee8fb46ce9448c0f4caca99d85a540f29266",
+    "seen": false,
+    "size": 763596,
+    "pages": 21,
+    "selected": true
+  },
+  {
+    "id": "dcb",
+    "url": "https://www.dcb.bank.in/api/dcb/assets/2025-06/Cheque-Collection-Policy-April-2025.pdf",
+    "sha256": "978e7a3a695e4c9157aa8791b5c7420219086b86e15f0bb9ab3f17c7f4b92ac4",
+    "seen": false,
+    "size": 235560,
+    "pages": 7,
+    "selected": true
+  },
+  {
+    "id": "axis",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cheque-collection-policy.pdf",
+    "error": "ReadTimeout",
+    "selected": false
+  },
+  {
+    "id": "us1030",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title12-vol8/pdf/CFR-2024-title12-vol8-sec1030-5.pdf",
+    "error": "200 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "us1024",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title12-vol8/pdf/CFR-2024-title12-vol8-sec1024-35.pdf",
+    "sha256": "641629b7dab6309b5821f4907720b3bdf4d1c4288496d8e81911af14bb8efcfa",
+    "seen": false,
+    "size": 172361,
+    "pages": 4,
+    "selected": true
+  },
+  {
+    "id": "us1002",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title12-vol8/pdf/CFR-2024-title12-vol8-sec1002-9.pdf",
+    "sha256": "ad3e40d9c895f238a48189c7517eb98986a97c91d01057c711e201b43e7db539",
+    "seen": false,
+    "size": 169039,
+    "pages": 3,
+    "selected": true
+  }
+]
