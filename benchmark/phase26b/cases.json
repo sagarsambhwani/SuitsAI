@@ -1,0 +1,235 @@
+[
+  {
+    "id": "C01",
+    "source": "dcb",
+    "page": 3,
+    "first": 2,
+    "last": 14,
+    "focus": "no changes/corrections",
+    "window_sha256": "b18e5aa2ba41263bf8ec2562ccde0fdf5a4b7d67db6067659e4d16d5a9c2803a",
+    "gold": {
+      "evidence": [
+        3,
+        4,
+        7,
+        8,
+        9
+      ],
+      "conditions": [
+        3
+      ],
+      "exceptions": [
+        4,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  {
+    "id": "C02",
+    "source": "rbi13635",
+    "page": 7,
+    "first": 3,
+    "last": 13,
+    "focus": "sufficiently senior",
+    "window_sha256": "26eaf7196fe960290ffc4c937e10b992ae69e0c0b6f7f3620cba5d6304f70711",
+    "gold": {
+      "evidence": [
+        3,
+        4
+      ],
+      "conditions": [
+        3
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "C03",
+    "source": "us1024",
+    "page": 2,
+    "first": 95,
+    "last": 110,
+    "focus": "acknowledging receipt",
+    "window_sha256": "83e5345a75c01bb8eb71978ec83d8165811297a8134af08f50c6140f272596b1",
+    "gold": {
+      "evidence": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "conditions": [
+        6,
+        7
+      ],
+      "exceptions": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "id": "C04",
+    "source": "jk",
+    "page": 7,
+    "first": 34,
+    "last": 44,
+    "focus": "payable at par",
+    "window_sha256": "54d255f43368ad866ecc25c60f9ea90e30837e8b3861895af677cca791a66a06",
+    "gold": {
+      "evidence": [
+        6
+      ],
+      "conditions": [],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "C05",
+    "source": "rbi13714",
+    "page": 1,
+    "first": 15,
+    "last": 25,
+    "focus": "nine months",
+    "window_sha256": "9f4ae367c0cfee546d935cb2a68905772e5f63cf50e3b4c44491dd5e8a945518",
+    "gold": {
+      "evidence": [
+        5,
+        6
+      ],
+      "conditions": [],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "C06",
+    "source": "deutsche",
+    "page": 4,
+    "first": 6,
+    "last": 16,
+    "focus": "should inform the customer",
+    "window_sha256": "d1e1dcc3cab6be6e9137cd414135c97c7e9ab1151d8ff2b26dd3d7bfb92abb41",
+    "gold": {
+      "evidence": [
+        5,
+        6,
+        7
+      ],
+      "conditions": [
+        6,
+        7
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "C07",
+    "source": "rbi13642",
+    "page": 14,
+    "first": 25,
+    "last": 38,
+    "focus": "factor authentication",
+    "window_sha256": "76a5322b37f419a0b63c03834d200120ec5de3b966ea6d5ed83247c3fff3eb3c",
+    "gold": {
+      "evidence": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "conditions": [
+        7,
+        8,
+        9
+      ],
+      "exceptions": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "C08",
+    "source": "us1002",
+    "page": 2,
+    "first": 63,
+    "last": 79,
+    "focus": "creditor shall take action",
+    "window_sha256": "00a9287d05796ff963b3b94abd2dfbe07c2e758d26e7ff7bc33a860b541965d6",
+    "gold": {
+      "evidence": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "conditions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "C09",
+    "source": "deutsche",
+    "page": 5,
+    "first": 40,
+    "last": 49,
+    "focus": "no distinction",
+    "window_sha256": "6ee7c5f83f235aa18a5763d4dae037235d2f74b63b94c3bb87b3506a89b55f37",
+    "gold": {
+      "evidence": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "conditions": [
+        9,
+        10
+      ],
+      "exceptions": [
+        6,
+        7
+      ]
+    }
+  },
+  {
+    "id": "C10",
+    "source": "rbi13680",
+    "page": 2,
+    "first": 2,
+    "last": 12,
+    "focus": "In paragraph 20(9)",
+    "window_sha256": "029d864984d5c816455165a6ab24094f1c414533687ca1fa34e1d0a17fb3dcd0",
+    "gold": {
+      "evidence": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "conditions": [],
+      "exceptions": []
+    }
+  }
+]
