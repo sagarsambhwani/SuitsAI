@@ -1,0 +1,338 @@
+[
+  {
+    "id": "P01",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "0bdc918bf9e41b3287ab1f69ac1fd109ff9ab6393b0cd1c898cc88dd6c7e58fa"
+  },
+  {
+    "id": "P02",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "f873df5966d7c8f8606da4faa917ab498f4fb01b0781a71c2577de628359e84c"
+  },
+  {
+    "id": "P03",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "c071951a2a8870b79f3442c6c06a9ff1c1b59919aac7896b04320c5c8bacf406"
+  },
+  {
+    "id": "P04",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "68898fb643f2c0d37880cb7d058832bdd6531e3cfb961cce817d1bef7cd36feb"
+  },
+  {
+    "id": "P05",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "b125151b631c80459eaa0e3ea942a33a3ac2aa6895b83e4699a9932a2b61f647"
+  },
+  {
+    "id": "P06",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "8aba27615dcec45233bdc4a96b764b77b3c673f40290bc9642821007ce247c99"
+  },
+  {
+    "id": "P07",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "990255beaf7b9891936d864749e94caaadf32a84c1f3f8a47372073643f9c10e"
+  },
+  {
+    "id": "P08",
+    "arm": "review",
+    "field": "all",
+    "model": "openai/gpt-oss-120b",
+    "request_hash": "ec03be73e9eb7143b133631d91d55e1be549478b5ef710dc181e260dbb7d9b19"
+  },
+  {
+    "id": "P01",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "bdce63e0a3ff1510df30628b1a13c891ed218a1b6c3aaae1917e6b40941c0ef3"
+  },
+  {
+    "id": "P01",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "a84afcba9bec487d08c60cd56a0620664a6204e17176e7d1b2cebda12e859a05"
+  },
+  {
+    "id": "P01",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "62148ecec3bce99ab40105032f2b279f135e23188ea638a5445fee2b042bb2aa"
+  },
+  {
+    "id": "P01",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "9a26c9ed8deedd76e5e5f407827af552fac6ffcb28c04450775f3b4efa90f5d0"
+  },
+  {
+    "id": "P01",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "617eb84b5893b3fb0e32a7f173045348be3d26f272605d8257feaf912225f2bb"
+  },
+  {
+    "id": "P02",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "e72af02c96ecc117bb981d31793fbcbe0ab0b99343a8152dfb6f5a2bbb326fc6"
+  },
+  {
+    "id": "P02",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "dd21322904d8fce56aec6bb67ad21391e8b275956585deafb60f67254272c1ed"
+  },
+  {
+    "id": "P02",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "bf7fa948ac7c6122fb03daeb222f331818f722b6a98b9e787dedf25233ed373b"
+  },
+  {
+    "id": "P02",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "7512ff1c4309b149e7954704b48cb9c4f34d7e0cc6904494ae55103299213bd2"
+  },
+  {
+    "id": "P02",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "479f6ce9a6e07c9b5459c148d62b8d8aa14d5e27ce6b861509d852e8cb36ffdf"
+  },
+  {
+    "id": "P03",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "363e787dc6890b135f049be2b88a0fd7b691c9d113319c923403d421017b6921"
+  },
+  {
+    "id": "P03",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "a9edafed7f707454e9096ab381e50aa53fbc470bc88b5e6422038de0dfa117f8"
+  },
+  {
+    "id": "P03",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "e4cd18ee142d96c62053a1dc4e87c33b07f4f2d23574b36a4e6ded55b38809dc"
+  },
+  {
+    "id": "P03",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "2008826b49efd0afcda5f0cc3f223188ad27434c2ccfde332e70717fa281f0c6"
+  },
+  {
+    "id": "P03",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "0e561d672a4b8e17bb382b7bbf7036f76c74a4390906a5616791872ae0d60e31"
+  },
+  {
+    "id": "P04",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "aa60f3f3d2cb58f9c68e6c29a69d40f151516ee6badb6379fb0d79d73f33f300"
+  },
+  {
+    "id": "P04",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "116fff6d35495f8d50e4df38f1633e30df0853e52e05776ddae1eff3b1dc9d55"
+  },
+  {
+    "id": "P04",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "babd0ed4927c8f2620ad7de09cc47269950a0b9bb34b4cd1735912eeb47f58bc"
+  },
+  {
+    "id": "P04",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "e91eff6791a9f3c82297091d4d31c2953f76468304e8934df13bc21f655a6b39"
+  },
+  {
+    "id": "P04",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "35269343652c723268cfca98238ec4cce22f195652c053e0786bb402945b509a"
+  },
+  {
+    "id": "P05",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "959b13a88058ca654f0dfd13c548f457c098f8937661a13adbd8b271aa287d24"
+  },
+  {
+    "id": "P05",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "ea679ef1c9781785a7a21de7f4a04cd833547a7ee0a37234018179d9283c12e2"
+  },
+  {
+    "id": "P05",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "a76d6a839b3bf40cbe4cacde31d25d81e89d009282962a11b38c7a0e7da38169"
+  },
+  {
+    "id": "P05",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "61536c5ce9e9e545c13208d8e6195fea6f1eacb7f826968a438f1b566608ecd9"
+  },
+  {
+    "id": "P05",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "21cd88b00b88cec4c9dfc6474e3cd7fd32d6bb8e10e6cbf22b6467ed44a93cad"
+  },
+  {
+    "id": "P06",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "e423c386fd66bd03f4800b7144a2f759fec8648a5b501b0b7df66be003291211"
+  },
+  {
+    "id": "P06",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "e9567d83ba54ad836ab361edc68ea202698c3b8c54c037c8fce6331a90994320"
+  },
+  {
+    "id": "P06",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "d5a1bc71f2bf4e3d8991ef06962c18057380167d44fee0691b907511dd53cd2e"
+  },
+  {
+    "id": "P06",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "a91fe57b991afb3262b601563a381ba1b2a2bec0d21037b376f65629380b0ef6"
+  },
+  {
+    "id": "P06",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "47465029a10aebc60d632677a5f58dc1d1bdfe413a3f7a4033919a7b5a613921"
+  },
+  {
+    "id": "P07",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "4045deea339cb053f6349fa130d13c257a6b58a13000bf2d31cb4e999137465a"
+  },
+  {
+    "id": "P07",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "ffd0e3e52b282f16a046894f36121413b17236acc3d7072614c9ccd39eb9dd23"
+  },
+  {
+    "id": "P07",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "2cc1c4352bc60f8ef92b8296153f907f9843392c4d1ac077f7b1ba1e07e969ef"
+  },
+  {
+    "id": "P07",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "a09b7b181aeb29be88c359e0d2d6d214ba194c5e6e2a5c9f0a774aef8b35d9ab"
+  },
+  {
+    "id": "P07",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "cf0075576589813c4bb8c8ba561bf5343e5473d8dc260c3c0ac977285d24bedc"
+  },
+  {
+    "id": "P08",
+    "arm": "paragraphs",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "25905d9695c682ba8992b8bd031b9406657f7d1b03a1f23dd5ce7a8e5f2fd517"
+  },
+  {
+    "id": "P08",
+    "arm": "separate",
+    "field": "evidence",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "3e0a281375833c99f88c3ab7c9d12e7da6f7e123fd8124acf1e16e6dfb6a93b4"
+  },
+  {
+    "id": "P08",
+    "arm": "separate",
+    "field": "conditions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "4b2253bdc14c810d425c7f10ddde13680799092fd0841788f87786d312aff883"
+  },
+  {
+    "id": "P08",
+    "arm": "separate",
+    "field": "exceptions",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "8a2a1f24f6675fd4346e6c7f45e5acb071af4c4ad75f3007fd54bcf9799dbc9c"
+  },
+  {
+    "id": "P08",
+    "arm": "lines",
+    "field": "all",
+    "model": "qwen/qwen3.8-27b",
+    "request_hash": "38b9e50b5fa5e37731027530311263d45711674b8c860943b67328799a738041"
+  }
+]

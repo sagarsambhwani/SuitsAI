@@ -1,0 +1,197 @@
+[
+  {
+    "id": "rbi13797",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT341BD7C712911254D179BDF4B36448935E6.PDF",
+    "sha256": "ebb42d86cb2fb0dce9ad5ca384019bffcad8c0ecfe0a16b0f73e4660ca0c6dfa",
+    "seen": false,
+    "size": 248893,
+    "pages": 12,
+    "selected": true
+  },
+  {
+    "id": "rbi13788",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT333C34BBF359D6D48B1B01A0522F67109A2.PDF",
+    "sha256": "35ba15d63f022d25802242d13486690ebe7072185f11d9dae31ef2a4bb12b677",
+    "seen": true,
+    "size": 272259,
+    "pages": 18,
+    "selected": false
+  },
+  {
+    "id": "rbi13756",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT307C0BF88BB07734852972E54F8B576AAC7.PDF",
+    "sha256": "92c6253bbad8f6fd09c0b308ca9043880ca43e1c584b290f985557eca95fca49",
+    "seen": false,
+    "size": 426560,
+    "pages": 2,
+    "selected": true
+  },
+  {
+    "id": "rbi13719",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT27591A82040B28E448E9C6F66A9C2855D70.PDF",
+    "sha256": "e84980f5b7f0f35bd974fbbde1b6f1a18b481136799737011ba4556ee632ff37",
+    "seen": false,
+    "size": 336749,
+    "pages": 5,
+    "selected": true
+  },
+  {
+    "id": "rbi13630",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/423MD425FF643D83E4234949863E6681E0BC3.PDF",
+    "sha256": "80d82febc97a29c619cb56d8f3a48d6e6e3e8c49f4139bce247134e44387c5e0",
+    "seen": false,
+    "size": 2093479,
+    "pages": 54,
+    "selected": true
+  },
+  {
+    "id": "rbi13616",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/437MDA9AD9C6F79B74CC8ABD98AAB32B1CD7D.PDF",
+    "sha256": "c0225a9b1eed70d2900dd81eaeab7ec5be5e9574e64e84edbb7a33f434b593f9",
+    "seen": false,
+    "size": 533982,
+    "pages": 49,
+    "selected": false
+  },
+  {
+    "id": "rbi13573",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT19531097A99C4354D2E9DAAB1FD63111217.PDF",
+    "sha256": "145b622737abc9e8b22867d003fe3927321cade3fa18fd7719e80722d374c7c6",
+    "seen": false,
+    "size": 431760,
+    "pages": 1,
+    "selected": false
+  },
+  {
+    "id": "rbi13540",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT164ABB075A2E7A54F88A030C5B99C99E7D4.PDF",
+    "sha256": "3fb10c32b977a22b4d7f0bbdaeb27fd1a9cdddf07c9db1d1d2971a3797711c61",
+    "seen": false,
+    "size": 334178,
+    "pages": 3,
+    "selected": false
+  },
+  {
+    "id": "rbi13488",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/4NOTI118BF2052D9544C40A3B9FB527FD4343E01.PDF",
+    "sha256": "60ecade14dbeaa107c952300f9caaf2bb95bc3a7005ae40f5c0bfa891446d882",
+    "seen": false,
+    "size": 289553,
+    "pages": 15,
+    "selected": true
+  },
+  {
+    "id": "iblocker",
+    "url": "https://www.indianbank.bank.in/wp-content/uploads/2023/07/IB-Model-Revised-Safe-Deposit-Locker-Agreement.pdf",
+    "error": "200 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "sbmlocker",
+    "url": "https://www.sbm.bank.in/pdf/notice-board/Safe-Deposit-Locker-Policy.pdf",
+    "error": "403 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "canaragrievance",
+    "url": "https://www.canarabank.bank.in/UploadedFiles/Pdf/GRIEVANCE%20REDRESSAL%20POLICY%202024-25-160424.pdf",
+    "error": "404 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "bom",
+    "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/b041277f-0150-4c93-9120-30afeea575c9.pdf",
+    "error": "ConnectTimeout",
+    "selected": false
+  },
+  {
+    "id": "janalocker",
+    "url": "https://janasevabankpune.bank.in/assets/pdf/Downloads/Safe-Deposit-Locker-Agreement-Form.pdf",
+    "sha256": "8e555ceb4b718ac4f6e5b289e85b8b983787038369271dbe769a0d57c2935f85",
+    "seen": false,
+    "size": 13814420,
+    "pages": 7,
+    "selected": false
+  },
+  {
+    "id": "uniongrievance",
+    "url": "https://www.unionbankofindia.bank.in/pdf/grievance-redressal-policy-2026-27.pdf",
+    "sha256": "5580d571e0e6381a6061814264933af8f178feb642195318e58bf0abc6d21b57",
+    "seen": true,
+    "size": 270887,
+    "pages": 13,
+    "selected": false
+  },
+  {
+    "id": "federaldeposit",
+    "url": "https://www.federal.bank.in/documents/10180/45777/POLICY%2BON%2BBANK%2BDEPOSITS%2B-%2B24.03.2025.pdf",
+    "error": "404 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "ibdeposit",
+    "url": "https://www.indianbank.bank.in/wp-content/uploads/2025/12/Deposit-Policy-2025-26.pdf",
+    "error": "200 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "southgrievance",
+    "url": "https://www.southindianbank.bank.in/userfiles/file/grievance_redressal_policy.pdf",
+    "error": "403 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "unionrights",
+    "url": "https://www.unionbankofindia.bank.in/pdf/customer-rights-policy-2026-27.pdf",
+    "sha256": "89ae0fcbb33eb2c8f5c8e7ce7863371f40f05aca039fa865f0d4d11f88aed1b5",
+    "seen": true,
+    "size": 290885,
+    "pages": 17,
+    "selected": false
+  },
+  {
+    "id": "hdfcdep",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/deposit-services/deposit-form.pdf",
+    "sha256": "a2434e43203265f2f7145d036982a1390e0abdbaaf7590dbba7fc827aca5a519",
+    "seen": false,
+    "size": 1299978,
+    "pages": 2,
+    "selected": false
+  },
+  {
+    "id": "axisdep",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/fixed-deposit-account-opening-form-for-new-customers.pdf",
+    "error": "ReadTimeout",
+    "selected": false
+  },
+  {
+    "id": "idfcgen",
+    "url": "https://www.idfcfirst.bank.in/content/dam/IDFCFirstBank/PDF/IDFC-FIRST-Bank-General-Terms-and-Conditions.pdf",
+    "sha256": "6452913a70a77690edfebd4f863184bca85c6663c623097a753cce568580f006",
+    "seen": false,
+    "size": 217574,
+    "pages": 58,
+    "selected": true
+  },
+  {
+    "id": "hdfcaddon",
+    "url": "https://v.hdfc.bank.in/content/dam/hdfc-aem-microsites/common-pdfs/pdf/Add_on_Fixed_Deposit_Application_Form.pdf",
+    "sha256": "19db8005729c179b1f86e41aad79a703b65fa450727802268875ee7e7234d994",
+    "seen": false,
+    "size": 564559,
+    "pages": 6,
+    "selected": true
+  },
+  {
+    "id": "sbidep",
+    "url": "https://sbi.bank.in/documents/53471/263971/Policy%2Bon%2BDepositors%2BRights18082025.pdf",
+    "error": "404 non-PDF",
+    "selected": false
+  },
+  {
+    "id": "sbicomp",
+    "url": "https://sbi.bank.in/documents/53471/263971/12052026_Customer%2BRights%2CGrievance%2BRedressal%2Band%2BCompensation%2BPolicy.pdf",
+    "error": "404 non-PDF",
+    "selected": false
+  }
+]
