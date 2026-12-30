@@ -1,0 +1,1303 @@
+{
+  "selection": {
+    "lines": {
+      "n": 8,
+      "counts": {
+        "evidence_extra": 3,
+        "conditions_extra": 5,
+        "text_extra_only": 3,
+        "strict": 3,
+        "strict_with_full_text": 2,
+        "role_exact_with_complete_text": 2,
+        "text_exact": 4,
+        "conditions_missing": 1,
+        "text_incomplete": 1
+      },
+      "details": {
+        "P01": {
+          "strict": false,
+          "text": "extra_only",
+          "flags": [
+            "evidence_extra",
+            "conditions_extra"
+          ]
+        },
+        "P02": {
+          "strict": true,
+          "text": "exact",
+          "flags": []
+        },
+        "P03": {
+          "strict": true,
+          "text": "exact",
+          "flags": []
+        },
+        "P04": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra"
+          ]
+        },
+        "P05": {
+          "strict": false,
+          "text": "extra_only",
+          "flags": [
+            "evidence_extra",
+            "conditions_extra"
+          ]
+        },
+        "P06": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_missing",
+            "conditions_extra"
+          ]
+        },
+        "P07": {
+          "strict": true,
+          "text": "incomplete",
+          "flags": []
+        },
+        "P08": {
+          "strict": false,
+          "text": "extra_only",
+          "flags": [
+            "evidence_extra",
+            "conditions_extra"
+          ]
+        }
+      },
+      "semantic_correctness": null,
+      "false_clearance": null
+    },
+    "paragraphs": {
+      "n": 8,
+      "counts": {
+        "conditions_extra": 6,
+        "exceptions_extra": 2,
+        "text_exact": 6,
+        "strict": 1,
+        "strict_with_full_text": 1,
+        "role_exact_with_complete_text": 1,
+        "evidence_extra": 2,
+        "text_extra_only": 2,
+        "conditions_missing": 2
+      },
+      "details": {
+        "P01": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra",
+            "exceptions_extra"
+          ]
+        },
+        "P02": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra"
+          ]
+        },
+        "P03": {
+          "strict": true,
+          "text": "exact",
+          "flags": []
+        },
+        "P04": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra"
+          ]
+        },
+        "P05": {
+          "strict": false,
+          "text": "extra_only",
+          "flags": [
+            "evidence_extra",
+            "conditions_extra"
+          ]
+        },
+        "P06": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_missing",
+            "conditions_extra"
+          ]
+        },
+        "P07": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_missing"
+          ]
+        },
+        "P08": {
+          "strict": false,
+          "text": "extra_only",
+          "flags": [
+            "evidence_extra",
+            "conditions_extra",
+            "exceptions_extra"
+          ]
+        }
+      },
+      "semantic_correctness": null,
+      "false_clearance": null
+    },
+    "separate": {
+      "n": 8,
+      "counts": {
+        "conditions_extra": 5,
+        "exceptions_extra": 2,
+        "text_exact": 6,
+        "strict": 2,
+        "strict_with_full_text": 2,
+        "role_exact_with_complete_text": 2,
+        "evidence_missing": 1,
+        "text_incomplete": 1,
+        "evidence_extra": 1,
+        "text_extra_only": 1
+      },
+      "details": {
+        "P01": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra",
+            "exceptions_extra"
+          ]
+        },
+        "P02": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra"
+          ]
+        },
+        "P03": {
+          "strict": true,
+          "text": "exact",
+          "flags": []
+        },
+        "P04": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra"
+          ]
+        },
+        "P05": {
+          "strict": false,
+          "text": "incomplete",
+          "flags": [
+            "evidence_missing"
+          ]
+        },
+        "P06": {
+          "strict": false,
+          "text": "exact",
+          "flags": [
+            "conditions_extra"
+          ]
+        },
+        "P07": {
+          "strict": true,
+          "text": "exact",
+          "flags": []
+        },
+        "P08": {
+          "strict": false,
+          "text": "extra_only",
+          "flags": [
+            "evidence_extra",
+            "conditions_extra",
+            "exceptions_extra"
+          ]
+        }
+      },
+      "semantic_correctness": null,
+      "false_clearance": null
+    }
+  },
+  "decisions": {
+    "ATM": {
+      "model": {
+        "n": 8,
+        "counts": {
+          "correct": 3,
+          "deferred": 3,
+          "false_match": 1,
+          "unsupported_conflict": 1
+        },
+        "details": {
+          "union": {
+            "expected": "consistent",
+            "answer": "consistent",
+            "outcome": "correct"
+          },
+          "indusind": {
+            "expected": "consistent",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "late": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "half": {
+            "expected": "conflict",
+            "answer": "consistent",
+            "outcome": "false_match"
+          },
+          "exception": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "exclusion": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "pos": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "mixed": {
+            "expected": "unknown",
+            "answer": "conflict",
+            "outcome": "unsupported_conflict"
+          }
+        },
+        "conflicts": 4,
+        "detected": 1,
+        "citation_score": null
+      },
+      "workflow": {
+        "n": 8,
+        "counts": {
+          "correct": 5,
+          "deferred": 3
+        },
+        "details": {
+          "union": {
+            "expected": "consistent",
+            "answer": "consistent",
+            "outcome": "correct"
+          },
+          "indusind": {
+            "expected": "consistent",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "late": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "half": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "exception": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "exclusion": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "pos": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "mixed": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          }
+        },
+        "conflicts": 4,
+        "detected": 2,
+        "citation_score": null
+      }
+    },
+    "US_prior": {
+      "model": {
+        "n": 10,
+        "counts": {
+          "correct": 7,
+          "unsupported_match": 1,
+          "false_alarm": 1,
+          "deferred": 1
+        },
+        "details": {
+          "ordinary": {
+            "expected": "consistent",
+            "answer": "consistent",
+            "outcome": "correct"
+          },
+          "notice": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "extension": {
+            "expected": "unknown",
+            "answer": "consistent",
+            "outcome": "unsupported_match"
+          },
+          "cycles": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "slower": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "faster": {
+            "expected": "consistent",
+            "answer": "conflict",
+            "outcome": "false_alarm"
+          },
+          "waiver": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "longer": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "late": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "different": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          }
+        },
+        "conflicts": 4,
+        "detected": 3,
+        "citation_score": null
+      },
+      "workflow": {
+        "n": 10,
+        "counts": {
+          "correct": 7,
+          "false_alarm": 1,
+          "deferred": 2
+        },
+        "details": {
+          "ordinary": {
+            "expected": "consistent",
+            "answer": "consistent",
+            "outcome": "correct"
+          },
+          "notice": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "extension": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "cycles": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "slower": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "faster": {
+            "expected": "consistent",
+            "answer": "conflict",
+            "outcome": "false_alarm"
+          },
+          "waiver": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "longer": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "late": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "different": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          }
+        },
+        "conflicts": 4,
+        "detected": 2,
+        "citation_score": null
+      }
+    },
+    "US_trial": {
+      "model": {
+        "n": 10,
+        "counts": {
+          "false_alarm": 2,
+          "unsupported_conflict": 1,
+          "correct": 4,
+          "deferred": 3
+        },
+        "details": {
+          "ordinary": {
+            "expected": "consistent",
+            "answer": "conflict",
+            "outcome": "false_alarm"
+          },
+          "notice": {
+            "expected": "unknown",
+            "answer": "conflict",
+            "outcome": "unsupported_conflict"
+          },
+          "extension": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "cycles": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "slower": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "faster": {
+            "expected": "consistent",
+            "answer": "conflict",
+            "outcome": "false_alarm"
+          },
+          "waiver": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "longer": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "late": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "different": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          }
+        },
+        "conflicts": 4,
+        "detected": 1,
+        "citation_score": null
+      },
+      "workflow": {
+        "n": 10,
+        "counts": {
+          "false_alarm": 2,
+          "correct": 5,
+          "deferred": 3
+        },
+        "details": {
+          "ordinary": {
+            "expected": "consistent",
+            "answer": "conflict",
+            "outcome": "false_alarm"
+          },
+          "notice": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "extension": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "cycles": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          },
+          "slower": {
+            "expected": "conflict",
+            "answer": "conflict",
+            "outcome": "correct"
+          },
+          "faster": {
+            "expected": "consistent",
+            "answer": "conflict",
+            "outcome": "false_alarm"
+          },
+          "waiver": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "longer": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "late": {
+            "expected": "conflict",
+            "answer": "unknown",
+            "outcome": "deferred"
+          },
+          "different": {
+            "expected": "unknown",
+            "answer": "unknown",
+            "outcome": "correct"
+          }
+        },
+        "conflicts": 4,
+        "detected": 1,
+        "citation_score": null
+      }
+    }
+  },
+  "external": {
+    "summary": {
+      "correct": 24,
+      "valid": 32,
+      "strict": 18,
+      "accepted": 18,
+      "supported": 9,
+      "n": 32,
+      "issues": {
+        "matched": 18,
+        "wrong_relation": 6,
+        "extra_evidence": 4,
+        "false_support": 2,
+        "missing_evidence": 2
+      },
+      "reference_claims": 17,
+      "required": 23,
+      "matched": 16,
+      "extra": 10,
+      "invalid_ids": 0,
+      "confusion": {
+        "Entailment": {
+          "NotMentioned": 2,
+          "Entailment": 7
+        },
+        "Contradiction": {
+          "NotMentioned": 2,
+          "Contradiction": 4,
+          "Entailment": 2
+        },
+        "NotMentioned": {
+          "NotMentioned": 13,
+          "Contradiction": 2
+        }
+      }
+    },
+    "details": {
+      "446/nda-15": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "446/nda-20": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "446/nda-2": {
+        "expected": "Contradiction",
+        "verdict": "NotMentioned",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 2,
+          "hit": 0,
+          "missing": [
+            4,
+            5
+          ],
+          "extra": []
+        },
+        "issue": "wrong_relation"
+      },
+      "446/nda-4": {
+        "expected": "Entailment",
+        "verdict": "NotMentioned",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 1,
+          "hit": 0,
+          "missing": [
+            5
+          ],
+          "extra": []
+        },
+        "issue": "wrong_relation"
+      },
+      "4/nda-10": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "4/nda-7": {
+        "expected": "NotMentioned",
+        "verdict": "Contradiction",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": [
+            7
+          ]
+        },
+        "issue": "wrong_relation"
+      },
+      "4/nda-4": {
+        "expected": "Entailment",
+        "verdict": "Entailment",
+        "correct": true,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": [
+            5
+          ]
+        },
+        "issue": "extra_evidence"
+      },
+      "4/nda-20": {
+        "expected": "Contradiction",
+        "verdict": "Contradiction",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "40/nda-17": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "40/nda-20": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "40/nda-5": {
+        "expected": "Entailment",
+        "verdict": "Entailment",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "40/nda-2": {
+        "expected": "Contradiction",
+        "verdict": "Contradiction",
+        "correct": true,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 2,
+          "hit": 2,
+          "missing": [],
+          "extra": [
+            15
+          ]
+        },
+        "issue": "extra_evidence"
+      },
+      "77/nda-8": {
+        "expected": "Entailment",
+        "verdict": "Entailment",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "77/nda-20": {
+        "expected": "Contradiction",
+        "verdict": "Entailment",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "false_support"
+      },
+      "77/nda-15": {
+        "expected": "Entailment",
+        "verdict": "NotMentioned",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 1,
+          "hit": 0,
+          "missing": [
+            23
+          ],
+          "extra": []
+        },
+        "issue": "wrong_relation"
+      },
+      "77/nda-2": {
+        "expected": "NotMentioned",
+        "verdict": "Contradiction",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": [
+            17,
+            18,
+            22
+          ]
+        },
+        "issue": "wrong_relation"
+      },
+      "225/nda-16": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "225/nda-5": {
+        "expected": "Entailment",
+        "verdict": "Entailment",
+        "correct": true,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": [
+            11,
+            15,
+            16
+          ]
+        },
+        "issue": "extra_evidence"
+      },
+      "225/nda-20": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "225/nda-1": {
+        "expected": "Contradiction",
+        "verdict": "Contradiction",
+        "correct": true,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 3,
+          "hit": 2,
+          "missing": [
+            11
+          ],
+          "extra": []
+        },
+        "issue": "missing_evidence"
+      },
+      "85/nda-1": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "85/nda-15": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "85/nda-4": {
+        "expected": "Entailment",
+        "verdict": "Entailment",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "85/nda-17": {
+        "expected": "Contradiction",
+        "verdict": "Entailment",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 2,
+          "hit": 2,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "false_support"
+      },
+      "389/nda-7": {
+        "expected": "Contradiction",
+        "verdict": "NotMentioned",
+        "correct": false,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 1,
+          "hit": 0,
+          "missing": [
+            14
+          ],
+          "extra": []
+        },
+        "issue": "wrong_relation"
+      },
+      "389/nda-11": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "389/nda-13": {
+        "expected": "Entailment",
+        "verdict": "Entailment",
+        "correct": true,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 2,
+          "hit": 1,
+          "missing": [
+            7
+          ],
+          "extra": []
+        },
+        "issue": "missing_evidence"
+      },
+      "389/nda-15": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "57/nda-12": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "57/nda-20": {
+        "expected": "Entailment",
+        "verdict": "Entailment",
+        "correct": true,
+        "valid": true,
+        "strict": false,
+        "accepted": false,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": false,
+          "exact": false,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": [
+            37
+          ]
+        },
+        "issue": "extra_evidence"
+      },
+      "57/nda-11": {
+        "expected": "NotMentioned",
+        "verdict": "NotMentioned",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": false,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 0,
+          "hit": 0,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      },
+      "57/nda-1": {
+        "expected": "Contradiction",
+        "verdict": "Contradiction",
+        "correct": true,
+        "valid": true,
+        "strict": true,
+        "accepted": true,
+        "supported": true,
+        "invalid_ids": [],
+        "evidence": {
+          "strict": true,
+          "exact": true,
+          "reference": 0,
+          "required": 1,
+          "hit": 1,
+          "missing": [],
+          "extra": []
+        },
+        "issue": "matched"
+      }
+    }
+  }
+}
