@@ -116,6 +116,10 @@ def review_call(client, meta, body):
     try:
         resp = client.post(ENDPOINT, json=body)
         row.update(elapsed=round(time.perf_counter() - start, 4), status=resp.status_code)
+        if resp.status_code == 400:
+            code = resp.json().get("error", {}).get("code")
+            if isinstance(code, str) and code.isidentifier() and len(code) < 60:
+                row["error_code"] = code
         resp.raise_for_status()
         data = resp.json()
         if data["model"] != REVIEWER:
@@ -163,8 +167,8 @@ def main():
             row = (review_call if model == REVIEWER else call)(client, meta, body)
             print(json.dumps(row), file=out, flush=True)
             print(n, meta["id"], meta["arm"], meta["field"], row.get("status"), row.get("done_reason"), flush=True)
-            if row.get("status") in (401, 403) or (meta["arm"] == "review" and not answer(row)):
-                raise RuntimeError("Review or authentication failed. Preserve this log.")
+            if row.get("status") in (401, 403):
+                raise RuntimeError("Authentication failed. Preserve this log.")
 
 
 if __name__ == "__main__":
