@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence review · Phase 26E</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f7;color:#132a3a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:38px 24px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.05em}
+h2{font-size:20px;letter-spacing:-.02em}
+small,label,footer{font-size:14px;color:#495d68}
+label{display:block;font-weight:600}
+select,button{font:inherit;color:inherit;background:white;padding:12px;border:1px solid #bccbd0;border-radius:10px;cursor:pointer;max-width:100%}
+select{display:block;width:100%;margin-top:5px;font-size:16px}
+header label{width:min(100%,270px)}
+section{padding:24px;background:white;border:1px solid #dee5e7;border-radius:16px;margin:20px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+button{text-align:left;display:grid;gap:4px}
+button[aria-pressed=true]{border-color:#285acc;background:#eff5ff;box-shadow:inset 0 0 0 1px #285acc}
+button:hover{border-color:#285acc}
+.good,.bad,.partial{font-weight:650;font-size:14px}
+.good{color:#03614c}.bad{color:#a42c19}.partial{color:#855205}
+#claimText{margin:18px 0 10px;font-size:21px;line-height:1.35;font-weight:600;max-width:72ch}
+article{border-top:1px solid #dde4e8;padding:16px 0;overflow-wrap:anywhere}
+article p{font-family:Georgia,serif;line-height:1.7;font-size:18px;white-space:pre-wrap;margin-top:6px}
+.field{display:inline;color:#204593;background:#e8f0ff;padding:2px 5px;border-radius:4px;font:600 12px system-ui;margin-right:4px}
+#passages{margin-top:14px}#sourceNote{margin-top:6px}
+footer a{color:#204593}
+@media(max-width:720px){main{padding:20px 12px}section{padding:16px}.grid{grid-template-columns:1fr;gap:8px}button{gap:2px}header label{width:100%}#claimText{font-size:18px}}
+</style>
+<main>
+<header>
+<div><small>VOYAGER AI &nbsp; / &nbsp; PHASE 26E</small>
+<h1>Evidence review</h1>
+<p>18 claims across six confidentiality agreements</p></div>
+<label>Model<select id="model"></select></label>
+</header>
+<section>
+<label>Agreement and claim<select id="claim"></select></label>
+<p id="claimText"></p>
+<p id="ref"></p>
+<div class="grid" id="arms" role="group" aria-label="Inspect input format"></div>
+</section>
+<section>
+<div class="row"><h2 id="title"></h2><label><input type="checkbox" id="showAll"> Show all supplied passages</label></div>
+<p id="sourceNote"></p>
+<div id="passages"></div>
+</section>
+<footer>Results from one recorded run. Exact matches require both the decision and the complete citation set. Selected passages use publisher evidence pooled across three claims. Field labels were manually assigned and have no independent review. This exercise excludes banking policies and PDF extraction.<br>
+<a href="https://stanfordnlp.github.io/contract-nli/">ContractNLI</a> · Koreeda and Manning (2021), Hitachi America, Ltd. · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpts grouped and annotated for this comparison.</footer>
+</main>
+<script>
+"use strict";
+const data=__RUN_DATA__;
+const el=id=>document.getElementById(id);
+const item=(tag,text,cls="")=>{
+  const node=document.createElement(tag);
+  node.textContent=text;
+  node.className=cls;
+  return node;
+};
+const cases=data.docs.flatMap(doc=>doc.claims.map(claim=>({doc,claim})));
+const arms={A:"Full text",B:"Selected passages",C:"Structured fields"};
+const label=v=>({NotMentioned:"Unmentioned",Entailment:"Supported",Contradiction:"Contradicted"})[v]||"Invalid output";
+const ids=ns=>ns.map(n=>"#"+n).join(", ")||"none";
+let active="B";
+for(const name of Object.keys(data.stats)) el("model").add(new Option(name,name));
+el("model").value=data.default;
+cases.forEach(({doc,claim},i)=>el("claim").add(new Option(
+  (i+1)+" / "+cases.length+" · Agreement "+doc.id+" · "+claim.reference.hypothesis,i)));
+function render(){
+  const {doc,claim}=cases[el("claim").selectedIndex];
+  const model=el("model").value, gold=claim.reference.spans;
+  el("claimText").textContent=claim.text;
+  el("ref").textContent="Publisher reference · "+label(claim.reference.relation)+" · Citations "+ids(gold);
+  el("arms").replaceChildren();
+  for(const [arm,name] of Object.entries(arms)){
+    const score=data.stats[model][arm], v=claim.answers[model][arm];
+    const button=item("button","");
+    button.setAttribute("aria-pressed",String(active===arm));
+    button.append(item("small",name),item("strong",label(v.verdict)),
+      item("span",v.strict?"Exact match":v.correct?"Citations differ":"Decision differs",
+           v.strict?"good":v.correct?"partial":"bad"),
+      item("small","Overall · "+score.correct+"/"+score.n+" correct · "+score.strict+" exact"));
+    button.onclick=()=>{active=arm;render();el("arms").querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+    el("arms").append(button);
+  }
+  const source=doc.source[active], v=claim.answers[model][active];
+  const cited=v.valid?gold.filter(n=>!v.evidence.missing.includes(n)).concat(v.evidence.extra).sort((a,b)=>a-b):[];
+  el("title").textContent=arms[active]+" · "+Object.keys(source).length+" supplied";
+  el("sourceNote").textContent=v.valid?"Model citations · "+ids(cited):"No valid answer";
+  if(v.invalid_ids.length) el("sourceNote").append(item("span"," · IDs outside input "+ids(v.invalid_ids),"bad"));
+  const list=el("passages");
+  list.replaceChildren();
+  for(const [id,content] of Object.entries(source)){
+    const expected=gold.includes(+id), used=cited.includes(+id);
+    if(!expected&&!used&&!el("showAll").checked) continue;
+    const block=item("article",""), p=item("p","");
+    const tags=[expected&&"Reference",used&&"Model"].filter(Boolean);
+    block.append(item("small","#"+id+" · "+(tags.join(" + ")||"Context")));
+    if(active==="C"){
+      for(const part of content){
+        const [role,text]=Object.entries(part)[0];
+        p.append(item("span",role,"field"),text);
+      }
+    }else p.textContent=content;
+    block.append(p);
+    list.append(block);
+  }
+  if(!list.childElementCount) list.append(item("small","No supplied passage cited. Select “Show all supplied passages” to inspect the input."));
+}
+for(const id of ["claim","model","showAll"]) el(id).onchange=render;
+render();
+</script>
+</html>

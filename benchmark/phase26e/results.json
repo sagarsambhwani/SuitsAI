@@ -1,0 +1,5882 @@
+{
+  "lfm3:1.7b": {
+    "summary": {
+      "A": {
+        "correct": 6,
+        "strict": 4,
+        "valid": 18,
+        "supported": 1,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 2,
+        "wrong_with_exact_citations": 0,
+        "invalid_ids": 1,
+        "issues": {
+          "wrong_relation": 9,
+          "matched": 4,
+          "missing_evidence": 1,
+          "extra_evidence": 1,
+          "unsupported_support": 1,
+          "false_support": 2
+        },
+        "confusion": {
+          "Entailment": {
+            "Contradiction": 6
+          },
+          "Contradiction": {
+            "Contradiction": 2,
+            "NotMentioned": 2,
+            "Entailment": 2
+          },
+          "NotMentioned": {
+            "NotMentioned": 4,
+            "Entailment": 1,
+            "Contradiction": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 7.3232
+      },
+      "B": {
+        "correct": 7,
+        "strict": 4,
+        "valid": 18,
+        "supported": 3,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 4,
+        "wrong_with_exact_citations": 1,
+        "invalid_ids": 1,
+        "issues": {
+          "extra_evidence": 2,
+          "matched": 4,
+          "false_support": 2,
+          "wrong_relation": 7,
+          "unsupported_support": 2,
+          "missing_evidence": 1
+        },
+        "confusion": {
+          "Entailment": {
+            "Entailment": 4,
+            "Contradiction": 2
+          },
+          "Contradiction": {
+            "Entailment": 2,
+            "NotMentioned": 4
+          },
+          "NotMentioned": {
+            "NotMentioned": 3,
+            "Entailment": 2,
+            "Contradiction": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 2.6235
+      },
+      "C": {
+        "correct": 9,
+        "strict": 4,
+        "valid": 18,
+        "supported": 3,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 5,
+        "wrong_with_exact_citations": 1,
+        "invalid_ids": 12,
+        "issues": {
+          "invalid_citation": 1,
+          "matched": 4,
+          "missing_evidence": 1,
+          "extra_evidence": 3,
+          "false_support": 2,
+          "unsupported_support": 2,
+          "wrong_relation": 5
+        },
+        "confusion": {
+          "Entailment": {
+            "Entailment": 4,
+            "Contradiction": 2
+          },
+          "Contradiction": {
+            "Contradiction": 1,
+            "Entailment": 2,
+            "NotMentioned": 3
+          },
+          "NotMentioned": {
+            "NotMentioned": 4,
+            "Entailment": 2
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 2.7402
+      }
+    },
+    "pairs": {
+      "AB": {
+        "gained": [
+          "47/nda-18",
+          "289/nda-8",
+          "310/nda-12",
+          "357/nda-20"
+        ],
+        "lost": [
+          "47/nda-2",
+          "289/nda-20",
+          "357/nda-10"
+        ],
+        "both_correct": [
+          "47/nda-17",
+          "289/nda-10",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-17",
+          "310/nda-11",
+          "357/nda-2",
+          "600/nda-17",
+          "600/nda-4"
+        ],
+        "invalid": []
+      },
+      "BC": {
+        "gained": [
+          "47/nda-2",
+          "357/nda-10"
+        ],
+        "lost": [],
+        "both_correct": [
+          "47/nda-18",
+          "47/nda-17",
+          "289/nda-8",
+          "289/nda-10",
+          "310/nda-12",
+          "357/nda-20",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "289/nda-20",
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-17",
+          "310/nda-11",
+          "357/nda-2",
+          "600/nda-17",
+          "600/nda-4"
+        ],
+        "invalid": []
+      },
+      "AC": {
+        "gained": [
+          "47/nda-18",
+          "289/nda-8",
+          "310/nda-12",
+          "357/nda-20"
+        ],
+        "lost": [
+          "289/nda-20"
+        ],
+        "both_correct": [
+          "47/nda-17",
+          "47/nda-2",
+          "289/nda-10",
+          "357/nda-10",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-17",
+          "310/nda-11",
+          "357/nda-2",
+          "600/nda-17",
+          "600/nda-4"
+        ],
+        "invalid": []
+      }
+    },
+    "details": {
+      "A": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              10,
+              22
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 1,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              21
+            ],
+            "extra": [
+              19,
+              20
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [
+            39
+          ],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              29
+            ],
+            "extra": [
+              38,
+              39
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              27
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              38
+            ],
+            "extra": [
+              42
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              24,
+              25
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              14
+            ],
+            "extra": [
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              27,
+              28
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              12
+            ]
+          },
+          "issue": "false_support"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 2,
+            "missing": [
+              5
+            ],
+            "extra": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44
+            ]
+          },
+          "issue": "false_support"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": [
+              6,
+              7,
+              8,
+              12,
+              13,
+              14,
+              15,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ]
+          },
+          "issue": "wrong_relation"
+        }
+      },
+      "B": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              5,
+              7,
+              9
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 5,
+            "missing": [
+              6,
+              7
+            ],
+            "extra": []
+          },
+          "issue": "false_support"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              26
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              24,
+              25,
+              38,
+              40
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              24,
+              25
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              24
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              26
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              13
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [
+            2
+          ],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 1,
+            "missing": [
+              14,
+              15
+            ],
+            "extra": [
+              2
+            ]
+          },
+          "issue": "false_support"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              4
+            ],
+            "extra": [
+              14,
+              15
+            ]
+          },
+          "issue": "wrong_relation"
+        }
+      },
+      "C": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          },
+          "issue": "invalid_citation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 1,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              21
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              26
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": [
+              29
+            ]
+          },
+          "issue": "false_support"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              24,
+              25
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              24,
+              25
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": [
+              24
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              14,
+              19,
+              24
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              13
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [
+            2
+          ],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 3,
+            "missing": [],
+            "extra": [
+              2,
+              16
+            ]
+          },
+          "issue": "false_support"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              4,
+              16
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        }
+      }
+    }
+  },
+  "qwen3.5:2b-q4_K_M": {
+    "summary": {
+      "A": {
+        "correct": 8,
+        "strict": 3,
+        "valid": 18,
+        "supported": 2,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 5,
+        "wrong_with_exact_citations": 0,
+        "invalid_ids": 0,
+        "issues": {
+          "wrong_relation": 9,
+          "matched": 3,
+          "missing_evidence": 3,
+          "extra_evidence": 2,
+          "unsupported_support": 1
+        },
+        "confusion": {
+          "Entailment": {
+            "Contradiction": 3,
+            "Entailment": 2,
+            "NotMentioned": 1
+          },
+          "Contradiction": {
+            "Contradiction": 3,
+            "NotMentioned": 3
+          },
+          "NotMentioned": {
+            "NotMentioned": 3,
+            "Contradiction": 2,
+            "Entailment": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 6.7588
+      },
+      "B": {
+        "correct": 7,
+        "strict": 4,
+        "valid": 18,
+        "supported": 0,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 3,
+        "wrong_with_exact_citations": 0,
+        "invalid_ids": 0,
+        "issues": {
+          "wrong_relation": 10,
+          "matched": 4,
+          "missing_evidence": 3,
+          "unsupported_support": 1
+        },
+        "confusion": {
+          "Entailment": {
+            "Contradiction": 4,
+            "Entailment": 1,
+            "NotMentioned": 1
+          },
+          "Contradiction": {
+            "Contradiction": 2,
+            "NotMentioned": 4
+          },
+          "NotMentioned": {
+            "NotMentioned": 4,
+            "Contradiction": 1,
+            "Entailment": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 2.8022
+      },
+      "C": {
+        "correct": 5,
+        "strict": 3,
+        "valid": 18,
+        "supported": 1,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 2,
+        "wrong_with_exact_citations": 1,
+        "invalid_ids": 0,
+        "issues": {
+          "wrong_relation": 12,
+          "matched": 3,
+          "extra_evidence": 1,
+          "unsupported_support": 1,
+          "missing_evidence": 1
+        },
+        "confusion": {
+          "Entailment": {
+            "Contradiction": 4,
+            "Entailment": 1,
+            "NotMentioned": 1
+          },
+          "Contradiction": {
+            "NotMentioned": 5,
+            "Contradiction": 1
+          },
+          "NotMentioned": {
+            "NotMentioned": 3,
+            "Contradiction": 2,
+            "Entailment": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 3.2239
+      }
+    },
+    "pairs": {
+      "AB": {
+        "gained": [
+          "357/nda-10"
+        ],
+        "lost": [
+          "310/nda-17",
+          "357/nda-20"
+        ],
+        "both_correct": [
+          "47/nda-17",
+          "47/nda-2",
+          "289/nda-8",
+          "310/nda-11",
+          "600/nda-17",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "47/nda-18",
+          "289/nda-10",
+          "289/nda-20",
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-12",
+          "357/nda-2",
+          "600/nda-4"
+        ],
+        "invalid": []
+      },
+      "BC": {
+        "gained": [],
+        "lost": [
+          "47/nda-2",
+          "310/nda-11"
+        ],
+        "both_correct": [
+          "47/nda-17",
+          "289/nda-8",
+          "357/nda-10",
+          "600/nda-17",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "47/nda-18",
+          "289/nda-10",
+          "289/nda-20",
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-12",
+          "310/nda-17",
+          "357/nda-20",
+          "357/nda-2",
+          "600/nda-4"
+        ],
+        "invalid": []
+      },
+      "AC": {
+        "gained": [
+          "357/nda-10"
+        ],
+        "lost": [
+          "47/nda-2",
+          "310/nda-17",
+          "310/nda-11",
+          "357/nda-20"
+        ],
+        "both_correct": [
+          "47/nda-17",
+          "289/nda-8",
+          "600/nda-17",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "47/nda-18",
+          "289/nda-10",
+          "289/nda-20",
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-12",
+          "357/nda-2",
+          "600/nda-4"
+        ],
+        "invalid": []
+      }
+    },
+    "details": {
+      "A": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              1,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 5,
+            "missing": [
+              3,
+              4
+            ],
+            "extra": [
+              1,
+              8,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              8
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              14,
+              25,
+              26,
+              27,
+              30,
+              38,
+              39,
+              40,
+              41,
+              42
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": [
+              25,
+              26,
+              27,
+              30,
+              39,
+              41,
+              42
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              24,
+              25
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              14,
+              19
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              24
+            ],
+            "extra": [
+              40
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": [
+              1,
+              2
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              13
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 3,
+            "missing": [],
+            "extra": [
+              2,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              4
+            ],
+            "extra": [
+              1,
+              2,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          "issue": "wrong_relation"
+        }
+      },
+      "B": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              21
+            ],
+            "extra": [
+              3,
+              7
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 2,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              29
+            ],
+            "extra": [
+              26
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              25
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              38,
+              40
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              24,
+              25
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              14
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              13
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 1,
+            "missing": [
+              14,
+              15
+            ],
+            "extra": [
+              4
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              4,
+              16
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        }
+      },
+      "C": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              21
+            ],
+            "extra": [
+              7
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 0,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              21
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              26
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              24,
+              25
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              38,
+              40
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              24,
+              25
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              24
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              13
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 1,
+            "missing": [
+              14,
+              15
+            ],
+            "extra": [
+              4
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              4,
+              16
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        }
+      }
+    }
+  },
+  "qwen3:4b": {
+    "summary": {
+      "A": {
+        "correct": 11,
+        "strict": 7,
+        "valid": 18,
+        "supported": 4,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 7,
+        "wrong_with_exact_citations": 1,
+        "invalid_ids": 0,
+        "issues": {
+          "extra_evidence": 1,
+          "wrong_relation": 5,
+          "matched": 7,
+          "unsupported_support": 1,
+          "missing_evidence": 3,
+          "false_support": 1
+        },
+        "confusion": {
+          "Entailment": {
+            "Entailment": 3,
+            "Contradiction": 3
+          },
+          "Contradiction": {
+            "NotMentioned": 1,
+            "Contradiction": 4,
+            "Entailment": 1
+          },
+          "NotMentioned": {
+            "Contradiction": 1,
+            "NotMentioned": 4,
+            "Entailment": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 33.6034
+      },
+      "B": {
+        "correct": 13,
+        "strict": 7,
+        "valid": 18,
+        "supported": 5,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 11,
+        "wrong_with_exact_citations": 0,
+        "invalid_ids": 0,
+        "issues": {
+          "matched": 7,
+          "wrong_relation": 4,
+          "unsupported_support": 1,
+          "missing_evidence": 6
+        },
+        "confusion": {
+          "Entailment": {
+            "Entailment": 6
+          },
+          "Contradiction": {
+            "NotMentioned": 1,
+            "Contradiction": 5
+          },
+          "NotMentioned": {
+            "Contradiction": 3,
+            "NotMentioned": 2,
+            "Entailment": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 16.6304
+      },
+      "C": {
+        "correct": 11,
+        "strict": 5,
+        "valid": 18,
+        "supported": 4,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 9,
+        "wrong_with_exact_citations": 1,
+        "invalid_ids": 0,
+        "issues": {
+          "matched": 5,
+          "missing_evidence": 5,
+          "wrong_relation": 5,
+          "unsupported_support": 1,
+          "false_support": 1,
+          "extra_evidence": 1
+        },
+        "confusion": {
+          "Entailment": {
+            "Entailment": 5,
+            "Contradiction": 1
+          },
+          "Contradiction": {
+            "Contradiction": 4,
+            "NotMentioned": 1,
+            "Entailment": 1
+          },
+          "NotMentioned": {
+            "NotMentioned": 2,
+            "Contradiction": 3,
+            "Entailment": 1
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 20.9461
+      }
+    },
+    "pairs": {
+      "AB": {
+        "gained": [
+          "310/nda-12",
+          "310/nda-17",
+          "357/nda-20",
+          "600/nda-4"
+        ],
+        "lost": [
+          "357/nda-10",
+          "600/nda-12"
+        ],
+        "both_correct": [
+          "47/nda-18",
+          "289/nda-8",
+          "289/nda-10",
+          "289/nda-20",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-11",
+          "357/nda-2",
+          "600/nda-17"
+        ],
+        "both_wrong": [
+          "47/nda-17",
+          "47/nda-2",
+          "301/nda-19"
+        ],
+        "invalid": []
+      },
+      "BC": {
+        "gained": [
+          "47/nda-17",
+          "47/nda-2"
+        ],
+        "lost": [
+          "289/nda-10",
+          "289/nda-20",
+          "310/nda-12",
+          "310/nda-17"
+        ],
+        "both_correct": [
+          "47/nda-18",
+          "289/nda-8",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-11",
+          "357/nda-20",
+          "357/nda-2",
+          "600/nda-17",
+          "600/nda-4"
+        ],
+        "both_wrong": [
+          "301/nda-19",
+          "357/nda-10",
+          "600/nda-12"
+        ],
+        "invalid": []
+      },
+      "AC": {
+        "gained": [
+          "47/nda-17",
+          "47/nda-2",
+          "357/nda-20",
+          "600/nda-4"
+        ],
+        "lost": [
+          "289/nda-10",
+          "289/nda-20",
+          "357/nda-10",
+          "600/nda-12"
+        ],
+        "both_correct": [
+          "47/nda-18",
+          "289/nda-8",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-11",
+          "357/nda-2",
+          "600/nda-17"
+        ],
+        "both_wrong": [
+          "301/nda-19",
+          "310/nda-12",
+          "310/nda-17"
+        ],
+        "invalid": []
+      }
+    },
+    "details": {
+      "A": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              11,
+              12
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              22
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 0,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              21
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              40,
+              41
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              38
+            ],
+            "extra": [
+              41
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              24
+            ],
+            "extra": [
+              26,
+              27
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              14
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "false_support"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": [
+              24
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 2,
+            "missing": [
+              5
+            ],
+            "extra": [
+              13,
+              16
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              16
+            ],
+            "extra": [
+              5,
+              6
+            ]
+          },
+          "issue": "wrong_relation"
+        }
+      },
+      "B": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              3
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 0,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              9,
+              21
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              38
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              38
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              14
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 1,
+            "missing": [
+              5,
+              14
+            ],
+            "extra": [
+              16
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              15,
+              16
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              16
+            ],
+            "extra": [
+              5
+            ]
+          },
+          "issue": "missing_evidence"
+        }
+      },
+      "C": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 1,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              9,
+              21
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              29
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              26
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              24,
+              25,
+              38,
+              40
+            ]
+          },
+          "issue": "unsupported_support"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              38
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              14
+            ],
+            "extra": [
+              24
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Entailment",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "false_support"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              13
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 1,
+            "missing": [
+              5,
+              14
+            ],
+            "extra": [
+              16
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "Contradiction",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": [
+              15,
+              16
+            ]
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              16
+            ],
+            "extra": [
+              5
+            ]
+          },
+          "issue": "missing_evidence"
+        }
+      }
+    }
+  },
+  "qwen/qwen3.8-27b": {
+    "summary": {
+      "A": {
+        "correct": 16,
+        "strict": 10,
+        "valid": 18,
+        "supported": 6,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 10,
+        "wrong_with_exact_citations": 0,
+        "invalid_ids": 0,
+        "issues": {
+          "wrong_relation": 2,
+          "matched": 10,
+          "missing_evidence": 4,
+          "extra_evidence": 2
+        },
+        "confusion": {
+          "Entailment": {
+            "NotMentioned": 1,
+            "Entailment": 5
+          },
+          "Contradiction": {
+            "Contradiction": 5,
+            "NotMentioned": 1
+          },
+          "NotMentioned": {
+            "NotMentioned": 6
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 0.4183
+      },
+      "B": {
+        "correct": 16,
+        "strict": 13,
+        "valid": 18,
+        "supported": 8,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 10,
+        "wrong_with_exact_citations": 0,
+        "invalid_ids": 0,
+        "issues": {
+          "wrong_relation": 2,
+          "matched": 13,
+          "missing_evidence": 2,
+          "extra_evidence": 1
+        },
+        "confusion": {
+          "Entailment": {
+            "NotMentioned": 1,
+            "Entailment": 5
+          },
+          "Contradiction": {
+            "Contradiction": 5,
+            "NotMentioned": 1
+          },
+          "NotMentioned": {
+            "NotMentioned": 6
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 0.4172
+      },
+      "C": {
+        "correct": 15,
+        "strict": 13,
+        "valid": 18,
+        "supported": 7,
+        "n": 18,
+        "evidence_claims": 12,
+        "evidence_correct": 9,
+        "wrong_with_exact_citations": 0,
+        "invalid_ids": 0,
+        "issues": {
+          "wrong_relation": 3,
+          "matched": 13,
+          "missing_evidence": 2
+        },
+        "confusion": {
+          "Entailment": {
+            "NotMentioned": 2,
+            "Entailment": 4
+          },
+          "Contradiction": {
+            "Contradiction": 5,
+            "NotMentioned": 1
+          },
+          "NotMentioned": {
+            "NotMentioned": 6
+          }
+        },
+        "completions": {
+          "stop": 6
+        },
+        "median_seconds": 0.3543
+      }
+    },
+    "pairs": {
+      "AB": {
+        "gained": [],
+        "lost": [],
+        "both_correct": [
+          "47/nda-17",
+          "47/nda-2",
+          "289/nda-8",
+          "289/nda-10",
+          "289/nda-20",
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-12",
+          "310/nda-17",
+          "310/nda-11",
+          "357/nda-20",
+          "357/nda-10",
+          "357/nda-2",
+          "600/nda-12",
+          "600/nda-4"
+        ],
+        "both_wrong": [
+          "47/nda-18",
+          "600/nda-17"
+        ],
+        "invalid": []
+      },
+      "BC": {
+        "gained": [],
+        "lost": [
+          "600/nda-4"
+        ],
+        "both_correct": [
+          "47/nda-17",
+          "47/nda-2",
+          "289/nda-8",
+          "289/nda-10",
+          "289/nda-20",
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-12",
+          "310/nda-17",
+          "310/nda-11",
+          "357/nda-20",
+          "357/nda-10",
+          "357/nda-2",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "47/nda-18",
+          "600/nda-17"
+        ],
+        "invalid": []
+      },
+      "AC": {
+        "gained": [],
+        "lost": [
+          "600/nda-4"
+        ],
+        "both_correct": [
+          "47/nda-17",
+          "47/nda-2",
+          "289/nda-8",
+          "289/nda-10",
+          "289/nda-20",
+          "301/nda-19",
+          "301/nda-16",
+          "301/nda-7",
+          "310/nda-12",
+          "310/nda-17",
+          "310/nda-11",
+          "357/nda-20",
+          "357/nda-10",
+          "357/nda-2",
+          "600/nda-12"
+        ],
+        "both_wrong": [
+          "47/nda-18",
+          "600/nda-17"
+        ],
+        "invalid": []
+      }
+    },
+    "details": {
+      "A": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              21
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 1,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              21
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              27
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              24
+            ],
+            "extra": [
+              29
+            ]
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              14
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": [
+              25
+            ]
+          },
+          "issue": "extra_evidence"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 0,
+            "missing": [
+              5,
+              14,
+              15
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              16
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        }
+      },
+      "B": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              21
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 2,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 0,
+            "missing": [
+              5,
+              14,
+              15
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": [
+              5,
+              15
+            ]
+          },
+          "issue": "extra_evidence"
+        }
+      },
+      "C": {
+        "47/nda-18": {
+          "expected": "Entailment",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 1,
+            "hit": 0,
+            "missing": [
+              21
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "47/nda-17": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "47/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 7,
+            "hit": 1,
+            "missing": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              21
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "289/nda-8": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "289/nda-20": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-19": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-16": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "301/nda-7": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 1,
+            "missing": [
+              24
+            ],
+            "extra": []
+          },
+          "issue": "missing_evidence"
+        },
+        "310/nda-12": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 2,
+            "hit": 2,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "310/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "310/nda-11": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-20": {
+          "expected": "Entailment",
+          "verdict": "Entailment",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-10": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "357/nda-2": {
+          "expected": "Contradiction",
+          "verdict": "Contradiction",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": true,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 1,
+            "hit": 1,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-17": {
+          "expected": "Contradiction",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 3,
+            "hit": 0,
+            "missing": [
+              5,
+              14,
+              15
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        },
+        "600/nda-12": {
+          "expected": "NotMentioned",
+          "verdict": "NotMentioned",
+          "correct": true,
+          "valid": true,
+          "strict": true,
+          "accepted": true,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": true,
+            "exact": true,
+            "reference": 0,
+            "required": 0,
+            "hit": 0,
+            "missing": [],
+            "extra": []
+          },
+          "issue": "matched"
+        },
+        "600/nda-4": {
+          "expected": "Entailment",
+          "verdict": "NotMentioned",
+          "correct": false,
+          "valid": true,
+          "strict": false,
+          "accepted": false,
+          "supported": false,
+          "invalid_ids": [],
+          "evidence": {
+            "strict": false,
+            "exact": false,
+            "reference": 0,
+            "required": 2,
+            "hit": 0,
+            "missing": [
+              4,
+              16
+            ],
+            "extra": []
+          },
+          "issue": "wrong_relation"
+        }
+      }
+    }
+  }
+}
