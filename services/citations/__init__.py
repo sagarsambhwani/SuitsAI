@@ -148,6 +148,11 @@ class Verifier:
         require(len(set(ids)) == len(ids), "Duplicate evidence")
         require([p["page"] for p in exact] == sorted(p["page"] for p in exact),
                 "Pages out of order")
+        if kind == "context":
+            for left, right in zip(exact, exact[1:]):
+                if left["page"] == right["page"]:
+                    require(left["reader"] == right["reader"] and left["end"] <= right["start"],
+                            "Unordered or overlapping context")
         require(_relation(self._index, kind, ids), "Unsupported relationship")
         blockers = _blockers(self._index, exact)
         return dict(status="reproduced", evidence=expected, blockers=blockers)
@@ -164,3 +169,12 @@ class Verifier:
         citation = Citation(document.id, document.digest, part["page"], part["start"], part["text"])
         citation.verify(document)
         return citation
+
+
+def verify_pair(rule_source, rule, policy_source, policy):
+    """The caller supplies the expected source for each side independently."""
+    verified_rule = rule_source.verify_bundle(rule)
+    verified_policy = policy_source.verify_bundle(policy)
+    require(verified_rule["evidence"]["source"] != verified_policy["evidence"]["source"],
+            "Select distinct documents")
+    return dict(rule=verified_rule, policy=verified_policy)
