@@ -1,0 +1,206 @@
+[
+  {
+    "id": "P01",
+    "source": "rbi13719",
+    "page": 2,
+    "first": 2,
+    "ends": [
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "focus": "indirect acquisition",
+    "window_sha256": "71a3a9ec8bebd90e08e5158eae1f2338fee836dfcab360dbb75e2800eae1b6ee",
+    "gold": {
+      "evidence": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "conditions": [
+        3,
+        4,
+        5
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "P02",
+    "source": "idfcgen",
+    "page": 55,
+    "first": 3,
+    "ends": [
+      5,
+      8,
+      10,
+      12,
+      17
+    ],
+    "focus": "consist of 365 days",
+    "window_sha256": "31ddf98147577c45ea254f50735e859985dcd295296a0e81b9efc3f40def1311",
+    "gold": {
+      "evidence": [
+        3
+      ],
+      "conditions": [],
+      "exceptions": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "P03",
+    "source": "rbi13488",
+    "page": 6,
+    "first": 11,
+    "ends": [
+      13,
+      15,
+      18,
+      20,
+      24,
+      26,
+      29
+    ],
+    "focus": "make telephonic contacts",
+    "window_sha256": "03b87e059254a4cefc544b659a1b981caf1e0a493e2e952de83f915df8765557",
+    "gold": {
+      "evidence": [
+        1,
+        5
+      ],
+      "conditions": [
+        5
+      ],
+      "exceptions": [
+        5
+      ]
+    }
+  },
+  {
+    "id": "P04",
+    "source": "rbi13797",
+    "page": 2,
+    "first": 20,
+    "ends": [
+      21,
+      23,
+      27,
+      29
+    ],
+    "focus": "quorum of three",
+    "window_sha256": "ebbf6a33f7c130cdf2d25425c8f29dc351058a542d91ccec963b18602d661ef4",
+    "gold": {
+      "evidence": [
+        3
+      ],
+      "conditions": [],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "P05",
+    "source": "idfcgen",
+    "page": 52,
+    "first": 3,
+    "ends": [
+      3,
+      5,
+      8,
+      10,
+      11,
+      13,
+      16
+    ],
+    "focus": "no interest shall be paid",
+    "window_sha256": "984a8f374bcae6e009478e4d386bec508b43ee7b34c6d34f1710b49c778f9e65",
+    "gold": {
+      "evidence": [
+        6,
+        7
+      ],
+      "conditions": [
+        7
+      ],
+      "exceptions": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "P06",
+    "source": "rbi13756",
+    "page": 1,
+    "first": 20,
+    "ends": [
+      20,
+      22,
+      23,
+      30,
+      32,
+      34
+    ],
+    "focus": "minimum ticket size",
+    "window_sha256": "eaa112f27d80156d92a30e96cb24a47d5da06cf901573c4f5640bc18b1423c08",
+    "gold": {
+      "evidence": [
+        4,
+        5,
+        6
+      ],
+      "conditions": [
+        5
+      ],
+      "exceptions": [
+        5
+      ]
+    }
+  },
+  {
+    "id": "P07",
+    "source": "hdfcaddon",
+    "page": 4,
+    "first": 50,
+    "ends": [
+      54,
+      56
+    ],
+    "focus": "within 30 days",
+    "window_sha256": "8e5b3d63ec0fb5a4ec28e90cbe7f8a69371789315976346942417b9291a0ee56",
+    "gold": {
+      "evidence": [
+        1
+      ],
+      "conditions": [
+        1
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "id": "P08",
+    "source": "rbi13630",
+    "page": 10,
+    "first": 10,
+    "ends": [
+      13,
+      17,
+      21,
+      24,
+      33
+    ],
+    "focus": "ICAI\u2019s Code of Ethics",
+    "window_sha256": "141b36e768703f6af9e302a576df6851a5765f37a8ce3358289072caeeb00c72",
+    "gold": {
+      "evidence": [
+        3
+      ],
+      "conditions": [],
+      "exceptions": []
+    }
+  }
+]
