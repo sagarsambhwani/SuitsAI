@@ -44,38 +44,46 @@ def selected():
     return rows
 
 
-def process(root, folder, source):
+def process(root, folder, source, *, resume=False):
     key = source["id"]
     raw = (root / (key + ".pdf")).read_bytes()
     assert len(raw) == source["size"] and sha256(raw).hexdigest() == source["sha256"]
     summary = dict(id=key, errors={}, pages=[], replay=False, ingested=False)
-    folder.mkdir()
+    if resume:
+        assert {f.name for f in folder.iterdir()} == {"inventory.json", "readers.json"}
+    else:
+        folder.mkdir()
     print(key, "inspect", flush=True)
     inventory = report = graph = verifier = document = None
     try:
-        inventory = capture_source(raw)
+        inventory = read(folder / "inventory.json") if resume else capture_source(raw)
     except ValueError as exc:
         summary["errors"]["inspection"] = str(exc)
     if inventory:
-        write(folder / "inventory.json", inventory)
+        assert inventory["sha256"] == source["sha256"]
+        if not resume:
+            write(folder / "inventory.json", inventory)
         summary.update(inspected=len(inventory["pages"]), partial=inventory["partial"])
         if set(inventory["page_counts"].values()) != {source["pages"]}:
             summary["errors"]["counts"] = "page count mismatch"
     print(key, "extract", flush=True)
     try:
-        report = extract_pdf(raw, readers=READERS, layout_roles=True)
+        report = (read(folder / "readers.json") if resume else
+                  extract_pdf(raw, readers=READERS, layout_roles=True))
     except ValueError as exc:
         summary["errors"]["extraction"] = str(exc)
     pages = {}
     if report:
-        write(folder / "readers.json", report)
+        assert report["sha256"] == source["sha256"]
+        if not resume:
+            write(folder / "readers.json", report)
         pages = {p["page"]: p["outputs"] for p in report["pages"]}
         summary.update(versions=report["versions"], partial_extraction=report["partial"],
                        pages=[dict(number=n, status={r: out["status"] for r, out in outputs.items()})
                               for n, outputs in pages.items()])
         if inventory:
             try:
-                delta = check_inventory(inventory, report)["pages"]
+                delta = check_inventory(inventory, report)
                 summary["inventory_disagreements"] = sum(
                     any(value != 0 for value in row["nonspace_delta"].values()) for row in delta)
             except ValueError as exc:
@@ -111,7 +119,12 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("inputs", type=Path)
     cli.add_argument("output", type=Path)
+    cli.add_argument("--resume-first", action="store_true", help="Reuse the first inspection and extraction only")
     args = cli.parse_args()
-    args.output.mkdir()
-    for item in selected():
-        process(args.inputs, args.output / item["id"], item)
+    cases = selected()
+    if args.resume_first:
+        assert {p.name for p in args.output.iterdir()} == {cases[0]["id"]}
+    else:
+        args.output.mkdir()
+    for i, item in enumerate(cases):
+        process(args.inputs, args.output / item["id"], item, resume=args.resume_first and i == 0)
