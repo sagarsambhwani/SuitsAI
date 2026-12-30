@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoyagerAI · Independent evidence review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192c40;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 22px 76px}
+small,.muted{color:#526678}small{font-weight:700;letter-spacing:.08em}h1,h2,p{margin:6px 0 14px}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em}h2{font-size:22px}
+header,.controls,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+input,textarea,button,select{font:inherit;accent-color:#03695b}button,select,input[type=text],textarea{border:1px solid #c4ced9;padding:9px 13px;border-radius:7px;background:#fff;color:inherit}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#03695b}button:disabled{opacity:.5;cursor:auto}button.primary{background:#075e56;border-color:#075e56;color:white}
+article{margin:16px 0;background:white;border:1px solid #d9e0e7;border-radius:12px;padding:22px}nav{margin-top:16px;justify-content:start}nav button.active{box-shadow:inset 0 0 0 2px #102e40}nav button.done{background:#ccf0e7}
+mark{background:#ffecad}a{color:#075e56}textarea{width:100%;min-height:74px;resize:vertical}.unit{border-top:1px solid #e4e8ef;padding:14px 0;display:grid;grid-template-columns:34px minmax(0,1fr) 290px;align-items:start;gap:8px}.id{color:#086959;font-weight:bold}
+.unit p{font:17px/1.55 Georgia,serif;margin:0;overflow-wrap:anywhere}.checks{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.checks label{display:flex;flex-direction:column;align-items:center;font-size:13px;min-width:84px;cursor:pointer;border-radius:8px;padding:6px;background:#f3f5f8}
+.checks label:has(:checked){background:#d2f0ea;color:#075e56}input[type=checkbox]{width:19px;height:19px}fieldset{border:0;padding:0;margin:16px 0}legend{font-weight:700}
+#notice{color:#943e1b;font-weight:600}details{margin:12px 0}summary{cursor:pointer}label{font-weight:600}button:focus-visible{outline:3px solid #4886c3}
+@media(max-width:780px){main{padding:20px 10px}article{padding:14px}.unit{grid-template-columns:26px 1fr}.checks{grid-column:1/-1;justify-content:start}.checks label{min-width:74px}input[type=text]{max-width:100%}}
+</style></head>
+<body><main>
+<small>VOYAGERAI &nbsp; / &nbsp; INDEPENDENT REVIEW</small>
+<header><h1>Which passages support the rule?</h1><label>Reviewer ID <input type="text" id="name" autocomplete="off" size="14"></label></header>
+<p class="muted">Read each highlighted phrase in context. Choose every passage needed to understand the rule, then mark any triggers and exceptions.</p>
+<details><summary>Review instructions</summary><p><b>Evidence</b> includes the actor, required action, applicable limits, necessary introductions, definitions and qualifications. <b>Conditions</b> specify when or to whom the rule applies. <b>Exceptions</b> exclude or relax part of it. A passage can have several roles. Leave a role blank if it does not apply.</p>
+<p>Use the letter beside each passage. Printed section numbers belong to the source. If another complete selection is equally defensible, record it separately. If the passage alone is insufficient, mark it unresolved and explain why. Work independently. This local page keeps answers in memory until it closes. Export your review before leaving.</p></details>
+<nav id="nav" aria-label="Cases"></nav>
+<article>
+<div class="controls"><small id="heading"></small><a target="_blank" rel="noreferrer" id="source">Original PDF ↗</a></div>
+<h2 id="focus"></h2>
+<label><input type="checkbox" id="skip"> Unresolved · needs more context</label>
+<div id="options"></div>
+<button id="add">+ Add an alternative</button>
+<p></p><label for="reason">Why did you select these passages?</label><textarea id="reason" placeholder="Explain the boundary or describe what is missing."></textarea>
+<div id="notice" role="status"></div>
+</article>
+<div class="controls"><button id="back">Previous</button><span id="progress"></span><button id="next">Next case</button><button class="primary" id="save">Export review</button></div>
+</main>
+<script>
+const data=__PACKET__;
+const $=s=>document.getElementById(s),fields=['evidence','conditions','exceptions'];
+function el(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n}
+const blank=()=>({evidence:[],conditions:[],exceptions:[]});
+const states=data.cases.map(()=>({reason:'',alternatives:[blank()],skip:false}));
+let at=0;
+function complete(i){
+ const s=states[i],c=data.cases[i];
+ if(!s.reason.trim())return false;
+ if(s.skip)return true;
+ return s.alternatives.every(a=>a.evidence.some(v=>c.paragraphs[v-1].includes(c.focus))) &&
+ new Set(s.alternatives.map(a=>JSON.stringify(a))).size===s.alternatives.length
+}
+function go(i){at=i;draw();window.scrollTo(0,0)}
+function update(){
+ const nav=$('nav');nav.replaceChildren();
+ data.cases.forEach((c,i)=>{const b=el('button',c.id,(complete(i)?'done ':'')+(i===at?'active':''));b.onclick=()=>go(i);nav.append(b)});
+ $('progress').textContent=states.filter((v,i)=>complete(i)).length+' of '+states.length+' complete';
+ $('notice').textContent='';
+}
+function draw(){
+ const s=states[at],c=data.cases[at];
+ $('heading').textContent=c.id+'   /   PDF PAGE '+c.page;
+ $('source').href=c.url+'#page='+c.page;$('focus').textContent='“'+c.focus+'”';
+ $('reason').value=s.reason;$('skip').checked=s.skip;$('add').hidden=s.skip;
+ $('back').disabled=!at;$('next').disabled=at===states.length-1;
+ const host=$('options');host.replaceChildren();
+ (s.skip?[blank()]:s.alternatives).forEach((a,idx)=>{
+  const group=el('fieldset');group.disabled=s.skip;
+  group.append(el('legend',s.skip?'Source passages':'Selection '+(idx+1)));
+  c.paragraphs.forEach((txt,j)=>{
+   const id=j+1,row=el('div',undefined,'unit'),text=el('p'),checks=el('div',undefined,'checks');
+   const pos=txt.indexOf(c.focus);
+   if(pos<0)text.textContent=txt;else text.append(txt.slice(0,pos),el('mark',c.focus),txt.slice(pos+c.focus.length));
+   row.append(el('span',String.fromCharCode(65+j),'id'),text,checks);
+   const inputs={};
+   fields.forEach(k=>{
+    const label=el('label'),check=el('input');check.type='checkbox';inputs[k]=check;
+    check.checked=a[k].includes(id);
+    check.onchange=()=>{
+      if(k!=='evidence'&&check.checked)inputs.evidence.checked=true;
+      if(!inputs.evidence.checked)inputs.conditions.checked=inputs.exceptions.checked=false;
+      fields.forEach(f=>{a[f]=a[f].filter(v=>v!==id);if(inputs[f].checked)a[f].push(id);a[f].sort((x,y)=>x-y)});
+      update()
+    };
+    label.append(check,k[0].toUpperCase()+k.slice(1));checks.append(label)
+   });group.append(row)
+  });
+  if(idx){const del=el('button','Remove alternative');del.onclick=()=>{s.alternatives.splice(idx,1);draw()};group.append(del)}
+  host.append(group)
+ });
+ update()
+}
+$('reason').oninput=e=>{states[at].reason=e.target.value;update()};
+$('skip').onchange=e=>{states[at].skip=e.target.checked;draw()};
+$('add').onclick=()=>{states[at].alternatives.push(blank());draw()};
+$('back').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+$('save').onclick=()=>{
+ const reviewer=$('name').value.trim(),missing=states.findIndex((s,i)=>!complete(i));
+ if(!reviewer){$('name').focus();$('notice').textContent='Add a reviewer ID.';return}
+ if(missing>=0){go(missing);$('notice').textContent='Include the highlighted passage in each distinct selection or mark unresolved. Add your reason.';return}
+ const cases={};states.forEach((s,i)=>cases[data.cases[i].id]={reason:s.reason.trim(),alternatives:s.skip?[]:s.alternatives});
+ const href=URL.createObjectURL(new Blob([JSON.stringify({reviewer,batch:data.batch,cases},null,2)],{type:'application/json'}));
+ const a=el('a');a.href=href;a.download='review-'+reviewer.replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(href),2000)
+};
+draw()
+</script></body></html>
