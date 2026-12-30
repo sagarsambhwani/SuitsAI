@@ -7,6 +7,7 @@ from pathlib import Path
 import time
 
 import httpx
+from benchmark.phase26groq.run import ENDPOINT
 
 from benchmark.phase26b.task import FIELDS, digest, valid
 from benchmark.phase26groq.run import MODEL, call, request
@@ -107,12 +108,35 @@ def answer(row):
     return value
 
 
+def review_call(client, meta, body):
+    """The previous Qwen-only client pins its own model, even for reviewer requests."""
+    assert body["model"] == meta["model"] == REVIEWER
+    start = time.perf_counter()
+    row = dict(meta)
+    try:
+        resp = client.post(ENDPOINT, json=body)
+        row.update(elapsed=round(time.perf_counter() - start, 4), status=resp.status_code)
+        resp.raise_for_status()
+        data = resp.json()
+        if data["model"] != REVIEWER:
+            raise ValueError("Unexpected reviewer")
+        choice = data["choices"][0]
+        row.update(done_reason=choice["finish_reason"], raw=choice["message"]["content"],
+                   prompt_tokens=data["usage"]["prompt_tokens"],
+                   completion_tokens=data["usage"]["completion_tokens"],
+                   fingerprint=data.get("system_fingerprint"))
+    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as exc:
+        row.update(error=type(exc).__name__, elapsed=round(time.perf_counter() - start, 4))
+    return row
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
     cli = argparse.ArgumentParser()
     cli.add_argument("pdfs", type=Path)
     cli.add_argument("--send", type=Path, help="Send public windows and create a new private log")
+    cli.add_argument("--prefix", type=Path, help="Preserve a prior log, skipping all attempted requests")
     args = cli.parse_args()
     batch = list(requests(args.pdfs))
     assert len(batch) == 48
@@ -123,15 +147,20 @@ def main():
             assert read("requests.json") == frozen
         return
     assert read("requests.json") == frozen
+    prior = [json.loads(s) for s in args.prefix.read_bytes().splitlines()] if args.prefix else []
+    for i, row in enumerate(prior):
+        assert all(row[k] == v for k, v in frozen[i].items())
     key = os.getenv("GROQ_API_KEY") or getpass.getpass("Groq access: ")
     with httpx.Client(headers={"Authorization": "Bearer " + key.strip()},
                       trust_env=False, timeout=80) as client, args.send.open("x", encoding="utf8") as out:
         previous = {}
-        for n, (meta, body) in enumerate(batch, 1):
+        for row in prior:
+            print(json.dumps(row), file=out, flush=True)
+        for n, (meta, body) in enumerate(batch[len(prior):], len(prior)+1):
             model = meta["model"]
             time.sleep(max(0, previous.get(model, -10) + 6.5 - time.monotonic()))
             previous[model] = time.monotonic()
-            row = call(client, meta, body)
+            row = (review_call if model == REVIEWER else call)(client, meta, body)
             print(json.dumps(row), file=out, flush=True)
             print(n, meta["id"], meta["arm"], meta["field"], row.get("status"), row.get("done_reason"), flush=True)
             if row.get("status") in (401, 403) or (meta["arm"] == "review" and not answer(row)):
