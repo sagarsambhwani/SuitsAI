@@ -1,0 +1,2380 @@
+{
+  "summary": {
+    "lfm3:1.7b": {
+      "cases": 10,
+      "invalid": 0,
+      "complete": 0,
+      "evidence": {
+        "required": 46,
+        "hit": 33,
+        "extra": 94,
+        "invented": 43,
+        "exact": 0,
+        "false_positive_cases": 9,
+        "missed_cases": 3
+      },
+      "conditions": {
+        "required": 17,
+        "hit": 4,
+        "extra": 20,
+        "invented": 0,
+        "exact": 3,
+        "false_positive_cases": 4,
+        "missed_cases": 5
+      },
+      "exceptions": {
+        "required": 9,
+        "hit": 1,
+        "extra": 10,
+        "invented": 0,
+        "exact": 5,
+        "false_positive_cases": 2,
+        "missed_cases": 4
+      },
+      "runtime": {
+        "seconds_min_median_max": [
+          2.0914,
+          2.7274,
+          4.8863
+        ],
+        "warmup_seconds": [
+          20.4817,
+          20.9144
+        ],
+        "completion_counts": {
+          "stop": 10
+        },
+        "allocation_mib": [
+          1186.47,
+          1186.47,
+          1186.47
+        ],
+        "gpu_mib": [
+          1186.47,
+          1186.47,
+          1186.47
+        ],
+        "input_tokens": [
+          329,
+          393.0,
+          470
+        ],
+        "output_tokens": [
+          26,
+          73.5,
+          191
+        ],
+        "prefill_s": [
+          1.0671,
+          1.2114,
+          1.5717
+        ],
+        "decode_s": [
+          0.7072,
+          1.4315,
+          3.4771
+        ]
+      }
+    },
+    "qwen3.5:2b-q4_K_M": {
+      "cases": 10,
+      "invalid": 1,
+      "complete": 0,
+      "evidence": {
+        "required": 46,
+        "hit": 34,
+        "extra": 39,
+        "invented": 0,
+        "exact": 0,
+        "false_positive_cases": 7,
+        "missed_cases": 5
+      },
+      "conditions": {
+        "required": 17,
+        "hit": 7,
+        "extra": 45,
+        "invented": 0,
+        "exact": 1,
+        "false_positive_cases": 6,
+        "missed_cases": 4
+      },
+      "exceptions": {
+        "required": 9,
+        "hit": 0,
+        "extra": 0,
+        "invented": 0,
+        "exact": 5,
+        "false_positive_cases": 0,
+        "missed_cases": 4
+      },
+      "runtime": {
+        "seconds_min_median_max": [
+          1.5515,
+          2.6147,
+          5.0145
+        ],
+        "warmup_seconds": [
+          34.1572,
+          31.521
+        ],
+        "completion_counts": {
+          "stop": 9,
+          "length": 1
+        },
+        "allocation_mib": [
+          1655.6,
+          1655.6,
+          1655.6
+        ],
+        "gpu_mib": [
+          1655.6,
+          1655.6,
+          1655.6
+        ],
+        "input_tokens": [
+          337,
+          403,
+          472
+        ],
+        "output_tokens": [
+          17,
+          66,
+          177
+        ],
+        "prefill_s": [
+          1.0815,
+          1.3664,
+          1.5776
+        ],
+        "decode_s": [
+          0.3761,
+          1.3615,
+          3.6294
+        ]
+      }
+    },
+    "qwen3:4b": {
+      "cases": 10,
+      "invalid": 0,
+      "complete": 0,
+      "evidence": {
+        "required": 46,
+        "hit": 38,
+        "extra": 23,
+        "invented": 0,
+        "exact": 1,
+        "false_positive_cases": 8,
+        "missed_cases": 6
+      },
+      "conditions": {
+        "required": 17,
+        "hit": 3,
+        "extra": 7,
+        "invented": 0,
+        "exact": 0,
+        "false_positive_cases": 7,
+        "missed_cases": 7
+      },
+      "exceptions": {
+        "required": 9,
+        "hit": 1,
+        "extra": 0,
+        "invented": 0,
+        "exact": 6,
+        "false_positive_cases": 0,
+        "missed_cases": 4
+      },
+      "runtime": {
+        "seconds_min_median_max": [
+          8.354,
+          10.7409,
+          20.9464
+        ],
+        "warmup_seconds": [
+          51.7177,
+          52.9334
+        ],
+        "completion_counts": {
+          "stop": 10
+        },
+        "allocation_mib": [
+          3967.42,
+          3967.42,
+          3967.42
+        ],
+        "gpu_mib": [
+          2196.82,
+          2196.82,
+          2196.82
+        ],
+        "input_tokens": [
+          325,
+          401.5,
+          478
+        ],
+        "output_tokens": [
+          35,
+          45.0,
+          104
+        ],
+        "prefill_s": [
+          1.4707,
+          2.0956,
+          2.6181
+        ],
+        "decode_s": [
+          6.5586,
+          8.1146,
+          18.9276
+        ]
+      }
+    },
+    "focus": {
+      "cases": 10,
+      "invalid": 0,
+      "complete": 1,
+      "evidence": {
+        "required": 46,
+        "hit": 10,
+        "extra": 0,
+        "invented": 0,
+        "exact": 1,
+        "false_positive_cases": 0,
+        "missed_cases": 9
+      },
+      "conditions": {
+        "required": 17,
+        "hit": 0,
+        "extra": 0,
+        "invented": 0,
+        "exact": 3,
+        "false_positive_cases": 0,
+        "missed_cases": 7
+      },
+      "exceptions": {
+        "required": 9,
+        "hit": 0,
+        "extra": 0,
+        "invented": 0,
+        "exact": 6,
+        "false_positive_cases": 0,
+        "missed_cases": 4
+      }
+    },
+    "window": {
+      "cases": 10,
+      "invalid": 0,
+      "complete": 0,
+      "evidence": {
+        "required": 46,
+        "hit": 46,
+        "extra": 79,
+        "invented": 0,
+        "exact": 0,
+        "false_positive_cases": 10,
+        "missed_cases": 0
+      },
+      "conditions": {
+        "required": 17,
+        "hit": 0,
+        "extra": 0,
+        "invented": 0,
+        "exact": 3,
+        "false_positive_cases": 0,
+        "missed_cases": 7
+      },
+      "exceptions": {
+        "required": 9,
+        "hit": 0,
+        "extra": 0,
+        "invented": 0,
+        "exact": 6,
+        "false_positive_cases": 0,
+        "missed_cases": 4
+      }
+    }
+  },
+  "details": {
+    "lfm3:1.7b": {
+      "C01": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 5,
+          "required": 5,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            5,
+            6,
+            10,
+            11,
+            12,
+            13
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [
+            1
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 4,
+          "missing": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C02": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 2,
+          "required": 2,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "invented": [
+            12
+          ],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [
+            1,
+            2
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C03": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 8,
+          "required": 8,
+          "missing": [],
+          "extra": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 2,
+          "required": 2,
+          "missing": [],
+          "extra": [
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 1,
+          "required": 2,
+          "missing": [
+            4
+          ],
+          "extra": [
+            6
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C04": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 1,
+          "missing": [],
+          "extra": [
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C05": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 2,
+          "required": 2,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C06": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 3,
+          "required": 3,
+          "missing": [],
+          "extra": [
+            3,
+            4,
+            9,
+            10
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 2,
+          "required": 2,
+          "missing": [],
+          "extra": [
+            3,
+            4,
+            5,
+            9,
+            10
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C07": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 0,
+          "required": 5,
+          "missing": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "extra": [
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "invented": [
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 3,
+          "missing": [
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            6
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C08": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 4,
+          "required": 10,
+          "missing": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            17
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 6,
+          "missing": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C09": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 6,
+          "required": 6,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            8
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            9,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C10": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 2,
+          "required": 4,
+          "missing": [
+            1,
+            2
+          ],
+          "extra": [
+            4,
+            5,
+            6
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      }
+    },
+    "qwen3.5:2b-q4_K_M": {
+      "C01": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 5,
+          "required": 5,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            5,
+            6,
+            10,
+            11,
+            12,
+            13
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 1,
+          "required": 1,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 4,
+          "missing": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C02": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            3,
+            4
+          ],
+          "extra": [
+            1,
+            2
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [
+            1,
+            2
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C03": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 8,
+          "required": 8,
+          "missing": [],
+          "extra": [
+            1,
+            2
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 2,
+          "required": 2,
+          "missing": [],
+          "extra": [
+            4,
+            5,
+            8,
+            9,
+            10
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            4,
+            5
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C04": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 1,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C05": {
+        "invalid": 1,
+        "evidence": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            5,
+            6
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C06": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 3,
+          "missing": [
+            5,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 1,
+          "required": 2,
+          "missing": [
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C07": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 5,
+          "required": 5,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            11,
+            12,
+            13,
+            14
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 3,
+          "required": 3,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            6
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C08": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 10,
+          "required": 10,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 6,
+          "missing": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C09": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 4,
+          "required": 6,
+          "missing": [
+            9,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            9,
+            10
+          ],
+          "extra": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C10": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 0,
+          "required": 4,
+          "missing": [
+            1,
+            2,
+            7,
+            8
+          ],
+          "extra": [
+            5
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      }
+    },
+    "qwen3:4b": {
+      "C01": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 4,
+          "required": 5,
+          "missing": [
+            9
+          ],
+          "extra": [
+            5,
+            6
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [
+            8
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 1,
+          "required": 4,
+          "missing": [
+            4,
+            7,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C02": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 2,
+          "missing": [
+            3
+          ],
+          "extra": [
+            5,
+            6
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [
+            4
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C03": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 8,
+          "required": 8,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [
+            5
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            4,
+            5
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C04": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            6
+          ],
+          "extra": [
+            3,
+            4,
+            5
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [
+            4
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C05": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 2,
+          "missing": [
+            5
+          ],
+          "extra": [
+            7
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [
+            9
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C06": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 3,
+          "required": 3,
+          "missing": [],
+          "extra": [
+            3,
+            4
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 1,
+          "required": 2,
+          "missing": [
+            6
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C07": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 5,
+          "required": 5,
+          "missing": [],
+          "extra": [
+            11,
+            12,
+            13,
+            14
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 1,
+          "required": 3,
+          "missing": [
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            6
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C08": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 10,
+          "required": 10,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 1,
+          "required": 6,
+          "missing": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C09": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 4,
+          "required": 6,
+          "missing": [
+            9,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            9,
+            10
+          ],
+          "extra": [
+            7
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C10": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 2,
+          "required": 4,
+          "missing": [
+            1,
+            2
+          ],
+          "extra": [
+            4,
+            5
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [
+            4
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      }
+    },
+    "focus": {
+      "C01": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 5,
+          "missing": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 4,
+          "missing": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C02": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 2,
+          "missing": [
+            3
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C03": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 8,
+          "missing": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            4,
+            5
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C04": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 1,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 1
+      },
+      "C05": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 2,
+          "missing": [
+            5
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C06": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 3,
+          "missing": [
+            5,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C07": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 5,
+          "missing": [
+            6,
+            8,
+            9,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 3,
+          "missing": [
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            6
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C08": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 10,
+          "missing": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 6,
+          "missing": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C09": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 6,
+          "missing": [
+            5,
+            6,
+            7,
+            9,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            9,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C10": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 4,
+          "missing": [
+            1,
+            2,
+            8
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      }
+    },
+    "window": {
+      "C01": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 5,
+          "required": 5,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            5,
+            6,
+            10,
+            11,
+            12,
+            13
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 4,
+          "missing": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C02": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 2,
+          "required": 2,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            3
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C03": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 8,
+          "required": 8,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            4,
+            5
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C04": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 1,
+          "required": 1,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C05": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 2,
+          "required": 2,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C06": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 3,
+          "required": 3,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C07": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 5,
+          "required": 5,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            11,
+            12,
+            13,
+            14
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 3,
+          "missing": [
+            7,
+            8,
+            9
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 1,
+          "missing": [
+            6
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C08": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 10,
+          "required": 10,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 6,
+          "missing": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      },
+      "C09": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 6,
+          "required": 6,
+          "missing": [],
+          "extra": [
+            1,
+            2,
+            3,
+            8
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            9,
+            10
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 2,
+          "missing": [
+            6,
+            7
+          ],
+          "extra": [],
+          "invented": [],
+          "exact": 0
+        },
+        "complete": 0
+      },
+      "C10": {
+        "invalid": 0,
+        "evidence": {
+          "hit": 4,
+          "required": 4,
+          "missing": [],
+          "extra": [
+            3,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11
+          ],
+          "invented": [],
+          "exact": 0
+        },
+        "conditions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "exceptions": {
+          "hit": 0,
+          "required": 0,
+          "missing": [],
+          "extra": [],
+          "invented": [],
+          "exact": 1
+        },
+        "complete": 0
+      }
+    }
+  }
+}
