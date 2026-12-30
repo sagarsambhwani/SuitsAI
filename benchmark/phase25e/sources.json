@@ -1,0 +1,133 @@
+[
+  {
+    "id": "rbi13777",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT324A4E0A99BE8F2472B8C90FF984DAF6B59.PDF",
+    "sha256": "a2e38963089c62ddee91f2373a2a00c321ab040b38d7115962b4689fef997d51",
+    "seen": false,
+    "size": 229774,
+    "pages": 1,
+    "group": "rbi",
+    "selected": true
+  },
+  {
+    "id": "rbi13740",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/294NT8A37BD7CAFB1463E8FCD9E5CC9F4D45B.PDF",
+    "sha256": "683ae77117240a72fbbddeaba1eba360cbbade6b51930d7692fa4ec0113e1753",
+    "seen": false,
+    "size": 268565,
+    "pages": 1,
+    "group": "rbi",
+    "selected": true
+  },
+  {
+    "id": "rbi13767",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT31549F0D9FEE2FD4B3F82B48E08FEE4C6FD.PDF",
+    "sha256": "72edf9751c8b71786b3f2aa3de84a571028441ad1cad73423502121e25e13f22",
+    "seen": false,
+    "size": 248789,
+    "pages": 5,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13743",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/297NTF24A93A6BC7943F2A35FACCE28E4ABC3.PDF",
+    "sha256": "fd6e1537c1a425746e4499eb9999bfad625f7e48c9c38726edf1d4ea6204af14",
+    "seen": false,
+    "size": 580820,
+    "pages": 37,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13761",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/MD478B97A8B21B85D417E96D2FA9EDC2A2A8E.PDF",
+    "sha256": "595ee80bb501b8c22114775aa7dbfa35cb5848006122855b1ae4230f065f79ee",
+    "seen": false,
+    "size": 318120,
+    "pages": 8,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13730",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT284AC54C453B1964A66A31FB16A60EC6880.PDF",
+    "sha256": "21833553595375b69e5cea025401d638071ae7df902b456bfd6243ea41aa6fbb",
+    "seen": false,
+    "size": 935482,
+    "pages": 83,
+    "group": "rbi",
+    "selected": false
+  },
+  {
+    "id": "rbi13700",
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT2588DAD76B149414739967E7D273D94EADF.PDF",
+    "sha256": "b2f2812b5aaefd8dabc96382183ed8a01680cda5c320c0b6e1ccd84b7023517c",
+    "seen": false,
+    "size": 283216,
+    "pages": 2,
+    "group": "rbi",
+    "selected": true
+  },
+  {
+    "id": "canara",
+    "url": "https://www.canarabank.bank.in/UploadedFiles/Pdf/Policy%20on%20Penal%20Charges-02032024.pdf",
+    "error": "404 non-PDF",
+    "group": "bank",
+    "selected": false
+  },
+  {
+    "id": "central",
+    "url": "https://centralbank.bank.in/sites/default/files/2025-04/Customer-Right-Policy-2025-26.pdf",
+    "sha256": "4552c31b3d7b2e5745ef68d485b0fa0a1556ec76f40b053c74b735c6292174f9",
+    "seen": false,
+    "size": 403865,
+    "pages": 10,
+    "group": "bank",
+    "selected": false
+  },
+  {
+    "id": "tjsb",
+    "url": "https://www.tjsb.bank.in/assets/images/pages_pdf/Fair-Lending-Practice-Penal-Charges-in-Loan-Accounts.pdf",
+    "error": "406 non-PDF",
+    "group": "bank",
+    "selected": false
+  },
+  {
+    "id": "dhan",
+    "url": "https://www.dhan.bank.in/pdf/Customer-Rights-Policy-2025-ver9.0.pdf",
+    "sha256": "916267c259fc6cfa981bee743bed068eefad34ca025a61afb1a5558b18876755",
+    "seen": false,
+    "size": 147451,
+    "pages": 9,
+    "group": "bank",
+    "selected": true
+  },
+  {
+    "id": "indusind",
+    "url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/customer-policy/Customer-Rights-Policy.pdf",
+    "sha256": "2be8ec563625016e74ff7233b5501671662a7ccf9b6d46b3758ba8593d4991b9",
+    "seen": false,
+    "size": 345632,
+    "pages": 8,
+    "group": "bank",
+    "selected": true
+  },
+  {
+    "id": "idbi",
+    "url": "https://www.idbi.bank.in/pdf/soc/Schedule-of-Penal-Charges.pdf",
+    "sha256": "e7b1b7f1d93c2d8bfe7e25f705b0551b6779c36e2c348b4f96396653e739c583",
+    "seen": false,
+    "size": 141283,
+    "pages": 2,
+    "group": "bank",
+    "selected": true
+  },
+  {
+    "id": "maharashtra",
+    "url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/949e9c75-be65-491e-b15d-abdaeb7a3fb1.pdf",
+    "error": "ConnectTimeout",
+    "group": "bank",
+    "selected": false
+  }
+]
