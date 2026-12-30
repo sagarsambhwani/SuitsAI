@@ -1,0 +1,43 @@
+{
+  "prior": 190,
+  "unreadable": [],
+  "blank": 40,
+  "documents": [
+    {
+      "id": "rbi13685",
+      "nonblank": 1,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "tenor": 0,
+        "commencement": 0
+      }
+    },
+    {
+      "id": "rbi13651",
+      "nonblank": 1,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "deletion": 0,
+        "effective_date": 1
+      }
+    },
+    {
+      "id": "idbinotice",
+      "nonblank": 1,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "start_date": 0,
+        "capitalization": 0
+      }
+    },
+    {
+      "id": "unionpenal",
+      "nonblank": 2,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "rate_cap": 0,
+        "exclusion": 0
+      }
+    }
+  ]
+}
