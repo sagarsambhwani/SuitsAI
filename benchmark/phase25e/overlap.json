@@ -1,0 +1,67 @@
+{
+  "prior": 179,
+  "unreadable": [],
+  "blank": 40,
+  "documents": [
+    {
+      "id": "rbi13777",
+      "nonblank": 1,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "revision": 1,
+        "base_rate": 0,
+        "revised_penalty": 0
+      }
+    },
+    {
+      "id": "rbi13740",
+      "nonblank": 1,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "scope": 0,
+        "commencement": 0,
+        "deletion": 0
+      }
+    },
+    {
+      "id": "rbi13700",
+      "nonblank": 2,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "commencement": 2,
+        "comparison": 0,
+        "eligible_party": 0
+      }
+    },
+    {
+      "id": "dhan",
+      "nonblank": 9,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "escalation": 0,
+        "notice": 4,
+        "remedy": 4
+      }
+    },
+    {
+      "id": "indusind",
+      "nonblank": 8,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "applicability": 5,
+        "notice": 4,
+        "complaint_timing": 2
+      }
+    },
+    {
+      "id": "idbi",
+      "nonblank": 2,
+      "repeated": 0,
+      "prior_phrase_documents": {
+        "prohibition": 0,
+        "payment_window": 14,
+        "daily_fee": 0
+      }
+    }
+  ]
+}

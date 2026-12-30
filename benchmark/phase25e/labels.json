@@ -1,0 +1,132 @@
+{
+  "rbi13777": {
+    "probes": [
+      [
+        1,
+        "revision",
+        "50 basis points"
+      ],
+      [
+        1,
+        "base_rate",
+        "5.75 per cent to 6.25 per cent"
+      ],
+      [
+        1,
+        "revised_penalty",
+        "11.25 per cent"
+      ]
+    ],
+    "pairs": [
+      [
+        1,
+        "rate_headers",
+        "Existing Rate",
+        "Revised Rate (With immediate effect)"
+      ]
+    ]
+  },
+  "rbi13740": {
+    "probes": [
+      [
+        1,
+        "scope",
+        "Commercial Banks - Miscellaneous) Second"
+      ],
+      [
+        1,
+        "commencement",
+        "immediately upon issuance"
+      ],
+      [
+        1,
+        "deletion",
+        "paragraph 37 of the Directions) stands deleted"
+      ]
+    ]
+  },
+  "rbi13700": {
+    "probes": [
+      [
+        1,
+        "commencement",
+        "come into force with immediate effect"
+      ],
+      [
+        2,
+        "comparison",
+        "shall record the comparison"
+      ],
+      [
+        2,
+        "eligible_party",
+        "Foreign Portfolio Investors (FPIs)"
+      ]
+    ]
+  },
+  "idbi": {
+    "probes": [
+      [
+        1,
+        "prohibition",
+        "no capitalization of penal charges"
+      ],
+      [
+        1,
+        "payment_window",
+        "within 7 days"
+      ],
+      [
+        2,
+        "daily_fee",
+        "Flat Rs.1000/-"
+      ]
+    ],
+    "pairs": [
+      [
+        2,
+        "daily_fee_row",
+        "Non updation of CERSAI",
+        "Flat Rs.1000/- for each day of delay beyond due date."
+      ]
+    ]
+  },
+  "indusind": {
+    "probes": [
+      [
+        3,
+        "applicability",
+        "products and services offered by the bank"
+      ],
+      [
+        5,
+        "notice",
+        "within 60 days of such notice"
+      ],
+      [
+        7,
+        "complaint_timing",
+        "The 30 day period will be reckoned"
+      ]
+    ]
+  },
+  "dhan": {
+    "probes": [
+      [
+        4,
+        "escalation",
+        "mandatorily escalated to the IO"
+      ],
+      [
+        6,
+        "notice",
+        "advance notice of at least 30 days"
+      ],
+      [
+        8,
+        "remedy",
+        "Cancel any charge that has been applied wrongly"
+      ]
+    ]
+  }
+}

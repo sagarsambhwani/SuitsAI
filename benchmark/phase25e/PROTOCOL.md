@@ -1,0 +1,14 @@
+# 25E · First unseen ingestion and citation evaluation
+
+Freeze the product code at `f94cb5c`. Evaluation code, metadata and reporting only on this branch. No tuning, rescue runs, reader substitution, changed labels or fallback. This test covers the ingestion to citation path. It cannot judge whether a policy satisfies a rule or whether two documents are legally comparable.
+
+## Selection before viewing pages
+
+Use three shortest unseen RBI documents and three shortest unseen bank documents among the downloaded candidates, breaking ties by list order. Short PDFs make two complete local model passes feasible. Keep the remaining candidates separate. Count failed acquisitions separately. Check SHA-256 against older inventories and de-duplicate. Use only Poppler page counts for selection. Keep every selected page, including blank or failed pages. Do not send documents or outputs to a hosted model. Public model pretraining overlap is unknown.
+
+## Labels and checks
+
+* Before any SuitsAI extraction, use independent Poppler images to transcribe three short visible strings per document, including at least one substantive condition, amount or time limit where present. Prefer different pages in longer documents. Record them with one-based page numbers and the relevant category. Record a left-to-right cell pair if a clear table is present. These are assistant readings, not independent human legal annotations. Freeze all labels and sample hashes in Git before inference.
+* Run 25A inspection and 25B pypdf, PyMuPDF and Docling (no OCR, header roles on) on **all** pages. Keep raw output and inventory local. Use 25C to reconstruct. Independently run 25D on the same bytes with model replay. Retain extraction, inspection, structure and replay failures. No partial page selections, correction or rerouting. A blank page counts against coverage.
+* On the labeled page require each string in a single contiguous span, case and punctuation exact. Report each reader independently. Whitespace-insensitive presence is diagnostic only. Require a unique literal pypdf occurrence for the canonical quote. Require exact 25D reproduction and attempt actual handoff to an in-memory review Document with Citation.verify. Keep every failure, every blocker and the first loss per probe. For each verified proposal replace one character without changing offsets and require rejection. Do not combine readers to score a success.
+* For table pairs require unambiguous full-cell text matches ignoring whitespace only, adjacent and ordered in the same reconstructed row. Check the relationship in 25D. Keep these separate from the single-quote denominator. Report document and probe counts with no single composite accuracy. Retire the evaluated documents. No benchmark labels or PDFs are available to the extraction path.
