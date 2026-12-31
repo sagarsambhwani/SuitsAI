@@ -74,3 +74,9 @@ A changed circular can affect an obligation, business unit, policy clause, opera
 3. **A human decides.** Missing evidence, unresolved exceptions or disagreement between the model and the checks must be visible to the reviewer and block automatic clearance. Every proposed change requires human approval.
 
 **Example** · For a minimum of ₹100 per day, the comparison tool can flag a ₹50 daily shortfall in a proposed ₹50 rate. The application must still confirm that the same event, conditions, currency and time basis apply. The calculation alone cannot establish compliance.
+
+### Paired model evaluation
+
+Every model-facing benchmark should include a local baseline and a larger Groq model. Freeze the same source inputs, labels, prompts per variant, output budget and scoring before inference. Track provider settings and run each variant on both models. Report omissions, incomplete runs, invalid outputs and deferrals separately. Count unique cases and keep fresh evaluation documents separate from development examples.
+
+Use only approved public or synthetic material for hosted tests. Keep confidential sources local and flag the missing comparison. Neither model supplies the reference answers. Deterministic unit tests run independently of inference. [First paired role extraction trial](benchmark/phase26l/REPORT.md)

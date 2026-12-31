@@ -1,0 +1,1 @@
+{"case": 6, "arm": "select", "input": "8ea0b72eb47e304c0014771494680292478b6867e17650ba456893c4a52b5117", "model": "qwen/qwen3.8-27b", "elapsed": 0.0497, "status": 429, "error": "HTTPStatusError"}

@@ -1,0 +1,164 @@
+{
+  "present": {
+    "actor": 9,
+    "modal": 9,
+    "action": 10,
+    "deadline": 9,
+    "trigger": 7,
+    "exception": 3
+  },
+  "local": {
+    "copy": {
+      "exact": 0,
+      "invalid": 0,
+      "spurious": 21,
+      "hits": {
+        "actor": 3,
+        "modal": 7,
+        "action": 10,
+        "deadline": 3,
+        "trigger": 2,
+        "exception": 2
+      },
+      "exact_ids": []
+    },
+    "select": {
+      "exact": 0,
+      "invalid": 12,
+      "spurious": 25,
+      "hits": {
+        "actor": 0,
+        "modal": 0,
+        "action": 0,
+        "deadline": 0,
+        "trigger": 0,
+        "exception": 0
+      },
+      "exact_ids": []
+    },
+    "paired": {
+      "first_only": [],
+      "second_only": [],
+      "both": [],
+      "neither": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "groq": {
+    "copy": {
+      "exact": 9,
+      "invalid": 0,
+      "spurious": 2,
+      "hits": {
+        "actor": 9,
+        "modal": 9,
+        "action": 10,
+        "deadline": 8,
+        "trigger": 6,
+        "exception": 2
+      },
+      "exact_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12
+      ]
+    },
+    "select": {
+      "exact": 1,
+      "invalid": 3,
+      "spurious": 4,
+      "hits": {
+        "actor": 3,
+        "modal": 8,
+        "action": 8,
+        "deadline": 8,
+        "trigger": 6,
+        "exception": 2
+      },
+      "exact_ids": [
+        8
+      ]
+    },
+    "paired": {
+      "first_only": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12
+      ],
+      "second_only": [
+        8
+      ],
+      "both": [],
+      "neither": [
+        9,
+        10
+      ]
+    }
+  },
+  "local_vs_groq": {
+    "copy": {
+      "first_only": [],
+      "second_only": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12
+      ],
+      "both": [],
+      "neither": [
+        8,
+        9,
+        10
+      ]
+    },
+    "select": {
+      "first_only": [],
+      "second_only": [
+        8
+      ],
+      "both": [],
+      "neither": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  }
+}
