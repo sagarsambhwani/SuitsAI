@@ -1,0 +1,110 @@
+[
+  {
+    "id": "central24",
+    "expected": "gap",
+    "actual": "insufficient",
+    "first_loss": "filter",
+    "page": true,
+    "unit": true,
+    "eligible": false,
+    "count": 18,
+    "top3": false,
+    "first": false
+  },
+  {
+    "id": "central",
+    "expected": "gap",
+    "actual": null,
+    "first_loss": "ingest_error"
+  },
+  {
+    "id": "comp",
+    "expected": "match",
+    "actual": null,
+    "first_loss": "ingest_error"
+  },
+  {
+    "id": "nainital",
+    "expected": "uncertain",
+    "actual": "insufficient",
+    "first_loss": "segmentation",
+    "page": true,
+    "unit": false,
+    "eligible": false,
+    "count": 8,
+    "top3": false,
+    "first": false
+  },
+  {
+    "id": "nainitalold",
+    "expected": "match",
+    "actual": "insufficient",
+    "first_loss": "segmentation",
+    "page": true,
+    "unit": false,
+    "eligible": false,
+    "count": 11,
+    "top3": false,
+    "first": false
+  },
+  {
+    "id": "dcb",
+    "expected": "uncertain",
+    "actual": null,
+    "first_loss": "segmentation",
+    "page": true,
+    "unit": false,
+    "eligible": false,
+    "count": 0,
+    "top3": false,
+    "first": false
+  },
+  {
+    "id": "cub",
+    "expected": "match",
+    "actual": "insufficient",
+    "first_loss": "filter",
+    "page": true,
+    "unit": true,
+    "eligible": false,
+    "count": 27,
+    "top3": false,
+    "first": false
+  },
+  {
+    "id": "dormant",
+    "expected": "match",
+    "actual": "insufficient",
+    "first_loss": "filter",
+    "page": true,
+    "unit": true,
+    "eligible": false,
+    "count": 2,
+    "top3": false,
+    "first": false
+  },
+  {
+    "id": "dhan",
+    "expected": "match",
+    "actual": "insufficient",
+    "first_loss": "filter",
+    "page": true,
+    "unit": true,
+    "eligible": false,
+    "count": 20,
+    "top3": false,
+    "first": false
+  },
+  {
+    "id": "deutsche",
+    "expected": "match",
+    "actual": "insufficient",
+    "first_loss": "segmentation",
+    "page": true,
+    "unit": false,
+    "eligible": false,
+    "count": 4,
+    "top3": false,
+    "first": false
+  }
+]

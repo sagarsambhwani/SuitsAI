@@ -1,0 +1,9 @@
+# Phase 26F · Historical bank policy comparison
+
+Use the RBI commercial bank conduct direction 170 snapshot updated 1 October 2026. Compare ten older documents to selected provisions as a retrospective change exercise. These are ten rule and policy pairs, six institutions, one RBI document and related versions. Dates use editions or PDF creation metadata as proxies. No assumption that historical documents are in force. Prior PDF readability was inspected before selecting examples, including two scans. No random sample or generalization claim.
+
+Reference rows give policy ID, RBI page, paragraph, exclusive end marker (null for page end), policy page, provisional judgment, minimum policy anchors and scope note. Prepared from a separate PDF reader and visual inspection before ranking. No independent adjudication. Keep the labels frozen and separate from model input. Record later reviews separately. Do not infer regulatory violations.
+
+Run the default review services on original PDFs. Manual paragraph boundaries simulate analyst selection. No automatic obligation discovery test. Use the top suggestion unchanged, log all three, no reranking or fallback. Verify both citations through the review workflow with a disposable event sink. Count a retrieval hit only if all anchor strings occur in the same suggestion on the reference page after case and whitespace normalization. Count bounds_consistent as match, possible_gap as gap and insufficient as uncertain. A supported result needs both retrieval and the provisional judgment. A blocked or empty run earns no credit. An anchor hit alone cannot prove completeness. Preserve technical failures and separate incomplete rule context. No automatic decisions.
+
+Paragraph 289 depends on the definition on page 81 and conditions on page 82. The app has a single page-local selection. The separate definition and qualifying conditions are unavailable to that call. This is a limitation of the tested workflow.

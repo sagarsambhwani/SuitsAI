@@ -1,0 +1,68 @@
+{
+  "master": {
+    "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/170MD.PDF",
+    "sha256": "7352c4e12185215788d22cbd53390ca86a13527fa74d5349590d8437aa4f01cb",
+    "created": "D:20261109130123+05'30'",
+    "pages": 161
+  },
+  "central24": {
+    "url": "https://centralbank.bank.in/sites/default/files/2025-02/Deceased%20claim%20settlement%20policy%202024-25---001.pdf",
+    "sha256": "31a1c8bb5d6a46c08b0ea7d0b504798e824b6eeb1d7a08711b25a86cb039c36e",
+    "created": "D:20250106143242+05'30'",
+    "pages": 60
+  },
+  "central": {
+    "url": "https://centralbank.bank.in/sites/default/files/2023-08/POLICY-FOR-SETTLEMENT-OF-CLAIMS-OF-DECEASED-DEPOSITORS-AND-RETURN-OF-ARTICLES-IN-SAFE-DEPOSIT-LOCKERS-SAFE-CUSTODY-2023-24.pdf",
+    "sha256": "49818bd00f165c01d100ab56a5db7c830e510e6bf7e49a12e3347705e53bd73b",
+    "created": "D:20230418162152+05'30'",
+    "pages": 56
+  },
+  "comp": {
+    "url": "https://centralbank.bank.in/sites/default/files/2024-04/COMPANSATION-POLICY-2024-25.pdf",
+    "sha256": "bfa3ba2b23400e8e16bb643d651fa7070b856cdb778068bcf065d9c59cdb3064",
+    "created": "D:20240322161315+05'30",
+    "pages": 17
+  },
+  "nainital": {
+    "url": "https://www.nainitalbank.bank.in/pdf/Policy_Document_On_Deceased_Depositors_and_Missing_Person_31122024.pdf",
+    "sha256": "96a00ba44e9b9946b03945a80f720958b012f87a940bb4a8bb296cec8fba1a2f",
+    "created": "D:20240312122607+05'30'",
+    "pages": 40
+  },
+  "nainitalold": {
+    "url": "https://www.nainitalbank.bank.in/pdf/policy%20document%20on%20deceased%20depositorsand%20missing%20persons.pdf",
+    "sha256": "e4eabfb3e5e70f7e1795c1911716e1016fc446a858d591ffee830c9bad606124",
+    "created": "D:20250829192113+05'30'",
+    "pages": 40
+  },
+  "dcb": {
+    "url": "https://www.dcb.bank.in/api/dcb/assets/2025-04/Anex-6-CNB-Policy-on-Bank-Deposits.pdf",
+    "sha256": "3cee4a37a193172a02e831b5dcfed615323354431545ffd69fcef948729540f3",
+    "created": "D:20250403115620+05'30'",
+    "pages": 2
+  },
+  "cub": {
+    "url": "https://www.cityunionbank.bank.in/filemanager/Feb24/Policy%20on%20Bank%20Deposits.docx.pdf",
+    "sha256": "7559cc080c5cde52a9806cfccd93700d7a6f1a79287a49e6d1cc7461f20c25f2",
+    "created": "D:20240620164800+05'30'",
+    "pages": 46
+  },
+  "dormant": {
+    "url": "https://www.dhan.bank.in/pdf/Policy-on-Dormant-Accounts-and-Unclaimed-Deposits-2024.pdf",
+    "sha256": "d9d547c8eb8cf8da85d8be05447dd6bb78e8d84b453fc1a7b88ce4d660520810",
+    "created": "D:20240709170156+05'30'",
+    "pages": 10
+  },
+  "dhan": {
+    "url": "https://www.dhan.bank.in/pdf/Policy-on-Bank-Deposits-2024.pdf",
+    "sha256": "85d5a7440c90d0458f8458459eba00a23363cf4a3f0c32c9f668f65ba103f99d",
+    "created": "D:20240805151205+05'30'",
+    "pages": 30
+  },
+  "deutsche": {
+    "url": "https://www.deutsche.bank.in/dam/india/pdf/inoperative-accounts.pdf",
+    "sha256": "50f0eeab1ce9722c52ca6217971e1e2cfd14a40ed1fb02d8299fdf4800f1ae40",
+    "created": "D:20240403122846+05'30'",
+    "pages": 5
+  }
+}
