@@ -1,0 +1,308 @@
+{
+  "local": {
+    "totals": {
+      "invalid": 0,
+      "references": 18,
+      "predictions": 19,
+      "abstentions": 1,
+      "found": 13,
+      "label": 8,
+      "actor": 10,
+      "exception": 9,
+      "exception_hit": 0,
+      "false_duty": 5,
+      "wrong_duty_label": 0,
+      "complete": 6,
+      "exact": 2,
+      "merged": 2,
+      "extra_required": 5,
+      "absent": 3,
+      "missed_duty": 2,
+      "unmatched": 1
+    },
+    "review": {
+      "1003.3": [
+        [
+          "use the disclosure form",
+          []
+        ],
+        [
+          "submit the data",
+          []
+        ]
+      ],
+      "1003.5": [
+        [
+          "complete a separate",
+          []
+        ],
+        [
+          "submit the loan",
+          []
+        ]
+      ],
+      "1006.42": [
+        [
+          "must do so in a manner that is reasonably expected to provide actual notice, and in a form that the consumer may keep and access later.",
+          [
+            "merged"
+          ]
+        ],
+        [
+          "sends disclosures required by the Act and this part in writing or electronically must do so ...",
+          [
+            "absent"
+          ]
+        ],
+        [
+          "do so",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "keep and access",
+          [
+            "missing"
+          ]
+        ]
+      ],
+      "1007.103": [
+        [
+          "delegate this authority",
+          [
+            "label",
+            "actor"
+          ]
+        ],
+        [
+          "For the purpose of providing information required by paragraph (e) of this section, this individual and their delegates must not act as mortgage loan originators unless the covered financial institution has 10 or fewer full time or equivalent employees and is not a subsidiary.",
+          [
+            "absent"
+          ]
+        ],
+        [
+          "act as mortgage loan originators",
+          [
+            "missing"
+          ]
+        ]
+      ],
+      "1016.5": [
+        [
+          "provide a clear",
+          [
+            "actor",
+            "exception"
+          ]
+        ],
+        [
+          "Annually means at least once in any period of 12 consecutive months during which that relationship exists. You may define the 12-consecutive-month period, but you must apply it to the customer on a consistent basis.",
+          [
+            "merged"
+          ]
+        ],
+        [
+          "",
+          [
+            "absent"
+          ]
+        ],
+        [
+          "define the",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "apply it",
+          [
+            "missing"
+          ]
+        ]
+      ],
+      "1016.7": [
+        [
+          "provide a single",
+          [
+            "label",
+            "exception"
+          ]
+        ],
+        [
+          "unless one or more of those consumers requests a separate opt out notice.",
+          [
+            "unmatched"
+          ]
+        ],
+        [
+          "explain how",
+          [
+            "actor"
+          ]
+        ]
+      ],
+      "1022.30": [
+        [
+          "use medical information",
+          [
+            "label",
+            "exception"
+          ]
+        ],
+        [
+          "disregard that information",
+          []
+        ],
+        [
+          "provide any other",
+          [
+            "label"
+          ]
+        ]
+      ],
+      "1024.37": [
+        [
+          "include any information",
+          [
+            "label",
+            "exception"
+          ]
+        ],
+        [
+          "provide such additional",
+          []
+        ]
+      ]
+    }
+  },
+  "groq": {
+    "totals": {
+      "invalid": 0,
+      "references": 18,
+      "predictions": 17,
+      "abstentions": 0,
+      "found": 15,
+      "label": 15,
+      "actor": 15,
+      "exception": 15,
+      "exception_hit": 4,
+      "false_duty": 0,
+      "wrong_duty_label": 0,
+      "complete": 15,
+      "exact": 5,
+      "unmatched": 1,
+      "extra_required": 2,
+      "absent": 1,
+      "missed_duty": 0
+    },
+    "review": {
+      "1003.3": [
+        [
+          "use the disclosure form",
+          []
+        ],
+        [
+          "submit the data",
+          []
+        ]
+      ],
+      "1003.5": [
+        [
+          "complete a separate",
+          []
+        ],
+        [
+          "submit the loan",
+          []
+        ]
+      ],
+      "1006.42": [
+        [
+          "sends disclosures required by the Act and this part in writing or electronically",
+          [
+            "unmatched"
+          ]
+        ],
+        [
+          "do so",
+          []
+        ],
+        [
+          "do so in a form that the consumer may keep and access later",
+          [
+            "absent"
+          ]
+        ],
+        [
+          "keep and access",
+          [
+            "missing"
+          ]
+        ]
+      ],
+      "1007.103": [
+        [
+          "act as mortgage loan originators",
+          []
+        ],
+        [
+          "delegate this authority",
+          [
+            "missing"
+          ]
+        ]
+      ],
+      "1016.5": [
+        [
+          "provide a clear",
+          []
+        ],
+        [
+          "define the",
+          []
+        ],
+        [
+          "apply it",
+          []
+        ]
+      ],
+      "1016.7": [
+        [
+          "provide a single",
+          []
+        ],
+        [
+          "explain how",
+          []
+        ]
+      ],
+      "1022.30": [
+        [
+          "use medical information",
+          []
+        ],
+        [
+          "disregard that information",
+          []
+        ],
+        [
+          "provide any other",
+          [
+            "missing"
+          ]
+        ]
+      ],
+      "1024.37": [
+        [
+          "include any information",
+          []
+        ],
+        [
+          "provide such additional",
+          []
+        ]
+      ]
+    }
+  }
+}
