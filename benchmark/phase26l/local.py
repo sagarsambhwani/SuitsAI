@@ -12,8 +12,8 @@ from benchmark.phase26k.run import SHA, LAB
 from .task import jobs, SCHEMA
 
 
-def main():
-    rows = list(jobs())
+def main(batch=None, phase='26l'):
+    rows = list(jobs() if batch is None else batch)
     model = Path(os.environ['OLLAMA_MODELS'])/'blobs'/('sha256-'+SHA)
     with model.open('rb') as f:
         h = hashlib.sha256()
@@ -40,7 +40,7 @@ def main():
             '-t','3','--no-warmup','--no-cont-batching']
     folder = Path('downloads')
     folder.mkdir(exist_ok=True)
-    with (folder/'26l-local.log').open('wb') as log, (folder/'26l-local.jsonl').open('x') as out:
+    with (folder/f'{phase}-local.log').open('wb') as log, (folder/f'{phase}-local.jsonl').open('x') as out:
         proc = subprocess.Popen(args, stdout=log, stderr=log, env=dict(os.environ, LLAMA_API_KEY=key),
                                 creationflags=subprocess.CREATE_NO_WINDOW)
         try:
