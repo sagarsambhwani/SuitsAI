@@ -1,0 +1,7 @@
+# Phase 26L | Paired role extraction
+
+Freeze 12 new author-labelled English synthetic examples. Labels are provisional, never sent. Use only these synthetic clauses for hosted inference. One call per clause per arm per model, identical messages within arm, zero temperature, seed 26, 300 output tokens, no answer retries. Compare LFM3 1.7B locally with Groq Qwen3.8 27B via the existing lab and hosted endpoint. Alternate arm order by case. Copy contiguous text or select inclusive word ranges. Fields in order are actor, explicit modal, action with object, upper deadline, trigger, exception. Ignore permission-only clauses. Retention duration is outside the upper deadline field. A command can lack actor and modal.
+
+Primary metric is all six fields correct per clause. Report present field recall, spurious nonempty fields, malformed outputs and per-field matches. Normalize case, whitespace and trailing punctuation equally. Count invalid outputs as failed cases. Show paired wins, losses and ties. Require complete runs for a comparison. Do not use this sample to select a production model. Separate task from 26K, no causal claim across phases.
+
+Future model-facing experiments should freeze identical inputs, budgets and scoring across at least one local and one hosted model. Log omissions, limits and unavailable models. Never send restricted documents to hosted inference. Pure deterministic checks need no model calls.
