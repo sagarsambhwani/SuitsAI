@@ -1,0 +1,68 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoyagerAI · Safeguard audit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#162d44;font:16px/1.5 system-ui}main{max-width:1050px;margin:auto;padding:36px 20px}
+h1,h2,p{margin:0 0 10px}h1{letter-spacing:-.04em;font-size:clamp(26px,4vw,40px)}h2{font-size:21px}
+section{padding:22px;border-radius:15px;border:1px solid #dbe3ea;background:white;margin:18px 0}
+small,footer{color:#526677;font-size:14px}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+label{font-size:14px;font-weight:600}select{display:block;font:inherit;font-size:16px;margin:6px 0 14px;width:100%;padding:10px;border:1px solid #bdd0df;border-radius:8px;color:#164d80;background:white}
+#bar{display:flex;overflow:hidden;border-radius:6px;margin:18px 0;height:18px}
+article{background:#f4f7fa;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+strong{font-size:27px;display:block}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{border-bottom:1px solid #dfe6ec;padding:9px;white-space:nowrap}
+.good{color:#006c56}.bad{color:#b34021}.muted{color:#536b82}
+@media(max-width:600px){section{padding:14px}main{padding:20px 12px}.grid{gap:6px}}
+</style>
+<main><small>VOYAGER AI &nbsp; / &nbsp; PHASE 26J</small>
+<h1>What happens when a check is removed?</h1>
+<p>The original workflow deferred every recorded answer. Explore which findings would get through, and how often they agree with the provisional references.</p>
+<section><div class="grid">
+<label>Evidence set<select id="group"><option value="archive">14 cases × 8 models</option><option value="fresh">3 UK leaflets × 3 simulated answers</option><option value="synthetic">16 controls × 3 simulated answers</option></select></label>
+<label>Experiment<select id="arm"></select></label></div>
+<small id="n"></small>
+<div id="bar"></div><div class="grid" id="counts"></div>
+<p id="detail" style="margin-top:16px"></p></section>
+<section><h2>Trace one comparison</h2>
+<label>Case<select id="item"></select></label><p id="target"></p>
+<div class="grid"><article id="left"></article><article id="right"></article></div>
+<div style="overflow:auto;margin-top:14px"><table><thead><tr><th id="who"></th><th>Input</th><th>Original</th><th>Experiment</th><th>Deciding check</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section><footer>“Consistent” means a match on the compared point. “Conflict” is a possible gap for review. A mismatch against an uncertain reference counts as unsupported. Repeated model answers share the same inputs. No production decisions have changed.</footer></main>
+<script>
+const {groups,stats}=__DATA__;
+const el=id=>document.getElementById(id);
+const labels={baseline:'All checks enabled',without_both:'Remove both qualification checks',without_scope:'Remove later scope check',without_qualification:'Remove early qualification check',both_plus_modality:'Also remove must/may comparison',both_plus_numeric:'Also remove numeric comparison',both_plus_comparable_bounds:'Also remove comparable bounds check',without_scope_and_early:'Remove all early checks and later scope',raw:'Model alone'};
+const topics=['Transfer deadline','Transfer deadline','Release of security','Equal access','Interest on penalties','Interference','Recovery calls','Contact hours','Changed deadline','Changed deadline','Withheld page','Withheld page','Unrelated transfer question','Unrelated penalty question'];
+const fmt=t=>t.replaceAll('_',' ');
+for(const a of Object.keys(stats.archive))el('arm').add(new Option(labels[a]||fmt(a),a));
+el('arm').value='without_both';
+function reset(){
+ const g=el('group').value;el('item').replaceChildren();
+ groups[g].forEach((r,i)=>el('item').add(new Option(g==='archive'?r.case+' · '+topics[i]:fmt(r.case),i)));
+ render();
+}
+function render(){
+ const a=el('arm').value,g=el('group').value,s=stats[g][a],r=groups[g][el('item').selectedIndex];
+ el('n').textContent=s.total+' comparisons · '+s.changed+' changed outcomes compared with all checks enabled';
+ el('counts').replaceChildren();el('bar').replaceChildren();
+ for(const [title,n,color] of [['Correct findings',s.correct_match+s.correct_gap,'#007961'],['Wrong or unsupported',s.wrong_match+s.wrong_gap,'#bc492d'],['Deferred',s.total-s.decisive,'#637d94']]){
+  const b=document.createElement('div');b.style.width=n/s.total*100+'%';b.style.background=color;el('bar').append(b);
+  const box=document.createElement('article'),num=document.createElement('strong');num.textContent=n;num.style.color=color;box.append(num,title);el('counts').append(box);
+ }
+ el('detail').textContent=s.correct_gap+' correct gap flags, '+s.wrong_gap+' unsupported or incorrect gap flags. '+s.overrode_unknown+' decisions overrode an unknown input.';
+ el('target').textContent='Reference · '+r.expected+' / Original decision point · '+fmt(r.outcomes.baseline[0][1]);
+ el('left').textContent='Rule markers · '+(r.terms.rule_scope.join(', ')||'none');
+ el('right').textContent='Policy markers · '+(r.terms.policy_scope.join(', ')||'none');
+ el('who').textContent=g==='archive'?'Model':'Simulation';
+ el('rows').replaceChildren();
+ Object.entries(r.votes).forEach(([k,v],i)=>{
+  const [out,check]=r.outcomes[a][i],tr=document.createElement('tr');
+  for(const [j,t] of [k,v,r.outcomes.baseline[i][0],out,fmt(check)].entries()){
+   const td=document.createElement('td');td.textContent=t;
+   if(j===3)td.className=t==='unknown'?'muted':t===r.expected?'good':'bad';tr.append(td);
+  }
+  el('rows').append(tr);
+ });
+}
+el('group').onchange=reset;el('arm').onchange=render;el('item').onchange=render;reset();
+</script></html>
