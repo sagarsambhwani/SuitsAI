@@ -1,0 +1,154 @@
+[
+  [
+    "idfc",
+    "transfer",
+    "original",
+    "consistent",
+    3,
+    [
+      "21 days",
+      "transfer of the borrower account",
+      "financial institution"
+    ]
+  ],
+  [
+    "jkb",
+    "transfer",
+    "original",
+    "consistent",
+    3,
+    [
+      "transfer of borrowal account",
+      "objection",
+      "21 days"
+    ]
+  ],
+  [
+    "jkb",
+    "security",
+    "original",
+    "consistent",
+    3,
+    [
+      "legitimate right or lien",
+      "remaining claims",
+      "set off"
+    ]
+  ],
+  [
+    "idfc",
+    "access",
+    "original",
+    "consistent",
+    2,
+    [
+      "sex, caste and religion",
+      "credit-linked schemes"
+    ]
+  ],
+  [
+    "jana",
+    "interest",
+    "original",
+    "consistent",
+    3,
+    [
+      "no capitalisation",
+      "no further interest"
+    ]
+  ],
+  [
+    "jana",
+    "interference",
+    "original",
+    "consistent",
+    5,
+    [
+      "shall not interfere",
+      "not disclosed earlier",
+      "loan sanction documents"
+    ]
+  ],
+  [
+    "rbl",
+    "calls",
+    "original",
+    "conflict",
+    9,
+    [
+      "0700",
+      "1900",
+      "2100",
+      "48hrs"
+    ]
+  ],
+  [
+    "indus",
+    "calls",
+    "original",
+    "unknown",
+    3,
+    [
+      "Micro Finance",
+      "0800",
+      "1900",
+      "special circumstance"
+    ]
+  ],
+  [
+    "idfc",
+    "transfer",
+    "extend",
+    "conflict",
+    3,
+    [
+      "30 days",
+      "transfer of the borrower account",
+      "financial institution"
+    ]
+  ],
+  [
+    "jkb",
+    "transfer",
+    "extend",
+    "conflict",
+    3,
+    [
+      "transfer of borrowal account",
+      "objection",
+      "30 days"
+    ]
+  ],
+  [
+    "idfc",
+    "transfer",
+    "omit",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "jkb",
+    "transfer",
+    "omit",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "indus",
+    "transfer",
+    "original",
+    "unknown",
+    null,
+    []
+  ],
+  [
+    "rbl",
+    "interest",
+    "original",
+    "unknown",
+    null,
+    []
+  ]
+]
