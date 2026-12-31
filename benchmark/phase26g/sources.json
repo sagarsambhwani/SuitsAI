@@ -1,0 +1,18 @@
+{
+  "csb": {
+    "url": "https://www.csb.bank.in/pdf/Deposit_Policy-2024_23122024.pdf",
+    "sha256": "11dce280bc16e0a1585a2cd8acf6e43b55985e9505486ac7d56cd3a33e161cae"
+  },
+  "goa": {
+    "url": "https://www.goaurban.bank.in/assets/images/File_DEPOSIT_POLICY_2024.pdf",
+    "sha256": "7eee5b7e27c7eac95024f72f1849ee7cc157eb87882a4c9a8447de669cd8d2e6"
+  },
+  "jio": {
+    "url": "https://www.jiopayments.bank.in/docs/key-policy/inoperative-accounts-policy.pdf",
+    "sha256": "fb4aefa63ccaea9c33993d7f595a14482b3263910e13f786e8f679f890c05848"
+  },
+  "model": {
+    "url": "https://www.modelbank.bank.in/public/assets/downloads/SOP-FOR-ACTIVATION-OF-INOPERATIVE-ACCOUNTS-DISPLAY.pdf",
+    "sha256": "e91749715509e5599984296050d09a247d6866b21cd029fc12834c6b52e34096"
+  }
+}
