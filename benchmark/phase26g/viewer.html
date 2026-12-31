@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passage recovery · VoyagerAI</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f8;color:#152c3b;font:16px/1.52 system-ui;margin:0}
+main{max-width:1130px;margin:auto;padding:34px 22px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4vw,39px);letter-spacing:-.045em}h2{font-size:18px}h3{font-size:16px}
+small,summary,footer{color:#52677a;font-size:14px}label{font-weight:600;font-size:14px}
+button,select{cursor:pointer;max-width:100%;font:inherit;border-radius:9px;padding:10px;background:white;color:inherit;border:1px solid #bccbd4}
+.top,.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+button{text-align:left;display:grid;gap:4px}button strong{font-size:22px}button[aria-pressed=true]{background:#eaf3ff;border-color:#195ab5;box-shadow:inset 0 0 0 1px #195ab5}
+section{margin:16px 0;background:white;border:1px solid #d5e0e7;border-radius:16px;padding:20px;overflow-wrap:anywhere}
+.nav select{display:block;width:100%;margin-top:5px}.nav label{flex:auto;min-width:0}
+a{color:#1557aa}article{border-top:1px solid #d5e0e7;margin-top:16px;padding-top:16px}
+.good{color:#006555}.miss{color:#8c4518}summary{cursor:pointer}details{margin-top:12px}
+.quote{font:17px/1.55 Georgia,serif;white-space:pre-wrap;margin:10px 0;overflow-wrap:anywhere}
+aside{background:#fff2db;padding:13px;border-radius:8px;margin-top:12px}
+@media(max-width:750px){main{padding:20px 12px}section{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:grid;grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<small>VOYAGER AI &nbsp; / &nbsp; PHASE 26G</small>
+<h1>Did search find the evidence?</h1>
+<p>Inspect the ranked passages and check them against the original PDF.</p>
+<section>
+<div class="nav">
+<label>Test group<select id="group"><option value="new">Fresh policies</option><option value="old">Earlier cases</option></select></label>
+<label>Comparison<select id="choice"></select></label>
+</div>
+<div id="arms" class="grid" role="group" aria-label="Ranking method"></div>
+<small>Group scores count complete reference matches in the first three suggestions. Select a method to inspect its results below.</small>
+</section>
+<section>
+<div class="top"><h2>Selected rule</h2><a id="rule" target="_blank" rel="noopener"></a></div>
+<p id="question" class="quote"></p>
+<div class="top"><h2>Expected policy evidence</h2><a id="source" target="_blank" rel="noopener"></a></div>
+<p id="anchors"></p>
+<aside id="warning" hidden>OCR transcription needs visual review. Check amounts, dates and exclusions against the scan. A search match does not verify the figures.</aside>
+</section>
+<section><div class="top"><h2 id="heading"></h2><small id="count"></small></div><div id="results"></div></section>
+<footer>Each match needs every reference phrase in the same passage on the designated page. Equivalent evidence elsewhere may score as a miss. The reference locations are provisional. This experiment measures search quality only. It makes no determination about regulatory scope or compliance.</footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+const names={default:"Original",dense:"Broader search",lexical:"Keywords",combined:"Combined"};
+const el=id=>document.getElementById(id);
+const node=(tag,text,cls="")=>{const v=document.createElement(tag);v.textContent=text;v.className=cls;return v};
+const link=(a,pdf,p)=>{a.href=pdf+"#page="+p;a.target="_blank";a.rel="noopener";a.textContent="Open PDF · p. "+p+" ↗";return a};
+let method="dense",rows=[];
+function reset(){
+ rows=data.cases.filter(c=>c.fresh===(el("group").value==="new"));
+ el("choice").replaceChildren(...rows.map((c,i)=>new Option((i+1)+" · "+c.key+" / RBI ¶"+c.paragraph,i)));
+ render();
+}
+function render(){
+ const c=rows[el("choice").selectedIndex];
+ el("arms").replaceChildren();
+ for(const [key,name] of Object.entries(names)){
+   const first=rows.filter(r=>r.methods[key].top[0]?.hit).length;
+   const three=rows.filter(r=>r.methods[key].top.some(h=>h.hit)).length;
+   const b=node("button","");
+   b.setAttribute("aria-pressed",String(method===key));
+   b.append(node("span",name),node("strong",three+" / "+rows.length),node("small",first+" ranked first"));
+   b.onclick=()=>{method=key;render();el("arms").querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+   el("arms").append(b);
+ }
+ link(el("source"),c.pdf,c.target);link(el("rule"),data.master,c.rule_page);
+ el("question").textContent=c.rule;
+ el("anchors").textContent=c.anchors.map(a=>"“"+a+"”").join(" · ");
+ el("warning").hidden=c.reader!=="rapidocr";
+ const arm=c.methods[method], list=el("results");
+ el("heading").textContent=names[method];
+ el("count").textContent=arm.count+" candidates · "+(arm.eligible?"Reference present":"Reference missing");
+ list.replaceChildren();
+ if(!arm.top.length) list.append(node("p",c.reader==="rapidocr"&&method==="default"?"The original reader rejected this scan.":"No suggestions returned."));
+ for(const [i,h] of arm.top.entries()){
+  const box=node("article",""), top=node("div","","top");
+  top.append(node("h3",(i+1)+" · "+(h.hit?"Reference match":"No exact match"),h.hit?"good":"miss"),link(node("a",""),c.pdf,h.page));
+  box.append(top,node("small",h.reader+" · characters "+h.start+"–"+(h.start+h.length)),node("p",h.text,"quote"));
+  if(h.before||h.after){
+    const details=node("details","");
+    details.append(node("summary","Surrounding text on this page"),node("p","Before · "+(h.before||"Page start"),"quote"),node("p","After · "+(h.after||"Page end"),"quote"));
+    box.append(details);
+  }
+  list.append(box);
+ }
+}
+el("group").onchange=reset;el("choice").onchange=render;reset();
+</script>
+</html>

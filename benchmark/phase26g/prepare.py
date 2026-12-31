@@ -16,6 +16,9 @@ def extract(name, raw, folder):
 if __name__ == '__main__':
     import sys
     old = sources(Path(sys.argv[1]))
+    from .run import SCANS
     for k in sys.argv[2:]:
+        destination = Path('downloads') if k in SCANS else Path('downloads/native')
+        destination.mkdir(exist_ok=True)
         extract(k, old[k] if k in old else Path('downloads', k+'.pdf').read_bytes(),
-                Path('downloads'))
+                destination)
