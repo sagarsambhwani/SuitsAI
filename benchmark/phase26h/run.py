@@ -57,10 +57,12 @@ def variant(source, kind):
     require(kind in ('omit','extend') and len(source) == 3, 'Bad control')
     pat = re.compile(r'\b21(?=\s+days\b)', re.I)
     require([len(pat.findall(p.text)) for p in source] == [0,0,1], 'Nonunique deadline')
-    if kind == 'omit':
-        return source[:2]
-    return (*source[:2], replace(source[2], text=pat.sub('30', source[2].text),
-                                 reader='synthetic', digest=digest((source[2].digest+kind).encode())))
+    texts = [p.text for p in source[:2]]
+    if kind == 'extend':
+        texts.append(pat.sub('30', source[2].text))
+    identity = digest(json.dumps([kind, source[0].digest, texts]).encode())
+    return tuple(replace(p, text=t, reader='synthetic', digest=identity)
+                 for p,t in zip(source[:len(texts)], texts, strict=True))
 
 
 def search(query, pool):
