@@ -1,0 +1,2209 @@
+[
+  {
+    "key": "central24",
+    "paragraph": 289,
+    "target": 3,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 18,
+        "eligible": false,
+        "top": [
+          {
+            "page": 21,
+            "start": 1854,
+            "length": 516,
+            "hash": "21f9be7a1700951ea2909fe4922b3808574a03e43cf54341a64c6d925f89fb20",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 21,
+            "start": 1538,
+            "length": 312,
+            "hash": "37bcc221cd68bf70c4bc38d4f0ce0ed6952954cfe1b9b0d7363ad0fae43d5dce",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 1273,
+            "length": 730,
+            "hash": "24b162092e0ebc27531e654ad44f9e9224c177800a33867a4d2d21b70a8ddd64",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 179,
+        "eligible": true,
+        "top": [
+          {
+            "page": 3,
+            "start": 1262,
+            "length": 957,
+            "hash": "8c8794346ae65cd2170dca203cf2d1049612ba292039e98007faed18526aadde",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 21,
+            "start": 1910,
+            "length": 461,
+            "hash": "e8e091e940bc9df3a17e6219c7bdb8bde7edc202716f1764e84dbdff836d83d9",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 18,
+            "start": 1266,
+            "length": 945,
+            "hash": "8c0898332d9a7d1552b3e782d47e458b9962403532778be035ffe9c9a4b02598",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 179,
+        "eligible": true,
+        "top": [
+          {
+            "page": 20,
+            "start": 1273,
+            "length": 957,
+            "hash": "ca2fd3b09aff0fd3cf914356c348d5c0d6e0648e8b6533798c09277ce3a58027",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 34,
+            "start": 0,
+            "length": 958,
+            "hash": "17d98fc52793f0c6028ee46469e9ab4500099854101d46c09b6005a9deb908df",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 1269,
+            "length": 758,
+            "hash": "d256b4bcdbcf48e3c307eb38cb349e1ec9156b70d6351aba13928e9b3149a4b2",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 179,
+        "eligible": true,
+        "top": [
+          {
+            "page": 18,
+            "start": 1266,
+            "length": 945,
+            "hash": "8c0898332d9a7d1552b3e782d47e458b9962403532778be035ffe9c9a4b02598",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 21,
+            "start": 1910,
+            "length": 461,
+            "hash": "e8e091e940bc9df3a17e6219c7bdb8bde7edc202716f1764e84dbdff836d83d9",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 3,
+            "start": 1262,
+            "length": 957,
+            "hash": "8c8794346ae65cd2170dca203cf2d1049612ba292039e98007faed18526aadde",
+            "reader": "pypdf",
+            "hit": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "central",
+    "paragraph": 289,
+    "target": 3,
+    "reader": "rapidocr",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 0,
+        "eligible": false,
+        "top": []
+      },
+      "dense": {
+        "count": 136,
+        "eligible": false,
+        "top": [
+          {
+            "page": 19,
+            "start": 1274,
+            "length": 842,
+            "hash": "b442eb0ca9ba292231fe8c7a32e284c2edbeed68f3db978b970c69b8a0075fd1",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 3,
+            "start": 1260,
+            "length": 955,
+            "hash": "266515b468136191606ccc8054395b0b51691f59a2fd6e7db49af52628765b77",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 8,
+            "start": 1268,
+            "length": 958,
+            "hash": "53fe131b5028a6b3b044b437d0be2257fd1a72c21ce09ce884c00186c00a77de",
+            "reader": "rapidocr",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 136,
+        "eligible": false,
+        "top": [
+          {
+            "page": 31,
+            "start": 0,
+            "length": 958,
+            "hash": "e784fc91514714834608f9aa97efac6bb591b697656ef97ab7675bc055c2fb50",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 18,
+            "start": 632,
+            "length": 960,
+            "hash": "4dc82e4ab0b7f0203f456c7b1691cd2e7b83bce6a6299b4fa7d98221e188d3f8",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 18,
+            "start": 1269,
+            "length": 708,
+            "hash": "750d0a8b51db423bfeb65015b0703f8cb5ef282c3fd663b14133d1a7ea31b2ce",
+            "reader": "rapidocr",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 136,
+        "eligible": false,
+        "top": [
+          {
+            "page": 18,
+            "start": 1269,
+            "length": 708,
+            "hash": "750d0a8b51db423bfeb65015b0703f8cb5ef282c3fd663b14133d1a7ea31b2ce",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 3,
+            "start": 0,
+            "length": 959,
+            "hash": "f2b211f7f34d26a97e60d7196cab88e3324c838c534ccb36b4f4251f79033d49",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 19,
+            "start": 1274,
+            "length": 842,
+            "hash": "b442eb0ca9ba292231fe8c7a32e284c2edbeed68f3db978b970c69b8a0075fd1",
+            "reader": "rapidocr",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "comp",
+    "paragraph": 11,
+    "target": 2,
+    "reader": "rapidocr",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 0,
+        "eligible": false,
+        "top": []
+      },
+      "dense": {
+        "count": 75,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 630,
+            "length": 958,
+            "hash": "0de92c085b315859d2f78850d44b4412eed7b2f2b231abf72c19a32ac0596e58",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 16,
+            "start": 640,
+            "length": 948,
+            "hash": "8e26937aeec6cf434b624660b0c7e1882eef13fa474859acb62531376686af75",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 2,
+            "start": 1268,
+            "length": 955,
+            "hash": "702eb87306250d2795a9a0fa54101d5604f800f6dfe68411b359d89ae4353573",
+            "reader": "rapidocr",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 75,
+        "eligible": true,
+        "top": [
+          {
+            "page": 2,
+            "start": 0,
+            "length": 960,
+            "hash": "b77679a79fad30c38c290c3be61ce831e4acfbd33a95ed4e810fa4e2af4563ec",
+            "reader": "rapidocr",
+            "hit": true
+          },
+          {
+            "page": 17,
+            "start": 0,
+            "length": 948,
+            "hash": "b1032e4227cb00c0280ad4da055fe8ebd068b8b7ecfda9866d67aa8086f09b1d",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 1260,
+            "length": 955,
+            "hash": "d33fe7fcd0beb000035f473b8e2ef4c47737c1c1bc3a06e850fc0a0b4d8b7883",
+            "reader": "rapidocr",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 75,
+        "eligible": true,
+        "top": [
+          {
+            "page": 2,
+            "start": 0,
+            "length": 960,
+            "hash": "b77679a79fad30c38c290c3be61ce831e4acfbd33a95ed4e810fa4e2af4563ec",
+            "reader": "rapidocr",
+            "hit": true
+          },
+          {
+            "page": 2,
+            "start": 1268,
+            "length": 955,
+            "hash": "702eb87306250d2795a9a0fa54101d5604f800f6dfe68411b359d89ae4353573",
+            "reader": "rapidocr",
+            "hit": false
+          },
+          {
+            "page": 16,
+            "start": 1898,
+            "length": 954,
+            "hash": "0e4fef0b554705e0af8a7330237222898e5efe5c25263e606b47c7ad23ea5f9a",
+            "reader": "rapidocr",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "nainital",
+    "paragraph": 319,
+    "target": 3,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 8,
+        "eligible": false,
+        "top": [
+          {
+            "page": 19,
+            "start": 2766,
+            "length": 1075,
+            "hash": "27a3371f5a5433ae15ad0feb94ece90f6f799723c41011606b7d81378fc4f91f",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 28,
+            "start": 0,
+            "length": 802,
+            "hash": "03767477dd0307173d631a657a627c454342b6a21a7f3615f6724af01f970a22",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 21,
+            "start": 0,
+            "length": 540,
+            "hash": "768ebfd07731564717adb1bb128b647d8ead9c1fd15a328fce46ba58c30d4141",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 160,
+        "eligible": true,
+        "top": [
+          {
+            "page": 3,
+            "start": 1270,
+            "length": 957,
+            "hash": "6a30acf6049df6375b80121f1ddf878b8cc37ac12ad74d392cb9694e39d99fdf",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 3,
+            "start": 636,
+            "length": 956,
+            "hash": "bc3d35ef198a6a0908728e04ccbccefb237234876eec7c563e08594217396c85",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 3,
+            "start": 1906,
+            "length": 956,
+            "hash": "2defbff572f259f6b7b922b187b6992f7c777a124d24d24818f43c866ceddcbb",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 160,
+        "eligible": true,
+        "top": [
+          {
+            "page": 3,
+            "start": 1270,
+            "length": 957,
+            "hash": "6a30acf6049df6375b80121f1ddf878b8cc37ac12ad74d392cb9694e39d99fdf",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 3,
+            "start": 636,
+            "length": 956,
+            "hash": "bc3d35ef198a6a0908728e04ccbccefb237234876eec7c563e08594217396c85",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 19,
+            "start": 1270,
+            "length": 958,
+            "hash": "a09f9250e1b1447a351d50eb5427428faa55569fde1980f0aedd31aa83e55723",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 160,
+        "eligible": true,
+        "top": [
+          {
+            "page": 3,
+            "start": 1270,
+            "length": 957,
+            "hash": "6a30acf6049df6375b80121f1ddf878b8cc37ac12ad74d392cb9694e39d99fdf",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 3,
+            "start": 636,
+            "length": 956,
+            "hash": "bc3d35ef198a6a0908728e04ccbccefb237234876eec7c563e08594217396c85",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 19,
+            "start": 0,
+            "length": 958,
+            "hash": "3b33e2953825356e2bc7da287c66e2e577a0c0bbf88917bc2a800fb825ec1b4b",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "nainitalold",
+    "paragraph": 298,
+    "target": 19,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 11,
+        "eligible": false,
+        "top": [
+          {
+            "page": 28,
+            "start": 172,
+            "length": 853,
+            "hash": "23c6db8d1d1bf71bbdfcfb92b73b0cefe5a025fc5d959e37b145746fc661f1fc",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 20,
+            "start": 172,
+            "length": 1206,
+            "hash": "d0e1dbda256647a30bbb15a2447408b3b8e78131c047e601ac33f3ffa4eec2a9",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 21,
+            "start": 172,
+            "length": 621,
+            "hash": "28e13965234df7824181e0d0a5f3a122f35fee33a4c61a152fb49ff85f34f97d",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 151,
+        "eligible": true,
+        "top": [
+          {
+            "page": 13,
+            "start": 1268,
+            "length": 953,
+            "hash": "5717e2dd6d1124898b38bd2e35507b5839463791d3315c0f9f7514f951ff75d7",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 13,
+            "start": 637,
+            "length": 954,
+            "hash": "4f0cc9070a6e9c23bd017b389331d4d3c18da629c86aa3afd3bd195f0e4c8f77",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 6,
+            "start": 637,
+            "length": 960,
+            "hash": "c291c4b2a4c3f6edd84ebaa18c51e8f0c4823638e7335e2bc6f8fee612212d24",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 151,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 1273,
+            "length": 954,
+            "hash": "cf68fe7ae1961c23a6d6fa1e15a84609f015bdf236e7a8a3b862b8ca48c39bc4",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 19,
+            "start": 637,
+            "length": 959,
+            "hash": "abbfc11ad1fdcd886c17a8bc4b98a1683bf4a5e53ae1a42943723fa046d6879b",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 19,
+            "start": 2529,
+            "length": 959,
+            "hash": "8fa10af77de08c0f79829cd1dca513e4d26ab4ba52540d6f1fe404161a704206",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 151,
+        "eligible": true,
+        "top": [
+          {
+            "page": 13,
+            "start": 1268,
+            "length": 953,
+            "hash": "5717e2dd6d1124898b38bd2e35507b5839463791d3315c0f9f7514f951ff75d7",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 19,
+            "start": 637,
+            "length": 959,
+            "hash": "abbfc11ad1fdcd886c17a8bc4b98a1683bf4a5e53ae1a42943723fa046d6879b",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 19,
+            "start": 1273,
+            "length": 954,
+            "hash": "cf68fe7ae1961c23a6d6fa1e15a84609f015bdf236e7a8a3b862b8ca48c39bc4",
+            "reader": "pypdf",
+            "hit": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "dcb",
+    "paragraph": 319,
+    "target": 1,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 0,
+        "eligible": false,
+        "top": []
+      },
+      "dense": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 0,
+            "length": 957,
+            "hash": "482ef26ac62be778518846546f1807d5e0703abbc0439fe608f6ca756d5393e3",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 637,
+            "length": 955,
+            "hash": "0041722b080550efc51e7b6bea07c83cfb41966c2dc7ad5f3827a69bda2b7b53",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 1268,
+            "length": 753,
+            "hash": "72eb33cbd2fe9a84d62787fac5f5f2edab612f26c372fdd6d1dc1358e7508b6a",
+            "reader": "pypdf",
+            "hit": true
+          }
+        ]
+      },
+      "lexical": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 1268,
+            "length": 753,
+            "hash": "72eb33cbd2fe9a84d62787fac5f5f2edab612f26c372fdd6d1dc1358e7508b6a",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 2,
+            "start": 0,
+            "length": 324,
+            "hash": "fae2148aaee9271e159564d0ab1cf806fbeb31330f3556fcd45132d526ff7152",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 0,
+            "length": 957,
+            "hash": "482ef26ac62be778518846546f1807d5e0703abbc0439fe608f6ca756d5393e3",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 0,
+            "length": 957,
+            "hash": "482ef26ac62be778518846546f1807d5e0703abbc0439fe608f6ca756d5393e3",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 1268,
+            "length": 753,
+            "hash": "72eb33cbd2fe9a84d62787fac5f5f2edab612f26c372fdd6d1dc1358e7508b6a",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 637,
+            "length": 955,
+            "hash": "0041722b080550efc51e7b6bea07c83cfb41966c2dc7ad5f3827a69bda2b7b53",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "cub",
+    "paragraph": 210,
+    "target": 38,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 27,
+        "eligible": false,
+        "top": [
+          {
+            "page": 37,
+            "start": 386,
+            "length": 312,
+            "hash": "7d695e201328f897493bf73316f5b788e5962bf6005e3393cd6c3cda1d955c34",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 37,
+            "start": 700,
+            "length": 638,
+            "hash": "a2a3adefec090cc08c71e881415502c4061ecd1a72cb5215fb69c7f88ef91024",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 40,
+            "start": 992,
+            "length": 367,
+            "hash": "6ee3e64b7449096cf89059ea510d8a3863ba9aff989c31f05a91ceec83bb87fc",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 146,
+        "eligible": true,
+        "top": [
+          {
+            "page": 38,
+            "start": 1903,
+            "length": 416,
+            "hash": "71cd18a35ec81529e49765594ad4484774a3d38af11470d8df23d67cba04120c",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 39,
+            "start": 631,
+            "length": 959,
+            "hash": "7cc0052696313fb460734771df84175c970b403389a6567ad9647012f7b16e37",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 0,
+            "length": 958,
+            "hash": "ec3059daad9490411488c19a4747144a300f05dcabad63417ea6536107d8d573",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 146,
+        "eligible": true,
+        "top": [
+          {
+            "page": 38,
+            "start": 1903,
+            "length": 416,
+            "hash": "71cd18a35ec81529e49765594ad4484774a3d38af11470d8df23d67cba04120c",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 37,
+            "start": 0,
+            "length": 954,
+            "hash": "ff0d317d8b832fbad19182af9768f0f617ecba4b0219368b9f204ce1bc70ae4a",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 37,
+            "start": 1262,
+            "length": 956,
+            "hash": "5c2763299b330c4f69f8a25245e30a490da78ab28651c9c51ee378791602be81",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 146,
+        "eligible": true,
+        "top": [
+          {
+            "page": 38,
+            "start": 1903,
+            "length": 416,
+            "hash": "71cd18a35ec81529e49765594ad4484774a3d38af11470d8df23d67cba04120c",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 37,
+            "start": 0,
+            "length": 954,
+            "hash": "ff0d317d8b832fbad19182af9768f0f617ecba4b0219368b9f204ce1bc70ae4a",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 0,
+            "length": 958,
+            "hash": "ec3059daad9490411488c19a4747144a300f05dcabad63417ea6536107d8d573",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "dormant",
+    "paragraph": 210,
+    "target": 7,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 2,
+        "eligible": false,
+        "top": [
+          {
+            "page": 3,
+            "start": 2740,
+            "length": 821,
+            "hash": "bd89da007010f7674519f2f2cef4eb022f64e5fcf06cf1cdb6ed82d54454f6ab",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 9,
+            "start": 0,
+            "length": 528,
+            "hash": "1ec9fd6da3ab9c919443aa254cb892aa35807c0d557f7862a01fda340ad68be1",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 41,
+        "eligible": true,
+        "top": [
+          {
+            "page": 6,
+            "start": 1896,
+            "length": 957,
+            "hash": "88c3e4b47ce671109622c0a5bac0283ef342fa6e0519273ec093b45059c8102a",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 6,
+            "start": 2521,
+            "length": 923,
+            "hash": "84b37fc808f9f0b3028f1c4e7ac2c5158dca16d074c38157601aa8cd37a747cf",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 5,
+            "start": 634,
+            "length": 949,
+            "hash": "1f9a720a3fb8361c5c5d114da7a0adbd27e9023fd62455782c1d47bffc2d7c68",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 41,
+        "eligible": true,
+        "top": [
+          {
+            "page": 6,
+            "start": 1896,
+            "length": 957,
+            "hash": "88c3e4b47ce671109622c0a5bac0283ef342fa6e0519273ec093b45059c8102a",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 6,
+            "start": 2521,
+            "length": 923,
+            "hash": "84b37fc808f9f0b3028f1c4e7ac2c5158dca16d074c38157601aa8cd37a747cf",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 7,
+            "start": 0,
+            "length": 959,
+            "hash": "eebc80d0a560e1b755189661b2b406156566f0948efa905be96fa6a8fb94ce82",
+            "reader": "pypdf",
+            "hit": true
+          }
+        ]
+      },
+      "combined": {
+        "count": 41,
+        "eligible": true,
+        "top": [
+          {
+            "page": 6,
+            "start": 1896,
+            "length": 957,
+            "hash": "88c3e4b47ce671109622c0a5bac0283ef342fa6e0519273ec093b45059c8102a",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 6,
+            "start": 2521,
+            "length": 923,
+            "hash": "84b37fc808f9f0b3028f1c4e7ac2c5158dca16d074c38157601aa8cd37a747cf",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 6,
+            "start": 630,
+            "length": 960,
+            "hash": "21d9582d0465fa07d28512176b1ee17ff323e350985cdc9d67e2045915244536",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "dhan",
+    "paragraph": 195,
+    "target": 25,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 20,
+        "eligible": false,
+        "top": [
+          {
+            "page": 25,
+            "start": 1300,
+            "length": 956,
+            "hash": "50b9eedccef23c8806aedf5ba70ae19f473415a32f68a7b91b8c996165eb4312",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 28,
+            "start": 1691,
+            "length": 1283,
+            "hash": "ab4988d7395f61904d6afb1a0753fbba2949a5eb117dfb4641816a3da6899852",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 11,
+            "start": 65,
+            "length": 1045,
+            "hash": "3d8d4c432ffc94a7fe554569b59e7c35677eaa281aa8533c3a044fb443f7d978",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 128,
+        "eligible": true,
+        "top": [
+          {
+            "page": 25,
+            "start": 0,
+            "length": 957,
+            "hash": "0175dcecff16e3120897f87e61fb9aa8586b8b0bff5d6c94d8670ed218435713",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 24,
+            "start": 1266,
+            "length": 957,
+            "hash": "faa22b0d33deb8a8267531b104c4bddc4fbb22a31852d7b9f45619c6fe178b3b",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 25,
+            "start": 635,
+            "length": 952,
+            "hash": "131fa7fa4b9212c9ff05543117f2ddc9c1285c92bacc439c8e44fa91b4eee808",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 128,
+        "eligible": true,
+        "top": [
+          {
+            "page": 25,
+            "start": 0,
+            "length": 957,
+            "hash": "0175dcecff16e3120897f87e61fb9aa8586b8b0bff5d6c94d8670ed218435713",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 24,
+            "start": 1266,
+            "length": 957,
+            "hash": "faa22b0d33deb8a8267531b104c4bddc4fbb22a31852d7b9f45619c6fe178b3b",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 24,
+            "start": 634,
+            "length": 952,
+            "hash": "7c06e54f73ed7b337d488975ea2f28866933569c0ab960002b28297335e01912",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 128,
+        "eligible": true,
+        "top": [
+          {
+            "page": 25,
+            "start": 0,
+            "length": 957,
+            "hash": "0175dcecff16e3120897f87e61fb9aa8586b8b0bff5d6c94d8670ed218435713",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 24,
+            "start": 1266,
+            "length": 957,
+            "hash": "faa22b0d33deb8a8267531b104c4bddc4fbb22a31852d7b9f45619c6fe178b3b",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 24,
+            "start": 634,
+            "length": 952,
+            "hash": "7c06e54f73ed7b337d488975ea2f28866933569c0ab960002b28297335e01912",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "deutsche",
+    "paragraph": 194,
+    "target": 2,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 4,
+        "eligible": false,
+        "top": [
+          {
+            "page": 3,
+            "start": 0,
+            "length": 935,
+            "hash": "ee85d591a6784bf066dcedea8e3f7cafcbd5c8224b8e4e210f76bde4c13b0c0f",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 1559,
+            "length": 958,
+            "hash": "238e8cb00867f87f0455240b2bb845aff9a6fdac3289a967cd115d8a79d1dabc",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 4,
+            "start": 0,
+            "length": 1044,
+            "hash": "9b9729c60b833958a532de32e5b7229c3a27f9d193ebbd070a6bfd756b90e055",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 12,
+        "eligible": true,
+        "top": [
+          {
+            "page": 2,
+            "start": 0,
+            "length": 957,
+            "hash": "c503ac6916db064b17053ef313a0edd870e89b624fcbbaefb2d3d44072deec65",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 1901,
+            "length": 618,
+            "hash": "3f757dd4cc21fd89cc02d30cfeacafe7f606c9c4c4ed10f7e67cbeb78b6c1704",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 2,
+            "start": 1262,
+            "length": 953,
+            "hash": "9256c5ea2d0fb8853864a321596f324eb63f937b4f39479bb22affecc00dbc15",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 12,
+        "eligible": true,
+        "top": [
+          {
+            "page": 2,
+            "start": 0,
+            "length": 957,
+            "hash": "c503ac6916db064b17053ef313a0edd870e89b624fcbbaefb2d3d44072deec65",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 2,
+            "start": 635,
+            "length": 952,
+            "hash": "831cf7a0a335c4ceb84638625862ac56d94a4bdf09d364f9ad85ec5e1a98cab2",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 1901,
+            "length": 618,
+            "hash": "3f757dd4cc21fd89cc02d30cfeacafe7f606c9c4c4ed10f7e67cbeb78b6c1704",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 12,
+        "eligible": true,
+        "top": [
+          {
+            "page": 2,
+            "start": 0,
+            "length": 957,
+            "hash": "c503ac6916db064b17053ef313a0edd870e89b624fcbbaefb2d3d44072deec65",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 1901,
+            "length": 618,
+            "hash": "3f757dd4cc21fd89cc02d30cfeacafe7f606c9c4c4ed10f7e67cbeb78b6c1704",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 2,
+            "start": 635,
+            "length": 952,
+            "hash": "831cf7a0a335c4ceb84638625862ac56d94a4bdf09d364f9ad85ec5e1a98cab2",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "csb",
+    "paragraph": 195,
+    "target": 22,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 16,
+        "eligible": false,
+        "top": [
+          {
+            "page": 25,
+            "start": 142,
+            "length": 383,
+            "hash": "a4c6b1ac48ba7125f1e22039ed391f6575d7e043d35b47d89278e6260a424f31",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 39,
+            "start": 2158,
+            "length": 1324,
+            "hash": "e2281acdc3f912b0f644b6d259381114158afcc3025465d7c851dbe6aebd64d7",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 15,
+            "start": 3308,
+            "length": 1257,
+            "hash": "4e5d966ad37065f87e0aecf78aaf957adc710b4d72c67e3f550f12caf4d08030",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 235,
+        "eligible": true,
+        "top": [
+          {
+            "page": 22,
+            "start": 639,
+            "length": 959,
+            "hash": "064e503873282ec3b6b6ceb16edf120ab536c8c1bb843bf4caabaea2e32778e0",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 23,
+            "start": 1269,
+            "length": 958,
+            "hash": "945a058a48698c7c81aaa666f527b6ac7d5e2b3bb3d9ef46c71b31784fb59a5c",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 3177,
+            "length": 621,
+            "hash": "3b36f70f1a7157e2a07b417cb8a2ed8e7f76572a23698ac0d7a6d1ae0d40857a",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 235,
+        "eligible": true,
+        "top": [
+          {
+            "page": 22,
+            "start": 3177,
+            "length": 621,
+            "hash": "3b36f70f1a7157e2a07b417cb8a2ed8e7f76572a23698ac0d7a6d1ae0d40857a",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 2546,
+            "length": 957,
+            "hash": "5059b2317a63224bee6fed12aa8119566e1bcd4ae95000133815e6e8cbe69549",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 639,
+            "length": 959,
+            "hash": "064e503873282ec3b6b6ceb16edf120ab536c8c1bb843bf4caabaea2e32778e0",
+            "reader": "pypdf",
+            "hit": true
+          }
+        ]
+      },
+      "combined": {
+        "count": 235,
+        "eligible": true,
+        "top": [
+          {
+            "page": 22,
+            "start": 639,
+            "length": 959,
+            "hash": "064e503873282ec3b6b6ceb16edf120ab536c8c1bb843bf4caabaea2e32778e0",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 22,
+            "start": 3177,
+            "length": 621,
+            "hash": "3b36f70f1a7157e2a07b417cb8a2ed8e7f76572a23698ac0d7a6d1ae0d40857a",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 23,
+            "start": 1269,
+            "length": 958,
+            "hash": "945a058a48698c7c81aaa666f527b6ac7d5e2b3bb3d9ef46c71b31784fb59a5c",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "csb",
+    "paragraph": 210,
+    "target": 23,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 16,
+        "eligible": false,
+        "top": [
+          {
+            "page": 38,
+            "start": 2419,
+            "length": 578,
+            "hash": "335ef0668691b71ec3e2ddd146289a8f5c4515595e81d7808ee2a97c42d17790",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 18,
+            "start": 39,
+            "length": 740,
+            "hash": "4eb8f6c2d3cd10446aeb9e8002af222c29111da3c502142b8e6aa93071bc96e6",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 15,
+            "start": 3308,
+            "length": 1257,
+            "hash": "4e5d966ad37065f87e0aecf78aaf957adc710b4d72c67e3f550f12caf4d08030",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 235,
+        "eligible": true,
+        "top": [
+          {
+            "page": 23,
+            "start": 4437,
+            "length": 921,
+            "hash": "a466cbce7ad16ae841bb663290030422a02fc4d6659ce9213b756d111281a316",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 23,
+            "start": 3174,
+            "length": 954,
+            "hash": "491a17a486154ec241a1c55ae39d1cc7a3541a6f9235246cbeeae9b717befb51",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 22,
+            "start": 639,
+            "length": 959,
+            "hash": "064e503873282ec3b6b6ceb16edf120ab536c8c1bb843bf4caabaea2e32778e0",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 235,
+        "eligible": true,
+        "top": [
+          {
+            "page": 23,
+            "start": 4437,
+            "length": 921,
+            "hash": "a466cbce7ad16ae841bb663290030422a02fc4d6659ce9213b756d111281a316",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 23,
+            "start": 3174,
+            "length": 954,
+            "hash": "491a17a486154ec241a1c55ae39d1cc7a3541a6f9235246cbeeae9b717befb51",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 23,
+            "start": 3805,
+            "length": 960,
+            "hash": "5117a1f0b9acd5083b47fb92b43daaefaa24dd735df56ed7c3a2bdccdeed2d47",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 235,
+        "eligible": true,
+        "top": [
+          {
+            "page": 23,
+            "start": 4437,
+            "length": 921,
+            "hash": "a466cbce7ad16ae841bb663290030422a02fc4d6659ce9213b756d111281a316",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 23,
+            "start": 3174,
+            "length": 954,
+            "hash": "491a17a486154ec241a1c55ae39d1cc7a3541a6f9235246cbeeae9b717befb51",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 23,
+            "start": 3805,
+            "length": 960,
+            "hash": "5117a1f0b9acd5083b47fb92b43daaefaa24dd735df56ed7c3a2bdccdeed2d47",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "goa",
+    "paragraph": 192,
+    "target": 19,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 17,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 519,
+            "length": 738,
+            "hash": "d821825b410614b15d10ac8648b0efa49b1a45de14b40f1cf91de802f214b628",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 11,
+            "start": 1418,
+            "length": 830,
+            "hash": "f820810d58336078e6f9df5841aa1ad8c0c85ed4cc09444d03e680125e8a4f27",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 11,
+            "start": 0,
+            "length": 319,
+            "hash": "9bc5888788028c2ff84f6456449754a5f858191cf4140cfcdc47c099e76898fe",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 96,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 638,
+            "length": 960,
+            "hash": "66c9d2d7e9435c419fba3d3a59274b4bcf97f62df040aefb0e4ad2214ab5db49",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 3,
+            "start": 1258,
+            "length": 959,
+            "hash": "dac11bc88063ff44872995390326b7bb792217f1ce4984a45f27de55bd557e02",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 13,
+            "start": 1897,
+            "length": 958,
+            "hash": "8de1f5417f96f08ae53ce7a02e5a59f1f766e442414f43fdde1d88282184b0b2",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 96,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 638,
+            "length": 960,
+            "hash": "66c9d2d7e9435c419fba3d3a59274b4bcf97f62df040aefb0e4ad2214ab5db49",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 19,
+            "start": 0,
+            "length": 960,
+            "hash": "9128c5e105289996e577800c1fc866c984e1232f9f97288e1359e0baf17cc858",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 14,
+            "start": 630,
+            "length": 957,
+            "hash": "6823950f61a2133eed998a24a4b2a3769b6650c38ae0254ce8669d69f35c0aa7",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 96,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 638,
+            "length": 960,
+            "hash": "66c9d2d7e9435c419fba3d3a59274b4bcf97f62df040aefb0e4ad2214ab5db49",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 3,
+            "start": 1258,
+            "length": 959,
+            "hash": "dac11bc88063ff44872995390326b7bb792217f1ce4984a45f27de55bd557e02",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 19,
+            "start": 0,
+            "length": 960,
+            "hash": "9128c5e105289996e577800c1fc866c984e1232f9f97288e1359e0baf17cc858",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "goa",
+    "paragraph": 195,
+    "target": 19,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 17,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 519,
+            "length": 738,
+            "hash": "d821825b410614b15d10ac8648b0efa49b1a45de14b40f1cf91de802f214b628",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 11,
+            "start": 1418,
+            "length": 830,
+            "hash": "f820810d58336078e6f9df5841aa1ad8c0c85ed4cc09444d03e680125e8a4f27",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 20,
+            "start": 2758,
+            "length": 786,
+            "hash": "898e703151cf585cf05e5864e3dd77ccae74abc2f5b72778997d4376730be3e0",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 96,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 638,
+            "length": 960,
+            "hash": "66c9d2d7e9435c419fba3d3a59274b4bcf97f62df040aefb0e4ad2214ab5db49",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 19,
+            "start": 0,
+            "length": 960,
+            "hash": "9128c5e105289996e577800c1fc866c984e1232f9f97288e1359e0baf17cc858",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 4,
+            "start": 631,
+            "length": 954,
+            "hash": "e347ca7c238760642ec3e7a98aec787abac69e0dd7b581a96456a9a56693ab10",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 96,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 0,
+            "length": 960,
+            "hash": "9128c5e105289996e577800c1fc866c984e1232f9f97288e1359e0baf17cc858",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 19,
+            "start": 638,
+            "length": 960,
+            "hash": "66c9d2d7e9435c419fba3d3a59274b4bcf97f62df040aefb0e4ad2214ab5db49",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 13,
+            "start": 1265,
+            "length": 955,
+            "hash": "69faa9392291351f7e75761861e89024be9fd982f0f1e112b63eb113846b9648",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 96,
+        "eligible": true,
+        "top": [
+          {
+            "page": 19,
+            "start": 0,
+            "length": 960,
+            "hash": "9128c5e105289996e577800c1fc866c984e1232f9f97288e1359e0baf17cc858",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 19,
+            "start": 638,
+            "length": 960,
+            "hash": "66c9d2d7e9435c419fba3d3a59274b4bcf97f62df040aefb0e4ad2214ab5db49",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 4,
+            "start": 631,
+            "length": 954,
+            "hash": "e347ca7c238760642ec3e7a98aec787abac69e0dd7b581a96456a9a56693ab10",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "jio",
+    "paragraph": 209,
+    "target": 7,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 10,
+        "eligible": false,
+        "top": [
+          {
+            "page": 7,
+            "start": 3079,
+            "length": 608,
+            "hash": "9ce37456178c456682df89019b3aadab128d526d437c2d42fc1991495944717f",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 3,
+            "start": 2341,
+            "length": 548,
+            "hash": "053e19b1410dcd35949dc817adde2e8e5b8fd6c3f34b22bd6720758fb88821b5",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 4,
+            "start": 2751,
+            "length": 1055,
+            "hash": "6cbce40fce5c25850fb8f6bf6dbdcbcbacf32ac2c6266e677bc143975f7def5c",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 40,
+        "eligible": true,
+        "top": [
+          {
+            "page": 7,
+            "start": 1913,
+            "length": 957,
+            "hash": "2033f5e6eaf53e6c17f9610a90a711a2debd35b9095b57d8514fbabce7cd64db",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 7,
+            "start": 2550,
+            "length": 957,
+            "hash": "486d0737716facd39702d327eadc6ed516ebede9e72b9a813c333ea41f2b5a9c",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 5,
+            "start": 3793,
+            "length": 520,
+            "hash": "dc9c0cadb5c0a5bad264042eefccde391a00a33ac1abc37d852360553372a7b3",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 40,
+        "eligible": true,
+        "top": [
+          {
+            "page": 7,
+            "start": 1913,
+            "length": 957,
+            "hash": "2033f5e6eaf53e6c17f9610a90a711a2debd35b9095b57d8514fbabce7cd64db",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 7,
+            "start": 2550,
+            "length": 957,
+            "hash": "486d0737716facd39702d327eadc6ed516ebede9e72b9a813c333ea41f2b5a9c",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 6,
+            "start": 0,
+            "length": 956,
+            "hash": "cf09b542032b78f66347290f072dad90faf8cbd56be8246452c5dfdbde6dc5bc",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 40,
+        "eligible": true,
+        "top": [
+          {
+            "page": 7,
+            "start": 1913,
+            "length": 957,
+            "hash": "2033f5e6eaf53e6c17f9610a90a711a2debd35b9095b57d8514fbabce7cd64db",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 7,
+            "start": 2550,
+            "length": 957,
+            "hash": "486d0737716facd39702d327eadc6ed516ebede9e72b9a813c333ea41f2b5a9c",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 5,
+            "start": 3793,
+            "length": 520,
+            "hash": "dc9c0cadb5c0a5bad264042eefccde391a00a33ac1abc37d852360553372a7b3",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "jio",
+    "paragraph": 210,
+    "target": 7,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 10,
+        "eligible": false,
+        "top": [
+          {
+            "page": 7,
+            "start": 774,
+            "length": 565,
+            "hash": "2db33c0995f4f4be4670689ab4c97dc42bfe30678cee9d3228ff9cd639c9fa52",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 3,
+            "start": 2341,
+            "length": 548,
+            "hash": "053e19b1410dcd35949dc817adde2e8e5b8fd6c3f34b22bd6720758fb88821b5",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 7,
+            "start": 1343,
+            "length": 595,
+            "hash": "687152e32fc5a9a784864dfed134ac9931b6348995dee558b3bde8b3e7c72f36",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "dense": {
+        "count": 40,
+        "eligible": true,
+        "top": [
+          {
+            "page": 7,
+            "start": 2550,
+            "length": 957,
+            "hash": "486d0737716facd39702d327eadc6ed516ebede9e72b9a813c333ea41f2b5a9c",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 7,
+            "start": 1913,
+            "length": 957,
+            "hash": "2033f5e6eaf53e6c17f9610a90a711a2debd35b9095b57d8514fbabce7cd64db",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 6,
+            "start": 2518,
+            "length": 960,
+            "hash": "32cdeef7efe648dee21c0c03f87ddbb42a57db7d41be599ad75cd9dec236f424",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 40,
+        "eligible": true,
+        "top": [
+          {
+            "page": 7,
+            "start": 1913,
+            "length": 957,
+            "hash": "2033f5e6eaf53e6c17f9610a90a711a2debd35b9095b57d8514fbabce7cd64db",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 7,
+            "start": 2550,
+            "length": 957,
+            "hash": "486d0737716facd39702d327eadc6ed516ebede9e72b9a813c333ea41f2b5a9c",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 9,
+            "start": 636,
+            "length": 488,
+            "hash": "25f3cf8aa540f42f9d21ec1a9376af767cfd71ef4850416a837ffb0efebfea45",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 40,
+        "eligible": true,
+        "top": [
+          {
+            "page": 7,
+            "start": 1913,
+            "length": 957,
+            "hash": "2033f5e6eaf53e6c17f9610a90a711a2debd35b9095b57d8514fbabce7cd64db",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 7,
+            "start": 2550,
+            "length": 957,
+            "hash": "486d0737716facd39702d327eadc6ed516ebede9e72b9a813c333ea41f2b5a9c",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 6,
+            "start": 2518,
+            "length": 960,
+            "hash": "32cdeef7efe648dee21c0c03f87ddbb42a57db7d41be599ad75cd9dec236f424",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "model",
+    "paragraph": 208,
+    "target": 1,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 0,
+        "eligible": false,
+        "top": []
+      },
+      "dense": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 1907,
+            "length": 609,
+            "hash": "dc9d6bc64809b67e502d7196e1102e604aac4b646ac53b07bb23e0fa00802baf",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 1271,
+            "length": 958,
+            "hash": "d4a13a9a2d8368b5876ad150a771cac148a257d42d15948b1f6fc36e16e97fd1",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 0,
+            "length": 958,
+            "hash": "00d9ddc07d168ea1cdae96aff4d65eec8b502f949b90d24a3be20ac05a671ccd",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 1271,
+            "length": 958,
+            "hash": "d4a13a9a2d8368b5876ad150a771cac148a257d42d15948b1f6fc36e16e97fd1",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 1907,
+            "length": 609,
+            "hash": "dc9d6bc64809b67e502d7196e1102e604aac4b646ac53b07bb23e0fa00802baf",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 0,
+            "length": 958,
+            "hash": "00d9ddc07d168ea1cdae96aff4d65eec8b502f949b90d24a3be20ac05a671ccd",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 1271,
+            "length": 958,
+            "hash": "d4a13a9a2d8368b5876ad150a771cac148a257d42d15948b1f6fc36e16e97fd1",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 1907,
+            "length": 609,
+            "hash": "dc9d6bc64809b67e502d7196e1102e604aac4b646ac53b07bb23e0fa00802baf",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 0,
+            "length": 958,
+            "hash": "00d9ddc07d168ea1cdae96aff4d65eec8b502f949b90d24a3be20ac05a671ccd",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "model",
+    "paragraph": 210,
+    "target": 1,
+    "reader": "pypdf",
+    "failed_pages": [],
+    "page_hit": true,
+    "methods": {
+      "default": {
+        "count": 0,
+        "eligible": false,
+        "top": []
+      },
+      "dense": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 0,
+            "length": 958,
+            "hash": "00d9ddc07d168ea1cdae96aff4d65eec8b502f949b90d24a3be20ac05a671ccd",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 1907,
+            "length": 609,
+            "hash": "dc9d6bc64809b67e502d7196e1102e604aac4b646ac53b07bb23e0fa00802baf",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 635,
+            "length": 957,
+            "hash": "1e32b1c3bfaadcaf95166fb7f27c1bfbb555d3d36006ae2d28e736c7653fd4cd",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "lexical": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 1271,
+            "length": 958,
+            "hash": "d4a13a9a2d8368b5876ad150a771cac148a257d42d15948b1f6fc36e16e97fd1",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 0,
+            "length": 958,
+            "hash": "00d9ddc07d168ea1cdae96aff4d65eec8b502f949b90d24a3be20ac05a671ccd",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 635,
+            "length": 957,
+            "hash": "1e32b1c3bfaadcaf95166fb7f27c1bfbb555d3d36006ae2d28e736c7653fd4cd",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      },
+      "combined": {
+        "count": 4,
+        "eligible": true,
+        "top": [
+          {
+            "page": 1,
+            "start": 0,
+            "length": 958,
+            "hash": "00d9ddc07d168ea1cdae96aff4d65eec8b502f949b90d24a3be20ac05a671ccd",
+            "reader": "pypdf",
+            "hit": false
+          },
+          {
+            "page": 1,
+            "start": 1271,
+            "length": 958,
+            "hash": "d4a13a9a2d8368b5876ad150a771cac148a257d42d15948b1f6fc36e16e97fd1",
+            "reader": "pypdf",
+            "hit": true
+          },
+          {
+            "page": 1,
+            "start": 1907,
+            "length": 609,
+            "hash": "dc9d6bc64809b67e502d7196e1102e604aac4b646ac53b07bb23e0fa00802baf",
+            "reader": "pypdf",
+            "hit": false
+          }
+        ]
+      }
+    }
+  }
+]

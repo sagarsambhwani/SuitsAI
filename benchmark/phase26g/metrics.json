@@ -1,0 +1,34 @@
+{
+  "prior": {
+    "n": 10,
+    "page": 10,
+    "default_eligible": 0,
+    "default_first": 0,
+    "default_three": 0,
+    "dense_eligible": 9,
+    "dense_first": 5,
+    "dense_three": 6,
+    "lexical_eligible": 9,
+    "lexical_first": 7,
+    "lexical_three": 8,
+    "combined_eligible": 9,
+    "combined_first": 5,
+    "combined_three": 8
+  },
+  "fresh": {
+    "n": 8,
+    "page": 8,
+    "default_eligible": 2,
+    "default_first": 2,
+    "default_three": 2,
+    "dense_eligible": 8,
+    "dense_first": 7,
+    "dense_three": 7,
+    "lexical_eligible": 8,
+    "lexical_first": 7,
+    "lexical_three": 8,
+    "combined_eligible": 8,
+    "combined_first": 7,
+    "combined_three": 8
+  }
+}

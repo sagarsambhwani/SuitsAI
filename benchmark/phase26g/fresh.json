@@ -1,0 +1,91 @@
+[
+  [
+    "csb",
+    63,
+    195,
+    "196.",
+    22,
+    [
+      "customer induced transactions",
+      "not bank induced"
+    ]
+  ],
+  [
+    "csb",
+    65,
+    210,
+    null,
+    23,
+    [
+      "No charges",
+      "activation of inoperative accounts"
+    ]
+  ],
+  [
+    "goa",
+    62,
+    192,
+    "193.",
+    19,
+    [
+      "annual review",
+      "no operations"
+    ]
+  ],
+  [
+    "goa",
+    63,
+    195,
+    "196.",
+    19,
+    [
+      "customer induced transactions",
+      "third parties"
+    ]
+  ],
+  [
+    "jio",
+    65,
+    209,
+    "210.",
+    7,
+    [
+      "penal charges",
+      "minimum balances"
+    ]
+  ],
+  [
+    "jio",
+    65,
+    210,
+    null,
+    7,
+    [
+      "No charges",
+      "activation of inoperative accounts"
+    ]
+  ],
+  [
+    "model",
+    65,
+    208,
+    "B.7 Levy",
+    1,
+    [
+      "Interest on savings accounts",
+      "credited",
+      "inoperative"
+    ]
+  ],
+  [
+    "model",
+    65,
+    210,
+    null,
+    1,
+    [
+      "does not levy",
+      "activation of inoperative account"
+    ]
+  ]
+]
