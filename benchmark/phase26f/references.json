@@ -1,0 +1,136 @@
+[
+  [
+    "central24",
+    83,
+    289,
+    "E.1.2.1.2",
+    3,
+    "gap",
+    [
+      "two sureties",
+      "1,00,000"
+    ],
+    "Section 1.2 requires sureties above INR 1 lakh. Compare an uncontested INR 2 lakh claim within the INR 15 lakh threshold in 283(3), subject to 287."
+  ],
+  [
+    "central",
+    83,
+    289,
+    "E.1.2.1.2",
+    3,
+    "gap",
+    [
+      "two sureties",
+      "100000"
+    ],
+    "Scanned 2023-24 section 1.2. Same scenario and limitation as the later version."
+  ],
+  [
+    "comp",
+    11,
+    11,
+    "(2) Payment of interest",
+    2,
+    "match",
+    [
+      "erroneous",
+      "debits"
+    ],
+    "Only check inclusion of erroneous debits in compensation policy section 2. No inference on approvals or other items."
+  ],
+  [
+    "nainital",
+    90,
+    319,
+    "320.",
+    3,
+    "uncertain",
+    [
+      "15 days",
+      "requisite claim documents"
+    ],
+    "Payment to survivors or nominees has a 15 day limit. Calendar basis and other claims need checking."
+  ],
+  [
+    "nainitalold",
+    85,
+    298,
+    "E.2 Settlement",
+    19,
+    "match",
+    [
+      "1.00 lac",
+      "non-traceable",
+      "FIR"
+    ],
+    "Missing persons below INR 1 lakh. Only check police documents as a substitute for a court certificate. Separate surety review needed."
+  ],
+  [
+    "dcb",
+    90,
+    319,
+    "320.",
+    1,
+    "uncertain",
+    [
+      "Settlement Of Dues",
+      "Deceased Deposit"
+    ],
+    "Abridged index lists deceased claims without timing. Page 2 directs readers to the full policy."
+  ],
+  [
+    "cub",
+    65,
+    210,
+    null,
+    38,
+    "match",
+    [
+      "no charges",
+      "activation of inoperative accounts"
+    ],
+    "Item 15 prohibits activation charges."
+  ],
+  [
+    "dormant",
+    65,
+    210,
+    null,
+    7,
+    "match",
+    [
+      "No charges",
+      "activation",
+      "dormant account"
+    ],
+    "No fee for reactivation."
+  ],
+  [
+    "dhan",
+    63,
+    195,
+    "196.",
+    25,
+    "match",
+    [
+      "customer induced",
+      "not bank induced",
+      "auto-renewal"
+    ],
+    "Only customer activity counts, including mandates."
+  ],
+  [
+    "deutsche",
+    63,
+    194,
+    "195.",
+    2,
+    "match",
+    [
+      "one more year",
+      "reasons for not operating",
+      "extended period"
+    ],
+    "Extension on an account holder response explaining inactivity."
+  ]
+]
