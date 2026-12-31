@@ -1,0 +1,98 @@
+[
+  [
+    "plain",
+    "The provider shall respond within 15 business days.",
+    "The provider will respond within 15 business days.",
+    "consistent"
+  ],
+  [
+    "weaker",
+    "The provider shall respond within 15 business days.",
+    "The provider will respond within 30 business days.",
+    "conflict"
+  ],
+  [
+    "valid_condition",
+    "If a refund is requested, respond within 7 days.",
+    "If a refund is requested, respond within 7 days.",
+    "consistent"
+  ],
+  [
+    "wrong_condition",
+    "If a refund is requested, respond within 7 days.",
+    "If a replacement is requested, respond within 7 days.",
+    "unknown"
+  ],
+  [
+    "exempt",
+    "Resolve complaints within 12 days, excluding appeals.",
+    "Resolve appeals within 12 days.",
+    "unknown"
+  ],
+  [
+    "prohibition",
+    "The provider shall not retain identification documents.",
+    "The provider shall not retain identification documents.",
+    "consistent"
+  ],
+  [
+    "unrelated_permission",
+    "The provider shall reply within 8 days.",
+    "The provider shall reply within 8 days. A customer may select email.",
+    "consistent"
+  ],
+  [
+    "discretion",
+    "The provider shall reply within 8 days.",
+    "The provider may reply within 8 days.",
+    "conflict"
+  ],
+  [
+    "units",
+    "Respond to the request within 7 calendar days.",
+    "Respond to the request within 7 working days.",
+    "unknown"
+  ],
+  [
+    "missing",
+    "Respond to the request within 7 days.",
+    "The request form is available online.",
+    "unknown"
+  ],
+  [
+    "unrelated_deadline",
+    "The provider shall answer complaints within 7 days.",
+    "The provider shall change an address within 14 days.",
+    "unknown"
+  ],
+  [
+    "cross_event",
+    "Reverse an ATM withdrawal within 5 days.",
+    "Reverse a UPI transaction within 5 days.",
+    "unknown"
+  ],
+  [
+    "trigger",
+    "Resolve a dispute within 7 days from notification.",
+    "Resolve a dispute within 7 days from transaction date.",
+    "unknown"
+  ],
+  [
+    "dual",
+    "Resolve complaints within 10 days.",
+    "Resolve complaints within 10 days. Resolve appeals within 15 days.",
+    "consistent"
+  ],
+  [
+    "opposite",
+    "Disclose the record within 5 days.",
+    "Do not disclose the record within 5 days.",
+    "conflict"
+  ],
+  [
+    "empty",
+    "Respond to complaints within 3 days.",
+    "",
+    "unknown"
+  ]
+]

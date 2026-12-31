@@ -1,0 +1,154 @@
+{
+  "Falcon": {
+    "sha256": "c05640ace4717077f8d5c1a6101c7a3283c6f69441ec44dcc09987dd9d22b51a",
+    "relations": [
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "conflict",
+      "conflict",
+      "unknown",
+      "conflict",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ]
+  },
+  "LFM3": {
+    "sha256": "4fdf011c9f281a9a564b5b69a0ea0660c772f87087dfd226467a6ec18eaae9cb",
+    "relations": [
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ]
+  },
+  "Qwen": {
+    "sha256": "61443fe7a8e1321fbfc1b4022249f55f50480a3f0b3b1e4ba46f11a12a13509b",
+    "relations": [
+      "consistent",
+      "consistent",
+      "consistent",
+      "consistent",
+      "consistent",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict"
+    ]
+  },
+  "MiniCPM": {
+    "sha256": "fbf8edbaac7299012185a240347e4f7219de8abce75520e17eaeba89f28b9c61",
+    "relations": [
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "conflict",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ]
+  },
+  "Spark": {
+    "sha256": "2b02532d126d97f045b9edb7fb88f497e097986155d03bea149ea32973b256d2",
+    "relations": [
+      "consistent",
+      "consistent",
+      "consistent",
+      "conflict",
+      "consistent",
+      "unknown",
+      "unknown",
+      "unknown",
+      "conflict",
+      "consistent",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ]
+  },
+  "Granite": {
+    "sha256": "bdefbfefc8998c933db4947af4b472ff5eee80b7b63f0f0e9acfdfebb47ba82a",
+    "relations": [
+      "unknown",
+      "consistent",
+      "consistent",
+      "consistent",
+      "consistent",
+      "consistent",
+      "consistent",
+      "consistent",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ]
+  },
+  "Nemotron": {
+    "sha256": "a239111ccbb9dad0c129344417f84191d3935c3b9e5e0f2d8f72fdb8bcb33797",
+    "relations": [
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ]
+  },
+  "K2": {
+    "sha256": "2e4cc6e557671921deb8a21a204664ff61359793bab60a746b02487fa643ae77",
+    "relations": [
+      "conflict",
+      "consistent",
+      "consistent",
+      "consistent",
+      "consistent",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "conflict",
+      "unknown",
+      "conflict",
+      "unknown"
+    ]
+  }
+}

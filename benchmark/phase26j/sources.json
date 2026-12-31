@@ -1,0 +1,34 @@
+{
+  "instrument": {
+    "url": "https://www.handbook.fca.org.uk/instrument/2017/FCA_2017_54.pdf",
+    "page": 105,
+    "start": "Where a complaint is an EMD complaint or a PSD complaint, the respondent must:",
+    "end": "A final response sent under",
+    "sha256": "54cf096dc4a094ac114974d7932125f9a871f2ad8603ed666f6f9a6e37ee82f1",
+    "text_hash": "c6b99ecad9044d0b3bc4e8a7342b9776c9e3d9760c5fb8243979431e14c2b057"
+  },
+  "danske": {
+    "url": "https://danskebank.co.uk/-/media/danske-bank/uk/business/files/customer-information/putting-things-right-for-you.pdf?hash=478725FEB6EB340C25D6F3CC4A56E11C&rev=d71c3d57d8f046b3a1cb8c4b76f7f866",
+    "page": 4,
+    "start": "For complaints about a payment service",
+    "end": "For all other complaints",
+    "sha256": "980b9c35900ac1f61a67581394c4a636fbf7f57105e9e9969526ce1d2f7f90bb",
+    "text_hash": "8cfa0073e4532f32e3c1c71c7c0a50d538f4d86bc5bbe1aef755aafc55a3da17"
+  },
+  "unity": {
+    "url": "https://assets.unity.co.uk/Unity-Trust-Bank-Complaints-Leaflet.pdf",
+    "page": 3,
+    "start": "If your complaint relates to an electronic",
+    "end": "All other Complaints",
+    "sha256": "fb841d2d8036e8878e53497efbf18ac181abc7214e7fe594d809fab8bb26c6a9",
+    "text_hash": "c750f426615ec09c28f7c7bde53bf230dfae543fdb41446d8041159b46e51045"
+  },
+  "santander": {
+    "url": "https://www.santander.co.uk/content/dam/sites/santander-uk-cb/resources/documents/misc/how_to_complain.pdf",
+    "page": 1,
+    "start": "Complaints relating to payments in or out",
+    "end": "All other complaints",
+    "sha256": "4e288fde5ce2ec36584ca2bd9cbf4985a9ea6da74881f4ab9dcd76a76b162af8",
+    "text_hash": "5f6f5c12b3c12c765ae7cc83927487d3258fe94efe383f6cbf8a1e122a383075"
+  }
+}
