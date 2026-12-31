@@ -1,0 +1,7 @@
+# 26O | Discover actions without targets
+
+Ten provisional author-annotated sentences from different Title 12 sections at https://www.law.cornell.edu/cfr/text/12/ followed by the section number. No independent adjudication. Each entry holds section, original sentence and a map of minimal text anchors to modality. Model input is the sentence alone, never the map or section. One completed answer per passage per model. Use the same extraction prompt, schema, seed 26, zero temperature and 300-token limit. No repair or tuning.
+
+Identify explicit duties, permissions and prohibitions, including passive voice. Include nested express options. Exclude definitions and incidental events. Allow unclear as abstention. Require a verbatim continuous action quote. Normalize whitespace and case. Each quote must occur in the source at word boundaries and cover exactly one frozen anchor. First occurrence claims it regardless of label. Separate ambiguous spans, duplicates, unanchored source phrases and absent quotes. Unsupported predictions are not necessarily invented actions.
+
+Report found actions, correct labels among found, missing required anchors, misclassified duties, unsupported required predictions, abstentions, invalid outputs and exact passages. Exact means one correct prediction per reference with no extras. Invalid answers miss every reference and never earn exact credit. Only a valid empty list passes the definition. Audit errors against the original text. The test does not certify actors, conditions, completeness of the source, or regulatory compliance.

@@ -1,0 +1,71 @@
+[
+  [
+    "1030.4",
+    "A depository institution shall provide account disclosures to a consumer before an account is opened or a service is provided, whichever is earlier.",
+    {
+      "provide account disclosures": "required"
+    }
+  ],
+  [
+    "1026.28",
+    "A creditor, State, or other interested party may request the Bureau to determine whether a State law requirement is inconsistent.",
+    {
+      "request the Bureau": "permitted"
+    }
+  ],
+  [
+    "1030.2",
+    "Account means a deposit account at a depository institution that is held by or offered to a consumer.",
+    {}
+  ],
+  [
+    "1026.17",
+    "The creditor shall make the disclosures required by this subpart clearly and conspicuously in writing, in a form that the consumer may keep.",
+    {
+      "make the disclosures": "required",
+      "keep": "permitted"
+    }
+  ],
+  [
+    "1002.7",
+    "A creditor shall not deem the submission of a joint financial statement or other evidence of jointly held assets as an application for joint credit.",
+    {
+      "deem the submission": "prohibited"
+    }
+  ],
+  [
+    "1030.6",
+    "The fees shall be itemized by type and dollar amounts.",
+    {
+      "itemized": "required"
+    }
+  ],
+  [
+    "1030.3",
+    "If an account is held by more than one consumer, disclosures may be made to any one of the consumers.",
+    {
+      "made to any one": "permitted"
+    }
+  ],
+  [
+    "1024.38",
+    "A servicer shall maintain policies and procedures that are reasonably designed to achieve the objectives set forth in paragraph (b) of this section.",
+    {
+      "maintain policies and procedures": "required"
+    }
+  ],
+  [
+    "1030.8",
+    "The word \u201cprofit\u201d shall not be used in referring to interest paid on an account.",
+    {
+      "used in referring": "prohibited"
+    }
+  ],
+  [
+    "1005.31",
+    "Disclosures required by this subpart generally must be provided to the sender in writing.",
+    {
+      "provided to the sender": "required"
+    }
+  ]
+]
