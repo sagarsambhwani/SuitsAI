@@ -1,0 +1,22 @@
+{
+  "idfc": {
+    "sha256": "68bb678b1c101ceb3a242e929e3a12faddba72e4efbe9cfaf0676691e79e8d2c",
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/code-of-practice/Fair-Practices-Code-for-Lenders-English.pdf"
+  },
+  "indus": {
+    "sha256": "8434d898057a0bc83a13fa721efd21155515b60b3eea30e4290fa9ba76baa8ff",
+    "url": "https://www.indusind.bank.in/content/dam/regulatoryDisclosure/customer-policy/Policy-on-collection-of-Dues-and-repossession-of-security.pdf"
+  },
+  "jana": {
+    "sha256": "0490890d8c41015255721a62ce945e9688ba611dc5ac3c553e348cc16f31a101",
+    "url": "https://www.jana.bank.in/images/policies/Fair-Practices-Code-for-Lenders-2024.pdf"
+  },
+  "jkb": {
+    "sha256": "fb02d5119c9cb67bd38f80ca13bc567906b731fb827adc19c5b1cbb9a18a31b7",
+    "url": "https://jkb.bank.in/sites/default/files/2025-04/fpc_lenders11.pdf"
+  },
+  "rbl": {
+    "sha256": "b4af57175e8732edf8048a883b7d028ad5ac0dd35ef3f7ac4e848c245a7628b1",
+    "url": "https://webassets.rbl.bank.in/document/Bank%20Policies/Retail-Collection-Policy.pdf"
+  }
+}
