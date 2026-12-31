@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent review · Phase 26F</title>
+<style>
+body{font:16px/1.55 system-ui;color:#162e40;background:#f2f6fa;margin:32px auto;padding:0 16px;max-width:760px}
+a{color:#164d99}section{background:white;padding:18px;border:1px solid #cad7e1;border-radius:12px;margin:16px 0}
+h2{font-size:19px;margin:0 0 8px}label{display:block;margin:14px 0 0}
+input,select,textarea,button{font:inherit;box-sizing:border-box;width:100%;padding:10px;border:1px solid #8d9ba7;border-radius:6px;background:white}
+button{background:#164d99;color:white;cursor:pointer}
+</style>
+<h1>Independent policy review</h1>
+<p>Compare each historical policy with the indicated paragraph of the October 2026 RBI snapshot. Read the definitions, exceptions and linked provisions. Record a possible gap only for a direct conflict. Use uncertain for inadequate evidence or unclear scope. This is a document comparison, with no finding about present practice.</p>
+<p>Work independently. Record the primary PDF page even when evidence is incomplete. Include a short quotation, other relevant pages, applicable conditions and reasoning in the notes. Entries stay in this tab until exported.</p>
+<form><label>Reviewer ID<input id="reviewer" required pattern=".*\S.*"></label>
+<div id="cases"></div><button>Export all ten decisions</button></form>
+<script>
+const packet=__PACKET__;
+for(const [i,c] of packet.cases.entries()){
+ const box=document.createElement('section');
+ box.innerHTML=`<h2>Case ${i+1} · ${c.policy}</h2>
+ <a target="_blank" rel="noopener" href="master.pdf#page=${c.page}">RBI paragraph ${c.paragraph} · p. ${c.page}</a>
+ &nbsp; / &nbsp; <a target="_blank" rel="noopener" href="${c.policy}.pdf">Open policy PDF</a>
+ <label>Assessment<select required><option value="">Choose</option><option value="match">Aligned on the specific point</option><option value="gap">Possible conflict</option><option value="uncertain">Uncertain</option></select></label>
+ <label>Primary policy page<input type="number" required min="1" step="1"></label>
+ <label>Source and reasoning<textarea required rows="3"></textarea></label>`;
+ document.getElementById('cases').append(box);
+}
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ const cases=Array.from(document.querySelectorAll('section'),(s,i)=>({...packet.cases[i],
+  decision:s.querySelector('select').value,policyPage:s.querySelector('input').valueAsNumber,
+  basis:s.querySelector('textarea').value.trim()}));
+ if(cases.some(c=>!c.basis))return alert('Please complete the evidence notes.');
+ const reviewer=document.getElementById('reviewer').value.trim();
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...packet,cases,reviewer})],{type:'application/json'}));
+ a.download='bank-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+</script>
+</html>
