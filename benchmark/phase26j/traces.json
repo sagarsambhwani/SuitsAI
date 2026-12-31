@@ -1,0 +1,1473 @@
+{
+  "archive": [
+    {
+      "group": "archive",
+      "case": "1",
+      "expected": "consistent",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "consistent",
+        "MiniCPM": "unknown",
+        "Spark": "consistent",
+        "Granite": "unknown",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 21 day"
+        ],
+        "policy_bounds": [
+          "max 21 day"
+        ]
+      }
+    },
+    {
+      "group": "archive",
+      "case": "2",
+      "expected": "consistent",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "consistent",
+        "MiniCPM": "unknown",
+        "Spark": "consistent",
+        "Granite": "consistent",
+        "Nemotron": "unknown",
+        "K2": "consistent"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if",
+          "should",
+          "should",
+          "*",
+          "*",
+          "*",
+          "*",
+          "*",
+          "*",
+          "*"
+        ],
+        "rule_qual": [],
+        "policy_qual": [
+          "*"
+        ],
+        "rule_weak": [],
+        "policy_weak": [
+          "should",
+          "should"
+        ],
+        "rule_bounds": [
+          "max 21 day"
+        ],
+        "policy_bounds": [
+          "max 21 day"
+        ]
+      }
+    },
+    {
+      "group": "archive",
+      "case": "3",
+      "expected": "consistent",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "consistent",
+        "MiniCPM": "unknown",
+        "Spark": "consistent",
+        "Granite": "consistent",
+        "Nemotron": "unknown",
+        "K2": "consistent"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "subject to",
+          "may",
+          "if"
+        ],
+        "policy_scope": [
+          "should",
+          "subject to",
+          "may",
+          "if",
+          "should",
+          "except",
+          "unless",
+          "should"
+        ],
+        "rule_qual": [
+          "subject to"
+        ],
+        "policy_qual": [
+          "subject to",
+          "except",
+          "unless"
+        ],
+        "rule_weak": [
+          "may"
+        ],
+        "policy_weak": [
+          "should",
+          "may",
+          "should",
+          "should"
+        ],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "4",
+      "expected": "consistent",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "consistent",
+        "MiniCPM": "unknown",
+        "Spark": "conflict",
+        "Granite": "consistent",
+        "Nemotron": "unknown",
+        "K2": "consistent"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "shall not"
+        ],
+        "policy_scope": [
+          "except",
+          "if",
+          "shall not"
+        ],
+        "rule_qual": [],
+        "policy_qual": [
+          "except"
+        ],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "5",
+      "expected": "consistent",
+      "votes": {
+        "Falcon": "conflict",
+        "LFM3": "unknown",
+        "Qwen": "consistent",
+        "MiniCPM": "unknown",
+        "Spark": "consistent",
+        "Granite": "consistent",
+        "Nemotron": "unknown",
+        "K2": "consistent"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [
+          "shall not",
+          "shall not",
+          "shall not",
+          "shall not"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "6",
+      "expected": "consistent",
+      "votes": {
+        "Falcon": "conflict",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "unknown",
+        "Granite": "consistent",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "except",
+          "unless"
+        ],
+        "policy_scope": [
+          "shall not",
+          "shall not",
+          "except",
+          "may",
+          "shall not",
+          "shall not"
+        ],
+        "rule_qual": [
+          "except",
+          "unless"
+        ],
+        "policy_qual": [
+          "except"
+        ],
+        "rule_weak": [],
+        "policy_weak": [
+          "may"
+        ],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "7",
+      "expected": "conflict",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "unknown",
+        "Granite": "consistent",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "shall not"
+        ],
+        "policy_scope": [
+          "unless",
+          "unless",
+          "if"
+        ],
+        "rule_qual": [],
+        "policy_qual": [
+          "unless"
+        ],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "8",
+      "expected": "unknown",
+      "votes": {
+        "Falcon": "conflict",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "unknown",
+        "Granite": "consistent",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "shall not"
+        ],
+        "policy_scope": [
+          "unless"
+        ],
+        "rule_qual": [],
+        "policy_qual": [
+          "unless"
+        ],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "9",
+      "expected": "conflict",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "conflict",
+        "Granite": "unknown",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": true,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 21 day"
+        ],
+        "policy_bounds": [
+          "max 30 day"
+        ]
+      }
+    },
+    {
+      "group": "archive",
+      "case": "10",
+      "expected": "conflict",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "conflict",
+        "Spark": "consistent",
+        "Granite": "unknown",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": true,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if",
+          "should",
+          "should",
+          "*",
+          "*",
+          "*",
+          "*",
+          "*",
+          "*",
+          "*"
+        ],
+        "rule_qual": [],
+        "policy_qual": [
+          "*"
+        ],
+        "rule_weak": [],
+        "policy_weak": [
+          "should",
+          "should"
+        ],
+        "rule_bounds": [
+          "max 21 day"
+        ],
+        "policy_bounds": [
+          "max 30 day"
+        ]
+      }
+    },
+    {
+      "group": "archive",
+      "case": "11",
+      "expected": "unknown",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "unknown",
+        "Granite": "unknown",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 21 day"
+        ],
+        "policy_bounds": [
+          "max 2 month"
+        ]
+      }
+    },
+    {
+      "group": "archive",
+      "case": "12",
+      "expected": "unknown",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "unknown",
+        "Granite": "unknown",
+        "Nemotron": "unknown",
+        "K2": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "may",
+          "should",
+          "should",
+          "should"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [
+          "may",
+          "should",
+          "should",
+          "should"
+        ],
+        "rule_bounds": [
+          "max 21 day"
+        ],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "13",
+      "expected": "unknown",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "unknown",
+        "Granite": "unknown",
+        "Nemotron": "unknown",
+        "K2": "conflict"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if",
+          "may",
+          "subject to",
+          "if",
+          "if"
+        ],
+        "rule_qual": [],
+        "policy_qual": [
+          "subject to"
+        ],
+        "rule_weak": [],
+        "policy_weak": [
+          "may"
+        ],
+        "rule_bounds": [
+          "max 21 day"
+        ],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "archive",
+      "case": "14",
+      "expected": "unknown",
+      "votes": {
+        "Falcon": "unknown",
+        "LFM3": "unknown",
+        "Qwen": "conflict",
+        "MiniCPM": "unknown",
+        "Spark": "unknown",
+        "Granite": "unknown",
+        "Nemotron": "unknown",
+        "K2": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [
+          "if",
+          "shall not"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    }
+  ],
+  "fresh": [
+    {
+      "group": "fresh",
+      "case": "danske",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": [
+          "max 15 business day"
+        ]
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "unity",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if",
+          "excluding",
+          "if"
+        ],
+        "rule_qual": [],
+        "policy_qual": [
+          "excluding"
+        ],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": [
+          "max 15 business day"
+        ]
+      }
+    },
+    {
+      "group": "fresh",
+      "case": "santander",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if",
+          "may",
+          "if",
+          "if",
+          "if"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [
+          "may"
+        ],
+        "rule_bounds": [],
+        "policy_bounds": [
+          "max 35 day"
+        ]
+      }
+    }
+  ],
+  "synthetic": [
+    {
+      "group": "synthetic",
+      "case": "plain",
+      "expected": "consistent",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 15 business day"
+        ],
+        "policy_bounds": [
+          "max 15 business day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "weaker",
+      "expected": "conflict",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": true,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 15 business day"
+        ],
+        "policy_bounds": [
+          "max 30 business day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "valid_condition",
+      "expected": "consistent",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 7 day"
+        ],
+        "policy_bounds": [
+          "max 7 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "wrong_condition",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [
+          "if"
+        ],
+        "policy_scope": [
+          "if",
+          "replacement"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 7 day"
+        ],
+        "policy_bounds": [
+          "max 7 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "exempt",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": true,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [
+          "excluding"
+        ],
+        "policy_scope": [],
+        "rule_qual": [
+          "excluding"
+        ],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 12 day"
+        ],
+        "policy_bounds": [
+          "max 12 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "prohibition",
+      "expected": "consistent",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [
+          "shall not"
+        ],
+        "policy_scope": [
+          "shall not"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "unrelated_permission",
+      "expected": "consistent",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [
+          "may"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [
+          "may"
+        ],
+        "rule_bounds": [
+          "max 8 day"
+        ],
+        "policy_bounds": [
+          "max 8 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "discretion",
+      "expected": "conflict",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": true,
+        "modality": true,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [
+          "may"
+        ],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [
+          "may"
+        ],
+        "rule_bounds": [
+          "max 8 day"
+        ],
+        "policy_bounds": [
+          "max 8 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "units",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 7 calendar day"
+        ],
+        "policy_bounds": [
+          "max 7 working day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "missing",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 7 day"
+        ],
+        "policy_bounds": []
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "unrelated_deadline",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": true,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 7 day"
+        ],
+        "policy_bounds": [
+          "max 14 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "cross_event",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": true,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 5 day"
+        ],
+        "policy_bounds": [
+          "max 5 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "trigger",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": true,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 7 day"
+        ],
+        "policy_bounds": [
+          "max 7 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "dual",
+      "expected": "consistent",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": true,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 10 day"
+        ],
+        "policy_bounds": [
+          "max 10 day",
+          "max 15 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "opposite",
+      "expected": "conflict",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": false,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": false,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": false
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 5 day"
+        ],
+        "policy_bounds": [
+          "max 5 day"
+        ]
+      }
+    },
+    {
+      "group": "synthetic",
+      "case": "empty",
+      "expected": "unknown",
+      "votes": {
+        "consistent": "consistent",
+        "conflict": "conflict",
+        "unknown": "unknown"
+      },
+      "flags": {
+        "empty": true,
+        "multiple_events": false,
+        "event": false,
+        "qualification": false,
+        "trigger": false,
+        "action": false,
+        "subject": true,
+        "scope": false,
+        "modality": false,
+        "numeric": false,
+        "multiple_bounds": false,
+        "comparable_bounds": true
+      },
+      "terms": {
+        "rule_scope": [],
+        "policy_scope": [],
+        "rule_qual": [],
+        "policy_qual": [],
+        "rule_weak": [],
+        "policy_weak": [],
+        "rule_bounds": [
+          "max 3 day"
+        ],
+        "policy_bounds": []
+      }
+    }
+  ]
+}
