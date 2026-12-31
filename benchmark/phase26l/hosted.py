@@ -1,4 +1,4 @@
-"""Only frozen synthetic prompts go to the hosted provider."""
+"""Only frozen public prompts go to the hosted provider."""
 import getpass
 import json
 import os
@@ -10,14 +10,14 @@ from benchmark.phase26groq.run import MODEL, call
 from .task import jobs, SCHEMA
 
 
-def main():
-    prompts = list(jobs())
+def main(batch=None, phase='26l'):
+    prompts = list(jobs() if batch is None else batch)
     token = os.environ.get('GROQ_API_KEY') or getpass.getpass('Groq access: ')
     folder = Path('downloads')
     folder.mkdir(exist_ok=True)
     with httpx.Client(headers={'Authorization':'Bearer '+token.strip()},
-                      trust_env=False, timeout=90) as client, (folder/'26l-groq.jsonl').open('x') as out:
-        prior = folder/'26l-groq-initial.jsonl'
+                      trust_env=False, timeout=90) as client, (folder/f'{phase}-groq.jsonl').open('x') as out:
+        prior = folder/f'{phase}-groq-initial.jsonl'
         start = 0
         if prior.exists():
             rows = list(map(json.loads,prior.read_bytes().splitlines()))

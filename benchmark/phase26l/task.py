@@ -22,8 +22,8 @@ def cases():
     return json.loads(raw)
 
 
-def jobs():
-    for i,(text,*_) in enumerate(cases(),1):
+def jobs(inputs=None):
+    for i,(text,*_) in enumerate(cases() if inputs is None else inputs,1):
         for arm in (('copy','select') if i%2 else ('select','copy')):
             source = text
             instruction = 'Copy each field verbatim as a contiguous phrase.'
