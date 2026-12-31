@@ -80,3 +80,7 @@ A changed circular can affect an obligation, business unit, policy clause, opera
 Every model-facing benchmark should include a local baseline and a larger Groq model. Freeze the same source inputs, labels, prompts per variant, output budget and scoring before inference. Track provider settings and run each variant on both models. Report omissions, incomplete runs, invalid outputs and deferrals separately. Count unique cases and keep fresh evaluation documents separate from development examples.
 
 Use only approved public or synthetic material for hosted tests. Keep confidential sources local and flag the missing comparison. Neither model supplies the reference answers. Deterministic unit tests run independently of inference. [First paired role extraction trial](benchmark/phase26l/REPORT.md)
+
+### Automation priority
+
+Full automation of compliance analysis is the primary goal. This resolves the earlier open question about the scope of autonomous analysis. The system should ingest source documents, interpret applicable obligations and amendments, compare policies, identify gaps, draft changes and verify findings against evidence. Measure correct autonomous decisions, missed duties, unsupported findings and unresolved cases on unseen material. Analyst time savings are secondary. Existing human approval and publication controls remain in place while reliability is established.

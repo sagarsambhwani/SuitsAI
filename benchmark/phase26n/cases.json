@@ -1,0 +1,74 @@
+[
+  [
+    "1026.25",
+    "A creditor shall permit the agency responsible for enforcing this part with respect to that creditor to inspect its relevant records for compliance.",
+    "The creditor allowing the enforcing agency to inspect relevant records",
+    "required"
+  ],
+  [
+    "1026.10",
+    "A creditor may specify reasonable requirements for payments that enable most consumers to make conforming payments.",
+    "The creditor specifying reasonable payment requirements",
+    "permitted"
+  ],
+  [
+    "1024.39",
+    "Promptly after establishing live contact with a borrower, the servicer shall inform the borrower about the availability of loss mitigation options, if appropriate.",
+    "The servicer approving a loss mitigation option",
+    "unclear"
+  ],
+  [
+    "1005.14",
+    "If funds were provisionally credited and the service provider determines no error occurred, it may reverse the credit.",
+    "The service provider reversing the credit under those conditions",
+    "permitted"
+  ],
+  [
+    "1026.23",
+    "The creditor shall deliver the notice required by paragraph (b) of this section but need not deliver new material disclosures.",
+    "The creditor delivering the specified notice",
+    "required"
+  ],
+  [
+    "1026.10",
+    "A creditor may specify reasonable requirements for payments that enable most consumers to make conforming payments.",
+    "The creditor issuing a refund for a nonconforming payment",
+    "unclear"
+  ],
+  [
+    "1024.41",
+    "A servicer shall exercise reasonable diligence in obtaining documents and information to complete a loss mitigation application.",
+    "The servicer exercising reasonable diligence to obtain the application materials",
+    "required"
+  ],
+  [
+    "1002.5",
+    "Except as provided in paragraphs (b) through (d) of this section, a creditor may request any information in connection with a credit transaction.",
+    "The creditor requesting information when the stated exceptions do not apply",
+    "permitted"
+  ],
+  [
+    "1026.25",
+    "A creditor shall permit the agency responsible for enforcing this part with respect to that creditor to inspect its relevant records for compliance.",
+    "The creditor sending copies to the agency automatically",
+    "unclear"
+  ],
+  [
+    "1024.39",
+    "Promptly after establishing live contact with a borrower, the servicer shall inform the borrower about the availability of loss mitigation options, if appropriate.",
+    "The servicer informing the borrower about available options after live contact when appropriate",
+    "required"
+  ],
+  [
+    "1005.14",
+    "If funds were provisionally credited and the service provider determines no error occurred, it may reverse the credit.",
+    "The service provider reversing a credit when it determines an error occurred",
+    "unclear"
+  ],
+  [
+    "1026.9",
+    "Creditors offering home-equity plans subject to the requirements of \u00a7 1026.40 may use either Model Form, at their option.",
+    "An eligible creditor choosing either model form",
+    "permitted"
+  ]
+]
