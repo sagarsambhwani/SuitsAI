@@ -1,0 +1,144 @@
+[
+  [
+    "1003.3",
+    "(3) An institution that is exempt under paragraph (a) of this section shall use the disclosure form required by its state law and shall submit the data required by that law to its state supervisory agency for purposes of aggregation.",
+    [
+      [
+        "use the disclosure form",
+        "required",
+        "institution"
+      ],
+      [
+        "submit the data",
+        "required",
+        "institution"
+      ]
+    ]
+  ],
+  [
+    "1003.5",
+    "(2) A financial institution that is a subsidiary of a bank or savings association shall complete a separate loan/application register. The subsidiary shall submit the loan/application register, directly or through its parent, to the appropriate Federal agency for the subsidiary's parent at the address identified by the agency.",
+    [
+      [
+        "complete a separate",
+        "required",
+        "institution"
+      ],
+      [
+        "submit the loan",
+        "required",
+        "subsidiary"
+      ]
+    ]
+  ],
+  [
+    "1006.42",
+    "A debt collector who sends disclosures required by the Act and this part in writing or electronically must do so in a manner that is reasonably expected to provide actual notice, and in a form that the consumer may keep and access later.",
+    [
+      [
+        "do so",
+        "required",
+        "debt collector"
+      ],
+      [
+        "keep and access",
+        "permitted",
+        "consumer"
+      ]
+    ]
+  ],
+  [
+    "1007.103",
+    "(F) Name(s) and contact information of the individual(s) with authority to enter the information required by paragraphs (d)(1) and (e) of this section to the Registry and who may delegate this authority to other individuals. For the purpose of providing information required by paragraph (e) of this section, this individual and their delegates must not act as mortgage loan originators unless the covered financial institution has 10 or fewer full time or equivalent employees and is not a subsidiary",
+    [
+      [
+        "delegate this authority",
+        "permitted",
+        "individual(s)"
+      ],
+      [
+        "act as mortgage loan originators",
+        "prohibited",
+        "individual and their delegates",
+        "has 10 or fewer full time or equivalent employees and is not a subsidiary"
+      ]
+    ]
+  ],
+  [
+    "1016.5",
+    "(a)(1) General rule. Except as provided by paragraph (e) of this section, you must provide a clear and conspicuous notice to customers that accurately reflects your privacy policies and practices not less than annually during the continuation of the customer relationship. Annually means at least once in any period of 12 consecutive months during which that relationship exists. You may define the 12-consecutive-month period, but you must apply it to the customer on a consistent basis.",
+    [
+      [
+        "provide a clear",
+        "required",
+        "you",
+        "paragraph (e) of this section"
+      ],
+      [
+        "define the",
+        "permitted",
+        "you"
+      ],
+      [
+        "apply it",
+        "required",
+        "you"
+      ]
+    ]
+  ],
+  [
+    "1016.7",
+    "(1) If two or more consumers jointly obtain a financial product or service from you, you may provide a single opt out notice, unless one or more of those consumers requests a separate opt out notice. Your opt out notice must explain how you will treat an opt out direction by a joint consumer (as explained in paragraph (f)(5) of this section).",
+    [
+      [
+        "provide a single",
+        "permitted",
+        "you",
+        "requests a separate opt out notice"
+      ],
+      [
+        "explain how",
+        "required",
+        "opt out notice"
+      ]
+    ]
+  ],
+  [
+    "1022.30",
+    "(iii) If a consumer applies for a loan and the application form provides a space where the consumer may provide any other information or special circumstances, whether medical or non-medical, that the consumer would like the creditor to consider in evaluating the consumer's application, the creditor may use medical information provided by the consumer in that space on that application to accommodate the consumer's application for credit, consistent with safe and sound practices, or may disregard that information.",
+    [
+      [
+        "provide any other",
+        "permitted",
+        "consumer"
+      ],
+      [
+        "use medical information",
+        "permitted",
+        "creditor"
+      ],
+      [
+        "disregard that information",
+        "permitted",
+        "creditor"
+      ]
+    ]
+  ],
+  [
+    "1024.37",
+    "(4) Additional information. Except for the mortgage loan account number, a servicer may not include any information other than information required by paragraph (c)(2) of this section in the written notice required by paragraph (c)(1)(i) of this section. However, a servicer may provide such additional information to a borrower on separate pieces of paper in the same transmittal.",
+    [
+      [
+        "include any information",
+        "prohibited",
+        "servicer",
+        "mortgage loan account number"
+      ],
+      [
+        "provide such additional",
+        "permitted",
+        "servicer"
+      ]
+    ]
+  ]
+]
