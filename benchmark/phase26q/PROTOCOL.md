@@ -1,0 +1,5 @@
+# Phase 26Q | Is a second pass worthwhile?
+
+Eight new paragraphs selected in advance from [GovInfo 2024 Title 12 volume 4](https://www.govinfo.gov/content/pkg/CFR-2024-title12-vol4/xml/CFR-2024-title12-vol4.xml), SHA256 59dbc27535003286dd7ecd1ab28da54dee74df35a8e6c35230d39ea42247b9f4. Concatenate XML P text and collapse whitespace. Section IDs in cases.json. No 48-character samples at offset 12 matched tracked benchmarks. References are provisional, author supplied. No training exposure claim.
+
+Use 26P prompts, settings and scorer for pass one. Then supply the same model with the same text, its own frozen raw answer, and the same review instruction across models. Score the full replacement, including losses. Retain invalid outputs. No gold or hints in either input. Compare complete action identities per passage, exact passages, dropped and added correct actions, exception matches and false or unmatched duty calls. Count new required errors by passage and quote, including duplicate predictions. Only consider adoption if both models gain complete actions without new false or unmatched claims, lost correct actions or lost exception matches. No production edits.
