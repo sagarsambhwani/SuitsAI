@@ -1,0 +1,666 @@
+{
+  "local": {
+    "first": {
+      "invalid": 0,
+      "references": 18,
+      "predictions": 18,
+      "abstentions": 0,
+      "found": 10,
+      "label": 8,
+      "actor": 10,
+      "exception": 4,
+      "exception_hit": 1,
+      "false_duty": 2,
+      "wrong_duty_label": 0,
+      "complete": 2,
+      "unmatched": 4,
+      "extra_required": 8,
+      "missed_duty": 4,
+      "exact": 0,
+      "absent": 2,
+      "merged": 2
+    },
+    "review": {
+      "invalid": 0,
+      "references": 18,
+      "predictions": 18,
+      "abstentions": 0,
+      "found": 10,
+      "label": 8,
+      "actor": 10,
+      "exception": 4,
+      "exception_hit": 1,
+      "false_duty": 2,
+      "wrong_duty_label": 0,
+      "complete": 2,
+      "unmatched": 4,
+      "extra_required": 8,
+      "missed_duty": 4,
+      "exact": 0,
+      "absent": 2,
+      "merged": 2
+    },
+    "sections": {
+      "238.14": {
+        "changes": {},
+        "first": [
+          [
+            "act on an application",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "unless the Board notifies the applicant that the 60-day period is being extended for a specified period and states the reasons for the extension.",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "request additional information",
+            [
+              "missing"
+            ]
+          ]
+        ],
+        "review": [
+          [
+            "act on an application",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "unless the Board notifies the applicant that the 60-day period is being extended for a specified period and states the reasons for the extension.",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "request additional information",
+            [
+              "missing"
+            ]
+          ]
+        ]
+      },
+      "238.124": {
+        "changes": {},
+        "first": [
+          [
+            "incorporate additional liquidity stress scenarios",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "may require ... to vary the underlying assumptions and stress scenarios.",
+            [
+              "absent"
+            ]
+          ],
+          [
+            "require the covered",
+            [
+              "missing"
+            ]
+          ]
+        ],
+        "review": [
+          [
+            "incorporate additional liquidity stress scenarios",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "may require ... to vary the underlying assumptions and stress scenarios.",
+            [
+              "absent"
+            ]
+          ],
+          [
+            "require the covered",
+            [
+              "missing"
+            ]
+          ]
+        ]
+      },
+      "238.158": {
+        "changes": {},
+        "first": [
+          [
+            "impose supervisory oversight",
+            [
+              "label"
+            ]
+          ],
+          [
+            "Covered companies must furnish, in the manner and form prescribed by the Board, such information to monitor compliance with this subpart and the limits therein as the Board may require.",
+            [
+              "merged"
+            ]
+          ],
+          [
+            "furnish",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "require",
+            [
+              "missing"
+            ]
+          ]
+        ],
+        "review": [
+          [
+            "impose supervisory oversight",
+            [
+              "label"
+            ]
+          ],
+          [
+            "Covered companies must furnish, in the manner and form prescribed by the Board, such information to monitor compliance with this subpart and the limits therein as the Board may require.",
+            [
+              "merged"
+            ]
+          ],
+          [
+            "furnish",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "require",
+            [
+              "missing"
+            ]
+          ]
+        ]
+      },
+      "238.170": {
+        "changes": {},
+        "first": [
+          [
+            "satisfy all the requirements",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "continue to rely",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "satisfy all the requirements",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "continue to rely",
+            []
+          ]
+        ]
+      },
+      "261.16": {
+        "changes": {},
+        "first": [
+          [
+            "Educational institution is any school that operates a program of scholarly research.",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "A requester in this fee category must show that the request is made in connection with his or her role at the educational institution. The Board may seek verification from the requester that the request is in furtherance of scholarly research.",
+            [
+              "merged"
+            ]
+          ],
+          [
+            "show that the request",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "seek verification",
+            [
+              "missing"
+            ]
+          ]
+        ],
+        "review": [
+          [
+            "Educational institution is any school that operates a program of scholarly research.",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "A requester in this fee category must show that the request is made in connection with his or her role at the educational institution. The Board may seek verification from the requester that the request is in furtherance of scholarly research.",
+            [
+              "merged"
+            ]
+          ],
+          [
+            "show that the request",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "seek verification",
+            [
+              "missing"
+            ]
+          ]
+        ]
+      },
+      "263.20": {
+        "changes": {},
+        "first": [
+          [
+            "amended or supplemented",
+            [
+              "label"
+            ]
+          ],
+          [
+            "answer an amended notice",
+            [
+              "exception"
+            ]
+          ]
+        ],
+        "review": [
+          [
+            "amended or supplemented",
+            [
+              "label"
+            ]
+          ],
+          [
+            "answer an amended notice",
+            [
+              "exception"
+            ]
+          ]
+        ]
+      },
+      "263.27": {
+        "changes": {},
+        "first": [
+          [
+            "by the witness",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "",
+            [
+              "absent"
+            ]
+          ],
+          [
+            "that the transcript is a true and complete transcript of the deposition.",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "subscribed by the witness",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "certify that the transcript",
+            [
+              "missing"
+            ]
+          ]
+        ],
+        "review": [
+          [
+            "by the witness",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "",
+            [
+              "absent"
+            ]
+          ],
+          [
+            "that the transcript is a true and complete transcript of the deposition.",
+            [
+              "unmatched"
+            ]
+          ],
+          [
+            "subscribed by the witness",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "certify that the transcript",
+            [
+              "missing"
+            ]
+          ]
+        ]
+      },
+      "269b.520": {
+        "changes": {},
+        "first": [
+          [
+            "designate by precise citation",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "state the grounds",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "include the citation",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "designate by precise citation",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "state the grounds",
+            [
+              "exception"
+            ]
+          ],
+          [
+            "include the citation",
+            []
+          ]
+        ]
+      }
+    }
+  },
+  "groq": {
+    "first": {
+      "invalid": 0,
+      "references": 18,
+      "predictions": 17,
+      "abstentions": 0,
+      "found": 16,
+      "label": 16,
+      "actor": 16,
+      "exception": 16,
+      "exception_hit": 4,
+      "false_duty": 0,
+      "wrong_duty_label": 0,
+      "complete": 16,
+      "exact": 7,
+      "merged": 1,
+      "extra_required": 1,
+      "missed_duty": 1
+    },
+    "review": {
+      "invalid": 0,
+      "references": 18,
+      "predictions": 17,
+      "abstentions": 0,
+      "found": 16,
+      "label": 16,
+      "actor": 16,
+      "exception": 16,
+      "exception_hit": 4,
+      "false_duty": 0,
+      "wrong_duty_label": 0,
+      "complete": 16,
+      "exact": 7,
+      "merged": 1,
+      "extra_required": 1,
+      "missed_duty": 1
+    },
+    "sections": {
+      "238.14": {
+        "changes": {},
+        "first": [
+          [
+            "act on an application",
+            []
+          ],
+          [
+            "request additional information",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "act on an application",
+            []
+          ],
+          [
+            "request additional information",
+            []
+          ]
+        ]
+      },
+      "238.124": {
+        "changes": {},
+        "first": [
+          [
+            "incorporate additional liquidity stress scenarios",
+            []
+          ],
+          [
+            "require the covered",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "incorporate additional liquidity stress scenarios",
+            []
+          ],
+          [
+            "require the covered",
+            []
+          ]
+        ]
+      },
+      "238.158": {
+        "changes": {},
+        "first": [
+          [
+            "impose supervisory oversight",
+            []
+          ],
+          [
+            "must furnish, in the manner and form prescribed by the Board, such information to monitor compliance with this subpart and the limits therein as the Board may require",
+            [
+              "merged"
+            ]
+          ],
+          [
+            "furnish",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "require",
+            [
+              "missing"
+            ]
+          ]
+        ],
+        "review": [
+          [
+            "impose supervisory oversight",
+            []
+          ],
+          [
+            "must furnish, in the manner and form prescribed by the Board, such information to monitor compliance with this subpart and the limits therein as the Board may require",
+            [
+              "merged"
+            ]
+          ],
+          [
+            "furnish",
+            [
+              "missing"
+            ]
+          ],
+          [
+            "require",
+            [
+              "missing"
+            ]
+          ]
+        ]
+      },
+      "238.170": {
+        "changes": {},
+        "first": [
+          [
+            "satisfy all the requirements",
+            []
+          ],
+          [
+            "continue to rely",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "satisfy all the requirements",
+            []
+          ],
+          [
+            "continue to rely",
+            []
+          ]
+        ]
+      },
+      "261.16": {
+        "changes": {},
+        "first": [
+          [
+            "show that the request",
+            []
+          ],
+          [
+            "seek verification",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "show that the request",
+            []
+          ],
+          [
+            "seek verification",
+            []
+          ]
+        ]
+      },
+      "263.20": {
+        "changes": {},
+        "first": [
+          [
+            "amended or supplemented",
+            []
+          ],
+          [
+            "answer an amended notice",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "amended or supplemented",
+            []
+          ],
+          [
+            "answer an amended notice",
+            []
+          ]
+        ]
+      },
+      "263.27": {
+        "changes": {},
+        "first": [
+          [
+            "subscribed by the witness",
+            []
+          ],
+          [
+            "certify that the transcript",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "subscribed by the witness",
+            []
+          ],
+          [
+            "certify that the transcript",
+            []
+          ]
+        ]
+      },
+      "269b.520": {
+        "changes": {},
+        "first": [
+          [
+            "designate by precise citation",
+            []
+          ],
+          [
+            "state the grounds",
+            []
+          ],
+          [
+            "include the citation",
+            []
+          ]
+        ],
+        "review": [
+          [
+            "designate by precise citation",
+            []
+          ],
+          [
+            "state the grounds",
+            []
+          ],
+          [
+            "include the citation",
+            []
+          ]
+        ]
+      }
+    }
+  }
+}
