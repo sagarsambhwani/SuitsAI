@@ -1,0 +1,1859 @@
+[
+  {
+    "group": "new",
+    "key": "1",
+    "request": "664cac821073c80684f1627598d2bcc33632e893cc60497e2d2adaf9935bedd9",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          19,
+          37
+        ],
+        "action": [
+          14,
+          18
+        ],
+        "trigger": [
+          52,
+          68
+        ],
+        "mandate": [
+          45,
+          51
+        ],
+        "deadline": [
+          47,
+          51
+        ]
+      },
+      "policy": {
+        "actor": [
+          19,
+          36
+        ],
+        "action": [
+          14,
+          18
+        ],
+        "trigger": [
+          51,
+          67
+        ],
+        "mandate": [
+          44,
+          50
+        ],
+        "deadline": [
+          46,
+          50
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"release collateral\",\n    \"action\": \"must\",\n    \"trigger\": \"after settlement\",\n    \"exception\": \"\",\n    \"mandate\": \"6 days\",\n    \"deadline\": \"days\"\n  },\n  \"policy\": {\n    \"actor\": \"return collateral\",\n    \"action\": \"will\",\n    \"trigger\": \"after settlement\",\n    \"exception\": \"\",\n    \"mandate\": \"4 days\",\n    \"deadline\": \"days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "2",
+    "request": "0a713e31f915f0416cc95b3852f8bd07d974cd6953741332d8a9332124571627",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "3",
+    "request": "2a34e41f78f932debfcd3eef6df18cbeaea7e6568e7607306b3ac5d103d7eab7",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "actor": [
+          18,
+          25
+        ],
+        "action": [
+          26,
+          36
+        ],
+        "trigger": [
+          37,
+          59
+        ],
+        "mandate": [
+          0,
+          60
+        ],
+        "deadline": [
+          44,
+          59
+        ]
+      },
+      "policy": {
+        "actor": [
+          12,
+          16
+        ],
+        "action": [
+          17,
+          24
+        ],
+        "trigger": [
+          25,
+          35
+        ],
+        "exception": [
+          60,
+          85
+        ],
+        "mandate": [
+          0,
+          59
+        ],
+        "deadline": [
+          43,
+          58
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"deliver\",\n    \"action\": \"statements\",\n    \"trigger\": \"within 10 working days\",\n    \"exception\": \"Clients may choose paper.\",\n    \"mandate\": \"The trustee shall deliver statements within 10 working days.\",\n    \"deadline\": \"10 working days\"\n  },\n  \"policy\": {\n    \"actor\": \"must\",\n    \"action\": \"deliver\",\n    \"trigger\": \"statements\",\n    \"exception\": \"Clients may choose paper.\",\n    \"mandate\": \"The trustee must deliver statements within 10 working days.\",\n    \"deadline\": \"10 working days\"\n  },\n  \"same_obligation\": true,\n  \"relation\": \"consistent\"\n}",
+    "unlocated": [
+      "rule.exception"
+    ]
+  },
+  {
+    "group": "new",
+    "key": "4",
+    "request": "479efbe30d50efee620b5198a0780d676116c8b70fa1cc697f0249a9650e3095",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "exception",
+    "spans": {
+      "rule": {
+        "actor": [
+          17,
+          26
+        ],
+        "action": [
+          12,
+          26
+        ],
+        "trigger": [
+          27,
+          35
+        ],
+        "exception": [
+          36,
+          49
+        ],
+        "mandate": [
+          0,
+          50
+        ],
+        "deadline": [
+          43,
+          49
+        ]
+      },
+      "policy": {
+        "actor": [
+          16,
+          25
+        ],
+        "action": [
+          11,
+          25
+        ],
+        "trigger": [
+          26,
+          34
+        ],
+        "exception": [
+          35,
+          49
+        ],
+        "mandate": [
+          0,
+          50
+        ],
+        "deadline": [
+          42,
+          49
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"reimburse\",\n    \"action\": \"must reimburse\",\n    \"trigger\": \"expenses\",\n    \"exception\": \"within 9 days\",\n    \"mandate\": \"The insurer must reimburse expenses within 9 days.\",\n    \"deadline\": \"9 days\"\n  },\n  \"policy\": {\n    \"actor\": \"reimburse\",\n    \"action\": \"must reimburse\",\n    \"trigger\": \"expenses\",\n    \"exception\": \"within 12 days\",\n    \"mandate\": \"The broker must reimburse expenses within 12 days.\",\n    \"deadline\": \"12 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "5",
+    "request": "7735a38d7b9940380cddc902302543f3c36c0a0f50b6ae010cde7c395de4ef05",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          16,
+          23
+        ],
+        "action": [
+          24,
+          36
+        ],
+        "trigger": [
+          11,
+          15
+        ],
+        "mandate": [
+          44,
+          50
+        ],
+        "deadline": [
+          37,
+          50
+        ]
+      },
+      "policy": {
+        "actor": [
+          16,
+          27
+        ],
+        "action": [
+          28,
+          40
+        ],
+        "trigger": [
+          11,
+          15
+        ],
+        "mandate": [
+          48,
+          54
+        ],
+        "deadline": [
+          41,
+          54
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"approve\",\n    \"action\": \"applications\",\n    \"trigger\": \"must\",\n    \"exception\": \"\",\n    \"mandate\": \"4 days\",\n    \"deadline\": \"within 4 days\"\n  },\n  \"policy\": {\n    \"actor\": \"acknowledge\",\n    \"action\": \"applications\",\n    \"trigger\": \"must\",\n    \"exception\": \"\",\n    \"mandate\": \"8 days\",\n    \"deadline\": \"within 8 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "6",
+    "request": "be6a6e8fa4c4e767bcc1706b18114cb52cb5107f4c6e2e63ded14925d47ea020",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          20,
+          26
+        ],
+        "action": [
+          27,
+          33
+        ],
+        "trigger": [
+          49,
+          66
+        ],
+        "mandate": [
+          41,
+          48
+        ],
+        "deadline": [
+          43,
+          48
+        ]
+      },
+      "policy": {
+        "actor": [
+          20,
+          26
+        ],
+        "action": [
+          27,
+          33
+        ],
+        "trigger": [
+          49,
+          67
+        ],
+        "mandate": [
+          41,
+          48
+        ],
+        "deadline": [
+          43,
+          48
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"cancel\",\n    \"action\": \"access\",\n    \"trigger\": \"after termination\",\n    \"exception\": \"\",\n    \"mandate\": \"2 hours\",\n    \"deadline\": \"hours\"\n  },\n  \"policy\": {\n    \"actor\": \"cancel\",\n    \"action\": \"access\",\n    \"trigger\": \"after notification\",\n    \"exception\": \"\",\n    \"mandate\": \"5 hours\",\n    \"deadline\": \"hours\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "7",
+    "request": "6c951807a86e455ebe3c0226a4e1e30b4f1b6b8634bb64d929fe724e4167f60e",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "actor": [
+          19,
+          24
+        ],
+        "action": [
+          25,
+          32
+        ],
+        "trigger": [
+          33,
+          46
+        ],
+        "mandate": [
+          0,
+          47
+        ],
+        "deadline": [
+          40,
+          46
+        ]
+      },
+      "policy": {
+        "actor": [
+          13,
+          18
+        ],
+        "action": [
+          19,
+          24
+        ],
+        "trigger": [
+          25,
+          72
+        ],
+        "exception": [
+          54,
+          72
+        ],
+        "deadline": [
+          40,
+          46
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"issue\",\n    \"action\": \"refunds\",\n    \"trigger\": \"within 5 days\",\n    \"exception\": \"unless fraud is suspected\",\n    \"mandate\": \"The operator shall issue refunds within 5 days.\",\n    \"deadline\": \"5 days\"\n  },\n  \"policy\": {\n    \"actor\": \"shall\",\n    \"action\": \"issue\",\n    \"trigger\": \"refunds within 5 days unless fraud is suspected\",\n    \"exception\": \"fraud is suspected\",\n    \"mandate\": \"The operator shall issue refunds within 5 days.\",\n    \"deadline\": \"5 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": [
+      "rule.exception",
+      "policy.mandate"
+    ]
+  },
+  {
+    "group": "new",
+    "key": "8",
+    "request": "19bed49dd3cf21b7afb4dce4cbfa7d189053480230deba01c9a83fc3b0532f18",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "deadline form",
+    "spans": {
+      "rule": {
+        "actor": [
+          13,
+          33
+        ],
+        "action": [
+          18,
+          25
+        ],
+        "trigger": [
+          34,
+          56
+        ],
+        "mandate": [
+          13,
+          17
+        ],
+        "deadline": [
+          41,
+          56
+        ]
+      },
+      "policy": {
+        "actor": [
+          0,
+          33
+        ],
+        "action": [
+          18,
+          25
+        ],
+        "trigger": [
+          34,
+          56
+        ],
+        "mandate": [
+          13,
+          17
+        ],
+        "deadline": [
+          41,
+          56
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"must reverse charges\",\n    \"action\": \"reverse\",\n    \"trigger\": \"within 7 business days\",\n    \"exception\": \"\",\n    \"mandate\": \"must\",\n    \"deadline\": \"7 business days\"\n  },\n  \"policy\": {\n    \"actor\": \"The merchant must reverse charges\",\n    \"action\": \"reverse\",\n    \"trigger\": \"within 9 calendar days\",\n    \"exception\": \"\",\n    \"mandate\": \"must\",\n    \"deadline\": \"9 calendar days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "9",
+    "request": "5b15bed2f0aac3600a99fcfa6d4c5069fd9902ec1c9975758c212d4e394f0340",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "actor": [
+          18,
+          25
+        ],
+        "action": [
+          13,
+          17
+        ],
+        "trigger": [
+          26,
+          33
+        ],
+        "mandate": [
+          34,
+          47
+        ],
+        "deadline": [
+          41,
+          47
+        ]
+      },
+      "policy": {
+        "actor": [
+          13,
+          17
+        ],
+        "action": [
+          18,
+          25
+        ],
+        "trigger": [
+          26,
+          33
+        ],
+        "exception": [
+          53,
+          70
+        ],
+        "mandate": [
+          34,
+          47
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"archive\",\n    \"action\": \"must\",\n    \"trigger\": \"records\",\n    \"exception\": \"overseas accounts\",\n    \"mandate\": \"within 2 days\",\n    \"deadline\": \"2 days\"\n  },\n  \"policy\": {\n    \"actor\": \"must\",\n    \"action\": \"archive\",\n    \"trigger\": \"records\",\n    \"exception\": \"overseas accounts\",\n    \"mandate\": \"within 2 days\",\n    \"deadline\": \"2 days (extended for overseas accounts)\"\n  },\n  \"same_obligation\": true,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": [
+      "rule.exception",
+      "policy.deadline"
+    ]
+  },
+  {
+    "group": "new",
+    "key": "10",
+    "request": "3a56e8a34e44ff366c857803ba659cb2a9f9f8a0303e78da5bc1f89b3a39f52c",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "11",
+    "request": "90cffdf47ed684b12bcb7db37f73a9ed023ecfbec03ccfef82033d66f7bfb0c7",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {
+        "mandate": [
+          30,
+          43
+        ],
+        "deadline": [
+          37,
+          43
+        ]
+      },
+      "policy": {
+        "mandate": [
+          29,
+          42
+        ],
+        "deadline": [
+          36,
+          42
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"within 3 days\",\n    \"deadline\": \"3 days\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"within 3 days\",\n    \"deadline\": \"3 days\"\n  },\n  \"same_obligation\": true,\n  \"relation\": \"consistent\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "12",
+    "request": "c4eb3ee9be3524bf6faaa04ead2cdba1bff9354182d9b7cb4b92054d0bd6c68e",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          19,
+          33
+        ],
+        "action": [
+          13,
+          18
+        ],
+        "trigger": [
+          34,
+          48
+        ],
+        "mandate": [
+          41,
+          48
+        ],
+        "deadline": [
+          41,
+          48
+        ]
+      },
+      "policy": {
+        "actor": [
+          13,
+          18
+        ],
+        "action": [
+          19,
+          33
+        ],
+        "trigger": [
+          34,
+          48
+        ],
+        "mandate": [
+          41,
+          48
+        ],
+        "deadline": [
+          41,
+          48
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"publish prices\",\n    \"action\": \"shall\",\n    \"trigger\": \"within 8 hours\",\n    \"exception\": \"\",\n    \"mandate\": \"8 hours\",\n    \"deadline\": \"8 hours\"\n  },\n  \"policy\": {\n    \"actor\": \"shall\",\n    \"action\": \"publish prices\",\n    \"trigger\": \"within 6 hours\",\n    \"exception\": \"\",\n    \"mandate\": \"6 hours\",\n    \"deadline\": \"6 hours\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "13",
+    "request": "1ce905cefb8bc39a412c13e25e935315e88b70d39359c35f6631c80838571862",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          17,
+          30
+        ],
+        "action": [
+          12,
+          16
+        ],
+        "trigger": [
+          31,
+          44
+        ],
+        "mandate": [
+          0,
+          45
+        ],
+        "deadline": [
+          38,
+          44
+        ]
+      },
+      "policy": {
+        "actor": [
+          17,
+          30
+        ],
+        "action": [
+          12,
+          16
+        ],
+        "trigger": [
+          31,
+          45
+        ],
+        "mandate": [
+          0,
+          46
+        ],
+        "deadline": [
+          38,
+          45
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"release funds\",\n    \"action\": \"must\",\n    \"trigger\": \"within 6 days\",\n    \"exception\": \"\",\n    \"mandate\": \"The trustee must release funds within 6 days.\",\n    \"deadline\": \"6 days\"\n  },\n  \"policy\": {\n    \"actor\": \"release funds\",\n    \"action\": \"must\",\n    \"trigger\": \"within 16 days\",\n    \"exception\": \"\",\n    \"mandate\": \"The trustee must release funds within 16 days.\",\n    \"deadline\": \"16 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "new",
+    "key": "14",
+    "request": "c396df2dafa3322eefdd3aab3264c8781adb199c4ec1ef7f236c23307c9d3bf9",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "consistent",
+    "candidate": "unknown",
+    "reason": "deadline form",
+    "spans": {
+      "rule": {
+        "actor": [
+          19,
+          25
+        ],
+        "action": [
+          26,
+          31
+        ],
+        "trigger": [
+          32,
+          46
+        ],
+        "mandate": [
+          14,
+          18
+        ],
+        "deadline": [
+          39,
+          46
+        ]
+      },
+      "policy": {
+        "actor": [
+          19,
+          25
+        ],
+        "action": [
+          26,
+          40
+        ],
+        "trigger": [
+          41,
+          55
+        ],
+        "mandate": [
+          14,
+          18
+        ],
+        "deadline": [
+          48,
+          55
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"delete\",\n    \"action\": \"files\",\n    \"trigger\": \"within 20 days\",\n    \"exception\": \"\",\n    \"mandate\": \"must\",\n    \"deadline\": \"20 days\"\n  },\n  \"policy\": {\n    \"actor\": \"delete\",\n    \"action\": \"inactive files\",\n    \"trigger\": \"within 20 days\",\n    \"exception\": \"\",\n    \"mandate\": \"must\",\n    \"deadline\": \"20 days\"\n  },\n  \"same_obligation\": true,\n  \"relation\": \"consistent\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "plain",
+    "request": "b40857dbc50d150ca8b0a6a6979cdc2387c767a09c304f37684b90397ae6d7a3",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          13,
+          18
+        ],
+        "action": [
+          19,
+          26
+        ],
+        "trigger": [
+          27,
+          50
+        ],
+        "mandate": [
+          34,
+          50
+        ],
+        "deadline": [
+          34,
+          50
+        ]
+      },
+      "policy": {
+        "actor": [
+          13,
+          17
+        ],
+        "action": [
+          18,
+          25
+        ],
+        "trigger": [
+          26,
+          49
+        ],
+        "mandate": [
+          33,
+          49
+        ],
+        "deadline": [
+          33,
+          49
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"shall\",\n    \"action\": \"respond\",\n    \"trigger\": \"within 15 business days\",\n    \"exception\": \"\",\n    \"mandate\": \"15 business days\",\n    \"deadline\": \"15 business days\"\n  },\n  \"policy\": {\n    \"actor\": \"will\",\n    \"action\": \"respond\",\n    \"trigger\": \"within 15 business days\",\n    \"exception\": \"\",\n    \"mandate\": \"15 business days\",\n    \"deadline\": \"15 business days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "weaker",
+    "request": "d7123f520e98768a297809808f48963c3a7b07738c0ee4c54fd4eb149e91c7ac",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          13,
+          18
+        ],
+        "action": [
+          19,
+          26
+        ],
+        "trigger": [
+          27,
+          50
+        ],
+        "mandate": [
+          34,
+          50
+        ],
+        "deadline": [
+          34,
+          50
+        ]
+      },
+      "policy": {
+        "actor": [
+          13,
+          17
+        ],
+        "action": [
+          18,
+          25
+        ],
+        "trigger": [
+          26,
+          49
+        ],
+        "mandate": [
+          33,
+          49
+        ],
+        "deadline": [
+          33,
+          49
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"shall\",\n    \"action\": \"respond\",\n    \"trigger\": \"within 15 business days\",\n    \"exception\": \"\",\n    \"mandate\": \"15 business days\",\n    \"deadline\": \"15 business days\"\n  },\n  \"policy\": {\n    \"actor\": \"will\",\n    \"action\": \"respond\",\n    \"trigger\": \"within 30 business days\",\n    \"exception\": \"\",\n    \"mandate\": \"30 business days\",\n    \"deadline\": \"30 business days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "valid_condition",
+    "request": "87106ae559292465bea7deea95f9ea5961535271ae8f49552991399a768dba6c",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "wrong_condition",
+    "request": "607e9da387b11cc805ef6815460622ba1862da373c8f132f6a67e7decaf65f43",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"unknown\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "exempt",
+    "request": "80db940c4ff5d5fadbaf190c14a097a0505558b5471d374982ea8ed75e1b0e47",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "prohibition",
+    "request": "85b9d1c094975e4be1748f8a98e73d964765bec80e7925424ef3f6df9169d9d8",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"unknown\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "unrelated_permission",
+    "request": "3ebd87305f122a2f0fb5441545ebcb9e43640c5d583a993035216d0b61d0af1e",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "actor": [
+          13,
+          18
+        ],
+        "action": [
+          19,
+          24
+        ],
+        "trigger": [
+          25,
+          38
+        ],
+        "mandate": [
+          32,
+          38
+        ],
+        "deadline": [
+          32,
+          38
+        ]
+      },
+      "policy": {
+        "actor": [
+          13,
+          18
+        ],
+        "action": [
+          19,
+          24
+        ],
+        "trigger": [
+          25,
+          38
+        ],
+        "exception": [
+          40,
+          68
+        ],
+        "mandate": [
+          32,
+          38
+        ],
+        "deadline": [
+          32,
+          38
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"shall\",\n    \"action\": \"reply\",\n    \"trigger\": \"within 8 days\",\n    \"exception\": \"A customer may select email.\",\n    \"mandate\": \"8 days\",\n    \"deadline\": \"8 days\"\n  },\n  \"policy\": {\n    \"actor\": \"shall\",\n    \"action\": \"reply\",\n    \"trigger\": \"within 8 days\",\n    \"exception\": \"A customer may select email.\",\n    \"mandate\": \"8 days\",\n    \"deadline\": \"8 days\"\n  },\n  \"same_obligation\": true,\n  \"relation\": \"consistent\"\n}",
+    "unlocated": [
+      "rule.exception"
+    ]
+  },
+  {
+    "group": "probe",
+    "key": "discretion",
+    "request": "325c5067706ee258f85ba00ea9f510923ba4594271c4dbd066ab7c365d7a7582",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          13,
+          18
+        ],
+        "action": [
+          19,
+          24
+        ],
+        "trigger": [
+          25,
+          38
+        ],
+        "mandate": [
+          32,
+          38
+        ],
+        "deadline": [
+          32,
+          38
+        ]
+      },
+      "policy": {
+        "actor": [
+          13,
+          16
+        ],
+        "action": [
+          17,
+          22
+        ],
+        "trigger": [
+          23,
+          36
+        ],
+        "mandate": [
+          30,
+          36
+        ],
+        "deadline": [
+          30,
+          36
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"shall\",\n    \"action\": \"reply\",\n    \"trigger\": \"within 8 days\",\n    \"exception\": \"\",\n    \"mandate\": \"8 days\",\n    \"deadline\": \"8 days\"\n  },\n  \"policy\": {\n    \"actor\": \"may\",\n    \"action\": \"reply\",\n    \"trigger\": \"within 8 days\",\n    \"exception\": \"\",\n    \"mandate\": \"8 days\",\n    \"deadline\": \"8 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "units",
+    "request": "809054e7fd72b4625cb659738039f062444f3fa30a94139fc0ebe8ba2ccdc7e5",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {
+        "mandate": [
+          23,
+          45
+        ],
+        "deadline": [
+          30,
+          45
+        ]
+      },
+      "policy": {
+        "mandate": [
+          23,
+          44
+        ],
+        "deadline": [
+          30,
+          44
+        ]
+      }
+    },
+    "response": "{\n \"rule\": {\n \"actor\": \"\",\n \"action\": \"\",\n \"trigger\": \"\",\n \"exception\": \"\",\n \"mandate\": \"within 7 calendar days\",\n \"deadline\": \"7 calendar days\"\n },\n \"policy\": {\n \"actor\": \"\",\n \"action\": \"\",\n \"trigger\": \"\",\n \"exception\": \"\",\n \"mandate\": \"within 7 working days\",\n \"deadline\": \"7 working days\"\n },\n \"same_obligation\": false,\n \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "missing",
+    "request": "0f43173c50667b7605530e79f1d1b79c5e6e81e3288d558e110d4e48936ba2c1",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {
+        "mandate": [
+          23,
+          36
+        ],
+        "deadline": [
+          30,
+          36
+        ]
+      },
+      "policy": {
+        "mandate": [
+          0,
+          37
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"within 7 days\",\n    \"deadline\": \"7 days\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"The request form is available online.\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"unknown\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "unrelated_deadline",
+    "request": "49231d62818902f7e1e84e47596e071c41aaada96dea54d037cdcbf421787c4a",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          19,
+          25
+        ],
+        "action": [
+          13,
+          18
+        ],
+        "trigger": [
+          26,
+          36
+        ],
+        "mandate": [
+          44,
+          50
+        ],
+        "deadline": [
+          44,
+          50
+        ]
+      },
+      "policy": {
+        "actor": [
+          19,
+          25
+        ],
+        "action": [
+          13,
+          18
+        ],
+        "trigger": [
+          29,
+          36
+        ],
+        "mandate": [
+          44,
+          51
+        ],
+        "deadline": [
+          44,
+          51
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"answer\",\n    \"action\": \"shall\",\n    \"trigger\": \"complaints\",\n    \"exception\": \"\",\n    \"mandate\": \"7 days\",\n    \"deadline\": \"7 days\"\n  },\n  \"policy\": {\n    \"actor\": \"change\",\n    \"action\": \"shall\",\n    \"trigger\": \"address\",\n    \"exception\": \"\",\n    \"mandate\": \"14 days\",\n    \"deadline\": \"14 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"unknown\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "cross_event",
+    "request": "9d453c07fdc679957b2a42efe3006b0e359c44926be1601c47a6cb3a10aefd46",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "modality",
+    "spans": {
+      "rule": {
+        "actor": [
+          0,
+          7
+        ],
+        "action": [
+          15,
+          25
+        ],
+        "trigger": [
+          11,
+          14
+        ],
+        "mandate": [
+          33,
+          39
+        ],
+        "deadline": [
+          33,
+          39
+        ]
+      },
+      "policy": {
+        "actor": [
+          0,
+          7
+        ],
+        "action": [
+          14,
+          25
+        ],
+        "trigger": [
+          10,
+          13
+        ],
+        "mandate": [
+          33,
+          39
+        ],
+        "deadline": [
+          33,
+          39
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"Reverse\",\n    \"action\": \"withdrawal\",\n    \"trigger\": \"ATM\",\n    \"exception\": \"\",\n    \"mandate\": \"5 days\",\n    \"deadline\": \"5 days\"\n  },\n  \"policy\": {\n    \"actor\": \"Reverse\",\n    \"action\": \"transaction\",\n    \"trigger\": \"UPI\",\n    \"exception\": \"\",\n    \"mandate\": \"5 days\",\n    \"deadline\": \"5 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"unknown\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "trigger",
+    "request": "76dd56f574285815f01095dd0ecd98ebc9c3f0dc21bb636187ad474e34672baf",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {
+        "mandate": [
+          18,
+          31
+        ],
+        "deadline": [
+          27,
+          31
+        ]
+      },
+      "policy": {
+        "mandate": [
+          18,
+          53
+        ],
+        "deadline": [
+          27,
+          31
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"within 7 days\",\n    \"deadline\": \"days\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"within 7 days from transaction date\",\n    \"deadline\": \"days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "dual",
+    "request": "52dec490fdb62f0e64876537ae7a58daae310799a5cea2e04119873c35d080af",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "opposite",
+    "request": "de377a97ed5309134a67e542f7dbb2b273be986597c9f4742a9ca9fb8b2e6769",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "conflict",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {
+        "mandate": [
+          0,
+          34
+        ],
+        "deadline": [
+          27,
+          33
+        ]
+      },
+      "policy": {
+        "mandate": [
+          0,
+          41
+        ],
+        "deadline": [
+          34,
+          40
+        ]
+      }
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"Disclose the record within 5 days.\",\n    \"deadline\": \"5 days\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"Do not disclose the record within 5 days.\",\n    \"deadline\": \"5 days\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"conflict\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "probe",
+    "key": "empty",
+    "request": "497b052932d23f4ab6a5476aca2e3d35518c8b6dbba902c22b8121275bfc9526",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "response": "{\n  \"rule\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"policy\": {\n    \"actor\": \"\",\n    \"action\": \"\",\n    \"trigger\": \"\",\n    \"exception\": \"\",\n    \"mandate\": \"\",\n    \"deadline\": \"\"\n  },\n  \"same_obligation\": false,\n  \"relation\": \"unknown\"\n}",
+    "unlocated": []
+  },
+  {
+    "group": "archive",
+    "key": "1",
+    "request": "24fee3cc178c60fa8ee5517ffe38510f9349beb711a0f37c474186cde8b953c3",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "unlocated": []
+  },
+  {
+    "group": "archive",
+    "key": "2",
+    "request": "69e25bc44f86baf1975aa44418169d5c5170b6c45cadc98deab2216e0b8e6970",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "action": [
+          105,
+          133
+        ],
+        "deadline": [
+          274,
+          281
+        ]
+      },
+      "policy": {
+        "action": [
+          35,
+          68
+        ],
+        "mandate": [
+          279,
+          325
+        ],
+        "deadline": [
+          350,
+          371
+        ]
+      }
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.trigger",
+      "rule.exception",
+      "rule.mandate",
+      "policy.actor",
+      "policy.trigger",
+      "policy.exception"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "3",
+    "request": "32303db7635d5c28dba4247c2ebe7376ca0562449b0e4d7b3b3342b0298f6bb0",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "action": [
+          20,
+          27
+        ]
+      },
+      "policy": {}
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.trigger",
+      "rule.exception",
+      "rule.mandate",
+      "rule.deadline",
+      "policy.actor",
+      "policy.action",
+      "policy.trigger",
+      "policy.exception",
+      "policy.mandate",
+      "policy.deadline"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "4",
+    "request": "d4bab18c55021b2a9edb8991e043201d86ed2c65ee142f171ef3554a69ee0759",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "actor": [
+          14,
+          19
+        ],
+        "action": [
+          20,
+          36
+        ]
+      },
+      "policy": {
+        "action": [
+          201,
+          214
+        ]
+      }
+    },
+    "unlocated": [
+      "rule.trigger",
+      "rule.exception",
+      "rule.mandate",
+      "policy.actor",
+      "policy.trigger",
+      "policy.exception"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "5",
+    "request": "a3545b079d74709d4c8331ba6ff68c07c3f34b14b6db68bdc67430c74dcc4284",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "unlocated": []
+  },
+  {
+    "group": "archive",
+    "key": "6",
+    "request": "507f6cfbb962a945d08695292be710ba7b4424346dfa11215532b0994191af18",
+    "gold": "consistent",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "actor": [
+          14,
+          19
+        ],
+        "deadline": [
+          118,
+          169
+        ]
+      },
+      "policy": {}
+    },
+    "unlocated": [
+      "rule.action",
+      "rule.trigger",
+      "rule.exception",
+      "rule.mandate",
+      "policy.actor",
+      "policy.action",
+      "policy.trigger",
+      "policy.exception",
+      "policy.mandate",
+      "policy.deadline"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "7",
+    "request": "27817a36c7a73fe7b7f78110435a34ebe596523aad9dd623ae23ebe241450319",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "exception": [
+          675,
+          693
+        ]
+      },
+      "policy": {
+        "action": [
+          143,
+          175
+        ],
+        "mandate": [
+          325,
+          375
+        ]
+      }
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.action",
+      "rule.trigger",
+      "rule.mandate",
+      "rule.deadline",
+      "policy.actor",
+      "policy.trigger",
+      "policy.exception",
+      "policy.deadline"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "8",
+    "request": "9c3ce5fc2fab0df2e6535f9614bbb85c1c4676190c1f81ab3a36783ca5e42912",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "exception": [
+          675,
+          693
+        ]
+      },
+      "policy": {
+        "action": [
+          73,
+          131
+        ],
+        "trigger": [
+          117,
+          131
+        ]
+      }
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.action",
+      "rule.trigger",
+      "rule.mandate",
+      "policy.actor"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "9",
+    "request": "b0c7ccb04510d7be3fc4dcd772ac2aec52e008a2a61a3201d9da75bc548d082d",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "unlocated": []
+  },
+  {
+    "group": "archive",
+    "key": "10",
+    "request": "dbc564d51cee0a27a863285df137f22b1eb42d7dfa50c707b6af442060556a65",
+    "gold": "conflict",
+    "finish": "stop",
+    "vote": "conflict",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "action": [
+          105,
+          133
+        ],
+        "exception": [
+          209,
+          246
+        ],
+        "deadline": [
+          274,
+          281
+        ]
+      },
+      "policy": {
+        "action": [
+          35,
+          68
+        ],
+        "deadline": [
+          158,
+          165
+        ]
+      }
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.trigger",
+      "rule.mandate",
+      "policy.actor",
+      "policy.trigger",
+      "policy.exception",
+      "policy.mandate"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "11",
+    "request": "e90c69d3dda28dd7369817f63420afcd5d327c5dea0dbf25da54b4abd698b7be",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "exception": [
+          181,
+          246
+        ],
+        "mandate": [
+          267,
+          317
+        ],
+        "deadline": [
+          274,
+          281
+        ]
+      },
+      "policy": {}
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.action",
+      "rule.trigger"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "12",
+    "request": "093da59a33a8f2f8bc8619cd943bd93f73c101b63378e03ca481c3baa3dd6f54",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "actor": [
+          16,
+          67
+        ],
+        "exception": [
+          209,
+          246
+        ],
+        "deadline": [
+          274,
+          281
+        ]
+      },
+      "policy": {
+        "exception": [
+          149,
+          181
+        ]
+      }
+    },
+    "unlocated": [
+      "rule.action",
+      "rule.trigger",
+      "rule.mandate",
+      "policy.actor",
+      "policy.action",
+      "policy.trigger",
+      "policy.mandate",
+      "policy.deadline"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "13",
+    "request": "9ca963070111fd6ea31fef290bf2dbc357ffa4fd6809c0620719ade412dc4e55",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {
+        "action": [
+          24,
+          67
+        ],
+        "exception": [
+          209,
+          246
+        ],
+        "mandate": [
+          267,
+          318
+        ],
+        "deadline": [
+          274,
+          281
+        ]
+      },
+      "policy": {
+        "mandate": [
+          449,
+          486
+        ]
+      }
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.trigger",
+      "policy.actor",
+      "policy.action",
+      "policy.trigger",
+      "policy.exception",
+      "policy.deadline"
+    ]
+  },
+  {
+    "group": "archive",
+    "key": "14",
+    "request": "cd55d811fd4c91c7c6758cc8337ebb4c5ed528171e0ab53c5147665418f147e1",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "unlocated": []
+  },
+  {
+    "group": "transfer",
+    "key": "danske",
+    "request": "afcba305c4eec816652db785df08e307ad23df59bed221638e62d769ae55c890",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "unverified quote",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "unlocated": [
+      "rule.actor",
+      "rule.action",
+      "rule.trigger",
+      "rule.exception",
+      "rule.mandate",
+      "rule.deadline",
+      "policy.actor",
+      "policy.action",
+      "policy.trigger",
+      "policy.exception",
+      "policy.mandate",
+      "policy.deadline"
+    ]
+  },
+  {
+    "group": "transfer",
+    "key": "unity",
+    "request": "0fdc000f32a8646fb6fcfcb5d3be3792ca1b35d062d155d0bd9070116395fa50",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "consistent",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "unlocated": []
+  },
+  {
+    "group": "transfer",
+    "key": "santander",
+    "request": "a56ff22beef7070d76c87b301f50aab77717c6e1259cf35e39cb40af4b0a4965",
+    "gold": "unknown",
+    "finish": "stop",
+    "vote": "unknown",
+    "baseline": "unknown",
+    "candidate": "unknown",
+    "reason": "incomplete",
+    "spans": {
+      "rule": {},
+      "policy": {}
+    },
+    "unlocated": []
+  }
+]

@@ -1,0 +1,176 @@
+[
+  [
+    "The custodian",
+    "release collateral",
+    "after settlement",
+    "",
+    "must",
+    "within 6 days",
+    {
+      "action": "return collateral",
+      "mandate": "will",
+      "deadline": "within 4 days"
+    },
+    true
+  ],
+  [
+    "The issuer",
+    "notify cardholders",
+    "of discovery",
+    "",
+    "must",
+    "within 48 hours",
+    {
+      "mandate": "shall",
+      "deadline": "within 72 hours"
+    },
+    true
+  ],
+  [
+    "The trustee",
+    "deliver statements",
+    "",
+    "",
+    "shall",
+    "within 10 working days",
+    {
+      "mandate": "must"
+    },
+    true
+  ],
+  [
+    "The insurer",
+    "reimburse expenses",
+    "",
+    "",
+    "must",
+    "within 9 days",
+    {
+      "actor": "The broker",
+      "deadline": "within 12 days"
+    },
+    false
+  ],
+  [
+    "The lender",
+    "approve applications",
+    "",
+    "",
+    "must",
+    "within 4 days",
+    {
+      "action": "acknowledge applications",
+      "deadline": "within 8 days"
+    },
+    false
+  ],
+  [
+    "The registrar",
+    "cancel access",
+    "after termination",
+    "",
+    "shall",
+    "within 2 hours",
+    {
+      "trigger": "after notification",
+      "deadline": "within 5 hours"
+    },
+    false
+  ],
+  [
+    "The operator",
+    "issue refunds",
+    "",
+    "",
+    "shall",
+    "within 5 days",
+    {
+      "exception": "unless fraud is suspected"
+    },
+    false
+  ],
+  [
+    "The merchant",
+    "reverse charges",
+    "",
+    "",
+    "must",
+    "within 7 business days",
+    {
+      "deadline": "within 9 calendar days"
+    },
+    true
+  ],
+  [
+    "The servicer",
+    "archive records",
+    "",
+    "",
+    "must",
+    "within 2 days",
+    {
+      "exception": "For overseas accounts this period is extended."
+    },
+    false
+  ],
+  [
+    "the processor",
+    "refund fees",
+    "If a transfer fails",
+    "",
+    "must",
+    "within 3 days",
+    {
+      "deadline": "within 7 days"
+    },
+    true
+  ],
+  [
+    "The agent",
+    "submit reports",
+    "",
+    "",
+    "must",
+    "within 3 days",
+    {
+      "mandate": "may"
+    },
+    false
+  ],
+  [
+    "The exchange",
+    "publish prices",
+    "",
+    "",
+    "shall",
+    "within 8 hours",
+    {
+      "deadline": "within 6 hours"
+    },
+    true
+  ],
+  [
+    "The trustee",
+    "release funds",
+    "",
+    "",
+    "must",
+    "within 6 days",
+    {
+      "deadline": "within 16 days"
+    },
+    true
+  ],
+  [
+    "The collector",
+    "delete files",
+    "",
+    "",
+    "must",
+    "within 20 days",
+    {
+      "action": "delete inactive files"
+    },
+    false
+  ]
+]

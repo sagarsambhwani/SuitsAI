@@ -1,0 +1,110 @@
+{
+  "new": {
+    "n": 14,
+    "reasons": {
+      "modality": 5,
+      "incomplete": 3,
+      "unverified quote": 3,
+      "exception": 1,
+      "deadline form": 2
+    },
+    "retained": 0,
+    "vote": {
+      "correct": 4,
+      "wrong_gap": 8,
+      "wrong_match": 2,
+      "deferred": 0
+    },
+    "baseline": {
+      "correct": 2,
+      "wrong_gap": 7,
+      "wrong_match": 1,
+      "deferred": 4
+    },
+    "candidate": {
+      "correct": 0,
+      "wrong_gap": 0,
+      "wrong_match": 0,
+      "deferred": 14
+    }
+  },
+  "probe": {
+    "n": 16,
+    "reasons": {
+      "modality": 5,
+      "incomplete": 10,
+      "unverified quote": 1
+    },
+    "retained": 0,
+    "vote": {
+      "correct": 4,
+      "wrong_gap": 6,
+      "wrong_match": 0,
+      "deferred": 6
+    },
+    "baseline": {
+      "correct": 2,
+      "wrong_gap": 3,
+      "wrong_match": 0,
+      "deferred": 11
+    },
+    "candidate": {
+      "correct": 0,
+      "wrong_gap": 0,
+      "wrong_match": 0,
+      "deferred": 16
+    }
+  },
+  "archive": {
+    "n": 14,
+    "reasons": {
+      "incomplete": 4,
+      "unverified quote": 10
+    },
+    "retained": 0,
+    "vote": {
+      "correct": 3,
+      "wrong_gap": 0,
+      "wrong_match": 0,
+      "deferred": 11
+    },
+    "baseline": {
+      "correct": 0,
+      "wrong_gap": 0,
+      "wrong_match": 0,
+      "deferred": 14
+    },
+    "candidate": {
+      "correct": 0,
+      "wrong_gap": 0,
+      "wrong_match": 0,
+      "deferred": 14
+    }
+  },
+  "transfer": {
+    "n": 3,
+    "reasons": {
+      "unverified quote": 1,
+      "incomplete": 2
+    },
+    "retained": 0,
+    "vote": {
+      "correct": 0,
+      "wrong_gap": 0,
+      "wrong_match": 2,
+      "deferred": 1
+    },
+    "baseline": {
+      "correct": 0,
+      "wrong_gap": 0,
+      "wrong_match": 0,
+      "deferred": 3
+    },
+    "candidate": {
+      "correct": 0,
+      "wrong_gap": 0,
+      "wrong_match": 0,
+      "deferred": 3
+    }
+  }
+}
