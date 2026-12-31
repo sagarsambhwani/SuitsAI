@@ -1,0 +1,72 @@
+[
+  [
+    "The custodian must release collateral within 6 days after settlement.",
+    "The custodian will return collateral within 4 days after settlement.",
+    "consistent"
+  ],
+  [
+    "The issuer must notify cardholders within 48 hours of discovery.",
+    "The issuer shall notify cardholders within 72 hours of discovery.",
+    "conflict"
+  ],
+  [
+    "The trustee shall deliver statements within 10 working days.",
+    "The trustee must deliver statements within 10 working days. Clients may choose paper.",
+    "consistent"
+  ],
+  [
+    "The insurer must reimburse expenses within 9 days.",
+    "The broker must reimburse expenses within 12 days.",
+    "unknown"
+  ],
+  [
+    "The lender must approve applications within 4 days.",
+    "The lender must acknowledge applications within 8 days.",
+    "unknown"
+  ],
+  [
+    "The registrar shall cancel access within 2 hours after termination.",
+    "The registrar shall cancel access within 5 hours after notification.",
+    "unknown"
+  ],
+  [
+    "The operator shall issue refunds within 5 days.",
+    "The operator shall issue refunds within 5 days unless fraud is suspected.",
+    "unknown"
+  ],
+  [
+    "The merchant must reverse charges within 7 business days.",
+    "The merchant must reverse charges within 9 calendar days.",
+    "unknown"
+  ],
+  [
+    "The servicer must archive records within 2 days.",
+    "The servicer must archive records within 2 days. For overseas accounts this period is extended.",
+    "unknown"
+  ],
+  [
+    "If a transfer fails, the processor must refund fees within 3 days.",
+    "If a transfer fails, the processor must refund fees within 7 days.",
+    "conflict"
+  ],
+  [
+    "The agent must submit reports within 3 days.",
+    "The agent may submit reports within 3 days.",
+    "unknown"
+  ],
+  [
+    "The exchange shall publish prices within 8 hours.",
+    "The exchange shall publish prices within 6 hours.",
+    "consistent"
+  ],
+  [
+    "The trustee must release funds within 6 days.",
+    "The trustee must release funds within 16 days.",
+    "conflict"
+  ],
+  [
+    "The collector must delete files within 20 days.",
+    "The collector must delete inactive files within 20 days.",
+    "unknown"
+  ]
+]
