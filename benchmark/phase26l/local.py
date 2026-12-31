@@ -12,7 +12,7 @@ from benchmark.phase26k.run import SHA, LAB
 from .task import jobs, SCHEMA
 
 
-def main(batch=None, phase='26l'):
+def main(batch=None, phase='26l', schema=SCHEMA):
     rows = list(jobs() if batch is None else batch)
     model = Path(os.environ['OLLAMA_MODELS'])/'blobs'/('sha256-'+SHA)
     with model.open('rb') as f:
@@ -55,12 +55,12 @@ def main(batch=None, phase='26l'):
             else:
                 raise TimeoutError()
             for meta,params in rows:
-                body = dict(params,max_tokens=300,response_format=dict(type='json_object',schema=SCHEMA))
+                body = dict(params,max_tokens=300,response_format=dict(type='json_object',schema=schema))
                 result = call('v1/chat/completions', body)['choices'][0]
                 row = dict(meta,model='LFM3',done_reason=result['finish_reason'],
                            raw=result['message']['content'])
                 print(json.dumps(row),file=out,flush=True)
-                print(meta['case'],meta['arm'],flush=True)
+                print(meta['case'],meta.get('arm',phase),flush=True)
         finally:
             proc.terminate()
             proc.wait()
