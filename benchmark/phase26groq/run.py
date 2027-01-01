@@ -16,6 +16,15 @@ MODEL = "qwen/qwen3.8-27b"
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 
 
+RATE_HEADERS = (
+    "retry-after",
+    "x-ratelimit-limit-requests",
+    "x-ratelimit-limit-tokens",
+    "x-ratelimit-remaining-requests",
+    "x-ratelimit-remaining-tokens",
+)
+
+
 def request(focus, lines):
     src = payload(MODEL, focus, lines)
     options = src["options"]
@@ -50,9 +59,19 @@ def call(client, meta, body):
     try:
         resp = client.post(ENDPOINT, json=body)
         row.update(elapsed=round(time.perf_counter() - start, 4), status=resp.status_code)
+        row['rate_limits'] = {name: resp.headers[name] for name in RATE_HEADERS if name in resp.headers}
+        if resp.status_code == 400:
+            try:
+                payload = resp.json()
+            except ValueError:
+                payload = None
+            error = payload.get("error") if isinstance(payload, dict) else None
+            if isinstance(error, dict):
+                row["provider_code"] = error.get("code")
+                row["provider_type"] = error.get("type")
         resp.raise_for_status()
         data = resp.json()
-        if data["model"] != MODEL:
+        if data["model"] != meta.get("model", MODEL):
             raise ValueError("Unexpected model")
         answer = data["choices"][0]
         usage = data["usage"]
