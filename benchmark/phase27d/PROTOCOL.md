@@ -1,0 +1,7 @@
+# 27D | Whole document and overlap
+
+Keep Phase 27C ingestion, windows, prompt, schema, whole-word verification, seed and 1,024 completion tokens unchanged. Score the first three windows versus every single-page and neighboring-page window. Reuse responses for identical input hashes. Attempt every distinct window once per provider except rate-limit retries. Count pages touched, characters unseen by a valid response, rejected citations, invalid responses, empty windows, exact duplicates, disagreements and distinct grounded action sites. Verify overlap by source page and offsets, never similarity alone. Preserve separate interpretations. A qualified and an unqualified version are a disagreement.
+
+Before running, pin new controls with manually assigned actions, responsible parties, times, triggers and exceptions. Include a late duty, split exceptions, an unrelated boundary and repeated wording. Match all five fields using Phase 27C's anchor convention with exact action page required. Count an anchor once per document and page. Report complete matches and unambiguous complete matches separately. No credit for a merged action spanning multiple targets. Do not retune on results.
+
+Pair local LFM3 and Groq GPT-OSS 120B over the same inputs. Reserve the first synthetic PDF only for the optional Gemini comparison. Include a fresh public bank PDF within the available request budget for a layout diagnostic, separately from synthetic duty recall. Do not send user files to remote services. No change to the live app.
