@@ -1,0 +1,7 @@
+# Phase 26V | Explicit evidence in the comparison call
+
+Freeze ten fresh questions, five public excerpts and five fictional controls. Source identifiers in cases.json. Whitespace normalized and empty PDF bullets removed. Regulatory summaries isolate ordinary time limits, assuming no special exception applies. Labels and anchors are provisional author judgments. The only actual conflicts here are fictional. This is not a legal review.
+
+Use the complete 26U candidate as baseline. The structured variant adds actor, action and deadline quotes per side in the same call, preserving the verdict and two source quotes. Same seed, temperature and 300-token cap. Alternate order. Both models receive identical inputs per arm. No answer repair. No production changes.
+
+Score verdicts and quote anchors with 26T logic. For each structured field require a continuous source span containing its reference words, ignoring case and whitespace. Score empty only when the relevant action has no explicit deadline. For nested language, use the actor of the timed action. In case 8 the only promised action is explaining delay, with no deadline for that explanation. Track invalid or truncated answers, unsupported matches, false gaps, missed conflicts and lost correct results. Separate cases where evidence passes but verdict fails from cases where both fail. Fields show output, not a model's internal reasoning. No promotion on this small sample.

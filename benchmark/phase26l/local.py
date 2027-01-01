@@ -55,7 +55,7 @@ def main(batch=None, phase='26l', schema=SCHEMA):
             else:
                 raise TimeoutError()
             for meta,params in rows:
-                body = dict(params,max_tokens=300,response_format=dict(type='json_object',schema=schema))
+                body = dict(params,max_tokens=300,response_format=dict(type='json_object',schema=schema(meta) if callable(schema) else schema))
                 result = call('v1/chat/completions', body)['choices'][0]
                 row = dict(meta,model='LFM3',done_reason=result['finish_reason'],
                            raw=result['message']['content'])
