@@ -23,3 +23,20 @@ From the worktree root use `python -m benchmark.phase26w.run local` and `python 
 ## Hosted comparison pending
 
 Groq qwen/qwen3.8-27b completed four of twenty responses across two runs. After resuming the first three, request four succeeded. Request five returned HTTP 429 on the original attempt and three retries. No partial hosted scores are included. The verified local archive downloads/26w-groq-initial.jsonl lets the runner resume at request five.
+
+## Independent Groq GPT-OSS 120B run
+
+All 20 frozen jobs were attempted once using openai/gpt-oss-120b, low reasoning effort, strict JSON schema, temperature 0, seed 26 and the original 300 completion token cap. The archive combines the first failed request with the remaining 19 in order. No retries or replacements. No Qwen rows are included.
+
+| Measure | Structured | Added constraint |
+|---|---:|---:|
+| Usable verdicts | 1/10 | 3/10 |
+| Correct usable verdicts | 1/1 | 3/3 |
+| Usable public excerpts | 0/3 | 0/3 |
+| HTTP 400 | 9 | 7 |
+
+Only case 7 produced a matched pair. Both arms correctly found insufficient evidence for document release when the policy described sending a certificate. The constraint also handled the changed trigger in case 9 and a delayed release in case 10. All four passed the six field checks. This gives no reliable estimate of accuracy or advantage over LFM3, which completed all 20 jobs and matched six labels across the two arms.
+
+Of 16 HTTP 400 responses, 15 reported json_validate_failed. No detailed code was captured on the first attempt. The final quota header reported 79 requests remaining. Successful completions used 260 to 273 tokens including 111 to 127 reasoning tokens. The budget could explain the validation errors, but no failed token counts were available to confirm that. Test a larger budget separately before further model comparisons.
+
+See [audited cases](oss120b.json). Use python -m benchmark.phase26w.oss run in a fresh worktree and python -m benchmark.phase26w.oss audit to replay. The private archive stays outside Git.

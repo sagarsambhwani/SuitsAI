@@ -10,7 +10,7 @@ from benchmark.phase26groq.run import MODEL, call
 from .task import jobs, SCHEMA
 
 
-def main(batch=None, phase='26l', schema=SCHEMA, *, model=MODEL, effort='none'):
+def main(batch=None, phase='26l', schema=SCHEMA, *, model=MODEL, effort='none', record_invalid=False):
     prompts = list(jobs() if batch is None else batch)
     token = os.environ.get('GROQ_API_KEY') or getpass.getpass('Groq access: ')
     folder = Path('downloads')
@@ -45,6 +45,8 @@ def main(batch=None, phase='26l', schema=SCHEMA, *, model=MODEL, effort='none'):
                 row = call(client,dict(meta,model=model),body)
             print(json.dumps(row),file=out,flush=True)
             print(i+1,row.get('status'),row.get('done_reason'),flush=True)
+            if record_invalid and row.get('status')==400 and row.get('provider_code')=='json_validate_failed':
+                continue
             if 'error' in row:
                 raise RuntimeError('Incomplete hosted run')
 

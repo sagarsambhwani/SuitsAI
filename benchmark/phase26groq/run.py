@@ -60,6 +60,15 @@ def call(client, meta, body):
         resp = client.post(ENDPOINT, json=body)
         row.update(elapsed=round(time.perf_counter() - start, 4), status=resp.status_code)
         row['rate_limits'] = {name: resp.headers[name] for name in RATE_HEADERS if name in resp.headers}
+        if resp.status_code == 400:
+            try:
+                payload = resp.json()
+            except ValueError:
+                payload = None
+            error = payload.get("error") if isinstance(payload, dict) else None
+            if isinstance(error, dict):
+                row["provider_code"] = error.get("code")
+                row["provider_type"] = error.get("type")
         resp.raise_for_status()
         data = resp.json()
         if data["model"] != meta.get("model", MODEL):
