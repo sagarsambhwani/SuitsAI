@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "FCAC": "https://www.canada.ca/en/financial-consumer-agency/services/rights-responsibilities/rights-banking/make-complaint.html",
+    "Reg14": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2021-181/FullText.html",
+    "BankAct": "https://www.laws-lois.justice.gc.ca/eng/acts/B-1.01/page-67.html",
+    "GDPR": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "Innovation": "https://www.innovationcu.ca/help/service-concerns.html",
+    "Tangerine": "https://www.tangerine.ca/en/legal/account-terms",
+    "Scotia": "https://gtb.scotiabank.com/content/dam/scotiabank/canada/en/documents/icb.pdf#page=40",
+    "BOI": "https://www.bankofireland.com/app/uploads/assets/Youth-Data-Privacy-Summary_Oct-25.pdf#page=11",
+    "AIB": "https://www.aib.ie/dataprotection"
+  },
+  "rules": {
+    "CA1": [
+      "FCAC + Reg14, section 14",
+      "For a complaint received by the bank, the written final response is due no later than 56 days after receipt.",
+      "56 days"
+    ],
+    "CA2": [
+      "BankAct 627.43(4)(a)",
+      "The institution must acknowledge in writing the date it received the complaint.",
+      "acknowledge"
+    ],
+    "EU1": [
+      "GDPR Article 12(3)",
+      "The controller must respond to a rights request without undue delay and within one month of receipt in ordinary cases.",
+      "one month"
+    ],
+    "EU2": [
+      "GDPR Article 12(3)",
+      "When necessary because of request complexity or volume, the controller may extend the response period by up to two additional months.",
+      "extend"
+    ],
+    "EU3": [
+      "GDPR Article 12(3)",
+      "When extending the period the controller must notify the requester within one month of receipt and give reasons for the delay.",
+      "one month"
+    ]
+  },
+  "cases": [
+    [
+      "CA1",
+      "Deadline for written complaint response only",
+      "Innovation",
+      "Our Complaint Officer will provide you with a written response to your complaint within 56 days after we receive it.",
+      "aligned",
+      "56 days"
+    ],
+    [
+      "EU2",
+      "Permitted extension for complex or numerous requests",
+      "draft",
+      "We automatically extend all requests by two months, regardless of complexity or volume.",
+      "gap",
+      "automatically"
+    ],
+    [
+      "CA1",
+      "Deadline for written complaint response only",
+      "Tangerine",
+      "You may choose to contact OBSI if there has been no response from Tangerine within 56 days of your complaint",
+      "insufficient",
+      "OBSI"
+    ],
+    [
+      "EU1",
+      "Ordinary response time limit only",
+      "BOI",
+      "We will get back to you within one month",
+      "aligned",
+      "one month"
+    ],
+    [
+      "CA2",
+      "Mandatory written confirmation of complaint receipt date",
+      "draft",
+      "We may choose whether to confirm the complaint receipt date in writing. Confirmation is optional.",
+      "gap",
+      "optional"
+    ],
+    [
+      "EU3",
+      "Deadline to notify the requester about an extension",
+      "BOI",
+      "We will explain the reason for any delay to you.",
+      "insufficient",
+      "delay"
+    ],
+    [
+      "CA2",
+      "Mandatory written confirmation of complaint receipt date",
+      "Scotia",
+      "Upon expressing a complaint to the Bank, you will receive a written acknowledgment including a case number and a copy of Scotiabank\u2019s complaint handling process.",
+      "insufficient",
+      "acknowledgment"
+    ],
+    [
+      "EU2",
+      "Length of a permitted extension only",
+      "AIB",
+      "may be extended by a further two months",
+      "aligned",
+      "two months"
+    ],
+    [
+      "CA1",
+      "Deadline for written complaint response only",
+      "draft",
+      "We may take up to 70 days from receipt of your complaint to send our written final response.",
+      "gap",
+      "70 days"
+    ],
+    [
+      "EU3",
+      "Mandatory notification and reason when extending",
+      "draft",
+      "If we extend the period, we will notify you within one month of receiving your request but we never give reasons for the delay.",
+      "gap",
+      "never"
+    ]
+  ]
+}

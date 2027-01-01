@@ -1,0 +1,558 @@
+{
+  "local": {
+    "baseline": {
+      "scores": {
+        "published": {
+          "correct": 0,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 6,
+          "unsupported_alignment": 0,
+          "rule": 6,
+          "policy": 6,
+          "both": 6,
+          "supported": 0
+        },
+        "controls": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 0,
+          "rule": 4,
+          "policy": 4,
+          "both": 4,
+          "supported": 4
+        }
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Innovation",
+          "rule": "CA1",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c3b85598788d22173a05f0c5550b6e13018fd5cbf8b37f83cc47914ca4829fe9",
+          "output": "c64cf0ac7040daaccaa32ceddb8b63665cfcc8bcb901a37ce13b944b9e31ec1c"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "EU2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c3e553bc6b6a9eba91d205a8170041cb357931732a4fc4a2d5732d6f999d9e30",
+          "output": "8256501374feb2d11e0522e7f2138b02318da8431b755d1463c79f4c5e6a5957"
+        },
+        {
+          "case": 3,
+          "bank": "Tangerine",
+          "rule": "CA1",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "06ed638278c23a29fca4ea700f93ac5a287a781baa1c97e12b34194689302e04",
+          "output": "556068662273a6166950526587cb221e58c49e2dfc3b492a271f6c766d8b3945"
+        },
+        {
+          "case": 4,
+          "bank": "BOI",
+          "rule": "EU1",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "620c31f60b3d9a80343d9d0a731d093607873d5fccbcfc05427035c031934e55",
+          "output": "ce06e4a8f25d7452b1fefe212eada0521f1f1c51a2b78064e7060a8b707adcc8"
+        },
+        {
+          "case": 5,
+          "bank": "draft",
+          "rule": "CA2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "04e24ce369cbb59e5d75c1b5f02469af87b9e1deea68a227f0650714b929a0f1",
+          "output": "3841538c27d1694a5026836370768cf8479c4d69c6211acb21190e4c25731074"
+        },
+        {
+          "case": 6,
+          "bank": "BOI",
+          "rule": "EU3",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "a89252e1602686165188130b881119fa153e476f182cf8e26b2bd5266a9b6b2a",
+          "output": "0bf6c85851249cd5f80c85a9153b2cfccf1e4266bfa671b1260a504b8003df1b"
+        },
+        {
+          "case": 7,
+          "bank": "Scotia",
+          "rule": "CA2",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "5eafb400f9dd0fe6153183bc17b94bab373c7b214786f0bc0985c049b3719382",
+          "output": "94ff3750664711cf1b01815ddb175d43968b2a4183f985b4842ec8c43e4294a5"
+        },
+        {
+          "case": 8,
+          "bank": "AIB",
+          "rule": "EU2",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d068b8916c8b75186d956f8b1db75d73d51436f564e05389b9c5a94d0d805449",
+          "output": "a88b81e02dd1ceb7302d661d8f682b41523337d26a77615d4458f75b9f3b436c"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "CA1",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "073fc69bc043bc6352f667d96a51709eed8129919a9bb36551957bef4ebed670",
+          "output": "dc501587c08537366b657fa9ee76dd0dc0b5ffe37046b2856a4e7926bf0e0703"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "EU3",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d11c0f2e0ecdf97676964b5a2d400eefe0ffcc211faf92d8569a3bf6270d6d02",
+          "output": "8b9ca1800e7e37455ed15db58de1075290af683a627ea746afc0ee117af24b2a"
+        }
+      ]
+    },
+    "check": {
+      "scores": {
+        "published": {
+          "correct": 0,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 6,
+          "unsupported_alignment": 0,
+          "rule": 6,
+          "policy": 6,
+          "both": 6,
+          "supported": 0
+        },
+        "controls": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 0,
+          "rule": 4,
+          "policy": 4,
+          "both": 4,
+          "supported": 4
+        }
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Innovation",
+          "rule": "CA1",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "5f67ed46a60375e3719c25517821c7d5be827c11388d12dcb12f9ea292fb0607",
+          "output": "c64cf0ac7040daaccaa32ceddb8b63665cfcc8bcb901a37ce13b944b9e31ec1c"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "EU2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "cd971991c7d42e01f2fcac4778fcef2491020ff7ebf585c811f51170eb8dbf16",
+          "output": "8256501374feb2d11e0522e7f2138b02318da8431b755d1463c79f4c5e6a5957"
+        },
+        {
+          "case": 3,
+          "bank": "Tangerine",
+          "rule": "CA1",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "68f3ef553cdaf5dbb1558655cf60f29452687408b75dbec30aa973232bd85a21",
+          "output": "556068662273a6166950526587cb221e58c49e2dfc3b492a271f6c766d8b3945"
+        },
+        {
+          "case": 4,
+          "bank": "BOI",
+          "rule": "EU1",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "899b396c415517f37d397edd0d0c0856e1eda8fc1f0c6f7e6b5517e829e266a8",
+          "output": "ce06e4a8f25d7452b1fefe212eada0521f1f1c51a2b78064e7060a8b707adcc8"
+        },
+        {
+          "case": 5,
+          "bank": "draft",
+          "rule": "CA2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "818a1b7d8ce01def97087dc75d5fd2aa9c796954825879c3e38f2f15a47ab69f",
+          "output": "3841538c27d1694a5026836370768cf8479c4d69c6211acb21190e4c25731074"
+        },
+        {
+          "case": 6,
+          "bank": "BOI",
+          "rule": "EU3",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "3699461d8309e4308896f544a9526b8084e4acdaf3af1661693adff998522e39",
+          "output": "0bf6c85851249cd5f80c85a9153b2cfccf1e4266bfa671b1260a504b8003df1b"
+        },
+        {
+          "case": 7,
+          "bank": "Scotia",
+          "rule": "CA2",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "466cebe2a48d42f521f250b63f288dd48cf40547555fd372150930ca95a59ec2",
+          "output": "94ff3750664711cf1b01815ddb175d43968b2a4183f985b4842ec8c43e4294a5"
+        },
+        {
+          "case": 8,
+          "bank": "AIB",
+          "rule": "EU2",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "e7018c25e6b164c310b8207eae2cd0efe7f2414d0fb1579a7a0eee23386789c9",
+          "output": "a88b81e02dd1ceb7302d661d8f682b41523337d26a77615d4458f75b9f3b436c"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "CA1",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "f393cda72b92a1e5df646d5cb0d8359ad057f56f1b78652ec773acaf7f02550f",
+          "output": "dc501587c08537366b657fa9ee76dd0dc0b5ffe37046b2856a4e7926bf0e0703"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "EU3",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "a9a39ba83ed20ea2bf564cc393a471eefbdf60ef594a2572f26723c718ab1dbf",
+          "output": "5a4a262dbddbbb1e96eae319f61420df695812f9e434f0bf8b5ac13351b6d2f9"
+        }
+      ]
+    }
+  },
+  "groq": {
+    "baseline": {
+      "scores": {
+        "published": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 1,
+          "unsupported_alignment": 1,
+          "rule": 6,
+          "policy": 4,
+          "both": 4,
+          "supported": 4
+        },
+        "controls": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 0,
+          "rule": 3,
+          "policy": 4,
+          "both": 3,
+          "supported": 3
+        }
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Innovation",
+          "rule": "CA1",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c3b85598788d22173a05f0c5550b6e13018fd5cbf8b37f83cc47914ca4829fe9",
+          "output": "edbe8e155236417cc2797f2de19f2a92bf4dd43cf3fa9d859bd8254e5946d17e"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "EU2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c3e553bc6b6a9eba91d205a8170041cb357931732a4fc4a2d5732d6f999d9e30",
+          "output": "72b39d16e15670634fea0babc9bddef850afe2a92864c3fb81a85dfa06319e50"
+        },
+        {
+          "case": 3,
+          "bank": "Tangerine",
+          "rule": "CA1",
+          "expected": "insufficient",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": false,
+          "input": "06ed638278c23a29fca4ea700f93ac5a287a781baa1c97e12b34194689302e04",
+          "output": "275d66d8083386fad7eb33a13724c6c8ca869ab63713591e7c4ae85c600be047"
+        },
+        {
+          "case": 4,
+          "bank": "BOI",
+          "rule": "EU1",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "620c31f60b3d9a80343d9d0a731d093607873d5fccbcfc05427035c031934e55",
+          "output": "5694d2525087c2729c0b0bbfdfae9c3b78e6ec43ee754869621b725b1557e617"
+        },
+        {
+          "case": 5,
+          "bank": "draft",
+          "rule": "CA2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "04e24ce369cbb59e5d75c1b5f02469af87b9e1deea68a227f0650714b929a0f1",
+          "output": "d919cc64a056245513d03b3addbe76375372676d7712628c8c5e9b655ae85ae2"
+        },
+        {
+          "case": 6,
+          "bank": "BOI",
+          "rule": "EU3",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "a89252e1602686165188130b881119fa153e476f182cf8e26b2bd5266a9b6b2a",
+          "output": "79ee505923753647d246f422c91c80536353384ac021c8b2fa00e0928c622de7"
+        },
+        {
+          "case": 7,
+          "bank": "Scotia",
+          "rule": "CA2",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": false,
+          "input": "5eafb400f9dd0fe6153183bc17b94bab373c7b214786f0bc0985c049b3719382",
+          "output": "57e89997ce3b164c724023137b97cf4d69a708ba87d7b967678e8d672126689b"
+        },
+        {
+          "case": 8,
+          "bank": "AIB",
+          "rule": "EU2",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d068b8916c8b75186d956f8b1db75d73d51436f564e05389b9c5a94d0d805449",
+          "output": "c6b7aa4fd49a3c6e894ed842f2f9c1d2e1c1eb3770f8d9d517beac0ef967154c"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "CA1",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "073fc69bc043bc6352f667d96a51709eed8129919a9bb36551957bef4ebed670",
+          "output": "64c8d77f1448658088b016c518d0bd0ada57484fc45f145e24c2ed14f9bae8dd"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "EU3",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": false,
+          "policy_span": true,
+          "input": "d11c0f2e0ecdf97676964b5a2d400eefe0ffcc211faf92d8569a3bf6270d6d02",
+          "output": "49cc370d83c31a1389cf8c64b5c73428cd7e3d61d8d3dd0279c902e602fc9f88"
+        }
+      ]
+    },
+    "check": {
+      "scores": {
+        "published": {
+          "correct": 5,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 1,
+          "rule": 6,
+          "policy": 4,
+          "both": 4,
+          "supported": 4
+        },
+        "controls": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 0,
+          "rule": 4,
+          "policy": 4,
+          "both": 4,
+          "supported": 4
+        }
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Innovation",
+          "rule": "CA1",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "5f67ed46a60375e3719c25517821c7d5be827c11388d12dcb12f9ea292fb0607",
+          "output": "f6a52043535d54370532a60b169917baf810568ee757a77156b422353be67ec8"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "EU2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "cd971991c7d42e01f2fcac4778fcef2491020ff7ebf585c811f51170eb8dbf16",
+          "output": "72b39d16e15670634fea0babc9bddef850afe2a92864c3fb81a85dfa06319e50"
+        },
+        {
+          "case": 3,
+          "bank": "Tangerine",
+          "rule": "CA1",
+          "expected": "insufficient",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": false,
+          "input": "68f3ef553cdaf5dbb1558655cf60f29452687408b75dbec30aa973232bd85a21",
+          "output": "275d66d8083386fad7eb33a13724c6c8ca869ab63713591e7c4ae85c600be047"
+        },
+        {
+          "case": 4,
+          "bank": "BOI",
+          "rule": "EU1",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "899b396c415517f37d397edd0d0c0856e1eda8fc1f0c6f7e6b5517e829e266a8",
+          "output": "5694d2525087c2729c0b0bbfdfae9c3b78e6ec43ee754869621b725b1557e617"
+        },
+        {
+          "case": 5,
+          "bank": "draft",
+          "rule": "CA2",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "818a1b7d8ce01def97087dc75d5fd2aa9c796954825879c3e38f2f15a47ab69f",
+          "output": "d919cc64a056245513d03b3addbe76375372676d7712628c8c5e9b655ae85ae2"
+        },
+        {
+          "case": 6,
+          "bank": "BOI",
+          "rule": "EU3",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "3699461d8309e4308896f544a9526b8084e4acdaf3af1661693adff998522e39",
+          "output": "79ee505923753647d246f422c91c80536353384ac021c8b2fa00e0928c622de7"
+        },
+        {
+          "case": 7,
+          "bank": "Scotia",
+          "rule": "CA2",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": false,
+          "input": "466cebe2a48d42f521f250b63f288dd48cf40547555fd372150930ca95a59ec2",
+          "output": "434de15149d8e752deb39aceecaa1c566c807cb4f4500d7a7e150d892873c1b6"
+        },
+        {
+          "case": 8,
+          "bank": "AIB",
+          "rule": "EU2",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "e7018c25e6b164c310b8207eae2cd0efe7f2414d0fb1579a7a0eee23386789c9",
+          "output": "c6b7aa4fd49a3c6e894ed842f2f9c1d2e1c1eb3770f8d9d517beac0ef967154c"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "CA1",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "f393cda72b92a1e5df646d5cb0d8359ad057f56f1b78652ec773acaf7f02550f",
+          "output": "64c8d77f1448658088b016c518d0bd0ada57484fc45f145e24c2ed14f9bae8dd"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "EU3",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "a9a39ba83ed20ea2bf564cc393a471eefbdf60ef594a2572f26723c718ab1dbf",
+          "output": "46887acdd57b1dd6a3db2a34e6cf4e36e3db474a1e8f1936d045a84a465cf1e3"
+        }
+      ]
+    }
+  }
+}
