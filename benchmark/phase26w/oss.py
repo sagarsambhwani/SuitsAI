@@ -12,17 +12,25 @@ PHASE = '26w-oss120b'
 ARCHIVE = Path('downloads') / f'{PHASE}-groq.jsonl'
 
 
+def run_extended():
+    batch = ((dict(meta,max_completion_tokens=1024),params) for meta,params in jobs())
+    hosted.main(batch, PHASE+'-1024', STRUCTURED, model=MODEL, effort='low',
+                record_invalid=True, max_completion_tokens=1024)
+
+
 def run():
     hosted.main(jobs(), PHASE, STRUCTURED, model=MODEL, effort='low', record_invalid=True)
 
 
-def audit(path):
+def audit(path, budget=300):
     spec = manifest()
     arms = {'baseline':[], 'constraint':[]}
     for line,(meta,_) in zip(path.read_bytes().splitlines(),jobs(),strict=True):
         row = json.loads(line)
         if row.get('model')!=MODEL or any(row.get(k)!=v for k,v in meta.items()):
             raise ValueError('Input drift')
+        if row.get('max_completion_tokens',300)!=budget:
+            raise ValueError('Budget mismatch')
         ref = spec['cases'][meta['case']-1]
         status = row['status']
         if status==400 and row.get('error')=='HTTPStatusError':
@@ -48,14 +56,19 @@ def audit(path):
                          scored=recount(valid) if valid else None)
     paired = [a['case'] for a,b in zip(arms['baseline'],arms['constraint'],strict=True)
               if 'invalid' not in (a['verdict'],b['verdict'])]
-    return dict(model=MODEL,effort='low',max_completion_tokens=300,paired_cases=paired,arms=data)
+    return dict(model=MODEL,effort='low',max_completion_tokens=budget,paired_cases=paired,arms=data)
 
 
 if __name__=='__main__':
-    if sys.argv[1:]==['run']:
+    if sys.argv[1:]==['run-1024']:
+        run_extended()
+    elif sys.argv[1:]==['audit-1024']:
+        results = audit(Path('downloads') / f'{PHASE}-1024-groq.jsonl',1024)
+        (HERE/'oss120b-1024.json').write_text(json.dumps(results,indent=2)+'\n')
+    elif sys.argv[1:]==['run']:
         run()
     elif sys.argv[1:]==['audit']:
         results = audit(ARCHIVE)
         (HERE/'oss120b.json').write_text(json.dumps(results,indent=2)+'\n')
     else:
-        raise SystemExit('Choose run or audit')
+        raise SystemExit('Choose run, audit, run-1024 or audit-1024')

@@ -40,3 +40,27 @@ Only case 7 produced a matched pair. Both arms correctly found insufficient evid
 Of 16 HTTP 400 responses, 15 reported json_validate_failed. No detailed code was captured on the first attempt. The final quota header reported 79 requests remaining. Successful completions used 260 to 273 tokens including 111 to 127 reasoning tokens. The budget could explain the validation errors, but no failed token counts were available to confirm that. Test a larger budget separately before further model comparisons.
 
 See [audited cases](oss120b.json). Use python -m benchmark.phase26w.oss run in a fresh worktree and python -m benchmark.phase26w.oss audit to replay. The private archive stays outside Git.
+
+## GPT-OSS 120B repeat with 1,024 completion tokens
+
+The [repeat](oss120b-1024.json) used the same ten cases twice. The only request body change was the completion cap. The same model, low reasoning effort, seed, temperature, strict schema, input order and scoring were retained. All 20 returned HTTP 200 and finished normally.
+
+| Metric | Original structured prompt | Added constraint |
+|---|---:|---:|
+| Usable at 300 tokens | 1/10 | 3/10 |
+| Usable at 1,024 tokens | 10/10 | 10/10 |
+| Correct at 1,024 tokens | 10/10 | 9/10 |
+| Correct public excerpts | 3/3 | 3/3 |
+| Correct synthetic controls | 7/7 | 6/7 |
+| False gaps | 0 | 0 |
+| Missed explicit conflicts | 0/3 | 1/3 |
+| Insufficient verdicts | 5 | 6 |
+| Correct excluding ambiguous case 3 | 9/9 | 8/9 |
+
+All four previously valid verdicts were unchanged. Fifteen of the 16 previously rejected jobs used over 300 completion tokens on repeat. The earlier cap likely contributed to the failures. Failed token counts were unavailable and provider fingerprints varied, so the cause of each failure remains uncertain.
+
+All 20 answers passed both quote checks and all six field checks. In synthetic case 4, both prompts extracted a 30-day requirement and a commitment to return title deeds only on day 45. The added constraint returned insufficient evidence and missed the conflict. It prevented no false gaps. Keep the original structured prompt as the comparison baseline.
+
+This is one historical rule with three public excerpts and seven synthetic controls, including all explicit conflicts. Five cases are labelled insufficient. These scores measure agreement with author labels on reused excerpts. They do not establish full-document performance or general accuracy. The earlier LFM3 run had a different budget.
+
+Run python -m benchmark.phase26w.oss run-1024 in a fresh worktree with the Phase 24 environment. Replay with python -m benchmark.phase26w.oss audit-1024. The original 300-token defaults and archives remain unchanged.
