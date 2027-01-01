@@ -1,0 +1,76 @@
+[
+  {
+    "source": "rule",
+    "target": 0,
+    "page": 4,
+    "length": 268,
+    "status": "filter"
+  },
+  {
+    "source": "td",
+    "target": 1,
+    "page": 21,
+    "length": 185,
+    "status": "retained"
+  },
+  {
+    "source": "regions",
+    "target": 2,
+    "page": 2,
+    "length": 551,
+    "status": "retained"
+  },
+  {
+    "source": "regions",
+    "target": 6,
+    "page": 2,
+    "length": 84,
+    "status": "retained"
+  },
+  {
+    "source": "tru",
+    "target": 5,
+    "page": 1,
+    "length": 131,
+    "status": "filter"
+  },
+  {
+    "source": "volunteer",
+    "target": 3,
+    "page": 1,
+    "length": 190,
+    "status": "filter"
+  },
+  {
+    "source": "liberty",
+    "target": 7,
+    "page": 1,
+    "length": 558,
+    "status": "page_mismatch",
+    "matches_without_spaces": true
+  },
+  {
+    "source": "midwest",
+    "target": 4,
+    "page": 17,
+    "length": 357,
+    "status": "ingest",
+    "error": "cryptography>=3.1 is required for AES algorithm"
+  },
+  {
+    "source": "midwest",
+    "target": 8,
+    "page": 17,
+    "length": 227,
+    "status": "ingest",
+    "error": "cryptography>=3.1 is required for AES algorithm"
+  },
+  {
+    "source": "midwest",
+    "target": 9,
+    "page": 17,
+    "length": 599,
+    "status": "ingest",
+    "error": "cryptography>=3.1 is required for AES algorithm"
+  }
+]

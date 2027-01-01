@@ -1,0 +1,320 @@
+{
+  "documents": 20,
+  "intact": 20,
+  "actions": 17,
+  "forwarded": 14,
+  "with_context": 13,
+  "negative": 4,
+  "negative_forwarded": 3,
+  "cases": [
+    {
+      "id": "26L-1",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "replace damaged tokens",
+          "page": 1,
+          "start": 21,
+          "end": 43,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-2",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "return certificates",
+          "page": 1,
+          "start": 43,
+          "end": 62,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-3",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "report outages",
+          "page": 1,
+          "start": 19,
+          "end": 33,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-4",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "provide receipts",
+          "page": 1,
+          "start": 40,
+          "end": 56,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-5",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "send confirmations",
+          "page": 1,
+          "start": 50,
+          "end": 68,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-6",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "retain logs",
+          "page": 1,
+          "start": 18,
+          "end": 29,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-7",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "isolate inventory",
+          "page": 1,
+          "start": 54,
+          "end": 71,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-8",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "publish notices",
+          "page": 1,
+          "start": 20,
+          "end": 35,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-9",
+      "intact": true,
+      "anchors": [],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-10",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "deliver parcels",
+          "page": 1,
+          "start": 17,
+          "end": 32,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-11",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "restore the backup",
+          "page": 1,
+          "start": 24,
+          "end": 42,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "26L-12",
+      "intact": true,
+      "anchors": [],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "27A-1",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "Notify the customer",
+          "page": 1,
+          "start": 0,
+          "end": 19,
+          "ingested": true,
+          "passage": true,
+          "candidate": false
+        }
+      ],
+      "forwarded": false,
+      "first_context_loss": "filter"
+    },
+    {
+      "id": "27A-2",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "safeguard original records",
+          "page": 1,
+          "start": 28,
+          "end": 54,
+          "ingested": true,
+          "passage": true,
+          "candidate": false
+        }
+      ],
+      "forwarded": false,
+      "first_context_loss": "filter"
+    },
+    {
+      "id": "27A-3",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "disclose a customer password",
+          "page": 1,
+          "start": 16,
+          "end": 44,
+          "ingested": true,
+          "passage": true,
+          "candidate": false
+        }
+      ],
+      "forwarded": false,
+      "first_context_loss": "filter"
+    },
+    {
+      "id": "27A-4",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "refund fees",
+          "page": 1,
+          "start": 17,
+          "end": 28,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        },
+        {
+          "action": "notify the applicant",
+          "page": 1,
+          "start": 49,
+          "end": 69,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "27A-5",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "release documents",
+          "page": 1,
+          "start": 14,
+          "end": 31,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": "passages"
+    },
+    {
+      "id": "27A-6",
+      "intact": true,
+      "anchors": [],
+      "forwarded": false,
+      "first_context_loss": null
+    },
+    {
+      "id": "27A-7",
+      "intact": true,
+      "anchors": [],
+      "forwarded": true,
+      "first_context_loss": null
+    },
+    {
+      "id": "27A-8",
+      "intact": true,
+      "anchors": [
+        {
+          "action": "retain signed receipts",
+          "page": 1,
+          "start": 14,
+          "end": 36,
+          "ingested": true,
+          "passage": true,
+          "candidate": true
+        }
+      ],
+      "forwarded": true,
+      "first_context_loss": null
+    }
+  ]
+}
