@@ -1,0 +1,7 @@
+# Phase 26R | Policy amount comparison
+
+Compare the stated dollar parameter alone against the July 1, 2025 Regulation CC update, assuming the supplied wording were carried forward unchanged. Aligned means the same amount for the same parameter. Gap means an explicit different amount for that parameter. Insufficient means the excerpt does not establish it. The Minimum Amount is the initial next-business-day check amount. Cash withdrawal, large deposits and new accounts are distinct. This tests wording, never current bank conduct.
+
+Freeze nine cases from six public disclosures and one Federal Reserve rule before inference. References are author-assigned from the published table independently of model outputs, without external review. Cases share sources. Pass only text, parameter, date and page labels to both models. Single pass, identical messages, seed 26, temperature zero and 300-token cap. Invalid or incomplete answers fail. No retries of completed answers.
+
+Count verdicts, missed gaps, false gaps, unsupported alignment and evidence separately. Require a continuous extract from the selected rule row with its parameter and amount, plus a continuous bank quote including the stated amount from the frozen window. Insufficient cases must cite the distractor. Ignore case and whitespace. Page numbers are assigned from the verified input, not generated. Exact citations cannot establish legal correctness. No production changes.
