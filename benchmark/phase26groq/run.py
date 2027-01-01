@@ -62,7 +62,7 @@ def call(client, meta, body):
         row['rate_limits'] = {name: resp.headers[name] for name in RATE_HEADERS if name in resp.headers}
         resp.raise_for_status()
         data = resp.json()
-        if data["model"] != MODEL:
+        if data["model"] != meta.get("model", MODEL):
             raise ValueError("Unexpected model")
         answer = data["choices"][0]
         usage = data["usage"]
