@@ -1,0 +1,794 @@
+{
+  "local": {
+    "pairs": [
+      {
+        "case": 1,
+        "expected": "insufficient",
+        "before": "gap",
+        "after": "gap",
+        "source": "Chase",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 2,
+        "expected": "gap",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 3,
+        "expected": "aligned",
+        "before": "gap",
+        "after": "gap",
+        "source": "Starling",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 4,
+        "expected": "insufficient",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 5,
+        "expected": "aligned",
+        "before": "gap",
+        "after": "gap",
+        "source": "Axis",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 6,
+        "expected": "gap",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 7,
+        "expected": "insufficient",
+        "before": "gap",
+        "after": "gap",
+        "source": "SBI",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 8,
+        "expected": "insufficient",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 9,
+        "expected": "aligned",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 10,
+        "expected": "gap",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": true,
+        "after_supported": true
+      }
+    ],
+    "scores": {
+      "baseline": {
+        "published": {
+          "correct": 0,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 4,
+          "unsupported_alignment": 0,
+          "rule": 4,
+          "policy": 4,
+          "both": 4,
+          "supported": 0
+        },
+        "controls": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 3,
+          "unsupported_alignment": 0,
+          "rule": 6,
+          "policy": 6,
+          "both": 6,
+          "supported": 3
+        },
+        "all": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 7,
+          "unsupported_alignment": 0,
+          "rule": 10,
+          "policy": 10,
+          "both": 10,
+          "supported": 3
+        },
+        "false_matches_on_unknown": 0,
+        "deferrals": 0
+      },
+      "check": {
+        "published": {
+          "correct": 0,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 4,
+          "unsupported_alignment": 0,
+          "rule": 4,
+          "policy": 4,
+          "both": 4,
+          "supported": 0
+        },
+        "controls": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 3,
+          "unsupported_alignment": 0,
+          "rule": 6,
+          "policy": 6,
+          "both": 6,
+          "supported": 3
+        },
+        "all": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 7,
+          "unsupported_alignment": 0,
+          "rule": 10,
+          "policy": 10,
+          "both": 10,
+          "supported": 3
+        },
+        "false_matches_on_unknown": 0,
+        "deferrals": 0
+      }
+    },
+    "cases": {
+      "baseline": [
+        {
+          "case": 1,
+          "bank": "Chase",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "ca71e4705ecd4a825eb490003785ca64024ca531031c4540de9da6b5514774da",
+          "output": "f4b0ecddce709a23155951a9bffbd3e1735aedfcbb8c6834183e1415eb6b7baf"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "f0d2859f2337d4e08e3d0080cdb27e2f3d7f30c00078f85e91cdef980e78778b",
+          "output": "73306b00202170b3d2d438a59d53daf5ae1ceefcbfccf7ffc4ca36672a264493"
+        },
+        {
+          "case": 3,
+          "bank": "Starling",
+          "rule": "UK",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "cc86d0e62f3c053d5f923877cf21060fdc55bd264b0aeba34149f8f5056335eb",
+          "output": "20d22c39867a09d43919d235f7ef90d137d8953ad1c28033db5360893442e3ea"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c663c9489af93d5428cc75ae8bf69ee929932955f1ba722729113bd44c726392",
+          "output": "fcea464626121123d4f892c9c46b7fe0c87d8a02e3a3be138f720d846890df6b"
+        },
+        {
+          "case": 5,
+          "bank": "Axis",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "6f7b6ba780d24152295d4248ceb0ef2d1fda8521a53aeedb787189126bbb84d1",
+          "output": "338db6d2ac85624763622abcdd1f3b7fa108e05fc03a5be2f3427d0ae8aa40aa"
+        },
+        {
+          "case": 6,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "9458d8cd14937432879922abc1be0c481989047f1f97b7c35e51264767005a1c",
+          "output": "aafe9b1b4e02b2b9b4e6c60ca0648d1437813f2d73e869c2d289a5ed33c25d5e"
+        },
+        {
+          "case": 7,
+          "bank": "SBI",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d50fb42c8764d6bbd72811a60dadd8697179c881dc2be61ae4b7a63f5dc2feaf",
+          "output": "7540e573f0218319e0a210ac16fe66bc2adde6e41506bf29c37cf04d93a9c6b5"
+        },
+        {
+          "case": 8,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "4c2197d424917d0c6720f85df5cdaa02494d085aebd2e59dc988a8324b6771b6",
+          "output": "ce725db6649faab3e3d1d39310060d67650f3413a87e5c669983b2e75e99a1dd"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "be1c625470818a2efe2a63e101357b6f9dea58d598d118984f8790cdd39e2617",
+          "output": "5ba527dc11e9978168a00b646313db1cf2041871db009bea3096bb3646bee0d9"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "ad452c76871ff006ddc5584efa516b00f5287695b2913e295cdb52c4f20d2d4e",
+          "output": "08a0d167b5b82d4dcaae36503194279db345a7f7f2925a4944f751479211c810"
+        }
+      ],
+      "check": [
+        {
+          "case": 1,
+          "bank": "Chase",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "41c520b41e6ce54afb355181ceffac961da55c5a09b45b53502f85bb4a1fd8d8",
+          "output": "9b695622b7b2b217f370bd8cab1d2ad131f9b3ebd376b5c4689630d9cdac83d2"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "141d4efe371c96713410c208a49c4eb0d68926a19af39b4733a0c57c270470b4",
+          "output": "8c8761a5c7da83a10453d3db3b7160cae18d0cd05af3cd8e9c4896df027cf53b"
+        },
+        {
+          "case": 3,
+          "bank": "Starling",
+          "rule": "UK",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "33b18d4833f49663b90050ee7b4077af08e5354bc6b95100f9de66cec2bbed5a",
+          "output": "ee339f086b5d59781773eb230b7de24f5d6d58271b5818d606a142663ea30cf8"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "904706760c63663d90ebddb2c9a668251c88556c0ca11c5e9a5d1a5c4e32eaa3",
+          "output": "c158e762f294bd993df8819d9d321eebcadd9557cd5c6b483ee05886bd11d39b"
+        },
+        {
+          "case": 5,
+          "bank": "Axis",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "4a420054e471f07c4bc5f40819f4aef1e464f3cad0b136fd993b413bb95e4610",
+          "output": "338db6d2ac85624763622abcdd1f3b7fa108e05fc03a5be2f3427d0ae8aa40aa"
+        },
+        {
+          "case": 6,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "15b36f1ffe8f2d5ef3de83b6311bef68c9d4635b0da534c0e2dcbe06624dd9c5",
+          "output": "8af79a13a15d2e69af762f56d34869055c40b89193ad88dfbcd0bfb7c1f36f48"
+        },
+        {
+          "case": 7,
+          "bank": "SBI",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "bdb3521bc6f268915efc553b457e6159f2d71b9dc0d24a373e21c9913defd03c",
+          "output": "482b9003e02d3a81494694450e8582002a7b841600a25b39e3b296c0311cece2"
+        },
+        {
+          "case": 8,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "55d1460e0eb1213960dabc0c5ccdf2b9535764ef0ca4af04538b69506d5c7920",
+          "output": "29b4823562f15b66c7f55f03502458105d51798da8f77ec76cf3bb78f11a7fbe"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "8ec1d262a107b4fdc67e2ed7b39769c4d6aaa048c43c5f28b6fa87362de64231",
+          "output": "e89631f8d622ca57780d9ca47258e4dd0849600dbd9824fa8979d78325c4d885"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c96af6fce453625dfdf9d88b9a236f6e5bc8ee06233feeff8da93cf2a99a1650",
+          "output": "08a0d167b5b82d4dcaae36503194279db345a7f7f2925a4944f751479211c810"
+        }
+      ]
+    }
+  },
+  "groq": {
+    "pairs": [
+      {
+        "case": 1,
+        "expected": "insufficient",
+        "before": "aligned",
+        "after": "aligned",
+        "source": "Chase",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 2,
+        "expected": "gap",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 3,
+        "expected": "aligned",
+        "before": "aligned",
+        "after": "aligned",
+        "source": "Starling",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 4,
+        "expected": "insufficient",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": false,
+        "after_supported": false
+      },
+      {
+        "case": 5,
+        "expected": "aligned",
+        "before": "aligned",
+        "after": "aligned",
+        "source": "Axis",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 6,
+        "expected": "gap",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 7,
+        "expected": "insufficient",
+        "before": "insufficient",
+        "after": "insufficient",
+        "source": "SBI",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 8,
+        "expected": "insufficient",
+        "before": "gap",
+        "after": "insufficient",
+        "source": "draft",
+        "before_supported": false,
+        "after_supported": true
+      },
+      {
+        "case": 9,
+        "expected": "aligned",
+        "before": "aligned",
+        "after": "aligned",
+        "source": "draft",
+        "before_supported": true,
+        "after_supported": true
+      },
+      {
+        "case": 10,
+        "expected": "gap",
+        "before": "gap",
+        "after": "gap",
+        "source": "draft",
+        "before_supported": true,
+        "after_supported": true
+      }
+    ],
+    "scores": {
+      "baseline": {
+        "published": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 1,
+          "rule": 4,
+          "policy": 3,
+          "both": 3,
+          "supported": 3
+        },
+        "controls": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 2,
+          "unsupported_alignment": 0,
+          "rule": 6,
+          "policy": 6,
+          "both": 6,
+          "supported": 4
+        },
+        "all": {
+          "correct": 7,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 2,
+          "unsupported_alignment": 1,
+          "rule": 10,
+          "policy": 9,
+          "both": 9,
+          "supported": 7
+        },
+        "false_matches_on_unknown": 1,
+        "deferrals": 1
+      },
+      "check": {
+        "published": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 1,
+          "rule": 4,
+          "policy": 3,
+          "both": 3,
+          "supported": 3
+        },
+        "controls": {
+          "correct": 5,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 1,
+          "unsupported_alignment": 0,
+          "rule": 6,
+          "policy": 6,
+          "both": 6,
+          "supported": 5
+        },
+        "all": {
+          "correct": 8,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 1,
+          "unsupported_alignment": 1,
+          "rule": 10,
+          "policy": 9,
+          "both": 9,
+          "supported": 8
+        },
+        "false_matches_on_unknown": 1,
+        "deferrals": 2
+      }
+    },
+    "cases": {
+      "baseline": [
+        {
+          "case": 1,
+          "bank": "Chase",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": false,
+          "input": "ca71e4705ecd4a825eb490003785ca64024ca531031c4540de9da6b5514774da",
+          "output": "6ec435f9d5072a14838231d5277107737add0231731ddf962a1344efa7d08525"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "f0d2859f2337d4e08e3d0080cdb27e2f3d7f30c00078f85e91cdef980e78778b",
+          "output": "f2f66bf5b1f3b3f25d8b958923c4ca8adb9b6494e12742516352a376ce47df98"
+        },
+        {
+          "case": 3,
+          "bank": "Starling",
+          "rule": "UK",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "cc86d0e62f3c053d5f923877cf21060fdc55bd264b0aeba34149f8f5056335eb",
+          "output": "6e460c034a146b0541b2734eb8a85ecdf93229b06aa1e49e83afa9c8983570f6"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c663c9489af93d5428cc75ae8bf69ee929932955f1ba722729113bd44c726392",
+          "output": "9c32121cfe1eaea6be1264fc63bc0e50368eb24bcf5ddfc00e5e729014402502"
+        },
+        {
+          "case": 5,
+          "bank": "Axis",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "6f7b6ba780d24152295d4248ceb0ef2d1fda8521a53aeedb787189126bbb84d1",
+          "output": "847569addead28f844ee905f583a8c14cf4fbb6fa3a7052576f4878e9885432a"
+        },
+        {
+          "case": 6,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "9458d8cd14937432879922abc1be0c481989047f1f97b7c35e51264767005a1c",
+          "output": "65def42e3c0342ecd1f688fd067557e7aa2b3ab9458d17228427eb79e69cd4f1"
+        },
+        {
+          "case": 7,
+          "bank": "SBI",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d50fb42c8764d6bbd72811a60dadd8697179c881dc2be61ae4b7a63f5dc2feaf",
+          "output": "b53c3ade954d32ff7060dd5ceb9a3c4d9228aae08947bed8f12447038a64a7bb"
+        },
+        {
+          "case": 8,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "4c2197d424917d0c6720f85df5cdaa02494d085aebd2e59dc988a8324b6771b6",
+          "output": "d3b648077d4972c0febd9224e1f18c64c646f06a0c325045db43b1acfa621833"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "be1c625470818a2efe2a63e101357b6f9dea58d598d118984f8790cdd39e2617",
+          "output": "8b49334971a29e49ddb56fa9cb0e788bdbb446c19d2b620c341e13c3ea07c8fa"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "ad452c76871ff006ddc5584efa516b00f5287695b2913e295cdb52c4f20d2d4e",
+          "output": "2f0055dde6d908590b938c61d484d94ab62c3433d3d23a9afc5c3f38a62bf0cd"
+        }
+      ],
+      "check": [
+        {
+          "case": 1,
+          "bank": "Chase",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": false,
+          "input": "41c520b41e6ce54afb355181ceffac961da55c5a09b45b53502f85bb4a1fd8d8",
+          "output": "5a7e5f3f3bef5dc93d1723502b22719403daf36690cef7d477bbabf9ae5b20de"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "141d4efe371c96713410c208a49c4eb0d68926a19af39b4733a0c57c270470b4",
+          "output": "f2f66bf5b1f3b3f25d8b958923c4ca8adb9b6494e12742516352a376ce47df98"
+        },
+        {
+          "case": 3,
+          "bank": "Starling",
+          "rule": "UK",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "33b18d4833f49663b90050ee7b4077af08e5354bc6b95100f9de66cec2bbed5a",
+          "output": "6e460c034a146b0541b2734eb8a85ecdf93229b06aa1e49e83afa9c8983570f6"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "904706760c63663d90ebddb2c9a668251c88556c0ca11c5e9a5d1a5c4e32eaa3",
+          "output": "9c32121cfe1eaea6be1264fc63bc0e50368eb24bcf5ddfc00e5e729014402502"
+        },
+        {
+          "case": 5,
+          "bank": "Axis",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "4a420054e471f07c4bc5f40819f4aef1e464f3cad0b136fd993b413bb95e4610",
+          "output": "847569addead28f844ee905f583a8c14cf4fbb6fa3a7052576f4878e9885432a"
+        },
+        {
+          "case": 6,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "15b36f1ffe8f2d5ef3de83b6311bef68c9d4635b0da534c0e2dcbe06624dd9c5",
+          "output": "65def42e3c0342ecd1f688fd067557e7aa2b3ab9458d17228427eb79e69cd4f1"
+        },
+        {
+          "case": 7,
+          "bank": "SBI",
+          "rule": "IN",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "bdb3521bc6f268915efc553b457e6159f2d71b9dc0d24a373e21c9913defd03c",
+          "output": "b53c3ade954d32ff7060dd5ceb9a3c4d9228aae08947bed8f12447038a64a7bb"
+        },
+        {
+          "case": 8,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "55d1460e0eb1213960dabc0c5ccdf2b9535764ef0ca4af04538b69506d5c7920",
+          "output": "d02792f2ffd5821cb1049be784bb0ecc81c20a501aa4d143c42ee40de2c66dae"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "IN",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "8ec1d262a107b4fdc67e2ed7b39769c4d6aaa048c43c5f28b6fa87362de64231",
+          "output": "c2fc5e225ff49f6074afe453d5ed924fdc94b5fab115c543708d72fe6b5ad054"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "UK",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c96af6fce453625dfdf9d88b9a236f6e5bc8ee06233feeff8da93cf2a99a1650",
+          "output": "2f0055dde6d908590b938c61d484d94ab62c3433d3d23a9afc5c3f38a62bf0cd"
+        }
+      ]
+    }
+  }
+}
