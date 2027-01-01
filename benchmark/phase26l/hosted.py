@@ -10,7 +10,8 @@ from benchmark.phase26groq.run import MODEL, call
 from .task import jobs, SCHEMA
 
 
-def main(batch=None, phase='26l', schema=SCHEMA, *, model=MODEL, effort='none', record_invalid=False):
+def main(batch=None, phase='26l', schema=SCHEMA, *, model=MODEL, effort='none', record_invalid=False,
+         max_completion_tokens=300):
     prompts = list(jobs() if batch is None else batch)
     token = os.environ.get('GROQ_API_KEY') or getpass.getpass('Groq access: ')
     folder = Path('downloads')
@@ -32,7 +33,7 @@ def main(batch=None, phase='26l', schema=SCHEMA, *, model=MODEL, effort='none', 
         for i,(meta,params) in enumerate(prompts[start:]):
             if i:
                 time.sleep(7)
-            body = dict(params,model=model,max_completion_tokens=300,reasoning_effort=effort,
+            body = dict(params,model=model,max_completion_tokens=max_completion_tokens,reasoning_effort=effort,
                         response_format=dict(type='json_schema',json_schema=dict(
                             name='roles',strict=True,schema=schema(meta) if callable(schema) else schema)))
             row = call(client,dict(meta,model=model),body)
