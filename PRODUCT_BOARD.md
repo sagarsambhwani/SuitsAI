@@ -84,3 +84,6 @@ Use only approved public or synthetic material for hosted tests. Keep confidenti
 ### Automation priority
 
 Full automation of compliance analysis is the primary goal. This resolves the earlier open question about the scope of autonomous analysis. The system should ingest source documents, interpret applicable obligations and amendments, compare policies, identify gaps, draft changes and verify findings against evidence. Measure correct autonomous decisions, missed duties, unsupported findings and unresolved cases on unseen material. Analyst time savings are secondary. Existing human approval and publication controls remain in place while reliability is established.
+### Later benchmark coverage
+
+Keep Phase 26W on local and Groq models. After 26W, include Google Gemini as a third comparison on a small, preselected sample of public or synthetic cases within the available free quota. Check model identifiers and limits at that time, including whether the name "Hydrogen" identifies an available model. Use identical cases and scoring across all three providers and report the matched subset separately. Keep the main benchmark independent of Gemini availability.
