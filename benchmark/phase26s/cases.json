@@ -1,0 +1,121 @@
+{
+  "sources": {
+    "rule": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20240513a1.pdf",
+      "sha256": "e624de55c834ad421f9a1c4ddcfe364199a1982cdbc436da632548d7bf050fc6"
+    },
+    "heritage": {
+      "url": "https://www.ourheritage.bank/hubfs/Website%20Disclosures%20and%20Disclaimers/Funds%20Availability%20Notice%20update%207.20.2022.pdf",
+      "sha256": "45dfba91e400ab41f666b3397445d4dc42b611067cb7dd191c81ccd7d88f387a"
+    },
+    "newbank": {
+      "url": "https://www.newbankusa.com/wp-content/uploads/2023/10/DEPOSIT-ACCOUNT-DISCLOSURE-STATEMENT-AND-AGREEMENT-Oct2023.pdf",
+      "sha256": "f277d5595f45eadef0e9f2da3efb14242d62394a94ea0b4361c2e51a02069e4d"
+    },
+    "alliance": {
+      "url": "https://www.alliancebank.us/assets/files/2025/06/reg-cc-disclosure.pdf",
+      "sha256": "479388f35fdd0d89cba18a9f315ad928d973c59cae222543c38eac36695d6cf9"
+    },
+    "essex": {
+      "url": "https://www.essex.bank/application/files/9917/5927/8286/essex-bank-ability-to-withdraw-funds.pdf",
+      "sha256": "ef42f4838b4311d3a56523050b520ce66209002fc3a50702fd5fc60e958dcfb9"
+    }
+  },
+  "rule": [
+    4,
+    327,
+    595
+  ],
+  "cases": [
+    [
+      "heritage",
+      2,
+      83,
+      323,
+      "Large-Deposit Threshold",
+      "gap",
+      "$5,525"
+    ],
+    [
+      "essex",
+      1,
+      2426,
+      2976,
+      "Large-Deposit Threshold",
+      "insufficient",
+      "$6,725"
+    ],
+    [
+      "alliance",
+      1,
+      614,
+      799,
+      "Large-Deposit Threshold",
+      "aligned",
+      "$6,725"
+    ],
+    [
+      "newbank",
+      8,
+      6022,
+      6553,
+      "Large-Deposit Threshold",
+      "insufficient",
+      "$5,525"
+    ],
+    [
+      "newbank",
+      8,
+      4485,
+      4834,
+      "Minimum Amount",
+      "gap",
+      "$225"
+    ],
+    [
+      "heritage",
+      2,
+      83,
+      323,
+      "New-Account Amount",
+      "insufficient",
+      "$5,525"
+    ],
+    [
+      "essex",
+      1,
+      2426,
+      2976,
+      "New-Account Amount",
+      "aligned",
+      "$6,725"
+    ],
+    [
+      "alliance",
+      1,
+      331,
+      479,
+      "Minimum Amount",
+      "aligned",
+      "$275"
+    ],
+    [
+      "newbank",
+      8,
+      6022,
+      6553,
+      "New-Account Amount",
+      "gap",
+      "$5,525"
+    ],
+    [
+      "alliance",
+      1,
+      614,
+      799,
+      "New-Account Amount",
+      "insufficient",
+      "$6,725"
+    ]
+  ]
+}

@@ -1,0 +1,5 @@
+# Phase 26S | Does a subject check reduce false gaps?
+
+Freeze six windows from four previously unused public policy PDFs. Retain the Phase 26R table, date, output contract and scorer. Four windows each have a question about their own parameter and another about a different parameter. Two further windows test the minimum amount. Three explicit differences, three alignments and four insufficient cases. These questions are correlated. Author labels are provisional and concern only the amounts in the supplied text if carried forward unchanged.
+
+Run both models once per question per variant with identical settings. Alternate order by question. Baseline is 26R. The candidate appends one subject comparison instruction. No answer retries or rule-based overrides. Compare false gaps, missed gaps, unsupported alignments, correct answers with two verified quotes, invalid results and all individual changes. Adopt only if false gaps fall without new missed gaps, unsupported alignments or fewer correct supported answers on either model. No change to the application.
