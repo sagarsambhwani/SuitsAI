@@ -22,4 +22,4 @@ From the worktree root use `python -m benchmark.phase26w.run local` and `python 
 
 ## Hosted comparison pending
 
-Groq qwen/qwen3.8-27b returned three of twenty responses. Request four received HTTP 429 on the original attempt and three retries. No partial hosted scores are included. The interrupted archive is saved as downloads/26w-groq-initial.jsonl. The existing hosted runner checks the successful prefix against the frozen prompts before continuing with request four on the next run.
+Groq qwen/qwen3.8-27b completed four of twenty responses across two runs. After resuming the first three, request four succeeded. Request five returned HTTP 429 on the original attempt and three retries. No partial hosted scores are included. The verified local archive downloads/26w-groq-initial.jsonl lets the runner resume at request five.
