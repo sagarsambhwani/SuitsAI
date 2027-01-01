@@ -43,3 +43,55 @@ def test_oss_replay():
     if not oss.ARCHIVE.exists():
         pytest.skip('Private OSS responses unavailable')
     assert oss.audit(oss.ARCHIVE)==json.loads((oss.HERE/'oss120b.json').read_bytes())
+
+
+def test_only_completion_budget_changes(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv('GROQ_API_KEY','offline')
+    monkeypatch.setattr(oss.hosted.time,'sleep',lambda _: None)
+    calls = []
+
+    def capture(client, meta, body):
+        calls.append((meta,body))
+        return dict(meta,status=200,done_reason='stop')
+
+    monkeypatch.setattr(oss.hosted,'call',capture)
+    oss.run()
+    oss.run_extended()
+    assert len(calls)==40
+    for (meta,body),(extended,request) in zip(calls[:20],calls[20:],strict=True):
+        assert extended==dict(meta,max_completion_tokens=1024)
+        assert body['max_completion_tokens']==300
+        assert request==dict(body,max_completion_tokens=1024)
+
+
+def test_reject_wrong_budget(tmp_path):
+    meta,_ = next(oss.jobs())
+    path = tmp_path/'mismatch.jsonl'
+    path.write_text(json.dumps(dict(meta,model=oss.MODEL,max_completion_tokens=1024)))
+    with pytest.raises(ValueError,match='Budget mismatch'):
+        oss.audit(path)
+
+
+def test_extended_replay():
+    path = oss.ARCHIVE.with_name('26w-oss120b-1024-groq.jsonl')
+    if not path.exists():
+        pytest.skip('Private extended responses unavailable')
+    assert oss.audit(path,1024)==json.loads((oss.HERE/'oss120b-1024.json').read_bytes())
+
+
+def test_extended_archive_matches_original_inputs():
+    old,new = [json.loads((oss.HERE/name).read_bytes())
+               for name in ('oss120b.json','oss120b-1024.json')]
+    assert old['model']==new['model']==oss.MODEL
+    assert old['effort']==new['effort']=='low'
+    assert (old['max_completion_tokens'],new['max_completion_tokens'])==(300,1024)
+    for arm in ('baseline','constraint'):
+        rows = new['arms'][arm]['cases']
+        assert len(rows)==10
+        for prev,row in zip(old['arms'][arm]['cases'],rows,strict=True):
+            for key in ('case','input','expected'):
+                assert prev[key]==row[key]
+        valid = [r for r in rows if r['verdict']!='invalid']
+        assert len(valid)==new['arms'][arm]['valid']
+        assert (oss.recount(valid) if valid else None)==new['arms'][arm]['scored']
