@@ -2,7 +2,8 @@
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys
+import argparse
+from tempfile import TemporaryDirectory
 
 from services.review.documents import ingest
 from benchmark.phase27b.selector import arms
@@ -25,7 +26,9 @@ Combine fragments only when the text clearly continues the same duty."""
 CAP = 3
 
 
-def plan(name,raw):
+def plan(name,raw,limit=CAP):
+    if limit is not None and limit<1:
+        raise ValueError('Window limit must be positive')
     doc = ingest(name,raw)
     pages = [p.text for p in doc.read()]
     groups = arms(doc)
@@ -33,7 +36,7 @@ def plan(name,raw):
     selected = {}
     for arm,windows in groups.items():
         keys = []
-        for window in windows[:CAP]:
+        for window in windows[:limit]:
             parts = [dict(page=s.page,start=s.start,end=s.end,
                           text=pages[s.page-1][s.start:s.end]) for s in window]
             body = json.dumps([dict(page=p['page'],text=p['text']) for p in parts])
@@ -47,19 +50,29 @@ def plan(name,raw):
     return doc.digest,selected,jobs
 
 
-def cite(parts,text):
+def whole_words(text,start,end):
+    def word(c):
+        return c.isalnum() or c=='_'
+    return not ((start and word(text[start-1]) and word(text[start])) or
+                (end<len(text) and word(text[end-1]) and word(text[end])))
+
+
+def cite(parts,text,source=None):
     hits = []
     for part in parts:
         found = locate(part['text'],norm(text),part['page'])
         if found=='duplicate':
             return None
         if not isinstance(found,str):
+            if source is not None and not whole_words(source[found.page-1],part['start']+found.start,
+                                                     part['start']+found.end):
+                return None
             hits.append(dict(page=found.page,start=part['start']+found.start,
                              end=part['start']+found.end,text=part['text'][found.start:found.end]))
     return hits[0] if len(hits)==1 else None
 
 
-def decode(parts,row):
+def decode(parts,row,source=None):
     try:
         data = json.loads(row['raw'])
         if (row.get('done_reason')!='stop' or not isinstance(data,dict)
@@ -70,40 +83,51 @@ def decode(parts,row):
             if (not isinstance(item,dict) or set(item)!=set(FIELDS)
                     or not all(isinstance(v,str) for v in item.values())):
                 return None
-            spans = {k: cite(parts,v) for k,v in item.items() if v.strip()}
+            spans = {k: cite(parts,v,source) for k,v in item.items() if v.strip()}
             results.append(spans if spans.get('action') and all(spans.values()) else None)
         return results
     except (ValueError,KeyError,TypeError):
         return None
 
 
-def extract(path,output):
+def extract(path,output,limit=CAP):
     """Private sources never enter the hosted benchmark."""
     if output.exists():
         raise FileExistsError(output)
-    digest,selected,jobs = plan(path.name,path.read_bytes())
+    raw = path.read_bytes()
+    digest,selected,jobs = plan(path.name,raw,limit)
+    source = [p.text for p in ingest(path.name,raw).read()]
     arm = selected['adjacent']
     phase = '27c-'+digest[:12]
     batch = [(dict(case=i,input=k),jobs[k][1]) for i,k in enumerate(arm['keys'],1)]
-    local.main(batch,phase,SCHEMA,max_tokens=1024)
-    archive = Path('downloads')/(phase+'-local.jsonl')
+    with TemporaryDirectory() as folder:
+        local.main(batch,phase,SCHEMA,max_tokens=1024,folder=folder)
+        lines = (Path(folder)/(phase+'-local.jsonl')).read_bytes().splitlines()
     proposals = []
     invalid = []
-    for line,(meta,_) in zip(archive.read_bytes().splitlines(),batch,strict=True):
+    for line,(meta,_) in zip(lines,batch,strict=True):
         row = json.loads(line)
         key = meta['input']
         if row['input']!=key:
             raise ValueError('Input mismatch')
-        items = decode(jobs[key][0],row)
+        items = decode(jobs[key][0],row,source)
         if items is None:
             invalid.append(key)
         else:
             proposals.extend(items)
     report = dict(source=digest,coverage=arm,invalid_windows=invalid,
+                  pages=len(source),pages_touched=sorted({p['page'] for k in arm['keys'] for p in jobs[k][0]}),
+                  status='unreviewed_candidates',
                   rejected=proposals.count(None),proposals=[p for p in proposals if p])
     with output.open('x') as f:
         json.dump(report,f,indent=2)
 
 
 if __name__=='__main__':
-    extract(Path(sys.argv[1]),Path(sys.argv[2]))
+    parser = argparse.ArgumentParser(description='Local candidate extraction. Output needs review.')
+    parser.add_argument('source',type=Path)
+    parser.add_argument('output',type=Path)
+    parser.add_argument('--all-windows',action='store_true',
+                        help='Process every window, including adjacent page pairs. Default: first three.')
+    args = parser.parse_args()
+    extract(args.source,args.output,None if args.all_windows else CAP)
