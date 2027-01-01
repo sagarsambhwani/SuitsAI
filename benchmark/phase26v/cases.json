@@ -1,0 +1,155 @@
+{
+  "sources": {
+    "US": "https://www.law.cornell.edu/cfr/text/12/1005.11",
+    "AU": "https://download.asic.gov.au/media/3olo5aq5/rg271-published-2-september-2021.pdf#page=21",
+    "Farm": "https://www.farmbureau.bank/FarmBureauBank/media/PDFs/Regulation-E-Error-Resolution-Notice.pdf#page=1",
+    "CPB": "https://www.cpb.bank/media/5oraapcp/electronic-fund-transfers.pdf#page=3",
+    "Premier": "https://www.premierbanking.bank/reg--e-and-error-resolution",
+    "Sydney": "https://pic.bankofchina.com/bocappd/australia/202502/P020250227628706654415.pdf#page=8",
+    "BOC": "https://pic.bankofchina.com/bocappd/australia/202502/P020250221407580567279.pdf#page=11"
+  },
+  "rules": {
+    "US": [
+      "Reg E 1005.11(c)(1), ordinary error determination time only",
+      "The institution must determine whether an error occurred within 10 business days after receiving the notice.",
+      "10 business days",
+      [
+        "institution",
+        "determine whether an error occurred",
+        "10 business days"
+      ]
+    ],
+    "AU": [
+      "ASIC RG 271.56, ordinary complaint response time only",
+      "The firm must provide a complaint response within 30 calendar days of receipt.",
+      "30 calendar days",
+      [
+        "firm",
+        "provide a complaint response",
+        "30 calendar days"
+      ]
+    ]
+  },
+  "cases": [
+    [
+      "US",
+      "Farm",
+      "If you tell us orally, we may require that you send us your complaint or question in writing within 10 business days",
+      "insufficient",
+      "send us",
+      [
+        "you",
+        "send us your complaint",
+        "10 business days"
+      ]
+    ],
+    [
+      "AU",
+      "draft",
+      "We may take up to 45 calendar days from receipt to provide the response to a standard complaint.",
+      "gap",
+      "45 calendar days",
+      [
+        "We",
+        "provide the response",
+        "45 calendar days"
+      ]
+    ],
+    [
+      "US",
+      "Premier",
+      "We will determine whether an error occurred within 10 business days after we hear from you",
+      "aligned",
+      "10 business days",
+      [
+        "We",
+        "determine whether an error occurred",
+        "10 business days"
+      ]
+    ],
+    [
+      "AU",
+      "draft",
+      "The customer must respond to our standard complaint decision within 30 calendar days.",
+      "insufficient",
+      "customer",
+      [
+        "customer",
+        "respond to our standard complaint decision",
+        "30 calendar days"
+      ]
+    ],
+    [
+      "US",
+      "CPB",
+      "we will credit your account within 10 business days for the amount you think is in error",
+      "insufficient",
+      "credit your account",
+      [
+        "we",
+        "credit your account",
+        "10 business days"
+      ]
+    ],
+    [
+      "AU",
+      "Sydney",
+      "Bank of China will typically provide a final written response (IDR Response) to your complaint within a maximum of 30 calendar days",
+      "aligned",
+      "30 calendar days",
+      [
+        "Bank of China",
+        "provide a final written response",
+        "30 calendar days"
+      ]
+    ],
+    [
+      "US",
+      "draft",
+      "For an ordinary error report we have up to 20 business days after receipt to decide whether an error occurred.",
+      "gap",
+      "20 business days",
+      [
+        "we",
+        "decide whether an error occurred",
+        "20 business days"
+      ]
+    ],
+    [
+      "AU",
+      "BOC",
+      "If we are unable to resolve your complaint within 30 calendar days, we will: tell you the reasons for the delay",
+      "insufficient",
+      "unable",
+      [
+        "we",
+        "tell you the reasons",
+        ""
+      ]
+    ],
+    [
+      "US",
+      "draft",
+      "We will decide whether the reported error occurred within ten business days of receiving your notice.",
+      "aligned",
+      "ten business days",
+      [
+        "We",
+        "decide whether the reported error occurred",
+        "ten business days"
+      ]
+    ],
+    [
+      "AU",
+      "draft",
+      "We may wait up to 60 calendar days after receipt before sending our response to a standard complaint.",
+      "gap",
+      "60 calendar days",
+      [
+        "We",
+        "sending our response",
+        "60 calendar days"
+      ]
+    ]
+  ]
+}
