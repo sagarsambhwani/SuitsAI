@@ -18,7 +18,7 @@ def replay(path,model):
     for line,(meta,_) in zip(path.read_bytes().splitlines(),jobs(),strict=True):
         row = json.loads(line)
         if (row['model']!=model or any(row.get(k)!=v for k,v in meta.items())
-                or (model==hosted.MODEL and row.get('status')!=200)):
+                or (model!='LFM3' and row.get('status')!=200)):
             raise ValueError('Input drift')
         ref = spec['cases'][meta['case']-1]
         # V uses the arm name to choose the schema. Both W arms use all six fields.
