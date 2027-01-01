@@ -12,7 +12,7 @@ MODEL = 'gemini-4-hydrogen'
 URL = 'https://generativelanguage.googleapis.com/v1beta/models/'+MODEL
 
 
-def main(batch=None,phase='27c'):
+def main(batch=None,phase='27c',schema=SCHEMA):
     if batch is None:
         batch = list(jobs(panel(),subset=True))
     key = os.environ.get('GEMINI_API_KEY') or getpass.getpass('Gemini access: ')
@@ -27,7 +27,7 @@ def main(batch=None,phase='27c'):
                     time.sleep(13)
                 system,user = params['messages']
                 config = dict(maxOutputTokens=1024,temperature=0,responseMimeType='application/json',
-                              responseJsonSchema=SCHEMA,thinkingConfig=dict(thinkingLevel='low'))
+                              responseJsonSchema=schema(meta) if callable(schema) else schema,thinkingConfig=dict(thinkingLevel='low'))
                 body = dict(systemInstruction=dict(parts=[dict(text=system['content'])]),
                             contents=[dict(role='user',parts=[dict(text=user['content'])])],
                             generationConfig=config)

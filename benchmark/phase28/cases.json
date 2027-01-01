@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Account closure",
+    "rule": [
+      "The bank must refund the closing balance within 7 days after account closure."
+    ],
+    "policy": [
+      "The bank must refund the closing balance within 21 days after account closure."
+    ],
+    "gold": [
+      [
+        "gap",
+        "refund",
+        "refund"
+      ]
+    ]
+  },
+  {
+    "title": "Dispute handling",
+    "rule": [
+      "The issuer shall acknowledge the dispute within 3 business days.",
+      "The issuer must retain dispute records for at least 5 years."
+    ],
+    "policy": [
+      "The issuer must retain dispute records for at least 2 years.",
+      "The issuer shall acknowledge the dispute within 3 business days."
+    ],
+    "gold": [
+      [
+        "aligned",
+        "acknowledge",
+        "acknowledge"
+      ],
+      [
+        "gap",
+        "retain",
+        "retain"
+      ]
+    ]
+  },
+  {
+    "title": "Different duties",
+    "rule": [
+      "The lender must return the signed contract within 14 days of settlement."
+    ],
+    "policy": [
+      "The customer must collect the payment receipt within 14 days of settlement."
+    ],
+    "gold": [
+      [
+        "insufficient",
+        "return",
+        "collect"
+      ]
+    ]
+  },
+  {
+    "title": "Borrower consent",
+    "rule": [
+      "The lender must obtain explicit borrower consent before charging a fee omitted from the KFS during the loan term."
+    ],
+    "policy": [
+      "Fees or charges not disclosed in the KFS shall not be imposed during the loan tenure without the explicit consent of the borrower."
+    ],
+    "gold": [
+      [
+        "aligned",
+        "consent",
+        "consent"
+      ]
+    ],
+    "sources": [
+      "https://rbi.org.in/notifications/master-direction-reserve-bank-india-regulatory-framework-microfinance-loans-directions-2022-updated-july-17-2025-12256",
+      "https://www.kakinadatown.bank.in/customer-corner"
+    ]
+  }
+]

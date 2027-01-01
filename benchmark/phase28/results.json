@@ -1,0 +1,228 @@
+{
+  "local": [
+    {
+      "title": "Account closure",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "gap",
+          "raw": [
+            "gap",
+            "gap"
+          ],
+          "retained": [
+            "gap"
+          ],
+          "correct": true,
+          "rejected": 1,
+          "missing_citations": 1
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 2
+    },
+    {
+      "title": "Dispute handling",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "aligned",
+          "raw": [
+            "aligned",
+            "gap",
+            "gap"
+          ],
+          "retained": [
+            "aligned"
+          ],
+          "correct": true,
+          "rejected": 2,
+          "missing_citations": 2
+        },
+        {
+          "page": 2,
+          "expected": "gap",
+          "raw": [
+            "gap",
+            "aligned",
+            "gap"
+          ],
+          "retained": [
+            "gap"
+          ],
+          "correct": true,
+          "rejected": 2,
+          "missing_citations": 2
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 4
+    },
+    {
+      "title": "Different duties",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "insufficient",
+          "raw": [
+            "gap"
+          ],
+          "retained": [
+            "gap"
+          ],
+          "correct": false,
+          "rejected": 0,
+          "missing_citations": 0
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 1
+    },
+    {
+      "title": "Borrower consent",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "aligned",
+          "raw": [
+            "aligned"
+          ],
+          "retained": [
+            "aligned"
+          ],
+          "correct": true,
+          "rejected": 0,
+          "missing_citations": 0
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 1
+    }
+  ],
+  "groq": [
+    {
+      "title": "Account closure",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "gap",
+          "raw": [
+            "insufficient"
+          ],
+          "retained": [
+            "insufficient"
+          ],
+          "correct": false,
+          "rejected": 0,
+          "missing_citations": 0
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 0
+    },
+    {
+      "title": "Dispute handling",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "aligned",
+          "raw": [
+            "aligned"
+          ],
+          "retained": [
+            "aligned"
+          ],
+          "correct": true,
+          "rejected": 0,
+          "missing_citations": 0
+        },
+        {
+          "page": 2,
+          "expected": "gap",
+          "raw": [
+            "insufficient"
+          ],
+          "retained": [
+            "insufficient"
+          ],
+          "correct": false,
+          "rejected": 0,
+          "missing_citations": 0
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 4
+    },
+    {
+      "title": "Different duties",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "insufficient",
+          "raw": [
+            "insufficient"
+          ],
+          "retained": [
+            "insufficient"
+          ],
+          "correct": true,
+          "rejected": 0,
+          "missing_citations": 0
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 0
+    },
+    {
+      "title": "Borrower consent",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "aligned",
+          "raw": [
+            "aligned"
+          ],
+          "retained": [
+            "aligned"
+          ],
+          "correct": true,
+          "rejected": 0,
+          "missing_citations": 0
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 0
+    }
+  ],
+  "gemini": [
+    {
+      "title": "Account closure",
+      "pages": [
+        {
+          "page": 1,
+          "expected": "gap",
+          "raw": [
+            "gap"
+          ],
+          "retained": [
+            "gap"
+          ],
+          "correct": true,
+          "rejected": 0,
+          "missing_citations": 0
+        }
+      ],
+      "uncovered": 0,
+      "invalid": 0,
+      "rejected_extractions": 0
+    }
+  ]
+}
