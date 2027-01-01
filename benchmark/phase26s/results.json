@@ -1,0 +1,742 @@
+{
+  "local": {
+    "baseline": {
+      "totals": {
+        "correct": 4,
+        "invalid": 0,
+        "missed_gap": 3,
+        "false_gap": 0,
+        "unsupported_alignment": 0,
+        "rule": 0,
+        "policy": 6,
+        "both": 0,
+        "supported": 0
+      },
+      "cases": [
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "gap",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            263,
+            323
+          ],
+          "case": 1,
+          "input": "0106f1c645ac534abf69de0963630f63b037d48221dced5eb8792def9a4900d0",
+          "arm": "baseline",
+          "response_hash": "0fb45138a049c2e27666ca8927e98293076984ef8700e1829df468179b7d5177"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 2,
+          "input": "a992231504783b54f2c6d66ca8758dab36c5561a2e3dfc5b806fcf2c415af0e5",
+          "arm": "baseline",
+          "response_hash": "1b5d71d1f2ab6be168084802117938691b62205b9acd5e4bc729d4ad973144fd"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "aligned",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            739,
+            799
+          ],
+          "case": 3,
+          "input": "a458c3360be674d5e78072637a1473be49443004a824b58fd6639c7a0e1d3eff",
+          "arm": "baseline",
+          "response_hash": "5f2c769ac72a1afbca35d66ee5af0310bd1d4fedbc246146a21a622213737484"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            6022,
+            6553
+          ],
+          "case": 4,
+          "input": "a9d56bdc61bef4ca41dca9ab247563647362622faa803be48b347d3ea590e620",
+          "arm": "baseline",
+          "response_hash": "762c76104344cff9d6cebb99e093d9aafaef43756482b62ccd6b951c57daad16"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Minimum Amount",
+          "expected": "gap",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            4485,
+            4834
+          ],
+          "case": 5,
+          "input": "11c77ee1a79137dbf7c345fd7b59001651356882866399c92378ffd4ffd364dc",
+          "arm": "baseline",
+          "response_hash": "018e16d62b51b97a707dcb8b20e5d83edcc63edad6e9a3975625bc333aa4b567"
+        },
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            263,
+            323
+          ],
+          "case": 6,
+          "input": "9ccb12aea6ee3f3778f310c19a455b4d5dbe138d38c4d7aa51d94d852e212b81",
+          "arm": "baseline",
+          "response_hash": "d00215a5252ede8be3f877608542ed3dfa6277fcaef7a470ef66404519d4bdd5"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "aligned",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 7,
+          "input": "dbc7e3eaa84fb72ca4ed57d56b8022a804036e4395391121e938d7e8588c4607",
+          "arm": "baseline",
+          "response_hash": "2de1a6a1c735ce9f578fa32cce6e967384b82cc562af3a52092b6986acc8c0d5"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Minimum Amount",
+          "expected": "aligned",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            331,
+            479
+          ],
+          "case": 8,
+          "input": "a3f2c647c875898c5c756282e5e781ef3ca3072bce4cf4587f1d6bfc0110671c",
+          "arm": "baseline",
+          "response_hash": "109e799bec747cc3aadad19604c5f78d008e9368c50fa0e2a9a871f4235929ba"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "New-Account Amount",
+          "expected": "gap",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 9,
+          "input": "b07fd07230838d70a0414b105dc516fabb4f4e4cab728dbed31b4ab5f761db0b",
+          "arm": "baseline",
+          "response_hash": "5f56458be4d312ab767ba0a22a365e3399cf52118a5fe7c226c4701c70ae9c8e"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 10,
+          "input": "48c2a1a66e509e39c10a67961675c8a70578165d6c78b10dac352dac986af6fe",
+          "arm": "baseline",
+          "response_hash": "013f72d0986e488b5cac5e5fca1df64c6002a084b05efa90f924ba9dde4543bd"
+        }
+      ]
+    },
+    "check": {
+      "totals": {
+        "correct": 4,
+        "invalid": 0,
+        "missed_gap": 3,
+        "false_gap": 0,
+        "unsupported_alignment": 0,
+        "rule": 0,
+        "policy": 6,
+        "both": 0,
+        "supported": 0
+      },
+      "cases": [
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "gap",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            263,
+            323
+          ],
+          "case": 1,
+          "input": "641c98c397f1c35c99e92f0a7316e8564a29aaf63866a3e819a83b315be265eb",
+          "arm": "check",
+          "response_hash": "0b6bba717bb26a5194f778798e6a448a4b51f4947dbfe1981ed7d79366d90823"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 2,
+          "input": "7f0d142d4f37746b0399af1bd2cf91c9f1d58e3dd2b43eeb537883d7ca0d6706",
+          "arm": "check",
+          "response_hash": "2163500474c106a745e7ffc8087cecb398a62659dd61195c39743546067efc6e"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "aligned",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            739,
+            799
+          ],
+          "case": 3,
+          "input": "72324b307a9b3406a85c83211fde51d7c663c04ffcceb83ec386d3deed0f96ef",
+          "arm": "check",
+          "response_hash": "5f2c769ac72a1afbca35d66ee5af0310bd1d4fedbc246146a21a622213737484"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            6022,
+            6553
+          ],
+          "case": 4,
+          "input": "c4ad009a81aea50927fbc259fce78e33b56d4bb237b333dbfb8d541a60564141",
+          "arm": "check",
+          "response_hash": "db83f64cc077101d929fcd7a1ad2408bcb6618b963f4f7fc608365c4430bd885"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Minimum Amount",
+          "expected": "gap",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 5,
+          "input": "1d56226fb27db2098c0e9433cf194207f1420119d6884b73e93092961cb802ad",
+          "arm": "check",
+          "response_hash": "126e6af320f14b396492264b95056fde42e38f8b8491a8c52969bd5b31ff3d48"
+        },
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 6,
+          "input": "40c33117d1befa598bace59e3725a6f31436e3ad5502443a8835e2fe29dc79d2",
+          "arm": "check",
+          "response_hash": "b6efd6dd7b012d178e9baffbcd85153d23973f02d5db72314f795e11c67c7a0d"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "aligned",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": null,
+          "case": 7,
+          "input": "e5e8dd307de9a477e84de5ca125ea4e5840131d7da3c41db7b07d0024613b9e1",
+          "arm": "check",
+          "response_hash": "02cf502f694317e53c72c0b576fa9df95d039af1d93a0af62f43baea35ea9b75"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Minimum Amount",
+          "expected": "aligned",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            331,
+            479
+          ],
+          "case": 8,
+          "input": "0108d60f28ca6dab2e683930436b9a611d7e7d2c59250c557fff61395c54ff75",
+          "arm": "check",
+          "response_hash": "31476b258d934f410a10057e2ebd11efb48f04b8996ff0335962c10cb5af082e"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "New-Account Amount",
+          "expected": "gap",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            6022,
+            6553
+          ],
+          "case": 9,
+          "input": "d934eb5364f9acd317855b348e76afbea089e70a6934e84bffa6650527eab16c",
+          "arm": "check",
+          "response_hash": "07bacfe31899579104dc8acb065b36bf7f3a2699046acb993b1119f574e6121a"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": null,
+          "policy_span": [
+            739,
+            799
+          ],
+          "case": 10,
+          "input": "fc89984ab11bbea86249465782f1a14bb496c954a6b6f226882e7c3588658e2f",
+          "arm": "check",
+          "response_hash": "95e971fbcc0048562d7ad94827ddd31b5dce1a67dc73bc7c2acfa7901141b7ff"
+        }
+      ]
+    }
+  },
+  "groq": {
+    "baseline": {
+      "totals": {
+        "correct": 6,
+        "invalid": 0,
+        "missed_gap": 0,
+        "false_gap": 2,
+        "unsupported_alignment": 2,
+        "rule": 10,
+        "policy": 10,
+        "both": 10,
+        "supported": 6
+      },
+      "cases": [
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            263,
+            323
+          ],
+          "case": 1,
+          "input": "0106f1c645ac534abf69de0963630f63b037d48221dced5eb8792def9a4900d0",
+          "arm": "baseline",
+          "response_hash": "daedd678e19ec8769a4f6b08707ea30170d1b623f531bc4f39a413bbc79d5486"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "aligned",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            2725,
+            2767
+          ],
+          "case": 2,
+          "input": "a992231504783b54f2c6d66ca8758dab36c5561a2e3dfc5b806fcf2c415af0e5",
+          "arm": "baseline",
+          "response_hash": "a438666fba17c1c2c74fa84275acf9fd322f622bec37d9facf10250d737c0586"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            739,
+            799
+          ],
+          "case": 3,
+          "input": "a458c3360be674d5e78072637a1473be49443004a824b58fd6639c7a0e1d3eff",
+          "arm": "baseline",
+          "response_hash": "4d3b497550889635511836fc3307b722b270f022467dfc9acf3bcd7c7bc8b1b6"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            6302,
+            6344
+          ],
+          "case": 4,
+          "input": "a9d56bdc61bef4ca41dca9ab247563647362622faa803be48b347d3ea590e620",
+          "arm": "baseline",
+          "response_hash": "b597fa65f2275f08251a3ca3d5962e18fd64c8c56e304255f93f59a18e46031f"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Minimum Amount",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": [
+            400,
+            446
+          ],
+          "policy_span": [
+            4748,
+            4834
+          ],
+          "case": 5,
+          "input": "11c77ee1a79137dbf7c345fd7b59001651356882866399c92378ffd4ffd364dc",
+          "arm": "baseline",
+          "response_hash": "d4c6ee14bca25645ea24fd908890cf421f11a6523e44b304a6c9c814467b6fb7"
+        },
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            263,
+            323
+          ],
+          "case": 6,
+          "input": "9ccb12aea6ee3f3778f310c19a455b4d5dbe138d38c4d7aa51d94d852e212b81",
+          "arm": "baseline",
+          "response_hash": "f6b2766250c1ffd1e5a9bc151f2050fdae9392c0f3d32be5552d96da5b0d4b80"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            2725,
+            2767
+          ],
+          "case": 7,
+          "input": "dbc7e3eaa84fb72ca4ed57d56b8022a804036e4395391121e938d7e8588c4607",
+          "arm": "baseline",
+          "response_hash": "d06b282531a949711689e565655623adbb36a83dcdddddfe07124d2547d90813"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Minimum Amount",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": [
+            400,
+            446
+          ],
+          "policy_span": [
+            355,
+            386
+          ],
+          "case": 8,
+          "input": "a3f2c647c875898c5c756282e5e781ef3ca3072bce4cf4587f1d6bfc0110671c",
+          "arm": "baseline",
+          "response_hash": "d873ba9496b74e517b23ba04c4803cf0cd65212e40a05e0104999e9212d53cc9"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "New-Account Amount",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            6302,
+            6344
+          ],
+          "case": 9,
+          "input": "b07fd07230838d70a0414b105dc516fabb4f4e4cab728dbed31b4ab5f761db0b",
+          "arm": "baseline",
+          "response_hash": "ffcf940a73c9303000cf2742aa13c471b54cc08f348b851c75216b510712971a"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "aligned",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            751,
+            783
+          ],
+          "case": 10,
+          "input": "48c2a1a66e509e39c10a67961675c8a70578165d6c78b10dac352dac986af6fe",
+          "arm": "baseline",
+          "response_hash": "f230c2972392e2cd06aba7ef351f0923e3c28a3ea94cdcf023bfeb45239e6197"
+        }
+      ]
+    },
+    "check": {
+      "totals": {
+        "correct": 10,
+        "invalid": 0,
+        "missed_gap": 0,
+        "false_gap": 0,
+        "unsupported_alignment": 0,
+        "rule": 10,
+        "policy": 10,
+        "both": 10,
+        "supported": 10
+      },
+      "cases": [
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            263,
+            323
+          ],
+          "case": 1,
+          "input": "641c98c397f1c35c99e92f0a7316e8564a29aaf63866a3e819a83b315be265eb",
+          "arm": "check",
+          "response_hash": "daedd678e19ec8769a4f6b08707ea30170d1b623f531bc4f39a413bbc79d5486"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            2725,
+            2935
+          ],
+          "case": 2,
+          "input": "7f0d142d4f37746b0399af1bd2cf91c9f1d58e3dd2b43eeb537883d7ca0d6706",
+          "arm": "check",
+          "response_hash": "86191b61fa46ea57a457aab80a30690be070b6647bfe4b75d00a601becd13e2d"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            739,
+            799
+          ],
+          "case": 3,
+          "input": "72324b307a9b3406a85c83211fde51d7c663c04ffcceb83ec386d3deed0f96ef",
+          "arm": "check",
+          "response_hash": "4d3b497550889635511836fc3307b722b270f022467dfc9acf3bcd7c7bc8b1b6"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Large-Deposit Threshold",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": [
+            546,
+            595
+          ],
+          "policy_span": [
+            6302,
+            6553
+          ],
+          "case": 4,
+          "input": "c4ad009a81aea50927fbc259fce78e33b56d4bb237b333dbfb8d541a60564141",
+          "arm": "check",
+          "response_hash": "d8235653fecada2c9950449b27349d12f8d3c2b932dc936fe64d3817609cca94"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "Minimum Amount",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": [
+            400,
+            446
+          ],
+          "policy_span": [
+            4748,
+            4834
+          ],
+          "case": 5,
+          "input": "1d56226fb27db2098c0e9433cf194207f1420119d6884b73e93092961cb802ad",
+          "arm": "check",
+          "response_hash": "d4c6ee14bca25645ea24fd908890cf421f11a6523e44b304a6c9c814467b6fb7"
+        },
+        {
+          "bank": "heritage",
+          "page": 2,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            263,
+            323
+          ],
+          "case": 6,
+          "input": "40c33117d1befa598bace59e3725a6f31436e3ad5502443a8835e2fe29dc79d2",
+          "arm": "check",
+          "response_hash": "c01443645600a3ac547fb0fffc3e3c76aaa781e09cebb6bcc94422bc6a428301"
+        },
+        {
+          "bank": "essex",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            2725,
+            2767
+          ],
+          "case": 7,
+          "input": "e5e8dd307de9a477e84de5ca125ea4e5840131d7da3c41db7b07d0024613b9e1",
+          "arm": "check",
+          "response_hash": "d06b282531a949711689e565655623adbb36a83dcdddddfe07124d2547d90813"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "Minimum Amount",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": [
+            400,
+            446
+          ],
+          "policy_span": [
+            355,
+            386
+          ],
+          "case": 8,
+          "input": "0108d60f28ca6dab2e683930436b9a611d7e7d2c59250c557fff61395c54ff75",
+          "arm": "check",
+          "response_hash": "d873ba9496b74e517b23ba04c4803cf0cd65212e40a05e0104999e9212d53cc9"
+        },
+        {
+          "bank": "newbank",
+          "page": 8,
+          "parameter": "New-Account Amount",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            6302,
+            6553
+          ],
+          "case": 9,
+          "input": "d934eb5364f9acd317855b348e76afbea089e70a6934e84bffa6650527eab16c",
+          "arm": "check",
+          "response_hash": "eb08220554143dbb1b7f591d2ab92503af36efc47e844d4f2cb5b0ca63e399de"
+        },
+        {
+          "bank": "alliance",
+          "page": 1,
+          "parameter": "New-Account Amount",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": [
+            494,
+            545
+          ],
+          "policy_span": [
+            739,
+            799
+          ],
+          "case": 10,
+          "input": "fc89984ab11bbea86249465782f1a14bb496c954a6b6f226882e7c3588658e2f",
+          "arm": "check",
+          "response_hash": "cd9540804dfa435589e0d539b0e1bb118b79ad39c06d581a5df0baf91468b2df"
+        }
+      ]
+    }
+  }
+}

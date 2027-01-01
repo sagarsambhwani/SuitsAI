@@ -31,8 +31,8 @@ def manifest():
     return json.loads(data)
 
 
-def passages(folder=Path('downloads')):
-    spec = manifest()
+def passages(folder=Path('downloads'), spec=None):
+    spec = manifest() if spec is None else spec
     pages = {}
     for key,source in spec['sources'].items():
         raw = (folder/(key+'.pdf')).read_bytes()
