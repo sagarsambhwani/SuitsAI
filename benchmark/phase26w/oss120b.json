@@ -1,0 +1,722 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "effort": "low",
+  "max_completion_tokens": 300,
+  "paired_cases": [
+    7
+  ],
+  "arms": {
+    "baseline": {
+      "cases": [
+        {
+          "case": 1,
+          "bank": "JSBL",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "43062fea0746b50c82337ccba1a97b839e4b5f93eb415a92ca09e3c43538f2d3",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": null
+        },
+        {
+          "case": 2,
+          "bank": "Parwanoo",
+          "rule": "RBI",
+          "expected": "aligned",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "857f756bdb96008b540e1e5154db644269b69d2bc3fad0ca515f4725bae17c2f",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 3,
+          "bank": "Kotak",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "7d7c8ae647b071d8ca09b96a3ffdf15a566b062d5e0cef1ed32703060ea74d20",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "gap",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "8cceeed784bae0bd5f0dd05bc2820eebe2df9d69cefc763e50941791580bb933",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 5,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "c082a4f85b66c1b1af3d8630d86a4d7b8fc27d796fe42a194125f7c78d67ceb6",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 6,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "aligned",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "88ad349a571157da1a698038e1563ec5a603aea8b5c4615813b30d3d92631f51",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 7,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "a4bd7fbcad96af74d212d401f17ac40970c7a88b916b507d950d87b0dbc86245",
+          "output": "e3c16e24e1164c5d74c57a384fdee107af6aa804fa96ca15337124aeaf5ec678",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true,
+          "status": 200,
+          "completion_tokens": 273,
+          "reasoning_tokens": 127
+        },
+        {
+          "case": 8,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "gap",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "103b4d6f3057f134988e55c8a871a28d574f8c5245a7944fdd6053ba341f4019",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "0dc4258fae4ae4fef82336a0e0a2a4569fd3debb9e34db27ed7e8bac7b0d7771",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "gap",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "e4c1fa77bfcc24ef6325d840ed00803d0b357fbe6911ff041eab16aca549af3f",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        }
+      ],
+      "attempted": 10,
+      "valid": 1,
+      "finishes": {
+        "http_400": 9,
+        "stop": 1
+      },
+      "scored": {
+        "scores": {
+          "published": {
+            "correct": 0,
+            "invalid": 0,
+            "missed_gap": 0,
+            "false_gap": 0,
+            "unsupported_alignment": 0,
+            "rule": 0,
+            "policy": 0,
+            "both": 0,
+            "supported": 0
+          },
+          "controls": {
+            "correct": 1,
+            "invalid": 0,
+            "missed_gap": 0,
+            "false_gap": 0,
+            "unsupported_alignment": 0,
+            "rule": 1,
+            "policy": 1,
+            "both": 1,
+            "supported": 1
+          },
+          "all": {
+            "correct": 1,
+            "invalid": 0,
+            "missed_gap": 0,
+            "false_gap": 0,
+            "unsupported_alignment": 0,
+            "rule": 1,
+            "policy": 1,
+            "both": 1,
+            "supported": 1
+          },
+          "deferred": 1,
+          "fields": {
+            "rule_actor": 1,
+            "rule_action": 1,
+            "rule_deadline": 1,
+            "policy_actor": 1,
+            "policy_action": 1,
+            "policy_deadline": 1
+          },
+          "complete_right": [
+            7
+          ],
+          "complete_wrong": [],
+          "incomplete_right": [],
+          "incomplete_wrong": []
+        },
+        "cases": [
+          {
+            "case": 7,
+            "bank": "draft",
+            "rule": "RBI",
+            "expected": "insufficient",
+            "verdict": "insufficient",
+            "rule_span": true,
+            "policy_span": true,
+            "input": "a4bd7fbcad96af74d212d401f17ac40970c7a88b916b507d950d87b0dbc86245",
+            "output": "e3c16e24e1164c5d74c57a384fdee107af6aa804fa96ca15337124aeaf5ec678",
+            "finish": "stop",
+            "fields": {
+              "rule_actor": true,
+              "rule_action": true,
+              "rule_deadline": true,
+              "policy_actor": true,
+              "policy_action": true,
+              "policy_deadline": true
+            },
+            "complete": true,
+            "status": 200,
+            "completion_tokens": 273,
+            "reasoning_tokens": 127
+          }
+        ],
+        "excluding_passive": {
+          "correct": 1,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 0,
+          "rule": 1,
+          "policy": 1,
+          "both": 1,
+          "supported": 1
+        }
+      }
+    },
+    "constraint": {
+      "cases": [
+        {
+          "case": 1,
+          "bank": "JSBL",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "fd3cb570658891a6f47170e0d3fe02a76dedb98c2fe8347397649494b1d03abb",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 2,
+          "bank": "Parwanoo",
+          "rule": "RBI",
+          "expected": "aligned",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "2b2844ba214dfe5a23ab432c9587263d125b713c7f234de04ff8d70ac89b8fd4",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 3,
+          "bank": "Kotak",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "dcfdbf7d465b7362db05477c6893f53c72fca68155311058e133fd3a61c8a931",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "gap",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "0016f95447a2c84480f9a5f111ebd39cdacf71f96bc21cc85f3bde413e65620a",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 5,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "a18c9ca6b531900f2ee38235133ad9e02d501fbbf97daecea757592e75f7a32f",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 6,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "aligned",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "05f51921a8d84d407b6c53217d7acac26097de8b9a8cb3d0a5e0979e8b493d61",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 7,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "8a81b3cacf3a137bfde2769202c64000ff42d54bfc69cc40dd6093619adde056",
+          "output": "e3c16e24e1164c5d74c57a384fdee107af6aa804fa96ca15337124aeaf5ec678",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true,
+          "status": 200,
+          "completion_tokens": 272,
+          "reasoning_tokens": 126
+        },
+        {
+          "case": 8,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "gap",
+          "verdict": "invalid",
+          "rule_span": false,
+          "policy_span": false,
+          "input": "95d85fae253284b03de2bb0b08542afab9ed40b0792c17a29d0e5c2956c1f686",
+          "output": null,
+          "finish": "http_400",
+          "fields": {
+            "rule_actor": false,
+            "rule_action": false,
+            "rule_deadline": false,
+            "policy_actor": false,
+            "policy_action": false,
+            "policy_deadline": false
+          },
+          "complete": false,
+          "status": 400,
+          "provider_code": "json_validate_failed"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "37c16ac710bd12d9bd56e505116ca7a3d471d9711a67bef54086440c112b3fff",
+          "output": "f1a104cf43f8ef01e8fe9166882dae9edf7bf7199a4682789f1b5b1b02087709",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true,
+          "status": 200,
+          "completion_tokens": 260,
+          "reasoning_tokens": 111
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "RBI",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "b67f303304b6aa08dbb84fbf44da505aa4df004eea5c0e842fc9b49742a6b0b6",
+          "output": "350741bedd1563dfa5a0684844615186d27dd17baf755207a5a10b2c742cb6f2",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true,
+          "status": 200,
+          "completion_tokens": 272,
+          "reasoning_tokens": 121
+        }
+      ],
+      "attempted": 10,
+      "valid": 3,
+      "finishes": {
+        "http_400": 7,
+        "stop": 3
+      },
+      "scored": {
+        "scores": {
+          "published": {
+            "correct": 0,
+            "invalid": 0,
+            "missed_gap": 0,
+            "false_gap": 0,
+            "unsupported_alignment": 0,
+            "rule": 0,
+            "policy": 0,
+            "both": 0,
+            "supported": 0
+          },
+          "controls": {
+            "correct": 3,
+            "invalid": 0,
+            "missed_gap": 0,
+            "false_gap": 0,
+            "unsupported_alignment": 0,
+            "rule": 3,
+            "policy": 3,
+            "both": 3,
+            "supported": 3
+          },
+          "all": {
+            "correct": 3,
+            "invalid": 0,
+            "missed_gap": 0,
+            "false_gap": 0,
+            "unsupported_alignment": 0,
+            "rule": 3,
+            "policy": 3,
+            "both": 3,
+            "supported": 3
+          },
+          "deferred": 2,
+          "fields": {
+            "rule_actor": 3,
+            "rule_action": 3,
+            "rule_deadline": 3,
+            "policy_actor": 3,
+            "policy_action": 3,
+            "policy_deadline": 3
+          },
+          "complete_right": [
+            7,
+            9,
+            10
+          ],
+          "complete_wrong": [],
+          "incomplete_right": [],
+          "incomplete_wrong": []
+        },
+        "cases": [
+          {
+            "case": 7,
+            "bank": "draft",
+            "rule": "RBI",
+            "expected": "insufficient",
+            "verdict": "insufficient",
+            "rule_span": true,
+            "policy_span": true,
+            "input": "8a81b3cacf3a137bfde2769202c64000ff42d54bfc69cc40dd6093619adde056",
+            "output": "e3c16e24e1164c5d74c57a384fdee107af6aa804fa96ca15337124aeaf5ec678",
+            "finish": "stop",
+            "fields": {
+              "rule_actor": true,
+              "rule_action": true,
+              "rule_deadline": true,
+              "policy_actor": true,
+              "policy_action": true,
+              "policy_deadline": true
+            },
+            "complete": true,
+            "status": 200,
+            "completion_tokens": 272,
+            "reasoning_tokens": 126
+          },
+          {
+            "case": 9,
+            "bank": "draft",
+            "rule": "RBI",
+            "expected": "insufficient",
+            "verdict": "insufficient",
+            "rule_span": true,
+            "policy_span": true,
+            "input": "37c16ac710bd12d9bd56e505116ca7a3d471d9711a67bef54086440c112b3fff",
+            "output": "f1a104cf43f8ef01e8fe9166882dae9edf7bf7199a4682789f1b5b1b02087709",
+            "finish": "stop",
+            "fields": {
+              "rule_actor": true,
+              "rule_action": true,
+              "rule_deadline": true,
+              "policy_actor": true,
+              "policy_action": true,
+              "policy_deadline": true
+            },
+            "complete": true,
+            "status": 200,
+            "completion_tokens": 260,
+            "reasoning_tokens": 111
+          },
+          {
+            "case": 10,
+            "bank": "draft",
+            "rule": "RBI",
+            "expected": "gap",
+            "verdict": "gap",
+            "rule_span": true,
+            "policy_span": true,
+            "input": "b67f303304b6aa08dbb84fbf44da505aa4df004eea5c0e842fc9b49742a6b0b6",
+            "output": "350741bedd1563dfa5a0684844615186d27dd17baf755207a5a10b2c742cb6f2",
+            "finish": "stop",
+            "fields": {
+              "rule_actor": true,
+              "rule_action": true,
+              "rule_deadline": true,
+              "policy_actor": true,
+              "policy_action": true,
+              "policy_deadline": true
+            },
+            "complete": true,
+            "status": 200,
+            "completion_tokens": 272,
+            "reasoning_tokens": 121
+          }
+        ],
+        "excluding_passive": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 0,
+          "unsupported_alignment": 0,
+          "rule": 3,
+          "policy": 3,
+          "both": 3,
+          "supported": 3
+        }
+      }
+    }
+  }
+}

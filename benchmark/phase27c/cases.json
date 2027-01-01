@@ -1,0 +1,121 @@
+{
+  "anz": "https://www.anz.co.nz/content/dam/anzconz/documents/common/ANZ-Electronic-Banking-Conditions.pdf",
+  "anz_sha256": "5cc6f24c1e16b036f602e093380724db8a6818753bb52a5615abdad62411486c",
+  "commbank": "https://www.commbank.com.au/support.credit-cards.unauthorised-card-use.html?ei=gsanb_faqs_1_unauth",
+  "cases": [
+    [
+      [
+        "The trustee must issue a statement within ten days",
+        "unless the beneficiary has waived delivery."
+      ],
+      [
+        [
+          "trustee",
+          "issue a statement",
+          "ten days",
+          "",
+          "unless the beneficiary has waived delivery"
+        ]
+      ]
+    ],
+    [
+      [
+        "The custodian must safeguard the ledger.",
+        "Visitors may borrow a locker key for 48 hours."
+      ],
+      [
+        [
+          "custodian",
+          "safeguard the ledger",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ],
+    [
+      [
+        "Return the access badge before leaving the building."
+      ],
+      [
+        [
+          "",
+          "return the access badge",
+          "before leaving the building",
+          "",
+          ""
+        ]
+      ]
+    ],
+    [
+      [
+        "The operator is obliged to archive receipts and destroy duplicates."
+      ],
+      [
+        [
+          "operator",
+          "archive receipts",
+          "",
+          "",
+          ""
+        ],
+        [
+          "operator",
+          "destroy duplicates",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ],
+    [
+      [
+        "The last audit took 14 days. Members may request a summary."
+      ],
+      []
+    ],
+    [
+      [
+        "The registrar shall notify affected members",
+        "if the register is amended."
+      ],
+      [
+        [
+          "registrar",
+          "notify affected members",
+          "",
+          "if the register is amended",
+          ""
+        ]
+      ]
+    ],
+    [
+      [
+        "You must not let someone else record their voiceprint against your customer profile."
+      ],
+      [
+        [
+          "you",
+          "not let someone else record their voiceprint",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ],
+    [
+      [
+        "You must notify us immediately by calling 13 2221 or by visiting your nearest branch."
+      ],
+      [
+        [
+          "you",
+          "notify us",
+          "immediately",
+          "",
+          ""
+        ]
+      ]
+    ]
+  ]
+}

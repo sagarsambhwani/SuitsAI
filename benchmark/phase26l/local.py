@@ -12,7 +12,7 @@ from benchmark.phase26k.run import SHA, LAB
 from .task import jobs, SCHEMA
 
 
-def main(batch=None, phase='26l', schema=SCHEMA):
+def main(batch=None, phase='26l', schema=SCHEMA, *, max_tokens=300, folder=Path('downloads')):
     rows = list(jobs() if batch is None else batch)
     model = Path(os.environ['OLLAMA_MODELS'])/'blobs'/('sha256-'+SHA)
     with model.open('rb') as f:
@@ -38,7 +38,7 @@ def main(batch=None, phase='26l', schema=SCHEMA):
             '--no-webui','-np','1','--reasoning','off','--no-context-shift',
             '--device','Vulkan1','-ngl','99','-c','8192','-b','256','-ub','128',
             '-t','3','--no-warmup','--no-cont-batching']
-    folder = Path('downloads')
+    folder = Path(folder)
     folder.mkdir(exist_ok=True)
     with (folder/f'{phase}-local.log').open('wb') as log, (folder/f'{phase}-local.jsonl').open('x') as out:
         proc = subprocess.Popen(args, stdout=log, stderr=log, env=dict(os.environ, LLAMA_API_KEY=key),
@@ -55,7 +55,7 @@ def main(batch=None, phase='26l', schema=SCHEMA):
             else:
                 raise TimeoutError()
             for meta,params in rows:
-                body = dict(params,max_tokens=300,response_format=dict(type='json_object',schema=schema(meta) if callable(schema) else schema))
+                body = dict(params,max_tokens=max_tokens,response_format=dict(type='json_object',schema=schema(meta) if callable(schema) else schema))
                 result = call('v1/chat/completions', body)['choices'][0]
                 row = dict(meta,model='LFM3',done_reason=result['finish_reason'],
                            raw=result['message']['content'])
