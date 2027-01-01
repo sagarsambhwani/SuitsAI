@@ -1,0 +1,104 @@
+{
+  "sources": {
+    "RBI": "https://rbi.org.in/notifications/reserve-bank-india-commercial-banks-credit-cards-and-debit-cards-issuance-and-conduct-directions-2025-updated-october-1-2026-13155",
+    "FCA": "https://handbook.fca.org.uk/handbook/disp1/disp1s6",
+    "Axis": "https://cug.axisbank.com/docs/default-source/default-document-library/customer-compensation-policy.pdf#page=16",
+    "SBI": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/who-we-are/notices/policy-for-the-issuance-and-conduct-of-credit-cards-2023.pdf#page=6",
+    "Starling": "https://www.starlingbank.com/how-to-complain/",
+    "Chase": "https://www.chase.co.uk/gb/en/support/making-a-complaint/"
+  },
+  "rules": {
+    "IN": [
+      "RBI Commercial Banks credit cards directions paragraph 19",
+      "After the cardholder pays all dues, the issuer must honor a credit card closure request within seven working days.",
+      "seven working days"
+    ],
+    "UK": [
+      "FCA DISP 1.6.2R",
+      "For ordinary complaints the firm must send the complainant a final response or the required written holding response within eight weeks of receipt.",
+      "eight weeks"
+    ]
+  },
+  "cases": [
+    [
+      "UK",
+      "Time limit for the firm's response to an ordinary complaint",
+      "Chase",
+      "you haven\u2019t received a final response after 8 weeks (35 working days for payment-related complaints), you can ask the Financial Ombudsman Service",
+      "insufficient",
+      "Ombudsman"
+    ],
+    [
+      "IN",
+      "Issuer deadline to close a requested credit card once all dues are paid",
+      "draft",
+      "After dues are cleared, we may take up to fourteen working days to close the card following your request.",
+      "gap",
+      "fourteen working days"
+    ],
+    [
+      "UK",
+      "Time limit for the firm's response to an ordinary complaint",
+      "Starling",
+      "For all other complaints, we have eight weeks to send you a final response.",
+      "aligned",
+      "eight weeks"
+    ],
+    [
+      "IN",
+      "Issuer deadline to close a requested credit card once all dues are paid",
+      "draft",
+      "Once your balance is paid, we acknowledge your card closure request within seven working days.",
+      "insufficient",
+      "acknowledge"
+    ],
+    [
+      "IN",
+      "Issuer deadline to close a requested credit card once all dues are paid",
+      "Axis",
+      "request for closure of a credit card shall be honoured within seven working days by the Bank, subject to payment of all dues",
+      "aligned",
+      "seven working days"
+    ],
+    [
+      "UK",
+      "Time limit for the firm's response to an ordinary complaint",
+      "draft",
+      "Our final or holding reply to an ordinary complaint is due within twelve weeks of receiving it.",
+      "gap",
+      "twelve weeks"
+    ],
+    [
+      "IN",
+      "Issuer deadline to close a requested credit card once all dues are paid",
+      "SBI",
+      "Cardholders may place request for closure of Credit Card account through multiple channels such as helpline, e-mail, website, mobile app etc.",
+      "insufficient",
+      "place request"
+    ],
+    [
+      "UK",
+      "Time limit for the firm's response to an ordinary complaint",
+      "draft",
+      "The customer must send a written response to the firm within eight weeks of receiving our complaint decision.",
+      "insufficient",
+      "customer"
+    ],
+    [
+      "IN",
+      "Issuer deadline to close a requested credit card once all dues are paid",
+      "draft",
+      "After full payment and a closure request, we will close the card no later than the seventh working day.",
+      "aligned",
+      "seventh working day"
+    ],
+    [
+      "UK",
+      "Time limit for the firm's response to an ordinary complaint",
+      "draft",
+      "We decide at our discretion whether to send any response to an ordinary complaint within eight weeks of receipt. We have no obligation to reply.",
+      "gap",
+      "no obligation"
+    ]
+  ]
+}
