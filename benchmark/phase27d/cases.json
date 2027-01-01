@@ -1,0 +1,90 @@
+{
+  "url": "https://www.ally.com/content/dam/pdf/corporate/ally.privacy-notice.2014-01-01.v1.pdf",
+  "sha256": "51d393035bcae3904c9ff1e71fca7bb545ba977258ef9b787e746fa73c95bce4",
+  "cases": [
+    [
+      [
+        "The lender shall send a copy of the assessment within 15 days",
+        "unless the borrower has declined a copy in writing."
+      ],
+      [
+        [
+          1,
+          "lender",
+          "send a copy of the assessment",
+          "15 days",
+          "",
+          "unless the borrower has declined a copy in writing"
+        ]
+      ]
+    ],
+    [
+      [
+        "The bank must lock the card after a verified alert.",
+        "Members may request another card. The previous review took 12 days.",
+        "The issuer must notify the holder within 6 hours",
+        "if the transaction is challenged. The issuer must preserve the receipt."
+      ],
+      [
+        [
+          1,
+          "bank",
+          "lock the card",
+          "",
+          "after a verified alert",
+          ""
+        ],
+        [
+          3,
+          "issuer",
+          "notify the holder",
+          "6 hours",
+          "if the transaction is challenged",
+          ""
+        ],
+        [
+          4,
+          "issuer",
+          "preserve the receipt",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ],
+    [
+      [
+        "The operator shall record the balance within 2 days after enrolment.",
+        "Visitors may use the lobby. This notice describes opening hours.",
+        "The operator shall record the balance within 5 days after cancellation.",
+        "The auditor must not disclose the register."
+      ],
+      [
+        [
+          1,
+          "operator",
+          "record the balance",
+          "2 days",
+          "after enrolment",
+          ""
+        ],
+        [
+          3,
+          "operator",
+          "record the balance",
+          "5 days",
+          "after cancellation",
+          ""
+        ],
+        [
+          4,
+          "auditor",
+          "not disclose the register",
+          "",
+          "",
+          ""
+        ]
+      ]
+    ]
+  ]
+}

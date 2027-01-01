@@ -12,15 +12,16 @@ MODEL = 'gemini-4-hydrogen'
 URL = 'https://generativelanguage.googleapis.com/v1beta/models/'+MODEL
 
 
-def main():
-    batch = list(jobs(panel(),subset=True))
+def main(batch=None,phase='27c'):
+    if batch is None:
+        batch = list(jobs(panel(),subset=True))
     key = os.environ.get('GEMINI_API_KEY') or getpass.getpass('Gemini access: ')
     with httpx.Client(headers={'x-goog-api-key':key.strip()},trust_env=False,timeout=90) as client:
         info = client.get(URL)
         print('model metadata',info.status_code,flush=True)
         if info.status_code!=200 or 'generateContent' not in info.json()['supportedGenerationMethods']:
             raise RuntimeError('Model unavailable')
-        with Path('downloads/27c-gemini.jsonl').open('x') as out:
+        with Path(f'downloads/{phase}-gemini.jsonl').open('x') as out:
             for i,(meta,params) in enumerate(batch):
                 if i:
                     time.sleep(13)
