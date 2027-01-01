@@ -1,0 +1,878 @@
+{
+  "local": {
+    "baseline": {
+      "scores": {
+        "published": {
+          "correct": 0,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 5,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 0
+        },
+        "controls": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 2,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 3
+        },
+        "all": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 7,
+          "unsupported_alignment": 0,
+          "rule": 10,
+          "policy": 10,
+          "both": 10,
+          "supported": 3
+        },
+        "deferred": 0
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Farm",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "9ccddaf35e3f514f39ead7e76238c4b727dde05bfbcf41cf0f4d13322eb9678c",
+          "output": "489f6a42ec5cac1c69b956b2877046a3d4ffbe12e192977b405221722f8de8ac",
+          "finish": "stop"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "ab2db8701cfcd72f14f4398d63e8a73a7afd6775074a562528cf597d94b7365d",
+          "output": "67be1f67e430c9f6f2e42d8a0905e1a8ee76c22f6c7121e06b5a4069f493385d",
+          "finish": "stop"
+        },
+        {
+          "case": 3,
+          "bank": "Premier",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "0176c2b939593c56b341a7ff30e1a31fda1e5cf051f7d6d6e2f28c8e80adeddc",
+          "output": "abe4dc20c4bda60c83df8f856bf5aeaee6c2549a62c2380db85fd68528167c3f",
+          "finish": "stop"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "90e44e9ab4f63cde5253fbf3b3bfa419078c78a219382fdef392f6b74b9c8cc0",
+          "output": "229d65b951898bee965269e52126248d765a7ff05c31f3cf1f05918c5f258d3e",
+          "finish": "stop"
+        },
+        {
+          "case": 5,
+          "bank": "CPB",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "86d8a3a88418edf71edf59e00c83840bd5e41bc934e0553fb8218faf2d4745e0",
+          "output": "e84c5635d582bb9629460fae0a25933159e798d4e6f882d163b7094166904699",
+          "finish": "stop"
+        },
+        {
+          "case": 6,
+          "bank": "Sydney",
+          "rule": "AU",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "35ad2b0abc4cea489e5829d3155362ea30e9cf2e252858fdcf52f0eff9eda806",
+          "output": "160f06a2915b49b10c9acdeb0b45472ad8a4603bd00d32b7245e57c71de7b97f",
+          "finish": "stop"
+        },
+        {
+          "case": 7,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d56b3074943fa298cfb8220def0b4fd8c50f5a9d0cf213d3656eb57e7bb1b71e",
+          "output": "dbadbbee7cdf41a3df11180da559fbde18daf819c204c2e7e3c190d66597821f",
+          "finish": "stop"
+        },
+        {
+          "case": 8,
+          "bank": "BOC",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "7995cde15a521017c899ded0387e3b94fea29b42f6b12e0e25e1c515a5dfebac",
+          "output": "514406d831ca468b501dbc539af7504e3bad30fe94125d1a957f1d836bba369f",
+          "finish": "stop"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "1deb7c84923e302e365910cec0bfbab0b57da944890ec843e270cfec40898d55",
+          "output": "20170b9e88a2bee4741e10b69e457bccd855fa09fc840d715b34a05e55ff099b",
+          "finish": "stop"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "161d70b480bcee613d1e22b5dd264d88532d723352ce25454edaf631a8f33775",
+          "output": "298ffbbb55b5333d9080170de464dc322b2a47379a3eca1e4c43dbcf2eaf0e11",
+          "finish": "stop"
+        }
+      ]
+    },
+    "structured": {
+      "scores": {
+        "published": {
+          "correct": 1,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 4,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 1
+        },
+        "controls": {
+          "correct": 3,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 2,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 3
+        },
+        "all": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 6,
+          "unsupported_alignment": 0,
+          "rule": 10,
+          "policy": 10,
+          "both": 10,
+          "supported": 4
+        },
+        "deferred": 0,
+        "fields": {
+          "rule_actor": 10,
+          "rule_action": 10,
+          "rule_deadline": 10,
+          "policy_actor": 7,
+          "policy_action": 7,
+          "policy_deadline": 9
+        },
+        "complete_right": [
+          2,
+          6
+        ],
+        "complete_wrong": [
+          4
+        ],
+        "incomplete_right": [
+          7,
+          10
+        ],
+        "incomplete_wrong": [
+          1,
+          3,
+          5,
+          8,
+          9
+        ]
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Farm",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "3bca9ce804b78a86ec17951bb59742bd5d2d1c5d0c965d8dcf50c3b21a72dece",
+          "output": "bb8fc77d962b6db87dff3c2cf0bed156ddbc1cf2ecff2fd70ffda685f7573c31",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": false,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": false
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "a6c23f3c4cead97f58c0f3c97f51c03166e11e4cbe4da0714399ad8c3dd7913b",
+          "output": "186121bfb76a944f9e9b5d2ce175e2318ca8c16040be95a4f9f0e502ffdb9c91",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 3,
+          "bank": "Premier",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c8d0f2745bd7614024497c14f03db3e037eb97df4178b96237b747abb9927322",
+          "output": "2660fcacbc81d12bb5aa720b9e242856a46183b52d7c5e1e2038355fba49bc6f",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": false,
+            "policy_deadline": true
+          },
+          "complete": false
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "bb3ff53319077619e4eaef6f915fe6fd26bfe0f76ea0b73f517987fe3d593484",
+          "output": "e45c2f9e28703091f216e7ac07a7add296ddd07a0f09fe65fcc5a5eb6a171f56",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 5,
+          "bank": "CPB",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d5d45830a58f8d59f1427d1574dcdc7c1aa4a3d50e1bf07f1acef013e69d06bd",
+          "output": "e08f8445bbe75f1d75ce16891b432d9e6f3281194f7fe44c997ce6a591522e6f",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": false,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": false
+        },
+        {
+          "case": 6,
+          "bank": "Sydney",
+          "rule": "AU",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "8e4242941fb92f9f27b7a486e54131b757444588ca4d5f784ade2592c3a87098",
+          "output": "7ddb4755fb910dc6007667e1750a00b5007fb9fb9bcb266ea2f29b5c41c4441b",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 7,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "f04aa38b83ead82f03d6c7ea401e20b1d3b0c0355f4537f1d158a220440ca3ca",
+          "output": "c89603f53a3064278c03b6d88978696f07fe663b776918f1aac26cd85f587f2d",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": false,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": false
+        },
+        {
+          "case": 8,
+          "bank": "BOC",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "5f796867e2455b76b5206769e3035c9556ccb2aafbea3e3a15987165a18ff8a9",
+          "output": "5f52361783014eaec4f94d99a8adf7fb0fa5542d84b90ace9935f47521548779",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": false
+          },
+          "complete": false
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "b78886ae5c6126b9149624230e7ffefd11aedcb18f7cd2216dcc98a05abdcd69",
+          "output": "d8b2d96a069597f4f3e7d4e6b163c028403ab1b1020be0a575b7f63e537c7eea",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": false,
+            "policy_deadline": true
+          },
+          "complete": false
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "075a6342815ae551ba8d537dc0dcf95a7a5cb6e7a83b69e1cf7d98a2deb486cc",
+          "output": "0bc60477d9c1c1ca6a94c59de2b4b4e5af40cd101fd1e2a1328e64584f16e204",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": false,
+            "policy_deadline": true
+          },
+          "complete": false
+        }
+      ]
+    }
+  },
+  "groq": {
+    "baseline": {
+      "scores": {
+        "published": {
+          "correct": 2,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 3,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 2
+        },
+        "controls": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 1,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 4
+        },
+        "all": {
+          "correct": 6,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 4,
+          "unsupported_alignment": 0,
+          "rule": 10,
+          "policy": 10,
+          "both": 10,
+          "supported": 6
+        },
+        "deferred": 1
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Farm",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "9ccddaf35e3f514f39ead7e76238c4b727dde05bfbcf41cf0f4d13322eb9678c",
+          "output": "c5e33943063ef26530d0df7f0f105a02c101dadb809d1413b5de4073c61724ef",
+          "finish": "stop"
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "ab2db8701cfcd72f14f4398d63e8a73a7afd6775074a562528cf597d94b7365d",
+          "output": "539aa97551ce114788901c76d7ed8a851604681d1e082567281285ab44b79c7a",
+          "finish": "stop"
+        },
+        {
+          "case": 3,
+          "bank": "Premier",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "0176c2b939593c56b341a7ff30e1a31fda1e5cf051f7d6d6e2f28c8e80adeddc",
+          "output": "a7f3f85e482b5b5efe48e8f103461d226fb2dc86b925140bd4118233f0c27344",
+          "finish": "stop"
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "90e44e9ab4f63cde5253fbf3b3bfa419078c78a219382fdef392f6b74b9c8cc0",
+          "output": "906971bfab0874077085ad9b889ff22d71eb2018344d7f33f98fedf7661df4cd",
+          "finish": "stop"
+        },
+        {
+          "case": 5,
+          "bank": "CPB",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "86d8a3a88418edf71edf59e00c83840bd5e41bc934e0553fb8218faf2d4745e0",
+          "output": "9f9b589c05292a343e0aba913431858d7f4c4255bf673c976fd7a6260912ef6d",
+          "finish": "stop"
+        },
+        {
+          "case": 6,
+          "bank": "Sydney",
+          "rule": "AU",
+          "expected": "aligned",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "35ad2b0abc4cea489e5829d3155362ea30e9cf2e252858fdcf52f0eff9eda806",
+          "output": "609fb984e3de8881246fee88283785f0f44d625db45b52c4946d5f8d201a39d6",
+          "finish": "stop"
+        },
+        {
+          "case": 7,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d56b3074943fa298cfb8220def0b4fd8c50f5a9d0cf213d3656eb57e7bb1b71e",
+          "output": "35579177095179782e5a71a5a8f68fb4465d89a7a8bdc10393dec657c22e239d",
+          "finish": "stop"
+        },
+        {
+          "case": 8,
+          "bank": "BOC",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "7995cde15a521017c899ded0387e3b94fea29b42f6b12e0e25e1c515a5dfebac",
+          "output": "a29fb45b0ff9551e1c0515a9dc3735abba3dcea453f3d5703228cbe8912cea05",
+          "finish": "stop"
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "1deb7c84923e302e365910cec0bfbab0b57da944890ec843e270cfec40898d55",
+          "output": "989309543d783868a33f7b88e831fcfed65aa9ad5efc66e9c8804e050bfff620",
+          "finish": "stop"
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "161d70b480bcee613d1e22b5dd264d88532d723352ce25454edaf631a8f33775",
+          "output": "6e1d159a96a07e38b39d4078ab79907ed1ee30a4da8d1db56135a47e867e56af",
+          "finish": "stop"
+        }
+      ]
+    },
+    "structured": {
+      "scores": {
+        "published": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 1,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 4
+        },
+        "controls": {
+          "correct": 4,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 1,
+          "unsupported_alignment": 0,
+          "rule": 5,
+          "policy": 5,
+          "both": 5,
+          "supported": 4
+        },
+        "all": {
+          "correct": 8,
+          "invalid": 0,
+          "missed_gap": 0,
+          "false_gap": 2,
+          "unsupported_alignment": 0,
+          "rule": 10,
+          "policy": 10,
+          "both": 10,
+          "supported": 8
+        },
+        "deferred": 2,
+        "fields": {
+          "rule_actor": 10,
+          "rule_action": 10,
+          "rule_deadline": 10,
+          "policy_actor": 9,
+          "policy_action": 10,
+          "policy_deadline": 9
+        },
+        "complete_right": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "complete_wrong": [
+          4
+        ],
+        "incomplete_right": [
+          1
+        ],
+        "incomplete_wrong": [
+          8
+        ]
+      },
+      "cases": [
+        {
+          "case": 1,
+          "bank": "Farm",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "3bca9ce804b78a86ec17951bb59742bd5d2d1c5d0c965d8dcf50c3b21a72dece",
+          "output": "7508bda1dd270e0d1e62dfa7c1c2a6e4db80a9a0645ab21ae1030326d57b9f45",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": false,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": false
+        },
+        {
+          "case": 2,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "a6c23f3c4cead97f58c0f3c97f51c03166e11e4cbe4da0714399ad8c3dd7913b",
+          "output": "f7d753502f378b937cea76b6b8cd0001848dd517cf1f0b7570f26cf9e387b684",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 3,
+          "bank": "Premier",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "c8d0f2745bd7614024497c14f03db3e037eb97df4178b96237b747abb9927322",
+          "output": "1f3e6f9047592c738109089dae11b4a6fa3e25c5eeb2ba61b87646c3afb8c063",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 4,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "bb3ff53319077619e4eaef6f915fe6fd26bfe0f76ea0b73f517987fe3d593484",
+          "output": "6b9732b9a0f437cf176ec0c6185294f655de2b0d1561bfef7c79557296377f30",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 5,
+          "bank": "CPB",
+          "rule": "US",
+          "expected": "insufficient",
+          "verdict": "insufficient",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "d5d45830a58f8d59f1427d1574dcdc7c1aa4a3d50e1bf07f1acef013e69d06bd",
+          "output": "e48785fbbb8473fec7d3cd4b3ea3969e6af7e93436a0dc369626e7ce38e7a182",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 6,
+          "bank": "Sydney",
+          "rule": "AU",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "8e4242941fb92f9f27b7a486e54131b757444588ca4d5f784ade2592c3a87098",
+          "output": "10f69bddc2dad1c826878655eac8e04f69315ec952692e71736534ee54f92d79",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 7,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "f04aa38b83ead82f03d6c7ea401e20b1d3b0c0355f4537f1d158a220440ca3ca",
+          "output": "6437a1b745c8fd8db367d63389f0ceaf1cdf439e12965fc39a36fa45c6ae3632",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 8,
+          "bank": "BOC",
+          "rule": "AU",
+          "expected": "insufficient",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "5f796867e2455b76b5206769e3035c9556ccb2aafbea3e3a15987165a18ff8a9",
+          "output": "08b8ba44d22b37a15a3a17df880a963cc0e3845132592944155b41c0083f71ac",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": false
+          },
+          "complete": false
+        },
+        {
+          "case": 9,
+          "bank": "draft",
+          "rule": "US",
+          "expected": "aligned",
+          "verdict": "aligned",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "b78886ae5c6126b9149624230e7ffefd11aedcb18f7cd2216dcc98a05abdcd69",
+          "output": "64d86ee36bcf4782c328c45b012ae944b0fb7e0ae99157168ffd0e5c5a93bfbf",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        },
+        {
+          "case": 10,
+          "bank": "draft",
+          "rule": "AU",
+          "expected": "gap",
+          "verdict": "gap",
+          "rule_span": true,
+          "policy_span": true,
+          "input": "075a6342815ae551ba8d537dc0dcf95a7a5cb6e7a83b69e1cf7d98a2deb486cc",
+          "output": "02f970d8918e9f7bac814beeabc701ff6a89642ee1c392b566ddaf961f6ebddc",
+          "finish": "stop",
+          "fields": {
+            "rule_actor": true,
+            "rule_action": true,
+            "rule_deadline": true,
+            "policy_actor": true,
+            "policy_action": true,
+            "policy_deadline": true
+          },
+          "complete": true
+        }
+      ]
+    }
+  }
+}
