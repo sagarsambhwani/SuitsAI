@@ -1,0 +1,302 @@
+{
+  "local": {
+    "totals": {
+      "correct": 4,
+      "invalid": 0,
+      "missed_gap": 2,
+      "false_gap": 1,
+      "unsupported_alignment": 0,
+      "rule": 0,
+      "policy": 6,
+      "both": 0,
+      "supported": 0
+    },
+    "cases": [
+      {
+        "bank": "td",
+        "page": 21,
+        "parameter": "Large-Deposit Threshold",
+        "expected": "aligned",
+        "verdict": "insufficient",
+        "rule_span": null,
+        "policy_span": [
+          819,
+          893
+        ],
+        "input_hash": "3c3c466f929f1a985d96947d49a1c1e82bceac7602e9bc93c2aadbcfcfab6d9c",
+        "response_hash": "61d3aa9b8b13bde409b3ce4fe2aa3865bfbec405d31eb826bcf88a55ace0d998"
+      },
+      {
+        "bank": "regions",
+        "page": 2,
+        "parameter": "New-Account Amount",
+        "expected": "gap",
+        "verdict": "insufficient",
+        "rule_span": null,
+        "policy_span": null,
+        "input_hash": "8bd2cad058b2e534d55a88d2d0c90eb397da1359636ed7cc97107d786bf49838",
+        "response_hash": "a47ff5e5abb95864b6e3553536705efd3d1854255c2b697114da72e6a3915777"
+      },
+      {
+        "bank": "volunteer",
+        "page": 1,
+        "parameter": "New-Account Amount",
+        "expected": "insufficient",
+        "verdict": "insufficient",
+        "rule_span": null,
+        "policy_span": [
+          1651,
+          1711
+        ],
+        "input_hash": "f593bec8b34152c8742e3df0dca20d5c5ce83ca72d7339f941a5ec93b9a54d28",
+        "response_hash": "b9f88bd2600b612d82f28ef941aab2112813bb2df7c02499d828a5b4f89c9776"
+      },
+      {
+        "bank": "midwest",
+        "page": 17,
+        "parameter": "Minimum Amount",
+        "expected": "gap",
+        "verdict": "gap",
+        "rule_span": null,
+        "policy_span": [
+          4328,
+          4647
+        ],
+        "input_hash": "2c594e9ab2c3f888d975a11727f3d8c3fe5596308c6d80e4e7e330aff8e4b9c6",
+        "response_hash": "c92d9403bd6db6dc2effc54853b1397ade02b2d1a038f96a44e57cba23810824"
+      },
+      {
+        "bank": "tru",
+        "page": 1,
+        "parameter": "Minimum Amount",
+        "expected": "aligned",
+        "verdict": "gap",
+        "rule_span": null,
+        "policy_span": [
+          497,
+          628
+        ],
+        "input_hash": "7c70765ee2a3d4a5cb7f7241785285e3be56d96c9b2feab326240d6923462fbf",
+        "response_hash": "7c2d4fef8f59a758704e582cd26ece815c99d823f69c3b25139b0fbd22a340d6"
+      },
+      {
+        "bank": "regions",
+        "page": 2,
+        "parameter": "Cash Withdrawal Amount",
+        "expected": "insufficient",
+        "verdict": "insufficient",
+        "rule_span": null,
+        "policy_span": [
+          454,
+          538
+        ],
+        "input_hash": "419ddc92755f7249fadd16bcbd91f932032046c6b847eadd3d4cec42acc8e342",
+        "response_hash": "a98dbb269946456ee93d3808ee42cb86189e5d81ec4a190bfa022001271c65c5"
+      },
+      {
+        "bank": "liberty",
+        "page": 1,
+        "parameter": "New-Account Amount",
+        "expected": "aligned",
+        "verdict": "insufficient",
+        "rule_span": null,
+        "policy_span": [
+          2839,
+          3147
+        ],
+        "input_hash": "cf4b1a6ca1812cbb364e2068d2399924855934bbf07587a55f0848d59ecea266",
+        "response_hash": "fb9b9bfa9f181cfd358a32b41117f85c6e6c557638d491c658a201e2cdd8bcde"
+      },
+      {
+        "bank": "midwest",
+        "page": 17,
+        "parameter": "Large-Deposit Threshold",
+        "expected": "gap",
+        "verdict": "insufficient",
+        "rule_span": null,
+        "policy_span": null,
+        "input_hash": "a5e33f6afd711ec31ed35b8b5b660cb49d24359e9f845d777007963efab16f17",
+        "response_hash": "e197bfcecd56eeec8c69f86df8fcdc0b3a19828d6d0c0562eb8a6891b647630f"
+      },
+      {
+        "bank": "midwest",
+        "page": 17,
+        "parameter": "Large-Deposit Threshold",
+        "expected": "insufficient",
+        "verdict": "insufficient",
+        "rule_span": null,
+        "policy_span": null,
+        "input_hash": "174e09a7192c342430767ced3cf2007dc660cdf0bb3114ba46eeb6b79f148a5b",
+        "response_hash": "f3f6cf78b0880af3750f280144aaa765653b7d5006b717d72499384a829b8cf2"
+      }
+    ]
+  },
+  "groq": {
+    "totals": {
+      "correct": 7,
+      "invalid": 0,
+      "missed_gap": 0,
+      "false_gap": 2,
+      "unsupported_alignment": 0,
+      "rule": 9,
+      "policy": 9,
+      "both": 9,
+      "supported": 7
+    },
+    "cases": [
+      {
+        "bank": "td",
+        "page": 21,
+        "parameter": "Large-Deposit Threshold",
+        "expected": "aligned",
+        "verdict": "aligned",
+        "rule_span": [
+          546,
+          595
+        ],
+        "policy_span": [
+          819,
+          893
+        ],
+        "input_hash": "3c3c466f929f1a985d96947d49a1c1e82bceac7602e9bc93c2aadbcfcfab6d9c",
+        "response_hash": "e22234d5baed87fb71aeddb42fb3786f07947371f5fc76ddbf67c34f345e0186"
+      },
+      {
+        "bank": "regions",
+        "page": 2,
+        "parameter": "New-Account Amount",
+        "expected": "gap",
+        "verdict": "gap",
+        "rule_span": [
+          494,
+          545
+        ],
+        "policy_span": [
+          992,
+          1030
+        ],
+        "input_hash": "8bd2cad058b2e534d55a88d2d0c90eb397da1359636ed7cc97107d786bf49838",
+        "response_hash": "63c0fcbd1e12da3130b55fc41139b47a7a76d97ef132bb4848e60931616526af"
+      },
+      {
+        "bank": "volunteer",
+        "page": 1,
+        "parameter": "New-Account Amount",
+        "expected": "insufficient",
+        "verdict": "gap",
+        "rule_span": [
+          494,
+          545
+        ],
+        "policy_span": [
+          1651,
+          1711
+        ],
+        "input_hash": "f593bec8b34152c8742e3df0dca20d5c5ce83ca72d7339f941a5ec93b9a54d28",
+        "response_hash": "a50483928e94b9983a63c8ca32d3f4f51bba87ab359d03e8a94230e9b92573b0"
+      },
+      {
+        "bank": "midwest",
+        "page": 17,
+        "parameter": "Minimum Amount",
+        "expected": "gap",
+        "verdict": "gap",
+        "rule_span": [
+          400,
+          446
+        ],
+        "policy_span": [
+          4562,
+          4647
+        ],
+        "input_hash": "2c594e9ab2c3f888d975a11727f3d8c3fe5596308c6d80e4e7e330aff8e4b9c6",
+        "response_hash": "e321b5eba4977a943453a063c2b8951eda569667f7c498b4883887c50d9e982c"
+      },
+      {
+        "bank": "tru",
+        "page": 1,
+        "parameter": "Minimum Amount",
+        "expected": "aligned",
+        "verdict": "aligned",
+        "rule_span": [
+          400,
+          446
+        ],
+        "policy_span": [
+          610,
+          627
+        ],
+        "input_hash": "7c70765ee2a3d4a5cb7f7241785285e3be56d96c9b2feab326240d6923462fbf",
+        "response_hash": "b1abcdda5dee52ccbc23a6cbb30db4b9339867ccc9061982421072ca618561ae"
+      },
+      {
+        "bank": "regions",
+        "page": 2,
+        "parameter": "Cash Withdrawal Amount",
+        "expected": "insufficient",
+        "verdict": "insufficient",
+        "rule_span": [
+          447,
+          493
+        ],
+        "policy_span": [
+          463,
+          494
+        ],
+        "input_hash": "419ddc92755f7249fadd16bcbd91f932032046c6b847eadd3d4cec42acc8e342",
+        "response_hash": "2f0278079e736b85862cb6f47675c06cf00cf732e9d7d3aa6df3ee952661e847"
+      },
+      {
+        "bank": "liberty",
+        "page": 1,
+        "parameter": "New-Account Amount",
+        "expected": "aligned",
+        "verdict": "aligned",
+        "rule_span": [
+          494,
+          545
+        ],
+        "policy_span": [
+          2891,
+          2932
+        ],
+        "input_hash": "cf4b1a6ca1812cbb364e2068d2399924855934bbf07587a55f0848d59ecea266",
+        "response_hash": "18d5b9fc0e801b613a62dfa0fd09a6be06375870dd25cecca6a2359defc9517b"
+      },
+      {
+        "bank": "midwest",
+        "page": 17,
+        "parameter": "Large-Deposit Threshold",
+        "expected": "gap",
+        "verdict": "gap",
+        "rule_span": [
+          546,
+          595
+        ],
+        "policy_span": [
+          5383,
+          5446
+        ],
+        "input_hash": "a5e33f6afd711ec31ed35b8b5b660cb49d24359e9f845d777007963efab16f17",
+        "response_hash": "e0f3c4b5b81bc3d690486d5f2d7ea900b968ecc49121d6e55a1cd919577bfe6c"
+      },
+      {
+        "bank": "midwest",
+        "page": 17,
+        "parameter": "Large-Deposit Threshold",
+        "expected": "insufficient",
+        "verdict": "gap",
+        "rule_span": [
+          546,
+          595
+        ],
+        "policy_span": [
+          6399,
+          6441
+        ],
+        "input_hash": "174e09a7192c342430767ced3cf2007dc660cdf0bb3114ba46eeb6b79f148a5b",
+        "response_hash": "0aea0bc80e6144cd947419375f0ede291e462f1941039db44f0fc9ed2ec13850"
+      }
+    ]
+  }
+}
