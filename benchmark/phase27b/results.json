@@ -1,0 +1,249 @@
+{
+  "files": {
+    "aus": {
+      "pages": 13,
+      "cost": {
+        "filtered": {
+          "windows": 78,
+          "characters": 66904
+        },
+        "all_windows": {
+          "windows": 99,
+          "characters": 81034
+        },
+        "adjacent": {
+          "windows": 111,
+          "characters": 92554
+        }
+      },
+      "probes": {
+        "blocks": {
+          "total": 127,
+          "matched": 75,
+          "filtered": 68,
+          "all_windows": 75,
+          "adjacent": 75,
+          "mismatch": 52
+        },
+        "edges": {
+          "total": 12,
+          "matched": 7,
+          "filtered": 0,
+          "all_windows": 0,
+          "adjacent": 7,
+          "mismatch": 5
+        }
+      }
+    },
+    "c1": {
+      "pages": 5,
+      "cost": {
+        "filtered": {
+          "windows": 34,
+          "characters": 30895
+        },
+        "all_windows": {
+          "windows": 61,
+          "characters": 55915
+        },
+        "adjacent": {
+          "windows": 65,
+          "characters": 59755
+        }
+      },
+      "probes": {
+        "blocks": {
+          "total": 9,
+          "matched": 4,
+          "filtered": 1,
+          "all_windows": 4,
+          "adjacent": 4,
+          "mismatch": 5
+        },
+        "edges": {
+          "total": 4,
+          "matched": 1,
+          "filtered": 0,
+          "all_windows": 0,
+          "adjacent": 1,
+          "mismatch": 3
+        }
+      }
+    },
+    "c2": {
+      "pages": 10,
+      "cost": {
+        "filtered": {
+          "windows": 52,
+          "characters": 49274
+        },
+        "all_windows": {
+          "windows": 128,
+          "characters": 108434
+        },
+        "adjacent": {
+          "windows": 137,
+          "characters": 117074
+        }
+      },
+      "probes": {
+        "blocks": {
+          "total": 158,
+          "matched": 156,
+          "filtered": 93,
+          "all_windows": 155,
+          "adjacent": 155,
+          "mismatch": 2
+        },
+        "edges": {
+          "total": 9,
+          "matched": 9,
+          "filtered": 0,
+          "all_windows": 0,
+          "adjacent": 9
+        }
+      }
+    },
+    "c4": {
+      "pages": 5,
+      "cost": {
+        "filtered": {
+          "windows": 29,
+          "characters": 24948
+        },
+        "all_windows": {
+          "windows": 61,
+          "characters": 45184
+        },
+        "adjacent": {
+          "windows": 65,
+          "characters": 49024
+        }
+      },
+      "probes": {
+        "blocks": {
+          "total": 34,
+          "matched": 10,
+          "filtered": 6,
+          "all_windows": 10,
+          "adjacent": 10,
+          "mismatch": 24
+        },
+        "edges": {
+          "total": 4,
+          "matched": 0,
+          "filtered": 0,
+          "all_windows": 0,
+          "adjacent": 0,
+          "mismatch": 4
+        }
+      }
+    },
+    "uk": {
+      "error": "Encrypted or oversized PDF",
+      "pages": 41,
+      "blocks": 369,
+      "edges": 40
+    },
+    "us2": {
+      "pages": 60,
+      "cost": {
+        "filtered": {
+          "windows": 237,
+          "characters": 214925
+        },
+        "all_windows": {
+          "windows": 463,
+          "characters": 399122
+        },
+        "adjacent": {
+          "windows": 522,
+          "characters": 453915
+        }
+      },
+      "probes": {
+        "blocks": {
+          "total": 504,
+          "matched": 494,
+          "filtered": 264,
+          "all_windows": 490,
+          "adjacent": 490,
+          "mismatch": 10
+        },
+        "edges": {
+          "total": 59,
+          "matched": 51,
+          "filtered": 0,
+          "all_windows": 0,
+          "adjacent": 51,
+          "mismatch": 8
+        }
+      }
+    }
+  },
+  "readable": {
+    "filtered": {
+      "windows": 430,
+      "characters": 386946
+    },
+    "all_windows": {
+      "windows": 812,
+      "characters": 689689
+    },
+    "adjacent": {
+      "windows": 900,
+      "characters": 772322
+    },
+    "blocks": {
+      "total": 832,
+      "matched": 739,
+      "filtered": 432,
+      "all_windows": 734,
+      "adjacent": 734,
+      "mismatch": 93
+    },
+    "edges": {
+      "total": 88,
+      "matched": 68,
+      "filtered": 0,
+      "all_windows": 0,
+      "adjacent": 68,
+      "mismatch": 20
+    }
+  },
+  "controls": {
+    "filtered": {
+      "windows": 17,
+      "characters": 1142
+    },
+    "all_windows": {
+      "windows": 21,
+      "characters": 1336
+    },
+    "adjacent": {
+      "windows": 22,
+      "characters": 1429
+    },
+    "actions": {
+      "total": 17,
+      "matched": 17,
+      "filtered": 14,
+      "all_windows": 17,
+      "adjacent": 17
+    },
+    "context": {
+      "total": 17,
+      "matched": 17,
+      "filtered": 13,
+      "all_windows": 16,
+      "adjacent": 17
+    },
+    "negatives": {
+      "total": 4,
+      "matched": 4,
+      "filtered": 3,
+      "all_windows": 4,
+      "adjacent": 4
+    }
+  }
+}

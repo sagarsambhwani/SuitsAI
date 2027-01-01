@@ -1,0 +1,40 @@
+{
+  "prior_pdf_files": 467,
+  "files": {
+    "aus": {
+      "url": "https://www.apra.gov.au/system/files/2023-07/Prudential%20Standard%20CPS%20230%20Operational%20Risk%20Management.pdf",
+      "sha256": "f296a7e0bead93df6d4ed0fcb242cb320501ccba18e014855516bd02656ecaec",
+      "excluded": false
+    },
+    "c1": {
+      "url": "https://www.rbcroyalbank.com/caribbean/bahamas/docs/RBC%20FINCO%20-%20Financial%20Services%20Agreement.pdf",
+      "sha256": "599e6de3fa7418b40a0a5ba0928174608b5d0165b018fa953039b3fdf76a1ad6",
+      "excluded": false
+    },
+    "c2": {
+      "url": "https://www.td.com/content/dam/tdct/document/pdf/aa-eng.pdf",
+      "sha256": "e13628cc69366a2186148951a632240ead5a0fd62c36809a06af3dd1199aefb0",
+      "excluded": false
+    },
+    "c4": {
+      "url": "https://www.scotiabank.com/images/en/filespersonal/5265.pdf",
+      "sha256": "a937b4928241c884598c4c431410fe511ef83d0513f3f86bd7934f78a49a6b96",
+      "excluded": false
+    },
+    "uk": {
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2024/ss221-november-2024-update.pdf",
+      "sha256": "81724ef6ddecd9d208ac8d722b70ffdd3b06d62f0d9ce081410f5a6fff153c16",
+      "excluded": false
+    },
+    "us1": {
+      "url": "https://www.chase.com/content/dam/chase-ux/documents/personal/checking/deposit-account-agreement.pdf",
+      "sha256": "ede8b13d3b84d29b28c4a31997203a3f3e957c8f5039303f0b7330bb57f68c95",
+      "excluded": true
+    },
+    "us2": {
+      "url": "https://www.wellsfargo.com/assets/pdf/about/community-reinvestment/az-consumer-disclosures.pdf",
+      "sha256": "7c90e0c08051aa7460ac2a547d3595f538935cecd675b347a8521a40afa4125d",
+      "excluded": false
+    }
+  }
+}
