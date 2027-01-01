@@ -1,0 +1,7 @@
+# 27C | PDF to cited obligations
+
+Freeze the pipeline before selecting source text, then commit the PDF inputs and manual reference labels before any inference. This is a development trial. Do not change labels or retry wrong answers. Keep this panel out of future blind tests.
+
+Run Phase 27B's filtered, all-window and page-pair selectors on identical short digital PDFs. Each gets at most three windows per document in original order. Reuse identical calls across arms by source coordinates. Log omissions, invalid responses, proposed duties without source support, distinct supported actions and missed duties. Compare the same 1,024 completion token cap, schema, prompts and scores on LFM3 and Groq GPT-OSS 120B. Use Gemini Hydrogen only on the first two documents (one split duty and one unrelated page boundary), comparing matched results separately. No production calls or private documents on hosted providers.
+
+The annotated unit is one action with actor, time limit, condition and exception. Use exact copied fields and evidence offsets. Credit an action once per document if its grounded action includes the specified phrase. A complete match also needs all required anchors in their proper fields and no invented nonempty fields. Count original proposals separately from deduplicated action locations. Report wrong links even if another window got the action right. Count signs of unsupported joining across pages in negative controls. No inference of compliance or real-world accuracy.
