@@ -87,3 +87,14 @@ Full automation of compliance analysis is the primary goal. This resolves the ea
 ### Later benchmark coverage
 
 Keep Phase 26W on local and Groq models. After 26W, include Google Gemini as a third comparison on a small, preselected sample of public or synthetic cases within the available free quota. Check model identifiers and limits at that time, including whether the name "Hydrogen" identifies an available model. Use identical cases and scoring across all three providers and report the matched subset separately. Keep the main benchmark independent of Gemini availability.
+
+### Product deployment plan
+
+Use Vercel, Cloudflare and the owner's laptop for the first deployed version. Target free-tier usage. Oracle Cloud is outside the current plan.
+
+- Vercel hosts the frontend and development previews for eligible non-commercial use.
+- Cloudflare handles authentication, the API, D1 job records, R2 document storage and the queue. Keep job state in D1 so queued work survives a laptop outage.
+- The laptop runs the existing Python analysis pipeline. It connects outbound to claim jobs. Live analysis requires the laptop to be awake, online and running the worker. When offline, show pending jobs accurately and keep saved cloud results available.
+- Keep confidential local-only material off cloud storage and hosted model APIs. Public demos use sanitized data.
+
+Build the visible frontend first, then cloud persistence and the worker connection. This is a plan, not a deployment status.
