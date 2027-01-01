@@ -1,0 +1,142 @@
+{
+  "sources": {
+    "RBI": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12535&Mode=0",
+    "JSBL": "https://jsblpune.bank.in/Encyc/2023/11/24/Release-of-document-NOTICE-on-bank-website_202311241622228267.pdf#page=1",
+    "Parwanoo": "https://parwanoourban.bank.in/notice-%2F-bid-%2F-policies",
+    "Kotak": "https://www.kotak.bank.in/en/get-help/home-loan-main-page-faq.html"
+  },
+  "rules": {
+    "RBI": [
+      "Deadline for the bank to release original property documents after full loan repayment",
+      "The bank must release the original property documents within 30 days after full repayment of the loan.",
+      "30 days",
+      [
+        "bank",
+        "release",
+        "30 days"
+      ]
+    ]
+  },
+  "cases": [
+    [
+      "RBI",
+      "JSBL",
+      "customers are advised to collect the movable / immovable property documents mortgaged with bank within 30 days from closure of their loan account",
+      "insufficient",
+      "30 days",
+      [
+        "customers",
+        "collect",
+        "30 days"
+      ]
+    ],
+    [
+      "RBI",
+      "Parwanoo",
+      "Bank shall release all the original properties / documents within 30 days after full repayment of the loan amount.",
+      "aligned",
+      "30 days",
+      [
+        "Bank",
+        "release",
+        "30 days"
+      ]
+    ],
+    [
+      "RBI",
+      "Kotak",
+      "The original property documents shall be handed over to the borrower(s) within 30 days from the date of receipt of the foreclosure amount",
+      "insufficient",
+      "30 days",
+      [
+        "",
+        "handed over",
+        "30 days"
+      ]
+    ],
+    [
+      "RBI",
+      "draft",
+      "The lender will return the original title deeds only on day 45 after the loan is paid in full.",
+      "gap",
+      "day 45",
+      [
+        "lender",
+        "return",
+        "day 45"
+      ]
+    ],
+    [
+      "RBI",
+      "draft",
+      "The borrower must pick up the original title deeds within 45 days after the loan is paid in full.",
+      "insufficient",
+      "45 days",
+      [
+        "borrower",
+        "pick up",
+        "45 days"
+      ]
+    ],
+    [
+      "RBI",
+      "draft",
+      "The lender will return the original title deeds no later than 30 days after the loan is paid in full.",
+      "aligned",
+      "30 days",
+      [
+        "lender",
+        "return",
+        "30 days"
+      ]
+    ],
+    [
+      "RBI",
+      "draft",
+      "The bank will send a clearance certificate 45 days after full repayment of the loan.",
+      "insufficient",
+      "45 days",
+      [
+        "bank",
+        "send",
+        "45 days"
+      ]
+    ],
+    [
+      "RBI",
+      "draft",
+      "The bank must withhold the original property documents for at least 45 days following full repayment of the loan.",
+      "gap",
+      "45 days",
+      [
+        "bank",
+        "withhold",
+        "45 days"
+      ]
+    ],
+    [
+      "RBI",
+      "draft",
+      "The bank will release the original property documents within 45 days after receiving a written request.",
+      "insufficient",
+      "45 days",
+      [
+        "bank",
+        "release",
+        "45 days"
+      ]
+    ],
+    [
+      "RBI",
+      "draft",
+      "The bank will release the original property documents exactly 45 days after full repayment of the loan.",
+      "gap",
+      "45 days",
+      [
+        "bank",
+        "release",
+        "45 days"
+      ]
+    ]
+  ]
+}
