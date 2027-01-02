@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronRight,
   CircleHelp,
+  Cloud,
   Columns2,
   Download,
   FileDown,
@@ -19,16 +20,37 @@ import {
   Menu,
   Monitor,
   Play,
+  RefreshCw,
   ScanText,
   ShieldCheck,
+  Trash2,
   Upload,
   X,
 } from 'lucide-react'
 import { type Run, type Side, ordered, model, summary, download, importRun, topic, names } from './data'
+import {
+  ACTIVE_STATES,
+  ApiError,
+  type CloudConnection,
+  type CloudJob,
+  DEFAULT_API_URL,
+  clearConnection,
+  deleteJob,
+  formatStage,
+  getJob,
+  getReport,
+  jobToRun,
+  listJobs,
+  loadConnection,
+  saveConnection,
+  submitJob,
+  validateApiUrl,
+} from './api'
 import { Badge, Evidence } from './components/Evidence'
 
 const stages = [Files, ScanText, FileSearch, Columns2, ShieldCheck]
 const panels = {
+  cloud: 'Live cloud jobs',
   runs: 'Saved analyses',
   docs: 'Source documents',
   models: 'Model comparison',
@@ -38,7 +60,8 @@ const panels = {
 }
 type Panel = keyof typeof panels
 const nav = [
-  ['runs', History, 'Saved analyses'],
+  ['cloud', Cloud, 'Live jobs'],
+  ['runs', History, 'Demo analyses'],
   ['docs', FolderOpen, 'Documents'],
   ['models', BarChart3, 'Model comparison'],
 ] as const
@@ -54,11 +77,28 @@ export default function App({ runs }: { runs: Run[] }) {
   const [step, setStep] = useState(5)
   const [doc, setDoc] = useState<{ side: Side; page: number }>({ side: 'rule', page: 1 })
   const [error, setError] = useState('')
+
+  // Live cloud state (kept strictly separate from demo examples).
+  const [conn, setConn] = useState<CloudConnection | null>(() => loadConnection())
+  const [apiInput, setApiInput] = useState(() => loadConnection()?.apiUrl || DEFAULT_API_URL)
+  const [tokInput, setTokInput] = useState('')
+  const [cloudJobs, setCloudJobs] = useState<CloudJob[]>([])
+  const [activeJob, setActiveJob] = useState<CloudJob | null>(null)
+  const [cloudBusy, setCloudBusy] = useState(false)
+  const [cloudStatus, setCloudStatus] = useState('')
+  const [cloudError, setCloudError] = useState('')
+  const [jobTitle, setJobTitle] = useState('')
+  const [ruleFile, setRuleFile] = useState<File | null>(null)
+  const [policyFile, setPolicyFile] = useState<File | null>(null)
+  const [approvedPublic, setApprovedPublic] = useState(false)
+  const [lastCloudId, setLastCloudId] = useState<string | null>(null)
+
   const dialog = useRef<HTMLDialogElement>(null)
   const list = ordered(r),
     d = r.review,
     items = summary(r)
   const isLocal = r.id === 'imported',
+    isCloud = r.id.startsWith('cloud-'),
     playing = step < 5
   const filtered = list
     .map((f, i) => ({ f, i }))
@@ -72,16 +112,19 @@ export default function App({ runs }: { runs: Run[] }) {
     d.policy.invalid.length +
     d.uncovered.length +
     d.comparisons.filter((x) => !x.count).length
+
   useEffect(() => {
     if (panel) dialog.current?.showModal()
     else dialog.current?.close()
   }, [panel])
+
   useEffect(() => {
     if (!playing) return
     const timer = setInterval(() => setStep((k) => Math.min(5, k + 1)), 600)
     return () => clearInterval(timer)
   }, [playing])
-  function choose(next: Run) {
+
+  const choose = useCallback((next: Run) => {
     setRun(next)
     show(undefined)
     pick(0)
@@ -90,10 +133,77 @@ export default function App({ runs }: { runs: Run[] }) {
     setMenu(false)
     setDoc({ side: 'rule', page: 1 })
     window.scrollTo(0, 0)
-  }
+  }, [])
+
+  const refreshCloud = useCallback(async (target: CloudConnection) => {
+    try {
+      const jobs = await listJobs(target)
+      setCloudJobs(jobs)
+      setCloudError('')
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) {
+        clearConnection()
+        setConn(null)
+        setCloudJobs([])
+        setActiveJob(null)
+        setCloudError('Token was rejected (401). Reconnect with a valid client token.')
+      } else {
+        setCloudError(e instanceof Error ? e.message : 'Could not load cloud jobs.')
+      }
+    }
+  }, [])
+
+  // Restore saved cloud job list after page refresh when session token is present.
+  useEffect(() => {
+    if (conn) void refreshCloud(conn)
+  }, [conn, refreshCloud])
+
+  const openCloudReport = useCallback(
+    async (target: CloudConnection, job: CloudJob) => {
+      setCloudBusy(true)
+      setCloudError('')
+      try {
+        const rep = await getReport(target, job.id)
+        setLastCloudId(job.id)
+        setActiveJob(job)
+        choose(jobToRun(job, rep))
+      } catch (e) {
+        setCloudError(e instanceof Error ? e.message : 'Could not load report.')
+      } finally {
+        setCloudBusy(false)
+      }
+    },
+    [choose],
+  )
+
+  // Real polling for active cloud job (no fake animation).
+  useEffect(() => {
+    if (!conn || !activeJob || !ACTIVE_STATES.has(activeJob.state)) return
+    let cancelled = false
+    const timer = setInterval(async () => {
+      try {
+        const latest = await getJob(conn, activeJob.id)
+        if (cancelled) return
+        setActiveJob(latest)
+        setCloudJobs((prev) => prev.map((j) => (j.id === latest.id ? latest : j)))
+        if (latest.state === 'completed') {
+          await openCloudReport(conn, latest)
+        }
+      } catch {
+        // Keep current status; next poll retries.
+      }
+    }, 5000)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
+  }, [conn, activeJob, openCloudReport])
+
   function open(p: Panel) {
     setMenu(false)
     setError('')
+    setCloudError('')
+    setCloudStatus('')
     show(p)
   }
   function source(side: Side, page: number) {
@@ -112,9 +222,94 @@ export default function App({ runs }: { runs: Run[] }) {
       setLocal(next)
       choose(next)
     } catch {
-      setError('Choose a VoyagerAI review.json file under 20 MB. This file could not be opened.')
+      setError('Choose a SuitsAI review.json file under 20 MB. This file could not be opened.')
     }
   }
+  async function handleConnect(e: React.FormEvent) {
+    e.preventDefault()
+    setCloudError('')
+    setCloudStatus('')
+    try {
+      const apiUrl = validateApiUrl(apiInput)
+      const token = tokInput.trim()
+      if (token.length < 16) throw new Error('Enter a valid client bearer token (min 16 characters).')
+      const nextConn = { apiUrl, token }
+      setCloudBusy(true)
+      const jobs = await listJobs(nextConn)
+      saveConnection(nextConn)
+      setConn(nextConn)
+      setCloudJobs(jobs)
+      setTokInput('')
+      setCloudStatus(`Connected · ${jobs.length} saved job${jobs.length === 1 ? '' : 's'}.`)
+    } catch (err) {
+      setCloudError(err instanceof Error ? err.message : 'Could not connect to cloud API.')
+    } finally {
+      setCloudBusy(false)
+    }
+  }
+  function handleDisconnect() {
+    clearConnection()
+    setConn(null)
+    setCloudJobs([])
+    setActiveJob(null)
+    setCloudError('')
+    setCloudStatus('Disconnected. Token removed from this browser tab.')
+  }
+  async function handleUploadJob(e: React.FormEvent) {
+    e.preventDefault()
+    if (!conn) return
+    setCloudError('')
+    setCloudStatus('')
+    if (!ruleFile || !policyFile) {
+      setCloudError('Select both a regulation PDF and a bank policy PDF.')
+      return
+    }
+    setCloudBusy(true)
+    try {
+      const [ruleBuf, policyBuf] = await Promise.all([ruleFile.arrayBuffer(), policyFile.arrayBuffer()])
+      const job = await submitJob(conn, {
+        title: jobTitle || `${ruleFile.name.replace(/\.pdf$/i, '')} vs ${policyFile.name.replace(/\.pdf$/i, '')}`,
+        ruleBytes: new Uint8Array(ruleBuf),
+        policyBytes: new Uint8Array(policyBuf),
+        approvedPublicOnly: approvedPublic,
+        onProgress: setCloudStatus,
+      })
+      setActiveJob(job)
+      setCloudJobs((prev) => [job, ...prev.filter((x) => x.id !== job.id)])
+      setJobTitle('')
+      setRuleFile(null)
+      setPolicyFile(null)
+      setApprovedPublic(false)
+      setCloudStatus('Queued · waiting for laptop worker to pick up this job.')
+      show(undefined)
+    } catch (err) {
+      setCloudError(err instanceof Error ? err.message : 'Upload failed.')
+      setCloudStatus('')
+    } finally {
+      setCloudBusy(false)
+    }
+  }
+  async function handleDeleteCloud(job: CloudJob) {
+    if (!conn) return
+    if (!window.confirm(`Delete cloud job "${job.title}" and its stored report?`)) return
+    setCloudBusy(true)
+    setCloudError('')
+    try {
+      await deleteJob(conn, job.id)
+      setCloudJobs((prev) => prev.filter((x) => x.id !== job.id))
+      if (activeJob?.id === job.id) setActiveJob(null)
+      if (lastCloudId === job.id) {
+        setLastCloudId(null)
+        setRun(runs.find((x) => x.id === 'local-2') || runs[0])
+      }
+    } catch (err) {
+      setCloudError(err instanceof Error ? err.message : 'Could not delete job.')
+    } finally {
+      setCloudBusy(false)
+    }
+  }
+
+  const workerHint = activeJob && ACTIVE_STATES.has(activeJob.state)
   const docs = r.pages?.[doc.side]
   const fragments = list.map((f) => f.quotes[doc.side]).filter((q) => q?.page === doc.page)
   const pageNumbers =
@@ -126,13 +321,16 @@ export default function App({ runs }: { runs: Run[] }) {
         ...d[doc.side].sites.map((x) => x.action.page),
       ]),
     ].sort((a, b) => a - b)
+
+  const modeLabel = isCloud ? 'Live cloud report' : isLocal ? 'Local report' : 'Demo workspace'
+
   return (
     <div className="shell">
       {menu && <button className="scrim" aria-label="Close navigation" onClick={() => setMenu(false)} />}
       <aside className={menu ? 'shown' : ''}>
         <div className="brand">
           <img src="./brain.png" alt="" />
-          Voyager<span>AI</span>
+          Suits<span>AI</span>
         </div>
         <div className="group">Workspace</div>
         <button
@@ -181,7 +379,8 @@ export default function App({ runs }: { runs: Run[] }) {
           <div className="worker">
             <Monitor size={18} />
             <div>
-              Local worker<small>Not connected</small>
+              Cloud bridge
+              <small>{conn ? (workerHint ? 'Job active' : 'Connected') : 'Not connected'}</small>
             </div>
           </div>
         </div>
@@ -192,15 +391,15 @@ export default function App({ runs }: { runs: Run[] }) {
             <button className="mobile" aria-label="Open navigation" onClick={() => setMenu(true)}>
               <Menu />
             </button>
-            <b className="mobile">VoyagerAI</b>
+            <b className="mobile">SuitsAI</b>
             <span>Workspace</span>
             <ChevronRight size={15} />
             Analysis
           </div>
           <div className="tools">
-            <span className="mode">
+            <span className={'mode' + (isCloud ? ' live' : '')}>
               <i />
-              {isLocal ? 'Local report' : 'Demo workspace'}
+              {modeLabel}
             </span>
             <button className="icon" aria-label="About this workspace" onClick={() => open('help')}>
               <CircleHelp size={20} />
@@ -208,33 +407,60 @@ export default function App({ runs }: { runs: Run[] }) {
           </div>
         </header>
         <main>
+          {activeJob && activeJob.state !== 'completed' && (
+            <div className={'cloudBanner ' + activeJob.state} role="status">
+              <div>
+                <strong>
+                  <Cloud size={16} />
+                  {activeJob.title}
+                </strong>
+                <small>
+                  {formatStage(activeJob)}
+                  {activeJob.attempts > 0 ? ` · Attempt ${activeJob.attempts}/${activeJob.max_attempts}` : ''}
+                  {ACTIVE_STATES.has(activeJob.state) ? ' · Checking every 5s' : ''}
+                </small>
+              </div>
+              <button className="link" onClick={() => open('cloud')}>
+                View jobs
+                <ArrowRight size={15} />
+              </button>
+            </div>
+          )}
           <div className="heading">
             <div>
-              <button className="title" onClick={() => open('runs')}>
+              <button className="title" onClick={() => open(conn ? 'cloud' : 'runs')}>
                 <h1>{r.title}</h1>
                 <ChevronDown size={22} />
               </button>
               <div className="meta">
                 <span>{model(r)}</span>
                 <i />
-                {isLocal
-                  ? 'Opened in this browser'
-                  : r.sources.length
-                    ? 'Public excerpts'
-                    : 'Synthetic PDFs'}
+                {isCloud
+                  ? 'Live cloud analysis'
+                  : isLocal
+                    ? 'Opened in this browser'
+                    : r.sources.length
+                      ? 'Demo · Public excerpts'
+                      : 'Demo · Synthetic PDFs'}
                 <i />
                 {d.rule.pages + d.policy.pages} pages
               </div>
             </div>
             <div className="buttons">
+              <button className="secondary" onClick={() => open('cloud')}>
+                <Cloud />
+                {conn ? 'New / live jobs' : 'Connect cloud'}
+              </button>
               <button className="secondary" onClick={() => download(r)}>
                 <Download />
                 Export JSON
               </button>
-              <button className="primary" onClick={() => setStep(playing ? 5 : 0)}>
-                {playing ? <X /> : <Play fill="currentColor" />}
-                {playing ? 'End replay' : 'Replay run'}
-              </button>
+              {!isCloud && (
+                <button className="primary" onClick={() => setStep(playing ? 5 : 0)}>
+                  {playing ? <X /> : <Play fill="currentColor" />}
+                  {playing ? 'End replay' : 'Replay demo'}
+                </button>
+              )}
             </div>
           </div>
           <section className="panel pipeline">
@@ -275,7 +501,7 @@ export default function App({ runs }: { runs: Run[] }) {
             <div className="panel replay" role="status">
               <Activity size={42} />
               <h2>Replaying {items[step]?.[0].toLowerCase()}</h2>
-              <p>Recorded results · No models are running</p>
+              <p>Recorded demo results · No models are running</p>
               <progress max="5" value={step + 1} />
             </div>
           ) : (
@@ -359,9 +585,11 @@ export default function App({ runs }: { runs: Run[] }) {
             </>
           )}
           <footer>
-            {isLocal
-              ? 'Local file · Stored in memory until you reload.'
-              : 'Saved analysis · Replay uses recorded results. No live processing.'}
+            {isCloud
+              ? 'Live cloud report · Source PDFs deleted from D1 after completion and retained locally on the worker laptop.'
+              : isLocal
+                ? 'Local file · Stored in memory until you reload.'
+                : 'Demo workspace · Saved test analyses. Replay uses recorded results, not live processing.'}
           </footer>
         </main>
       </div>
@@ -380,9 +608,155 @@ export default function App({ runs }: { runs: Run[] }) {
               <X size={19} />
             </button>
           </div>
+          {panel === 'cloud' && (
+            <>
+              {!conn ? (
+                <form className="cloudForm" onSubmit={handleConnect}>
+                  <p>
+                    Connect with your client bearer token to upload approved public/synthetic PDFs and
+                    retrieve saved reports. The token stays in this browser tab only (`sessionStorage`).
+                  </p>
+                  <label>
+                    API URL
+                    <input
+                      type="url"
+                      required
+                      value={apiInput}
+                      onChange={(e) => setApiInput(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Client token
+                    <input
+                      type="password"
+                      required
+                      autoComplete="off"
+                      placeholder="Paste client bearer token"
+                      value={tokInput}
+                      onChange={(e) => setTokInput(e.target.value)}
+                    />
+                  </label>
+                  <button className="primary" type="submit" disabled={cloudBusy}>
+                    <Cloud />
+                    {cloudBusy ? 'Connecting…' : 'Connect'}
+                  </button>
+                </form>
+              ) : (
+                <>
+                  <div className="line">
+                    <small className="hash">Connected to {conn.apiUrl}</small>
+                    <div className="buttons">
+                      <button
+                        className="link"
+                        type="button"
+                        disabled={cloudBusy}
+                        onClick={() => void refreshCloud(conn)}
+                      >
+                        <RefreshCw size={14} />
+                        Refresh
+                      </button>
+                      <button className="link" type="button" onClick={handleDisconnect}>
+                        Disconnect
+                      </button>
+                    </div>
+                  </div>
+                  <form className="cloudForm" onSubmit={handleUploadJob}>
+                    <h3>Submit two PDFs</h3>
+                    <label>
+                      Title (optional)
+                      <input
+                        type="text"
+                        maxLength={120}
+                        placeholder="e.g. Account closure comparison"
+                        value={jobTitle}
+                        onChange={(e) => setJobTitle(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Regulation PDF (max 8 MB)
+                      <input
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        onChange={(e) => setRuleFile(e.target.files?.[0] || null)}
+                      />
+                    </label>
+                    <label>
+                      Bank policy PDF (max 8 MB)
+                      <input
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        onChange={(e) => setPolicyFile(e.target.files?.[0] || null)}
+                      />
+                    </label>
+                    <label className="checkRow">
+                      <input
+                        type="checkbox"
+                        checked={approvedPublic}
+                        onChange={(e) => setApprovedPublic(e.target.checked)}
+                      />
+                      Both PDFs are approved public or synthetic documents (no confidential data)
+                    </label>
+                    <button className="primary" type="submit" disabled={cloudBusy}>
+                      <Upload />
+                      {cloudBusy ? 'Working…' : 'Queue analysis'}
+                    </button>
+                  </form>
+                  <h3>Previous cloud jobs ({cloudJobs.length})</h3>
+                  {cloudJobs.length === 0 ? (
+                    <p>No cloud jobs yet. Upload two PDFs above to queue your first live run.</p>
+                  ) : (
+                    <div className="jobList">
+                      {cloudJobs.map((job) => (
+                        <div className="jobRow" key={job.id}>
+                          <div>
+                            <strong>{job.title}</strong>
+                            <small>
+                              <span className={'jobPill ' + job.state}>{job.state}</span>{' '}
+                              {formatStage(job)} · {new Date(job.created_at).toLocaleString()}
+                            </small>
+                          </div>
+                          <div className="buttons">
+                            {job.state === 'completed' ? (
+                              <button
+                                className="link"
+                                disabled={cloudBusy}
+                                onClick={() => void openCloudReport(conn, job)}
+                              >
+                                Open
+                              </button>
+                            ) : ACTIVE_STATES.has(job.state) ? (
+                              <button
+                                className="link"
+                                onClick={() => {
+                                  setActiveJob(job)
+                                  show(undefined)
+                                }}
+                              >
+                                Watch
+                              </button>
+                            ) : null}
+                            <button
+                              className="icon"
+                              aria-label={`Delete ${job.title}`}
+                              disabled={cloudBusy}
+                              onClick={() => void handleDeleteCloud(job)}
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+              {cloudStatus && <p className="cloudOk">{cloudStatus}</p>}
+              {cloudError && <p role="alert" className="cloudErr">{cloudError}</p>}
+            </>
+          )}
           {panel === 'runs' && (
             <>
-              <p>Choose a saved report or open a local run.</p>
+              <p>Saved demonstration reports (recorded outputs — separate from live cloud jobs).</p>
               {available.map((run) => (
                 <button key={run.id} className="choice" onClick={() => choose(run)}>
                   <span>
@@ -418,7 +792,7 @@ export default function App({ runs }: { runs: Run[] }) {
               <p>
                 {docs
                   ? 'Generated test pages · ' + r.title
-                  : 'Only cited fragments are available in local JSON reports.'}
+                  : 'Only cited fragments are available in cloud/local JSON reports.'}
               </p>
               <div className="tabs">
                 {(['rule', 'policy'] as const).map((side) => (
@@ -445,7 +819,7 @@ export default function App({ runs }: { runs: Run[] }) {
                   </button>
                 ))}
               </div>
-              {r.sources.length > 0 && (
+              {r.sources.length >= 2 && (
                 <a href={r.sources[doc.side === 'rule' ? 0 : 1]} target="_blank" rel="noreferrer">
                   Original source
                 </a>
@@ -455,7 +829,7 @@ export default function App({ runs }: { runs: Run[] }) {
           )}
           {panel === 'models' && (
             <>
-              <p>Saved results for the same test inputs. Counts include held proposals.</p>
+              <p>Saved demo results for the same test inputs. Counts include held proposals.</p>
               {[...new Set(runs.map((x) => x.title))].map((t) => (
                 <section key={t}>
                   <h3>{t}</h3>
@@ -502,12 +876,13 @@ export default function App({ runs }: { runs: Run[] }) {
           {panel === 'help' && (
             <>
               <p>
-                This preview shows nine saved reports across four test scenarios. The examples use
-                fictional PDFs or short public excerpts. They are not assessments of any bank.
+                Use <b>Live jobs</b> to upload two approved public or synthetic PDFs through the
+                Cloudflare D1 job bridge. Jobs are processed by the outbound laptop worker running LFM3
+                and Phase 28.
               </p>
               <p>
-                Replay walks through recorded stage outputs in three seconds. The laptop worker and cloud
-                queue are not connected yet.
+                Demo analyses are kept separate and show nine recorded test reports (fictional PDFs or
+                short public excerpts). They are not assessments of any bank.
               </p>
               <p>
                 Findings are model proposals. Rejected citations and conflicting readings stay visible.

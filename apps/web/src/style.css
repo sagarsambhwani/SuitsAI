@@ -281,6 +281,8 @@ main {
   color: white;
 }
 .buttons {
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 .primary svg,
@@ -940,4 +942,125 @@ pre {
   .meta {
     font-size: 12px;
   }
+}
+
+.mode.live {
+  background: #e3f7ef;
+  border-color: #bfead8;
+  color: #107653;
+}
+.mode.live i {
+  background: #129971;
+}
+.cloudBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 18px;
+  margin-bottom: 18px;
+  border-radius: 11px;
+  border: 1px solid #d6e4ff;
+  background: #eef4ff;
+  color: #203b7a;
+}
+.cloudBanner.failed,
+.cloudBanner.expired {
+  border-color: #f4c8be;
+  background: #ffede6;
+  color: #963420;
+}
+.cloudBanner strong {
+  font-size: 13px;
+}
+.cloudBanner small {
+  display: block;
+  margin-top: 3px;
+  color: inherit;
+  opacity: 0.85;
+}
+.cloudForm {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 18px;
+}
+.cloudForm label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #364766;
+}
+.cloudForm input[type='text'],
+.cloudForm input[type='url'],
+.cloudForm input[type='password'],
+.cloudForm input[type='file'] {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  font-weight: 450;
+}
+.cloudForm label.checkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.cloudForm label.checkRow input {
+  margin-top: 2px;
+}
+.jobList {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 260px;
+  overflow: auto;
+}
+.jobRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fafbfe;
+}
+.jobRow strong {
+  font-size: 13px;
+}
+.jobRow small {
+  display: block;
+  margin-top: 4px;
+}
+.jobPill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 620;
+  background: #e9efff;
+  color: #294db8;
+}
+.jobPill.completed {
+  background: #e3f7ef;
+  color: #107653;
+}
+.jobPill.failed,
+.jobPill.expired {
+  background: #ffede6;
+  color: #b14028;
+}
+.cloudOk {
+  color: #107653 !important;
+  font-size: 13px;
+  font-weight: 550;
+}
+.cloudErr {
+  color: #b14028 !important;
+  font-size: 13px;
+  font-weight: 550;
 }

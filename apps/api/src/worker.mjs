@@ -56,6 +56,7 @@ function corsHeaders(env, req) {
     'Access-Control-Allow-Origin': allowed,
     'Access-Control-Allow-Headers': 'Authorization, Content-Type, Idempotency-Key, X-Chunk-Sha256',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+    'Access-Control-Expose-Headers': 'X-Report-Sha256',
     Vary: 'Origin',
   }
 }
