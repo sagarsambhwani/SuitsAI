@@ -26,4 +26,4 @@ const html = index
       '</script></body>',
   )
 mkdirSync('test-results', { recursive: true })
-writeFileSync('test-results/VoyagerAI.html', html)
+writeFileSync('test-results/SuitsAI.html', html)
