@@ -1,0 +1,145 @@
+{
+  "phase": "32a_impact_discovery",
+  "frozen_before_retrieval": true,
+  "label_status": "provisional_visual_labels_not_human_verified",
+  "note": "Provisional relevance judgments for multi-policy impact discovery (NOT compliance gaps and NOT legal applicability decisions). All 19 catalogue PDFs were already exposed in Phases 30-31D; zero holdout PDFs consumed.",
+  "policy_catalogue_count": 13,
+  "regulations_evaluated_count": 4,
+  "regulations": [
+    {
+      "doc_key": "pair3_rule",
+      "title": "RBI (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026 - Unauthorised EBTs",
+      "relevant_policies": ["pair3_policy", "bob_prot_2023", "b04_pol_rights"],
+      "primary_policies": ["pair3_policy", "bob_prot_2023"],
+      "clauses": [
+        {
+          "node_id": "pair3_rule:N065",
+          "topic": "Zero liability and reversal for third-party breach (76M)",
+          "relevant_sections": [
+            "pair3_policy:N017",
+            "pair3_policy:N021",
+            "pair3_policy:N024",
+            "bob_prot_2023:N013",
+            "bob_prot_2023:N015",
+            "bob_prot_2023:N034"
+          ]
+        },
+        {
+          "node_id": "pair3_rule:N066",
+          "topic": "Customer negligence liability (76N)",
+          "relevant_sections": [
+            "pair3_policy:N026",
+            "pair3_policy:N024",
+            "bob_prot_2023:N011",
+            "bob_prot_2023:N034"
+          ]
+        },
+        {
+          "node_id": "pair3_rule:N069",
+          "topic": "Complaint examination and resolution timeline (76Q)",
+          "relevant_sections": [
+            "pair3_policy:N059",
+            "pair3_policy:N061",
+            "bob_prot_2023:N016",
+            "bob_prot_2023:N015"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "pair1_rule",
+      "title": "RBI (Digital Payments - Customer Protection) Directions, 2026",
+      "relevant_policies": ["pair1_policy", "scan_pure", "b04_pol_rights"],
+      "primary_policies": ["pair1_policy", "scan_pure"],
+      "clauses": [
+        {
+          "node_id": "pair1_rule:N027",
+          "topic": "Resolve failed transactions within TAT and pay compensation (4.1)",
+          "relevant_sections": [
+            "pair1_policy:N046",
+            "pair1_policy:N048",
+            "pair1_policy:N050",
+            "pair1_policy:N053",
+            "scan_pure:N009",
+            "scan_pure:N010",
+            "scan_pure:N012"
+          ]
+        },
+        {
+          "node_id": "pair1_rule:N036",
+          "topic": "Suo moto compensation without waiting for complaint (4.8)",
+          "relevant_sections": [
+            "pair1_policy:N048",
+            "pair1_policy:N050",
+            "pair1_policy:N052",
+            "scan_pure:N010",
+            "scan_pure:N015",
+            "b04_pol_rights:N105",
+            "b04_pol_rights:N111"
+          ]
+        },
+        {
+          "node_id": "pair1_rule:N041",
+          "topic": "Auto-reversal and compensation TAT table (Table 1)",
+          "relevant_sections": [
+            "pair1_policy:N046",
+            "pair1_policy:N050",
+            "pair1_policy:N052",
+            "scan_pure:N009",
+            "scan_pure:N010"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "pair2_rule",
+      "title": "RBI (Commercial Banks - Governance) Second Amendment Directions, 2026",
+      "relevant_policies": ["pair2_policy", "b08_pol_disc", "b05_pol_comp"],
+      "primary_policies": ["pair2_policy", "b08_pol_disc"],
+      "clauses": [
+        {
+          "node_id": "pair2_rule:N025",
+          "topic": "Policies for Risk Management, Compliance and Internal Audit (33C)",
+          "relevant_sections": [
+            "pair2_policy:N008",
+            "pair2_policy:N013",
+            "b08_pol_disc:N008",
+            "b08_pol_disc:N014",
+            "b05_pol_comp:N006",
+            "b05_pol_comp:N007"
+          ]
+        },
+        {
+          "node_id": "pair2_rule:N032",
+          "topic": "Board corporate governance oversight of control functions (33E)",
+          "relevant_sections": [
+            "pair2_policy:N013",
+            "b08_pol_disc:N014",
+            "b05_pol_comp:N007",
+            "b05_pol_comp:N018"
+          ]
+        }
+      ]
+    },
+    {
+      "doc_key": "b03_rbi_dpss",
+      "title": "RBI (Payment Systems - Operational Governance) Directions, 2026",
+      "relevant_policies": ["pair1_policy", "scan_pure", "b07_pol_card"],
+      "primary_policies": ["pair1_policy", "scan_pure"],
+      "clauses": [
+        {
+          "node_id": "b03_rbi_dpss:N011",
+          "topic": "Dispute Resolution Mechanism (7)",
+          "relevant_sections": [
+            "pair1_policy:N048",
+            "pair1_policy:N053",
+            "scan_pure:N010",
+            "b07_pol_card:N146",
+            "b07_pol_card:N148",
+            "b07_pol_card:N149"
+          ]
+        }
+      ]
+    }
+  ]
+}

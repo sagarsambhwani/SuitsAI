@@ -1,0 +1,542 @@
+{
+  "phase": "32a_impact_discovery",
+  "judgments_sha256": "2c36156f45bfc53ab6f14d49af620e29a66e9adac9bd4c7abe3c43ac63498535",
+  "label_status": "provisional_visual_labels_not_human_verified",
+  "embed_model": "nomic-embed-text:latest",
+  "embed_docs_seconds": 201.62,
+  "embed_queries_seconds": 2.75,
+  "catalogue_documents": 19,
+  "regulations_total": 6,
+  "regulations_evaluated": 4,
+  "policies_in_catalogue": 13,
+  "policy_nodes_indexed": 1747,
+  "new_holdouts_consumed": 0,
+  "llm_calls": 0,
+  "total_wall_seconds": 218.82,
+  "rss_mb": 172.5,
+  "peak_rss_mb": 178.8,
+  "db_path": "F:\\NewWorkspace\\VoyagerAI-32a\\data\\phase32a\\impact_catalogue.db",
+  "viewer_html": "F:\\NewWorkspace\\VoyagerAI-32a\\data\\phase32a\\viewer\\index.html",
+  "catalogue_metadata": [
+    {
+      "doc_key": "b01_rbi_conc",
+      "doc_type": "regulation",
+      "institution": "RESERVE BANK OF INDIA",
+      "institution_source": "text_header",
+      "pages": 10,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "b02_rbi_fmrd",
+      "doc_type": "regulation",
+      "institution": "RESERVE BANK OF INDIA",
+      "institution_source": "text_header",
+      "pages": 22,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "b03_rbi_dpss",
+      "doc_type": "regulation",
+      "institution": "Reserve Bank of India",
+      "institution_source": "text_header",
+      "pages": 33,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "b04_pol_rights",
+      "doc_type": "policy",
+      "institution": "Customer Rights Policy THE NAINITAL BANK LIMITED",
+      "institution_source": "text_header",
+      "pages": 10,
+      "publication_date": null,
+      "version": null,
+      "warnings": []
+    },
+    {
+      "doc_key": "b05_pol_comp",
+      "doc_type": "policy",
+      "institution": "DCB BANK DCB Bank",
+      "institution_source": "text_header",
+      "pages": 9,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "b06_pol_sdbr",
+      "doc_type": "policy",
+      "institution": "Union Bank",
+      "institution_source": "text_header",
+      "pages": 12,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions",
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "b07_pol_card",
+      "doc_type": "policy",
+      "institution": "of the Credit Card policy of the Bank",
+      "institution_source": "text_header",
+      "pages": 54,
+      "publication_date": null,
+      "version": null,
+      "warnings": []
+    },
+    {
+      "doc_key": "b08_pol_disc",
+      "doc_type": "policy",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "pages": 65,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "b09_scan_hr",
+      "doc_type": "policy",
+      "institution": "iE p Bank of Baroda",
+      "institution_source": "text_header",
+      "pages": 5,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions"
+      ]
+    },
+    {
+      "doc_key": "b10_scan_csr",
+      "doc_type": "policy",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "pages": 7,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions",
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "bob_prot_2023",
+      "doc_type": "policy",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "pages": 9,
+      "publication_date": null,
+      "version": null,
+      "warnings": []
+    },
+    {
+      "doc_key": "pair1_policy",
+      "doc_type": "policy",
+      "institution": "Compensation Policy THE NAINITAL BANK LIMITED",
+      "institution_source": "text_header",
+      "pages": 15,
+      "publication_date": "March 05, 2024",
+      "version": "1.4",
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "pair1_rule",
+      "doc_type": "regulation",
+      "institution": "Reserve Bank of India",
+      "institution_source": "text_header",
+      "pages": 9,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "pair2_policy",
+      "doc_type": "policy",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "pages": 69,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "pair2_rule",
+      "doc_type": "regulation",
+      "institution": "RESERVE BANK OF INDIA",
+      "institution_source": "text_header",
+      "pages": 13,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "pair3_policy",
+      "doc_type": "policy",
+      "institution": "Banking Transactions THE NAINITAL BANK LIMITED",
+      "institution_source": "text_header",
+      "pages": 14,
+      "publication_date": null,
+      "version": null,
+      "warnings": []
+    },
+    {
+      "doc_key": "pair3_rule",
+      "doc_type": "regulation",
+      "institution": "Reserve Bank of India",
+      "institution_source": "text_header",
+      "pages": 14,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "scan_hybrid",
+      "doc_type": "policy",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "pages": 43,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions",
+        "external_references_unlinked"
+      ]
+    },
+    {
+      "doc_key": "scan_pure",
+      "doc_type": "policy",
+      "institution": "It has been the endeavour of Bank",
+      "institution_source": "text_header",
+      "pages": 18,
+      "publication_date": null,
+      "version": null,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "unreadable_pages",
+        "low_ocr_confidence_regions"
+      ]
+    }
+  ],
+  "scorecard": {
+    "bm25": {
+      "policy_recall_at_1": "2/12",
+      "policy_recall_at_1_rate": 0.1667,
+      "policy_recall_at_3": "6/12",
+      "policy_recall_at_3_rate": 0.5,
+      "policy_primary_recall_at_3": "4/8",
+      "policy_primary_recall_at_3_rate": 0.5,
+      "policy_recall_at_5": "9/12",
+      "policy_recall_at_5_rate": 0.75,
+      "policy_precision_at_5": "9/20",
+      "policy_precision_at_5_rate": 0.45,
+      "section_recall_at_5": "6/49",
+      "section_recall_at_5_rate": 0.1224,
+      "section_recall_at_10": "11/49",
+      "section_recall_at_10_rate": 0.2245,
+      "multi_policy_coverage_at_10": "3/9",
+      "multi_policy_coverage_at_10_rate": 0.3333,
+      "avg_query_latency_ms": 157.03,
+      "missed_relevant_policies_top5": [
+        {
+          "reg": "pair1_rule",
+          "missed_top5": [
+            "b04_pol_rights"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "missed_top5": [
+            "pair2_policy"
+          ]
+        },
+        {
+          "reg": "b03_rbi_dpss",
+          "missed_top5": [
+            "pair1_policy"
+          ]
+        }
+      ],
+      "false_positive_candidates_top5": [
+        {
+          "reg": "pair3_rule",
+          "fp_top5": [
+            "scan_hybrid",
+            "b07_pol_card"
+          ]
+        },
+        {
+          "reg": "pair1_rule",
+          "fp_top5": [
+            "bob_prot_2023",
+            "pair3_policy",
+            "b07_pol_card"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "fp_top5": [
+            "b06_pol_sdbr",
+            "scan_hybrid",
+            "b07_pol_card"
+          ]
+        },
+        {
+          "reg": "b03_rbi_dpss",
+          "fp_top5": [
+            "scan_hybrid",
+            "b08_pol_disc",
+            "pair2_policy"
+          ]
+        }
+      ]
+    },
+    "hierarchy": {
+      "policy_recall_at_1": "1/12",
+      "policy_recall_at_1_rate": 0.0833,
+      "policy_recall_at_3": "4/12",
+      "policy_recall_at_3_rate": 0.3333,
+      "policy_primary_recall_at_3": "3/8",
+      "policy_primary_recall_at_3_rate": 0.375,
+      "policy_recall_at_5": "9/12",
+      "policy_recall_at_5_rate": 0.75,
+      "policy_precision_at_5": "9/20",
+      "policy_precision_at_5_rate": 0.45,
+      "section_recall_at_5": "7/49",
+      "section_recall_at_5_rate": 0.1429,
+      "section_recall_at_10": "7/49",
+      "section_recall_at_10_rate": 0.1429,
+      "multi_policy_coverage_at_10": "2/9",
+      "multi_policy_coverage_at_10_rate": 0.2222,
+      "avg_query_latency_ms": 147.37,
+      "missed_relevant_policies_top5": [
+        {
+          "reg": "pair1_rule",
+          "missed_top5": [
+            "b04_pol_rights"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "missed_top5": [
+            "b05_pol_comp"
+          ]
+        },
+        {
+          "reg": "b03_rbi_dpss",
+          "missed_top5": [
+            "scan_pure"
+          ]
+        }
+      ],
+      "false_positive_candidates_top5": [
+        {
+          "reg": "pair3_rule",
+          "fp_top5": [
+            "b07_pol_card",
+            "scan_hybrid"
+          ]
+        },
+        {
+          "reg": "pair1_rule",
+          "fp_top5": [
+            "b07_pol_card",
+            "bob_prot_2023",
+            "scan_hybrid"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "fp_top5": [
+            "b06_pol_sdbr",
+            "b07_pol_card",
+            "scan_hybrid"
+          ]
+        },
+        {
+          "reg": "b03_rbi_dpss",
+          "fp_top5": [
+            "scan_hybrid",
+            "b08_pol_disc",
+            "pair2_policy"
+          ]
+        }
+      ]
+    },
+    "semantic": {
+      "policy_recall_at_1": "3/12",
+      "policy_recall_at_1_rate": 0.25,
+      "policy_recall_at_3": "7/12",
+      "policy_recall_at_3_rate": 0.5833,
+      "policy_primary_recall_at_3": "7/8",
+      "policy_primary_recall_at_3_rate": 0.875,
+      "policy_recall_at_5": "9/12",
+      "policy_recall_at_5_rate": 0.75,
+      "policy_precision_at_5": "9/20",
+      "policy_precision_at_5_rate": 0.45,
+      "section_recall_at_5": "5/49",
+      "section_recall_at_5_rate": 0.102,
+      "section_recall_at_10": "9/49",
+      "section_recall_at_10_rate": 0.1837,
+      "multi_policy_coverage_at_10": "3/9",
+      "multi_policy_coverage_at_10_rate": 0.3333,
+      "avg_query_latency_ms": 319.75,
+      "missed_relevant_policies_top5": [
+        {
+          "reg": "pair3_rule",
+          "missed_top5": [
+            "b04_pol_rights"
+          ]
+        },
+        {
+          "reg": "pair1_rule",
+          "missed_top5": [
+            "b04_pol_rights"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "missed_top5": [
+            "b05_pol_comp"
+          ]
+        }
+      ],
+      "false_positive_candidates_top5": [
+        {
+          "reg": "pair3_rule",
+          "fp_top5": [
+            "pair1_policy",
+            "scan_pure",
+            "b08_pol_disc"
+          ]
+        },
+        {
+          "reg": "pair1_rule",
+          "fp_top5": [
+            "bob_prot_2023",
+            "pair3_policy",
+            "b07_pol_card"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "fp_top5": [
+            "b07_pol_card",
+            "scan_hybrid",
+            "scan_pure"
+          ]
+        },
+        {
+          "reg": "b03_rbi_dpss",
+          "fp_top5": [
+            "pair2_policy",
+            "b08_pol_disc"
+          ]
+        }
+      ]
+    },
+    "hybrid_graph": {
+      "policy_recall_at_1": "2/12",
+      "policy_recall_at_1_rate": 0.1667,
+      "policy_recall_at_3": "6/12",
+      "policy_recall_at_3_rate": 0.5,
+      "policy_primary_recall_at_3": "5/8",
+      "policy_primary_recall_at_3_rate": 0.625,
+      "policy_recall_at_5": "9/12",
+      "policy_recall_at_5_rate": 0.75,
+      "policy_precision_at_5": "9/20",
+      "policy_precision_at_5_rate": 0.45,
+      "section_recall_at_5": "4/49",
+      "section_recall_at_5_rate": 0.0816,
+      "section_recall_at_10": "10/49",
+      "section_recall_at_10_rate": 0.2041,
+      "multi_policy_coverage_at_10": "2/9",
+      "multi_policy_coverage_at_10_rate": 0.2222,
+      "avg_query_latency_ms": 323.99,
+      "missed_relevant_policies_top5": [
+        {
+          "reg": "pair1_rule",
+          "missed_top5": [
+            "b04_pol_rights"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "missed_top5": [
+            "b05_pol_comp"
+          ]
+        },
+        {
+          "reg": "b03_rbi_dpss",
+          "missed_top5": [
+            "scan_pure"
+          ]
+        }
+      ],
+      "false_positive_candidates_top5": [
+        {
+          "reg": "pair3_rule",
+          "fp_top5": [
+            "b07_pol_card",
+            "scan_hybrid"
+          ]
+        },
+        {
+          "reg": "pair1_rule",
+          "fp_top5": [
+            "bob_prot_2023",
+            "b07_pol_card",
+            "pair3_policy"
+          ]
+        },
+        {
+          "reg": "pair2_rule",
+          "fp_top5": [
+            "b06_pol_sdbr",
+            "b07_pol_card",
+            "scan_hybrid"
+          ]
+        },
+        {
+          "reg": "b03_rbi_dpss",
+          "fp_top5": [
+            "scan_hybrid",
+            "b08_pol_disc",
+            "pair2_policy"
+          ]
+        }
+      ]
+    }
+  }
+}
