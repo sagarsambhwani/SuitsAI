@@ -17,10 +17,21 @@ RE_DATE_TEXT = re.compile(
     re.IGNORECASE,
 )
 RE_VERSION_TEXT = re.compile(r"\b(?:version(?:\s+number|\s+no\.?)?|rev\.?)\s*[:\-]?\s*(\d+(?:\.\d+)*)\b", re.IGNORECASE)
-# Conservative header-only self-identification (never guesses from filename).
-RE_HEADER_ORG = re.compile(
-    r"\b((?:reserve bank of india|the\s+[a-z][a-z\s]{2,40}bank(?:\s+limited|\s+ltd\.?)?|"
-    r"[a-z][a-z\s]{2,35}bank(?:\s+of\s+[a-z]+|\s+limited|\s+ltd\.?)?))\b",
+# Strict single-line legal-entity header extraction (fail-closed: ambiguous/prose matches remain 'unknown').
+RE_RBI_EXACT = re.compile(r"\b(Reserve Bank of India)\b", re.IGNORECASE)
+RE_BANK_OF_X = re.compile(r"\b(Bank of [A-Z][a-z]+(?:[ \t]+of[ \t]+[A-Z][a-z]+)?)\b")
+RE_UNION_STYLE = re.compile(r"\b([A-Z][a-z]+ Bank of [A-Z][a-z]+)\b")
+RE_NAMED_BANK_LTD = re.compile(
+    r"\b((?:THE[ \t]+)?[A-Z][A-Za-z&]*(?:[ \t]+[A-Z][A-Za-z&]*){0,2}[ \t]+BANK(?:[ \t]+LIMITED|[ \t]+LTD\.?)?)\b"
+)
+RE_ORG_BAD_WORDS = re.compile(
+    r"\b(?:policy|guidelines|directions|circular|credit|card|customer|protection|compensation|"
+    r"transaction|transactions|endeavour|commercial|rural|cooperative|co-operative|member|any|each|every|"
+    r"this|that|the bank|our bank|a bank)\b",
+    re.IGNORECASE,
+)
+RE_TITLE_YEAR_VER = re.compile(
+    r"\b(?:20\d{2}\s*[-–/]\s*\d{2,4}|20\d{2}|v(?:er(?:sion)?)?\.?\s*\d+(?:\.\d+)*|an\s+inclusive\s+one)\b",
     re.IGNORECASE,
 )
 
@@ -33,6 +44,7 @@ CREATE TABLE IF NOT EXISTS documents (
     institution_source TEXT NOT NULL,
     doc_type TEXT NOT NULL,
     title TEXT NOT NULL,
+    policy_family TEXT,
     publication_date TEXT,
     effective_date TEXT,
     version TEXT,
@@ -81,9 +93,27 @@ CREATE TABLE IF NOT EXISTS embeddings (
 """
 
 
+def _clean_org_candidate(cand: str) -> str | None:
+    s = re.sub(r"\s+", " ", cand).strip(" .,:;-–")
+    if len(s) < 6 or len(s) > 48:
+        return None
+    if RE_ORG_BAD_WORDS.search(s):
+        return None
+    words = s.split()
+    if len(words) < 2 or words[0].lower() in ("of", "and", "in", "by", "to", "for", "with", "at"):
+        return None
+    return s
+
+
 def _extract_header_metadata(canonical: dict) -> dict:
     """Extract only explicit text-present metadata; leave everything else 'unknown' / None."""
     p1_nodes = [n for n in canonical["nodes"] if 1 in n["pages"] and not n.get("is_metadata_header")]
+    # Restrict org detection to title/heading/short cover blocks (first 6 nodes on p.1, <= 180 chars).
+    cover_lines = [
+        n["text"][:180] for n in p1_nodes[:6]
+        if n["kind"] in ("heading", "paragraph", "clause") and len(n["text"]) <= 220
+    ]
+    cover_text = "\n".join(cover_lines)
     p1_text = " ".join(n["text"] for n in p1_nodes)[:1200]
     first_heading = next(
         (n["title"].strip() for n in canonical["nodes"] if n["kind"] == "heading" and n.get("title")),
@@ -93,12 +123,17 @@ def _extract_header_metadata(canonical: dict) -> dict:
 
     institution = "unknown"
     inst_src = "unknown"
-    m_org = RE_HEADER_ORG.search(p1_text[:500])
-    if m_org:
-        cand = re.sub(r"\s+", " ", m_org.group(1)).strip()
-        if len(cand) >= 6:
-            institution = cand
-            inst_src = "text_header"
+    if RE_RBI_EXACT.search(cover_text):
+        institution, inst_src = "Reserve Bank of India", "cover_header"
+    else:
+        for rx in (RE_UNION_STYLE, RE_BANK_OF_X, RE_NAMED_BANK_LTD):
+            for m in rx.finditer(cover_text):
+                cleaned = _clean_org_candidate(m.group(1))
+                if cleaned:
+                    institution, inst_src = cleaned, "cover_header"
+                    break
+            if institution != "unknown":
+                break
 
     pub_date = None
     eff_date = None
@@ -123,6 +158,14 @@ def _extract_header_metadata(canonical: dict) -> dict:
     }
 
 
+def _normalize_family_title(title: str) -> str:
+    if not title or title == "unknown":
+        return ""
+    s = RE_TITLE_YEAR_VER.sub(" ", title)
+    s = re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+    return re.sub(r"\s+", " ", s)
+
+
 class DocumentCatalogue:
     """Thin SQLite catalogue over canonical reconstruction artifacts."""
 
@@ -133,6 +176,11 @@ class DocumentCatalogue:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON;")
         self.conn.executescript(SCHEMA_SQL)
+        # Lightweight forward migration for Phase 32A SQLite DBs missing policy_family.
+        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(documents)").fetchall()}
+        if "policy_family" not in cols:
+            self.conn.execute("ALTER TABLE documents ADD COLUMN policy_family TEXT")
+            self.conn.commit()
 
     def close(self):
         self.conn.close()
@@ -257,6 +305,69 @@ class DocumentCatalogue:
         row = self.conn.execute("SELECT * FROM nodes WHERE node_id = ?", (node_id,)).fetchone()
         return self._node_row(row) if row else None
 
+    def refresh_metadata_and_families(self, *, doc_type: str | None = "policy") -> dict[str, list[str]]:
+        """Recompute cover-only institution metadata (fail-closed) and group policy versions.
+
+        Never drops older versions and never assumes the newest document is legally applicable.
+        """
+        docs = self.list_documents(doc_type=doc_type)
+        # Re-extract conservative institution metadata for any doc currently tagged text_header.
+        with self.conn:
+            for d in docs:
+                if d["institution_source"] == "text_header":
+                    p1_nodes = [
+                        n for n in self.get_nodes(doc_keys=[d["doc_key"]])
+                        if 1 in n["pages"] and not n.get("is_metadata_header")
+                    ]
+                    fake_canon = {"nodes": p1_nodes}
+                    ext = _extract_header_metadata(fake_canon)
+                    self.conn.execute(
+                        "UPDATE documents SET institution=?, institution_source=? WHERE doc_key=?",
+                        (ext["institution"], ext["institution_source"], d["doc_key"]),
+                    )
+
+        # Group versions of the same policy by normalized year/version-stripped title + compatible org.
+        docs = self.list_documents(doc_type=doc_type)
+        families: dict[str, list[str]] = {}
+        assigned: dict[str, str] = {}
+        for i, a in enumerate(docs):
+            ta = _normalize_family_title(a["title"])
+            if len(ta.split()) < 2:
+                continue
+            ia = a["institution"].lower()
+            toc_a = {re.sub(r"\W+", " ", (t.get("title") or "").lower()).strip() for t in a["toc"] if t.get("title")}
+            group_members = [a["doc_key"]]
+            if a["doc_key"] in assigned:
+                continue
+            for b in docs[i + 1:]:
+                if b["doc_key"] in assigned:
+                    continue
+                tb = _normalize_family_title(b["title"])
+                ib = b["institution"].lower()
+                if ta != tb:
+                    continue
+                # Conflicting known institutions are distinct banks, NEVER merged.
+                if ia != "unknown" and ib != "unknown" and ia != ib:
+                    continue
+                if ia == "unknown" and ib == "unknown":
+                    toc_b = {re.sub(r"\W+", " ", (t.get("title") or "").lower()).strip() for t in b["toc"] if t.get("title")}
+                    if toc_a and toc_b:
+                        jacc = len(toc_a & toc_b) / max(1, len(toc_a | toc_b))
+                        if jacc < 0.50:
+                            continue
+                group_members.append(b["doc_key"])
+            if len(group_members) >= 2:
+                fam_id = f"family:{ta.replace(' ', '_')[:40]}"
+                families[fam_id] = group_members
+                for dk in group_members:
+                    assigned[dk] = fam_id
+
+        with self.conn:
+            for d in docs:
+                fam = assigned.get(d["doc_key"])
+                self.conn.execute("UPDATE documents SET policy_family=? WHERE doc_key=?", (fam, d["doc_key"]))
+        return families
+
     def get_neighbors(self, doc_key: str, node_id: str) -> list[tuple[str, str]]:
         """1-hop undirected structural neighbors [(neighbor_id, edge_type)]."""
         out = []
@@ -271,6 +382,31 @@ class DocumentCatalogue:
             if r["src_id"] != node_id:
                 out.append((r["src_id"], r["edge_type"]))
         return out
+
+    def get_directional_neighbors(self, doc_key: str, node_id: str) -> dict[str, list[str]]:
+        """Typed directional neighbors for bounded Phase 32B structural context expansion."""
+        res = {"parent": [], "subclauses": [], "referenced": [], "footnotes": []}
+        for r in self.conn.execute(
+            "SELECT dst_id, edge_type FROM edges WHERE doc_key = ? AND src_id = ?", (doc_key, node_id)
+        ):
+            et, dst = r["edge_type"], r["dst_id"]
+            if dst == node_id:
+                continue
+            if et == "CONTAINS":
+                res["subclauses"].append(dst)
+            elif et == "REFERENCES":
+                res["referenced"].append(dst)
+            elif et == "HAS_FOOTNOTE":
+                res["footnotes"].append(dst)
+        for r in self.conn.execute(
+            "SELECT src_id, edge_type FROM edges WHERE doc_key = ? AND dst_id = ?", (doc_key, node_id)
+        ):
+            et, src = r["edge_type"], r["src_id"]
+            if src == node_id:
+                continue
+            if et == "CONTAINS":
+                res["parent"].append(src)
+        return res
 
     def load_embeddings(self, model: str, node_ids: list[str]) -> dict[str, bytes]:
         if not node_ids:
@@ -304,6 +440,7 @@ class DocumentCatalogue:
             "institution_source": row["institution_source"],
             "doc_type": row["doc_type"],
             "title": row["title"],
+            "policy_family": row["policy_family"] if "policy_family" in row.keys() else None,
             "publication_date": row["publication_date"],
             "effective_date": row["effective_date"],
             "version": row["version"],

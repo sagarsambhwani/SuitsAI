@@ -1,0 +1,571 @@
+{
+  "phase": "32b_hierarchical_retrieval",
+  "judgments_sha256": "015cc365da97c4133a4d86257e0bab91fe27149aee25b5ff20e53d1a826c7e41",
+  "label_status": "provisional_visual_labels_not_human_verified",
+  "equal_candidate_budgets": [
+    5,
+    10
+  ],
+  "equal_direct_token_budget": 2000,
+  "new_holdouts_consumed": 0,
+  "llm_calls": 0,
+  "policy_families": {
+    "family:disclosure_policy": [
+      "b08_pol_disc",
+      "pair2_policy"
+    ]
+  },
+  "catalogue_metadata_after_fix": [
+    {
+      "doc_key": "b04_pol_rights",
+      "institution": "THE NAINITAL BANK LIMITED",
+      "institution_source": "cover_header",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "b05_pol_comp",
+      "institution": "DCB BANK",
+      "institution_source": "cover_header",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "b06_pol_sdbr",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "b07_pol_card",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "b08_pol_disc",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": "family:disclosure_policy",
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "b09_scan_hr",
+      "institution": "Bank of Baroda",
+      "institution_source": "cover_header",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "b10_scan_csr",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "bob_prot_2023",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "pair1_policy",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": null,
+      "version": "1.4",
+      "publication_date": "March 05, 2024"
+    },
+    {
+      "doc_key": "pair2_policy",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": "family:disclosure_policy",
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "pair3_policy",
+      "institution": "THE NAINITAL BANK LIMITED",
+      "institution_source": "cover_header",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "scan_hybrid",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    },
+    {
+      "doc_key": "scan_pure",
+      "institution": "unknown",
+      "institution_source": "unknown",
+      "policy_family": null,
+      "version": null,
+      "publication_date": null
+    }
+  ],
+  "total_wall_seconds": 23.44,
+  "rss_mb": 162.8,
+  "peak_rss_mb": 177.3,
+  "viewer_html": "F:\\NewWorkspace\\VoyagerAI-32b\\data\\phase32b\\viewer\\index.html",
+  "example_evidence_package": "F:\\NewWorkspace\\VoyagerAI-32b\\data\\phase32b\\example_evidence_package.json",
+  "scorecard": {
+    "bm25_flat": {
+      "policy_recall_at_3": "6/12",
+      "policy_recall_at_3_rate": 0.5,
+      "policy_primary_recall_at_3": "4/8",
+      "policy_primary_recall_at_3_rate": 0.5,
+      "policy_recall_at_5": "9/12",
+      "policy_recall_at_5_rate": 0.75,
+      "stage1_sections_outside_top4": "11/49",
+      "section_recall_at_5_direct": "6/49",
+      "section_recall_at_5_direct_rate": 0.1224,
+      "section_recall_at_10_direct": "11/49",
+      "section_recall_at_10_direct_rate": 0.2245,
+      "section_recall_at_10_token_budget_2k": "9/49",
+      "section_recall_at_10_token_budget_2k_rate": 0.1837,
+      "section_precision_at_10": "11/90",
+      "section_precision_at_10_rate": 0.1222,
+      "recovered_via_expanded_context": "0/49",
+      "recovered_via_global_path": "0/49",
+      "combined_recall_direct_plus_ctx": "11/49",
+      "combined_recall_direct_plus_ctx_rate": 0.2245,
+      "complete_obligation_coverage_direct": "0/9",
+      "complete_obligation_coverage_with_ctx": "0/9",
+      "multi_policy_coverage_at_10": "3/9",
+      "multi_policy_coverage_at_10_rate": 0.3333,
+      "avg_direct_tokens": 3187.3,
+      "avg_total_tokens_incl_ctx": 3187.3,
+      "avg_query_latency_ms": 103.68
+    },
+    "semantic_flat": {
+      "policy_recall_at_3": "7/12",
+      "policy_recall_at_3_rate": 0.5833,
+      "policy_primary_recall_at_3": "7/8",
+      "policy_primary_recall_at_3_rate": 0.875,
+      "policy_recall_at_5": "9/12",
+      "policy_recall_at_5_rate": 0.75,
+      "stage1_sections_outside_top4": "7/49",
+      "section_recall_at_5_direct": "5/49",
+      "section_recall_at_5_direct_rate": 0.102,
+      "section_recall_at_10_direct": "9/49",
+      "section_recall_at_10_direct_rate": 0.1837,
+      "section_recall_at_10_token_budget_2k": "6/49",
+      "section_recall_at_10_token_budget_2k_rate": 0.1224,
+      "section_precision_at_10": "9/90",
+      "section_precision_at_10_rate": 0.1,
+      "recovered_via_expanded_context": "0/49",
+      "recovered_via_global_path": "0/49",
+      "combined_recall_direct_plus_ctx": "9/49",
+      "combined_recall_direct_plus_ctx_rate": 0.1837,
+      "complete_obligation_coverage_direct": "0/9",
+      "complete_obligation_coverage_with_ctx": "0/9",
+      "multi_policy_coverage_at_10": "3/9",
+      "multi_policy_coverage_at_10_rate": 0.3333,
+      "avg_direct_tokens": 2954.0,
+      "avg_total_tokens_incl_ctx": 2954.0,
+      "avg_query_latency_ms": 205.55
+    },
+    "two_stage": {
+      "policy_recall_at_3": "7/12",
+      "policy_recall_at_3_rate": 0.5833,
+      "policy_primary_recall_at_3": "6/8",
+      "policy_primary_recall_at_3_rate": 0.75,
+      "policy_recall_at_5": "8/12",
+      "policy_recall_at_5_rate": 0.6667,
+      "stage1_sections_outside_top4": "9/49",
+      "section_recall_at_5_direct": "5/49",
+      "section_recall_at_5_direct_rate": 0.102,
+      "section_recall_at_10_direct": "11/49",
+      "section_recall_at_10_direct_rate": 0.2245,
+      "section_recall_at_10_token_budget_2k": "8/49",
+      "section_recall_at_10_token_budget_2k_rate": 0.1633,
+      "section_precision_at_10": "11/90",
+      "section_precision_at_10_rate": 0.1222,
+      "recovered_via_expanded_context": "0/49",
+      "recovered_via_global_path": "0/49",
+      "combined_recall_direct_plus_ctx": "11/49",
+      "combined_recall_direct_plus_ctx_rate": 0.2245,
+      "complete_obligation_coverage_direct": "0/9",
+      "complete_obligation_coverage_with_ctx": "0/9",
+      "multi_policy_coverage_at_10": "3/9",
+      "multi_policy_coverage_at_10_rate": 0.3333,
+      "avg_direct_tokens": 2603.7,
+      "avg_total_tokens_incl_ctx": 2603.7,
+      "avg_query_latency_ms": 193.69
+    },
+    "two_stage_graph": {
+      "policy_recall_at_3": "7/12",
+      "policy_recall_at_3_rate": 0.5833,
+      "policy_primary_recall_at_3": "6/8",
+      "policy_primary_recall_at_3_rate": 0.75,
+      "policy_recall_at_5": "8/12",
+      "policy_recall_at_5_rate": 0.6667,
+      "stage1_sections_outside_top4": "9/49",
+      "section_recall_at_5_direct": "5/49",
+      "section_recall_at_5_direct_rate": 0.102,
+      "section_recall_at_10_direct": "11/49",
+      "section_recall_at_10_direct_rate": 0.2245,
+      "section_recall_at_10_token_budget_2k": "8/49",
+      "section_recall_at_10_token_budget_2k_rate": 0.1633,
+      "section_precision_at_10": "11/90",
+      "section_precision_at_10_rate": 0.1222,
+      "recovered_via_expanded_context": "7/49",
+      "recovered_via_global_path": "0/49",
+      "combined_recall_direct_plus_ctx": "18/49",
+      "combined_recall_direct_plus_ctx_rate": 0.3673,
+      "complete_obligation_coverage_direct": "0/9",
+      "complete_obligation_coverage_with_ctx": "0/9",
+      "multi_policy_coverage_at_10": "3/9",
+      "multi_policy_coverage_at_10_rate": 0.3333,
+      "avg_direct_tokens": 2603.7,
+      "avg_total_tokens_incl_ctx": 3923.1,
+      "avg_query_latency_ms": 223.71
+    },
+    "two_stage_global_recovery": {
+      "policy_recall_at_3": "7/12",
+      "policy_recall_at_3_rate": 0.5833,
+      "policy_primary_recall_at_3": "6/8",
+      "policy_primary_recall_at_3_rate": 0.75,
+      "policy_recall_at_5": "8/12",
+      "policy_recall_at_5_rate": 0.6667,
+      "stage1_sections_outside_top4": "9/49",
+      "section_recall_at_5_direct": "5/49",
+      "section_recall_at_5_direct_rate": 0.102,
+      "section_recall_at_10_direct": "7/49",
+      "section_recall_at_10_direct_rate": 0.1429,
+      "section_recall_at_10_token_budget_2k": "7/49",
+      "section_recall_at_10_token_budget_2k_rate": 0.1429,
+      "section_precision_at_10": "7/90",
+      "section_precision_at_10_rate": 0.0778,
+      "recovered_via_expanded_context": "7/49",
+      "recovered_via_global_path": "0/49",
+      "combined_recall_direct_plus_ctx": "14/49",
+      "combined_recall_direct_plus_ctx_rate": 0.2857,
+      "complete_obligation_coverage_direct": "0/9",
+      "complete_obligation_coverage_with_ctx": "0/9",
+      "multi_policy_coverage_at_10": "3/9",
+      "multi_policy_coverage_at_10_rate": 0.3333,
+      "avg_direct_tokens": 2588.0,
+      "avg_total_tokens_incl_ctx": 3918.0,
+      "avg_query_latency_ms": 200.57
+    }
+  },
+  "unlabeled_candidates_for_adjudication": {
+    "pair3_rule:N065": [
+      {
+        "node_id": "bob_prot_2023:N012",
+        "doc_key": "bob_prot_2023",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "iii) Scenario 3: Third Party Breach \u2013 Unauthorized Electronic Banking Transaction happened due to Third party breach where the deficiency li"
+      },
+      {
+        "node_id": "pair3_policy:N051",
+        "doc_key": "pair3_policy",
+        "rank": 2,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "Reversal Timeline for Zero Liability/ Limited Liability of customer If customer is eligible for compensation in scenario 2 & 3 then Bank wil"
+      },
+      {
+        "node_id": "scan_pure:N070",
+        "doc_key": "scan_pure",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "(i) In cases where the responsibility for the unauthorised electronic banking transaction lies neither with the bank nor with the custorzer,"
+      },
+      {
+        "node_id": "pair2_policy:N192",
+        "doc_key": "pair2_policy",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "| S.No List of Disclosure Items To be included in Responsibility |  |  |  |\n| --- | --- | --- | --- |\n|  | instruments, etc.). Commercial ba"
+      },
+      {
+        "node_id": "bob_prot_2023:N028",
+        "doc_key": "bob_prot_2023",
+        "rank": 5,
+        "stage": "stage2_per_policy_rank_2",
+        "preview": "Maximum Liability of a customer. (Fraudulent transaction reported to the Bank within 4 to 7 days)"
+      }
+    ],
+    "pair3_rule:N066": [
+      {
+        "node_id": "bob_prot_2023:N021",
+        "doc_key": "bob_prot_2023",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "7. Customer\u2019s Responsibility: - Bank will not be under obligation and responsible for loss to the customers due to customer\u2019s carelessness i"
+      },
+      {
+        "node_id": "pair3_policy:N072",
+        "doc_key": "pair3_policy",
+        "rank": 2,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "12. Customer Responsibility: - Bank will not be under any obligation and responsible for any loss to the customer due to customer\u2019s careless"
+      },
+      {
+        "node_id": "scan_pure:N069",
+        "doc_key": "scan_pure",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "(b) Limited Liability of a Customer: A customer shall be liable for the loss occurring due to unauthor sed transactions in the following cas"
+      },
+      {
+        "node_id": "pair2_policy:N109",
+        "doc_key": "pair2_policy",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "In order to encourage market discipline, Reserve Bank of India has over the years developed a set of disclosure requirements, which allow th"
+      }
+    ],
+    "pair3_rule:N069": [
+      {
+        "node_id": "bob_prot_2023:N019",
+        "doc_key": "bob_prot_2023",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "iii) The timeline for resolving all such complaint will be 90 days from the date of receipt of the complaint. Customer is required to provid"
+      },
+      {
+        "node_id": "pair3_policy:N051",
+        "doc_key": "pair3_policy",
+        "rank": 2,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "Reversal Timeline for Zero Liability/ Limited Liability of customer If customer is eligible for compensation in scenario 2 & 3 then Bank wil"
+      },
+      {
+        "node_id": "scan_pure:N073",
+        "doc_key": "scan_pure",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "(i) a complaint is resolved and liability of the customer, if any, established within 90 days from the date of receipt of the complaint, and"
+      },
+      {
+        "node_id": "pair2_policy:N140",
+        "doc_key": "pair2_policy",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "9.4.2. Proceedings initiated against the Bank by other regulatory or Government bodies within a reasonable time but not later than 30 days f"
+      },
+      {
+        "node_id": "bob_prot_2023:N021",
+        "doc_key": "bob_prot_2023",
+        "rank": 5,
+        "stage": "stage2_per_policy_rank_2",
+        "preview": "7. Customer\u2019s Responsibility: - Bank will not be under obligation and responsible for loss to the customers due to customer\u2019s carelessness i"
+      }
+    ],
+    "pair1_rule:N027": [
+      {
+        "node_id": "pair1_policy:N052",
+        "doc_key": "pair1_policy",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "| 7a | Delay in crediting beneficiary\u2019s account or reversal of amount. | Beneficiary bank to reverse the uncredited transaction within T+ 1 "
+      },
+      {
+        "node_id": "b07_pol_card:N107",
+        "doc_key": "b07_pol_card",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "2.95% per month shall be charged on the total outstanding and a late payment fee at specified rate shall also be levied. o Goods and Service"
+      },
+      {
+        "node_id": "pair3_policy:N024",
+        "doc_key": "pair3_policy",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "| Table 2 |  |\n| --- | --- |\n| Summary of Customer\u2019s Liability |  |\n| Time taken to report the fraudulent transaction from the date of recei"
+      }
+    ],
+    "pair1_rule:N036": [
+      {
+        "node_id": "pair1_policy:N047",
+        "doc_key": "pair1_policy",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "It is mandatory for bank to reimburse the customer; the amount wrongfully debit on account of failed ATM within a maximum period of 5 workin"
+      },
+      {
+        "node_id": "scan_pure:N073",
+        "doc_key": "scan_pure",
+        "rank": 2,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "(i) a complaint is resolved and liability of the customer, if any, established within 90 days from the date of receipt of the complaint, and"
+      },
+      {
+        "node_id": "b07_pol_card:N197",
+        "doc_key": "b07_pol_card",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "prima facie there is fraud and it happened without connivance or negligence of the customer, Bank shall initiate the chargeback to get back "
+      },
+      {
+        "node_id": "pair3_policy:N009",
+        "doc_key": "pair3_policy",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "With the increased thrust on financial inclusion and customer protection and considering the recent surge in customer grievances relating to"
+      },
+      {
+        "node_id": "pair1_policy:N060",
+        "doc_key": "pair1_policy",
+        "rank": 5,
+        "stage": "stage2_per_policy_rank_2",
+        "preview": "- If decision is in favour of customer than ATM Cell will credit the customer\u2019s account by next working day upon receiving the amount from a"
+      }
+    ],
+    "pair1_rule:N041": [
+      {
+        "node_id": "b07_pol_card:N107",
+        "doc_key": "b07_pol_card",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "2.95% per month shall be charged on the total outstanding and a late payment fee at specified rate shall also be levied. o Goods and Service"
+      },
+      {
+        "node_id": "pair3_policy:N051",
+        "doc_key": "pair3_policy",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "Reversal Timeline for Zero Liability/ Limited Liability of customer If customer is eligible for compensation in scenario 2 & 3 then Bank wil"
+      },
+      {
+        "node_id": "pair1_policy:N051",
+        "doc_key": "pair1_policy",
+        "rank": 5,
+        "stage": "stage2_per_policy_rank_2",
+        "preview": "| 2a | Card to card transfer Card account debited but the beneficiary card account not credited. **(will be applicable when bank Introduces "
+      }
+    ],
+    "pair2_rule:N025": [
+      {
+        "node_id": "b07_pol_card:N189",
+        "doc_key": "b07_pol_card",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "2. Bank shall have built-in internal controls for effective functioning and customer service. These shall include Concurrent audit, Manageme"
+      },
+      {
+        "node_id": "b08_pol_disc:N134",
+        "doc_key": "b08_pol_disc",
+        "rank": 2,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "In order to encourage market discipline, Reserve Bank of India has over the years developed a set of disclosure requirements, which allow th"
+      },
+      {
+        "node_id": "pair2_policy:N109",
+        "doc_key": "pair2_policy",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "In order to encourage market discipline, Reserve Bank of India has over the years developed a set of disclosure requirements, which allow th"
+      },
+      {
+        "node_id": "scan_hybrid:N133",
+        "doc_key": "scan_hybrid",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "6. REVISION / REVIEW: ACE of the Bank shall have power to permit amendment in this Policy, subject to approval of the Board in next Board Me"
+      },
+      {
+        "node_id": "b07_pol_card:N063",
+        "doc_key": "b07_pol_card",
+        "rank": 5,
+        "stage": "stage2_per_policy_rank_2",
+        "preview": "b) Form factors shall be subject to all the specific and general guidelines applicable to the respective cards. c) Bank shall provide option"
+      }
+    ],
+    "pair2_rule:N032": [
+      {
+        "node_id": "b07_pol_card:N063",
+        "doc_key": "b07_pol_card",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "b) Form factors shall be subject to all the specific and general guidelines applicable to the respective cards. c) Bank shall provide option"
+      },
+      {
+        "node_id": "b08_pol_disc:N134",
+        "doc_key": "b08_pol_disc",
+        "rank": 2,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "In order to encourage market discipline, Reserve Bank of India has over the years developed a set of disclosure requirements, which allow th"
+      },
+      {
+        "node_id": "pair2_policy:N109",
+        "doc_key": "pair2_policy",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "In order to encourage market discipline, Reserve Bank of India has over the years developed a set of disclosure requirements, which allow th"
+      },
+      {
+        "node_id": "scan_hybrid:N133",
+        "doc_key": "scan_hybrid",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "6. REVISION / REVIEW: ACE of the Bank shall have power to permit amendment in this Policy, subject to approval of the Board in next Board Me"
+      },
+      {
+        "node_id": "b07_pol_card:N151",
+        "doc_key": "b07_pol_card",
+        "rank": 5,
+        "stage": "stage2_per_policy_rank_2",
+        "preview": "4. Bank shall ensure that their Call Centre staff are trained adequately to competently handle and escalate a complaint, if necessary."
+      }
+    ],
+    "b03_rbi_dpss:N011": [
+      {
+        "node_id": "pair2_policy:N192",
+        "doc_key": "pair2_policy",
+        "rank": 1,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "| S.No List of Disclosure Items To be included in Responsibility |  |  |  |\n| --- | --- | --- | --- |\n|  | instruments, etc.). Commercial ba"
+      },
+      {
+        "node_id": "b08_pol_disc:N140",
+        "doc_key": "b08_pol_disc",
+        "rank": 2,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "\u27a2 Particulars of resolution plan and restructuring under Reserve Bank of India"
+      },
+      {
+        "node_id": "b07_pol_card:N005",
+        "doc_key": "b07_pol_card",
+        "rank": 3,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "| 1. The basic objective of the Credit Card policy of the Bank is to provide a framework of |  |  |  |  |\n| --- | --- | --- | --- | --- |\n| "
+      },
+      {
+        "node_id": "scan_hybrid:N052",
+        "doc_key": "scan_hybrid",
+        "rank": 4,
+        "stage": "stage2_per_policy_rank_1",
+        "preview": "(c) investigation under the provisions of Chapter XIV of the Companies Act, 2013 along with the following details pertaining to the actions("
+      },
+      {
+        "node_id": "pair2_policy:N193",
+        "doc_key": "pair2_policy",
+        "rank": 5,
+        "stage": "stage2_per_policy_rank_2",
+        "preview": "| S.No List of Disclosure Items To be included in Responsibility |  |  |  |\n| --- | --- | --- | --- |\n| iii | Overseas assets, NPAs and reve"
+      }
+    ]
+  }
+}
