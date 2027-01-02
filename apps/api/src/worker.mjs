@@ -1158,6 +1158,11 @@ export async function handleRequest(req, env, now = Date.now()) {
         if ((hbUpd?.meta?.changes ?? 0) !== 1) {
           return err(409, 'stale_lease', 'Lease is no longer active.', env, req)
         }
+        await env.JOBS_DB
+          .prepare('UPDATE storage_budget SET worker_last_seen_at = ? WHERE id = 1')
+          .bind(now)
+          .run()
+          .catch(() => {})
         const updated = await env.JOBS_DB.prepare('SELECT * FROM jobs WHERE id = ?').bind(hb[1]).first()
         return json(200, { job: publicJob(updated) }, env, req)
       }

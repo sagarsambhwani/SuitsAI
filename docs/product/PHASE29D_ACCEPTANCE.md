@@ -57,10 +57,17 @@ Synthetic pair (generated in scratch, no fixtures modified):
    ```
 2. Double-click `apps\worker\start-worker.cmd`. Keep the window open while processing jobs; the SuitsAI UI will show **Laptop worker: Online** within ~10 seconds.
 
+## Final closeout checks (before merging 29B–29D into `recovery/product-v1`)
+
+- **Heartbeat presence:** `apps/api/src/worker.mjs` now updates `storage_budget.worker_last_seen_at` on both `/v1/worker/claim` and `/v1/worker/jobs/:id/heartbeat`, so the worker stays `Online` during >35s inference runs. (`apps/api`: **10/10** passing.)
+- **Windows launcher verified:** Ran `apps/worker/start-worker.cmd` with a real gitignored `.env.worker` file; it launched cleanly and brought the live UI indicator to **`Laptop worker: Online`**.
+- **Final live browser test on latest deployment (`dpl_6P6vhFPRpXqWbpyh3p1j1tws139W`):** Verified `workerOnline: true`, `noDuplicateText: true`, `mobileNoOverflow: true` (`390×844`), `consoleWarningsErrors: []` (CSP fallback notice gone), and `pageErrors: []`.
+- **Deployed Worker parity:** Live `suitsai-jobs-api` carries the exact same runtime logic as `apps/api/src/worker.mjs` (heartbeat update + claim update + `ALLOWED_ORIGIN` + `Access-Control-Expose-Headers`). Note: minor comment-only byte difference (`55,097` LF bytes in Git vs `54,890` LF bytes deployed via API patch).
+- **Permanent local credential setup:** Keep raw tokens out of Git/chat/cloud. Store `SUITSAI_API_URL` and `SUITSAI_WORKER_TOKEN` in a gitignored `.env.worker` in the product worktree (`F:/NewWorkspace/VoyagerAI-product/.env.worker`), keep client tokens in browser `sessionStorage` only (paste into **Live jobs**), and store **only SHA-256 hashes** in Cloudflare Worker secret `AUTH_TOKENS_SHA256_JSON`. Rotate the temporary scratch tokens after review and delete the scratch folder.
+
 ## Unresolved issues / honest limitations
 
-- This acceptance test proves the **product workflow** on small synthetic PDFs (55–60s end-to-end with LFM3). **General compliance accuracy on real full-length bank circulars remains unproven** — that belongs to Phase 30.
-- The `worker_last_seen_at` indicator reflects whether the poller polled within the last `35s`; while a job is actively running LFM3 inference (>35s between `claim` calls), it may briefly read `Offline` even though the job banner accurately shows `Running Phase 28 analysis` (from lease heartbeats). Updating `worker_last_seen_at` on `heartbeat` is a trivial future tweak if needed.
-- Raw smoke tokens remain in the conversation scratch directory until rotated.
+- General compliance accuracy on real full-length bank circulars remains unproven — starting in **Phase 30** (`recovery/30-real-world-baseline`).
 - `voyagerai-workspace.vercel.app` alias is still attached alongside `suitsai-workspace.vercel.app`.
-- `recovery/29d-acceptance` is ready for Codex review and has **not** been merged into `recovery/product-v1` or `main`.
+- Temporary scratch tokens in conversation scratch storage should be rotated before long-term daily use.
+
