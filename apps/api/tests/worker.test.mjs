@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { createHash } from 'node:crypto'
-import { handleRequest, runCleanup, validateReviewReport, LIMITS } from '../src/worker.mjs'
+import { handleRequest, runCleanup, validateReviewReport, createDigestRunner, LIMITS } from '../src/worker.mjs'
 
 const MIGRATION = readFileSync(new URL('../migrations/0001_jobs.sql', import.meta.url), 'utf8')
 const CLIENT_A = 'client-a-secret-token-0000000001'
@@ -562,4 +562,112 @@ test('streaming body limit without Content-Length, safe async error catch, and w
   assert.equal(errRes.status, 500)
   const errText = await errRes.text()
   assert.ok(!errText.includes('SECRET SQL'))
+})
+
+test('stale attempt 1 paused before batch cannot delete completed attempt 2 report or alter budget', async () => {
+  const { env, raw } = makeEnv()
+  const t0 = 1_700_000_000_000
+  const rBuf = makePdf('R', 512)
+  const pBuf = makePdf('P', 512)
+  const job = await uploadFullJob(env, rBuf, pBuf, { now: t0 })
+
+  // Attempt 1 claims and uploads its valid report.
+  const c1 = await (await req(env, 'POST', '/v1/worker/claim', { token: WORKER_T, now: t0, body: { worker_id: 'w1' } })).json()
+  assert.equal(c1.job.attempts, 1)
+  const report1 = Buffer.from(JSON.stringify(makeReport(sha(rBuf), sha(pBuf), { attemptTag: 'one' })), 'utf8')
+  const count1 = await uploadReportChunks(env, job.id, 1, c1.lease_token, report1, t0 + 100)
+
+  // Pause attempt 1 right before db.batch() inside handleWorkerComplete.
+  let batchPauseResolve
+  let batchEnteredResolve
+  const batchEntered = new Promise((res) => { batchEnteredResolve = res })
+  const batchGate = new Promise((res) => { batchPauseResolve = res })
+  const origBatch = env.JOBS_DB.batch.bind(env.JOBS_DB)
+  let pauseNextBatch = true
+  env.JOBS_DB.batch = async (stmts) => {
+    if (pauseNextBatch) {
+      pauseNextBatch = false
+      batchEnteredResolve()
+      await batchGate
+    }
+    return origBatch(stmts)
+  }
+
+  const attempt1Complete = req(env, 'POST', `/v1/worker/jobs/${job.id}/complete`, {
+    token: WORKER_T,
+    now: t0 + 200,
+    body: { lease_token: c1.lease_token, attempt: 1, report_size: report1.length, report_sha256: sha(report1), chunk_count: count1 },
+  })
+  await batchEntered
+
+  // While attempt 1 is paused before db.batch(), its lease expires, attempt 2 claims and completes.
+  const t2 = t0 + LIMITS.LEASE_MS + 1000
+  const c2 = await (await req(env, 'POST', '/v1/worker/claim', { token: WORKER_T, now: t2, body: { worker_id: 'w2' } })).json()
+  assert.equal(c2.job.attempts, 2)
+  const report2 = Buffer.from(JSON.stringify(makeReport(sha(rBuf), sha(pBuf), { attemptTag: 'winning-attempt-two' })), 'utf8')
+  const count2 = await uploadReportChunks(env, job.id, 2, c2.lease_token, report2, t2 + 100)
+  const comp2 = await req(env, 'POST', `/v1/worker/jobs/${job.id}/complete`, {
+    token: WORKER_T,
+    now: t2 + 200,
+    body: { lease_token: c2.lease_token, attempt: 2, report_size: report2.length, report_sha256: sha(report2), chunk_count: count2 },
+  })
+  assert.equal(comp2.status, 200)
+
+  // Resume attempt 1's stale db.batch(): must return 409 and NOT delete attempt 2's report or alter budget.
+  batchPauseResolve()
+  const res1 = await attempt1Complete
+  assert.equal(res1.status, 409)
+  assert.equal((await res1.json()).error.code, 'stale_lease')
+
+  assert.equal(raw.prepare('SELECT state, attempts, report_sha256 FROM jobs WHERE id = ?').get(job.id).state, 'completed')
+  assert.equal(raw.prepare('SELECT attempts FROM jobs WHERE id = ?').get(job.id).attempts, 2)
+  assert.equal(raw.prepare('SELECT report_sha256 FROM jobs WHERE id = ?').get(job.id).report_sha256, sha(report2))
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM report_chunks WHERE job_id = ? AND attempt = 2').get(job.id).n, count2)
+  const budget = raw.prepare('SELECT * FROM storage_budget WHERE id = 1').get()
+  assert.equal(budget.active_pdf_bytes, 0)
+  assert.equal(budget.active_pdf_jobs, 0)
+  assert.equal(budget.used_report_bytes, report2.length)
+
+  const fetched = await req(env, 'GET', `/v1/jobs/${job.id}/report`, { token: CLIENT_A, now: t2 + 300 })
+  assert.equal(fetched.status, 200)
+  assert.equal(Buffer.from(await fetched.arrayBuffer()).equals(report2), true)
+})
+
+test('createDigestRunner uses crypto.DigestStream when provided (Cloudflare runtime path)', async () => {
+  let constructedWith = null
+  const fed = []
+  const origDesc = Object.getOwnPropertyDescriptor(crypto, 'DigestStream')
+  Object.defineProperty(crypto, 'DigestStream', {
+    configurable: true,
+    value: class FakeDigestStream {
+      constructor(algo) {
+        constructedWith = algo
+        this._done = null
+        this.digest = new Promise((resolve) => { this._done = resolve })
+      }
+      getWriter() {
+        return {
+          write: async (chunk) => { fed.push(Buffer.from(chunk)) },
+          close: async () => {
+            const h = createHash('sha256').update(Buffer.concat(fed)).digest()
+            this._done(h.buffer.slice(h.byteOffset, h.byteOffset + h.byteLength))
+          },
+        }
+      }
+    },
+  })
+  try {
+    const runner = await createDigestRunner()
+    const a = Buffer.from('hello ')
+    const b = Buffer.from('suitsai')
+    await runner.update(a)
+    await runner.update(b)
+    const digest = await runner.finish()
+    assert.equal(constructedWith, 'SHA-256')
+    assert.equal(fed.length, 2)
+    assert.equal(digest, sha(Buffer.concat([a, b])))
+  } finally {
+    if (origDesc) Object.defineProperty(crypto, 'DigestStream', origDesc)
+    else delete crypto.DigestStream
+  }
 })

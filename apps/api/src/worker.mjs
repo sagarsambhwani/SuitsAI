@@ -277,9 +277,9 @@ async function readBinaryBody(req, maxBytes) {
   return { bytes: read.bytes }
 }
 
-async function createDigestRunner() {
-  if (typeof globalThis.DigestStream === 'function') {
-    const stream = new globalThis.DigestStream('SHA-256')
+export async function createDigestRunner() {
+  if (typeof crypto?.DigestStream === 'function') {
+    const stream = new crypto.DigestStream('SHA-256')
     const writer = stream.getWriter()
     return {
       async update(bytes) {
@@ -1011,23 +1011,38 @@ async function handleWorkerComplete(req, env, auth, jobId, now) {
     env.JOBS_DB
       .prepare(
         `DELETE FROM pdf_chunks
-         WHERE job_id = ? AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = 'completed')`
+         WHERE job_id = ?
+           AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = 'completed' AND attempts = ? AND report_sha256 = ?)`
       )
-      .bind(jobId, jobId),
+      .bind(jobId, jobId, attempt, reportSha),
     env.JOBS_DB
       .prepare(
         `DELETE FROM report_chunks
-         WHERE job_id = ? AND attempt <> ? AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = 'completed')`
+         WHERE job_id = ? AND attempt <> ?
+           AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = 'completed' AND attempts = ? AND report_sha256 = ?)`
       )
-      .bind(jobId, attempt, jobId),
+      .bind(jobId, attempt, jobId, attempt, reportSha),
   ])
 
   if ((results[1]?.meta?.changes ?? 0) !== 1) {
-    const budget = await env.JOBS_DB
-      .prepare('SELECT used_report_bytes, max_report_bytes FROM storage_budget WHERE id = 1')
+    const current = await env.JOBS_DB
+      .prepare('SELECT state, attempts, lease_token_hash, lease_expires_at, expires_at FROM jobs WHERE id = ?')
+      .bind(jobId)
       .first()
-    if (budget && budget.used_report_bytes + reportSize > budget.max_report_bytes) {
-      return err(507, 'report_storage_full', 'Report storage budget is full. Delete old reports and retry.', env, req)
+    const stillOurs =
+      current &&
+      ['leased', 'running'].includes(current.state) &&
+      current.attempts === attempt &&
+      current.lease_token_hash === lease.leaseTokenHash &&
+      current.lease_expires_at > now &&
+      current.expires_at > now
+    if (stillOurs) {
+      const budget = await env.JOBS_DB
+        .prepare('SELECT used_report_bytes, max_report_bytes FROM storage_budget WHERE id = 1')
+        .first()
+      if (budget && budget.used_report_bytes + reportSize > budget.max_report_bytes) {
+        return err(507, 'report_storage_full', 'Report storage budget is full. Delete old reports and retry.', env, req)
+      }
     }
     return err(409, 'stale_lease', 'Lease is no longer active.', env, req)
   }
