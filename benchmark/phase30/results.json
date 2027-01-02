@@ -1,0 +1,881 @@
+{
+  "phase": "30",
+  "label_status": "provisional_analyst_derived_not_human_verified",
+  "labels_sha256": "c14e97e275a2e502a4f119fbae82b97738667ac3c04831e47ae5ed8bb2775501",
+  "engine_commit": "4a89427e74b6a02bbc8ef507987c55f99e0ef192",
+  "engine_modified": false,
+  "documents": {
+    "rule": {
+      "manifest_group": "rbi",
+      "manifest_id": "19846",
+      "local_file": "198461dac1f0.pdf",
+      "url": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NT16738E653AADCEC4217BEFFA92C050F69AD.PDF",
+      "sha256": "3bad502ca7045e04fa0a875704f2a10680f1572b05954041da972dd6519e6b22",
+      "size_bytes": 362676,
+      "pages": 14,
+      "document_date": "2026-06-24",
+      "manifest_date": "20260625",
+      "effective_date": "2027-01-01",
+      "title": "RBI/2026-27/167 DOR.MCS.REC.No.130/01-01-032/2026-27 \u2014 Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+      "applicability": "Commercial Banks (other than SFBs, Payments Banks, RRBs, LABs)"
+    },
+    "policy": {
+      "manifest_group": "older",
+      "manifest_id": "774a8",
+      "local_file": "774a81f55479.pdf",
+      "url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/shareholders-corner2/2023/23-08/customer-protection-policy-2023-website-08-19.pdf",
+      "sha256": "545dc9d60fe162fbdf9781e8dc1fa61ae44e48b379bd4c068c7046e4c8b714a4",
+      "size_bytes": 653638,
+      "pages": 9,
+      "document_date": "2023-06",
+      "manifest_date": "20230808",
+      "title": "Bank of Baroda \u2014 Customer Protection Policy (Unauthorized Electronic Banking Transactions)",
+      "baseline_circular": "RBI/2017-18/15 BR.No.Leg.BC.78/09.07.005/2017-18 (July 6, 2017)"
+    }
+  },
+  "providers": {
+    "local_lfm3": {
+      "status": "completed",
+      "model": "LFM3 (Vulkan1, llama-server, pinned sha256 3793e1e6\u2026)",
+      "calls": 175,
+      "timing": {
+        "plan_seconds": 1.375,
+        "inference_seconds": 1693.625,
+        "eval_seconds": 0.375,
+        "total_seconds": 1695.547,
+        "rows_written": 175,
+        "avg_seconds_per_job": 9.678,
+        "provider_env_available": {
+          "GROQ_API_KEY": false,
+          "GEMINI_API_KEY": false
+        }
+      },
+      "resources": {
+        "llama_server_ws_mb_snapshot": 817.8,
+        "llama_server_peak_ws_mb": 1644.9,
+        "python_ws_mb_snapshot": 33.0,
+        "python_peak_ws_mb": 107.5,
+        "note": "Process snapshot captured at 126/175 calls."
+      },
+      "tokens": {
+        "total_prompt_tokens": 74313,
+        "total_generated_tokens": 72868,
+        "avg_gen_tokens_per_sec": 54.93,
+        "prompt_eval_seconds": 127.1,
+        "decode_seconds": 1527.5,
+        "by_stage": {
+          "rule": {
+            "calls": 70,
+            "total_s": 238.1,
+            "avg_s": 3.4,
+            "avg_in_tok": 245.9,
+            "avg_out_tok": 198.5,
+            "truncated": 0
+          },
+          "policy": {
+            "calls": 48,
+            "total_s": 176.8,
+            "avg_s": 3.68,
+            "avg_in_tok": 228.0,
+            "avg_out_tok": 172.2,
+            "truncated": 0
+          },
+          "compare": {
+            "calls": 57,
+            "total_s": 1239.6,
+            "avg_s": 21.75,
+            "avg_in_tok": 809.8,
+            "avg_out_tok": 889.5,
+            "truncated": 34
+          }
+        }
+      }
+    },
+    "groq_gpt_oss_120b": {
+      "status": "blocked_missing_credential",
+      "reason": "GROQ_API_KEY not set in Process, User, or Machine environment, and no .env holds it. Exact 175-call batch.jsonl saved locally under gitignored data/phase30/ for matched replay."
+    },
+    "gemini": {
+      "status": "blocked_missing_credential",
+      "reason": "GEMINI_API_KEY / GOOGLE_API_KEY not set in Process, User, or Machine environment, and no .env holds it."
+    }
+  },
+  "ingestion": {
+    "rule": {
+      "pages": 14,
+      "chars": 26656,
+      "nonws": 21523,
+      "covered_pages": 14,
+      "unseen_nonws_total": 0,
+      "artifacts": {
+        "hyphen_space_splits": 8,
+        "midword_space_suspects": [
+          "M echanisms",
+          "M echanisms",
+          "EBT s",
+          "t he",
+          "EBT s",
+          "c omplaints",
+          "f raudulent",
+          "D irections",
+          "EBT s"
+        ]
+      }
+    },
+    "policy": {
+      "pages": 9,
+      "chars": 17402,
+      "nonws": 13961,
+      "covered_pages": 9,
+      "unseen_nonws_total": 0,
+      "artifacts": {
+        "hyphen_space_splits": 1,
+        "midword_space_suspects": []
+      }
+    }
+  },
+  "extraction": {
+    "rule": {
+      "pages": 14,
+      "covered_pages": 14,
+      "unseen_nonws_total": 0,
+      "unseen_by_page": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "available_windows": 70,
+      "selected_windows": 70,
+      "invalid_windows": 0,
+      "empty_windows": 0,
+      "rejected_items": 188,
+      "duplicates": 0,
+      "disagreements": 5,
+      "sites": 24,
+      "raw_items": 212,
+      "accepted_items": 24,
+      "accept_rate": 0.113
+    },
+    "policy": {
+      "pages": 9,
+      "covered_pages": 9,
+      "unseen_nonws_total": 0,
+      "unseen_by_page": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "available_windows": 48,
+      "selected_windows": 48,
+      "invalid_windows": 0,
+      "empty_windows": 0,
+      "rejected_items": 111,
+      "duplicates": 0,
+      "disagreements": 0,
+      "sites": 17,
+      "raw_items": 128,
+      "accepted_items": 17,
+      "accept_rate": 0.133
+    },
+    "provisional_obligations_matched_by_accepted_rule_site": 2,
+    "provisional_obligations_total": 24
+  },
+  "comparison_plan": {
+    "single_page_compare_queries": 57,
+    "skipped_multipage_rule_windows": 13,
+    "obligations_with_single_page_window": 24,
+    "obligations_with_non_truncated_compare": 10,
+    "policy_page_shortlist_recall": "14/15",
+    "policy_page_shortlist_recall_rate": 0.9333
+  },
+  "findings_unguarded": {
+    "total_findings": 49,
+    "proposed": {
+      "gap": 41,
+      "aligned": 7,
+      "insufficient": 1
+    },
+    "final": {
+      "review": 49
+    },
+    "flag_counts": {
+      "policy action missing or ambiguous": 47,
+      "rule action missing or ambiguous": 45,
+      "policy quote missing or ambiguous": 39,
+      "rule quote missing or ambiguous": 33,
+      "Missing draft": 3,
+      "policy context outside quote": 1,
+      "rule context outside quote": 1,
+      "rule has competing readings": 1
+    },
+    "compare_invalid": 34,
+    "compare_empty": 0,
+    "uncovered_sites": 24,
+    "total_rule_sites": 24,
+    "review_rate": 1.0,
+    "insufficient_final_rate": 0.0
+  },
+  "findings_guarded": {
+    "total_findings": 49,
+    "proposed": {
+      "gap": 41,
+      "aligned": 7,
+      "insufficient": 1
+    },
+    "final": {
+      "review": 49
+    },
+    "flag_counts": {
+      "policy action missing or ambiguous": 47,
+      "rule action missing or ambiguous": 45,
+      "policy quote missing or ambiguous": 39,
+      "rule quote missing or ambiguous": 33,
+      "Missing draft": 3,
+      "policy context outside quote": 1,
+      "rule context outside quote": 1,
+      "rule has competing readings": 1
+    },
+    "compare_invalid": 34,
+    "compare_empty": 0,
+    "uncovered_sites": 24,
+    "total_rule_sites": 24,
+    "review_rate": 1.0,
+    "insufficient_final_rate": 0.0
+  },
+  "citation_accuracy": {
+    "rule_quotes_valid": 16,
+    "rule_quotes_total": 49,
+    "rule_quote_valid_rate": 0.3265,
+    "policy_quotes_valid": 10,
+    "policy_quotes_total": 49,
+    "policy_quote_valid_rate": 0.2041,
+    "failure_breakdown": {
+      "policy_near_verbatim_>=80pct": 30,
+      "policy_paraphrased_or_wrong_<80pct": 8,
+      "policy_ambiguous_or_cross_passage": 1,
+      "rule_paraphrased_or_wrong_<80pct": 22,
+      "rule_near_verbatim_>=80pct": 7,
+      "rule_ambiguous_or_cross_passage": 4
+    }
+  },
+  "obligations_trace": [
+    {
+      "id": "OBL-01",
+      "rule_clause": "76M",
+      "rule_pages": [
+        6,
+        7
+      ],
+      "spans_pages": true,
+      "expected_engine_status": "gap",
+      "policy_pages": [
+        4,
+        8
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        3,
+        4
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-02",
+      "rule_clause": "76Q",
+      "rule_pages": [
+        7
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "gap",
+      "policy_pages": [
+        5
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        3,
+        5
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": true,
+      "compare_first_loss": "citation_verification",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-03",
+      "rule_clause": "76R",
+      "rule_pages": [
+        7,
+        8
+      ],
+      "spans_pages": true,
+      "expected_engine_status": "gap",
+      "policy_pages": [
+        5
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        3,
+        4,
+        5
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-04",
+      "rule_clause": "76N, 76T(1)",
+      "rule_pages": [
+        7,
+        8
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "gap",
+      "policy_pages": [
+        3,
+        5
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        3,
+        4,
+        5
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-05",
+      "rule_clause": "76T(5)",
+      "rule_pages": [
+        10
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        4,
+        5
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-06",
+      "rule_clause": "76D",
+      "rule_pages": [
+        5
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [
+        4,
+        6
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-07",
+      "rule_clause": "76E",
+      "rule_pages": [
+        5
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [
+        4,
+        6
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        4,
+        5,
+        6
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-08",
+      "rule_clause": "85",
+      "rule_pages": [
+        11
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-09",
+      "rule_clause": "76C",
+      "rule_pages": [
+        5
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "aligned",
+      "policy_pages": [
+        7
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        2,
+        6,
+        7
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-10",
+      "rule_clause": "76C",
+      "rule_pages": [
+        5
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [
+        7
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-11",
+      "rule_clause": "76G, 76J",
+      "rule_pages": [
+        5,
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-12",
+      "rule_clause": "76G(2)",
+      "rule_pages": [
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [
+        9
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        3,
+        6,
+        9
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-13",
+      "rule_clause": "76G(3)",
+      "rule_pages": [
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [
+        6,
+        9
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        3,
+        6,
+        9
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-14",
+      "rule_clause": "76H",
+      "rule_pages": [
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        3,
+        5,
+        6,
+        9
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-15",
+      "rule_clause": "76I",
+      "rule_pages": [
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [
+        6
+      ],
+      "extraction_first_loss": "retained_in_extraction",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        3,
+        5,
+        6
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-16",
+      "rule_clause": "76K",
+      "rule_pages": [
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        3,
+        4
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-17",
+      "rule_clause": "76S",
+      "rule_pages": [
+        8
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [
+        3
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        4,
+        5
+      ],
+      "policy_page_retrieved": false,
+      "compare_any_stop": false,
+      "compare_first_loss": "retrieval",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-18",
+      "rule_clause": "76T(6)-(7)",
+      "rule_pages": [
+        10
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [
+        15,
+        19
+      ],
+      "extraction_first_loss": "retained_in_extraction",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        4,
+        5
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-19",
+      "rule_clause": "76U",
+      "rule_pages": [
+        11
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        2,
+        3,
+        6
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-20",
+      "rule_clause": "76V",
+      "rule_pages": [
+        11
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "insufficient",
+      "policy_pages": [],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "policy_page_retrieved": null,
+      "compare_any_stop": true,
+      "compare_first_loss": "model_reasoning",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-21",
+      "rule_clause": "76L",
+      "rule_pages": [
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "aligned",
+      "policy_pages": [
+        3,
+        4
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        3,
+        4,
+        5
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-22",
+      "rule_clause": "76O",
+      "rule_pages": [
+        7
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "aligned",
+      "policy_pages": [
+        3
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        3,
+        4,
+        5
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-23",
+      "rule_clause": "76J",
+      "rule_pages": [
+        6
+      ],
+      "spans_pages": false,
+      "expected_engine_status": "aligned",
+      "policy_pages": [
+        5
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 2,
+      "skipped_multipage_windows": 0,
+      "shortlist_policy_pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    },
+    {
+      "id": "OBL-24",
+      "rule_clause": "76G(1)",
+      "rule_pages": [
+        5,
+        6
+      ],
+      "spans_pages": true,
+      "expected_engine_status": "aligned",
+      "policy_pages": [
+        9
+      ],
+      "extraction_sites": [],
+      "extraction_first_loss": "extraction_cite_filter",
+      "single_compare_windows": 1,
+      "skipped_multipage_windows": 1,
+      "shortlist_policy_pages": [
+        3,
+        6,
+        9
+      ],
+      "policy_page_retrieved": true,
+      "compare_any_stop": false,
+      "compare_first_loss": "compare_truncation",
+      "final_verified_status": "missing_or_review"
+    }
+  ]
+}
