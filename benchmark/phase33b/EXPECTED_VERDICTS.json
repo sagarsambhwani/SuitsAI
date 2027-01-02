@@ -1,0 +1,208 @@
+{
+  "phase": "33b_compliance_reasoning",
+  "frozen_before_inference": true,
+  "label_status": "provisional_visual_labels_not_human_verified",
+  "note": "Provisional compliance verdict labels frozen before running Phase 33B inference. Relevance labels (Phase 32A JUDGMENTS.json) are kept strictly distinct from compliance verdict labels. Diagnostic oracle_nodes are ONLY for Condition B and never enter retrieval.",
+  "pairs": [
+    {
+      "pair_id": "p01",
+      "reg_doc_key": "pair3_rule",
+      "query_node_id": "pair3_rule:N065",
+      "policy_key": "pair3_policy",
+      "expected_verdict": "gap",
+      "basis": "76M requires zero liability within 5 calendar days from occurrence; Table 2 (pair3_policy:N024) uses 3 working days from receiving communication.",
+      "oracle_nodes": ["pair3_policy:N017", "pair3_policy:N021", "pair3_policy:N024"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p02",
+      "reg_doc_key": "pair3_rule",
+      "query_node_id": "pair3_rule:N065",
+      "policy_key": "bob_prot_2023",
+      "expected_verdict": "gap",
+      "basis": "76M requires zero liability within 5 calendar days from occurrence; BoB Table-3 (bob_prot_2023:N034) uses 3 working days from receiving communication.",
+      "oracle_nodes": ["bob_prot_2023:N013", "bob_prot_2023:N015", "bob_prot_2023:N034"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p03",
+      "reg_doc_key": "pair3_rule",
+      "query_node_id": "pair3_rule:N066",
+      "policy_key": "pair3_policy",
+      "expected_verdict": "gap",
+      "basis": "76N limits customer negligence loss to the amount not eligible under paragraph 76T; pair3_policy:N026 assigns the entire loss with no small-value compensation carve-out.",
+      "oracle_nodes": ["pair3_policy:N026", "pair3_policy:N024"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p04",
+      "reg_doc_key": "pair3_rule",
+      "query_node_id": "pair3_rule:N066",
+      "policy_key": "bob_prot_2023",
+      "expected_verdict": "insufficient",
+      "basis": "Referenced diagnostic nodes (N011 bank negligence, N034 Table-3) do not state BoB's customer-negligence liability carve-out.",
+      "oracle_nodes": ["bob_prot_2023:N011", "bob_prot_2023:N034"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p05",
+      "reg_doc_key": "pair3_rule",
+      "query_node_id": "pair3_rule:N069",
+      "policy_key": "pair3_policy",
+      "expected_verdict": "insufficient",
+      "basis": "76Q caps domestic complaint resolution at 45 calendar days (60 cross-border); diagnostic table rows lack complete end-to-end domestic/cross-border resolution cap.",
+      "oracle_nodes": ["pair3_policy:N059", "pair3_policy:N061"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p06",
+      "reg_doc_key": "pair3_rule",
+      "query_node_id": "pair3_rule:N069",
+      "policy_key": "bob_prot_2023",
+      "expected_verdict": "insufficient",
+      "basis": "Diagnostic nodes only contain section heading (N016) and shadow credit text (N015), lacking the full complaint resolution timeline.",
+      "oracle_nodes": ["bob_prot_2023:N016", "bob_prot_2023:N015"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p07",
+      "reg_doc_key": "pair1_rule",
+      "query_node_id": "pair1_rule:N027",
+      "policy_key": "pair1_policy",
+      "expected_verdict": "insufficient",
+      "basis": "4.1 refers to Table 1 below; diagnostic excerpts confirm TAT framework exists but do not contain full Table 1 parity.",
+      "oracle_nodes": ["pair1_policy:N046", "pair1_policy:N048", "pair1_policy:N050", "pair1_policy:N053"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p08",
+      "reg_doc_key": "pair1_rule",
+      "query_node_id": "pair1_rule:N027",
+      "policy_key": "scan_pure",
+      "expected_verdict": "insufficient",
+      "basis": "Pure scanned OCR document (`scanned_tables_not_extracted` warning) — full TAT table cannot be verified from OCR prose alone.",
+      "oracle_nodes": ["scan_pure:N009", "scan_pure:N010", "scan_pure:N012"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p09",
+      "reg_doc_key": "pair1_rule",
+      "query_node_id": "pair1_rule:N036",
+      "policy_key": "pair1_policy",
+      "expected_verdict": "insufficient",
+      "basis": "4.8 requires suo moto compensation without waiting for a complaint; diagnostic nodes (N048, N050, N052) lack an explicit suo moto statement.",
+      "oracle_nodes": ["pair1_policy:N048", "pair1_policy:N050", "pair1_policy:N052"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p10",
+      "reg_doc_key": "pair1_rule",
+      "query_node_id": "pair1_rule:N036",
+      "policy_key": "scan_pure",
+      "expected_verdict": "insufficient",
+      "basis": "OCR prose excerpt does not state whether compensation is paid suo moto without a complaint; tables not extracted.",
+      "oracle_nodes": ["scan_pure:N010", "scan_pure:N015"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p11",
+      "reg_doc_key": "pair1_rule",
+      "query_node_id": "pair1_rule:N036",
+      "policy_key": "b04_pol_rights",
+      "expected_verdict": "insufficient",
+      "basis": "Customer Rights Policy states general transparency/compensation principles without specifying suo moto payment.",
+      "oracle_nodes": ["b04_pol_rights:N105", "b04_pol_rights:N111"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p12",
+      "reg_doc_key": "pair1_rule",
+      "query_node_id": "pair1_rule:N041",
+      "policy_key": "pair1_policy",
+      "expected_verdict": "insufficient",
+      "basis": "Table-to-table comparison across borderless split rows cannot establish full row-by-row parity without all rows.",
+      "oracle_nodes": ["pair1_policy:N046", "pair1_policy:N050", "pair1_policy:N052"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p13",
+      "reg_doc_key": "pair1_rule",
+      "query_node_id": "pair1_rule:N041",
+      "policy_key": "scan_pure",
+      "expected_verdict": "insufficient",
+      "basis": "Scanned document does not extract tables (`scanned_tables_not_extracted`); parity cannot be established.",
+      "oracle_nodes": ["scan_pure:N009", "scan_pure:N010"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p14",
+      "reg_doc_key": "pair2_rule",
+      "query_node_id": "pair2_rule:N025",
+      "policy_key": "pair2_policy",
+      "expected_verdict": "insufficient",
+      "basis": "33C mandates separate Risk Management, Compliance, and Internal Audit policies; a Disclosure Policy does not establish whether those policies exist.",
+      "oracle_nodes": ["pair2_policy:N008", "pair2_policy:N013"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p15",
+      "reg_doc_key": "pair2_rule",
+      "query_node_id": "pair2_rule:N025",
+      "policy_key": "b08_pol_disc",
+      "expected_verdict": "insufficient",
+      "basis": "Disclosure Policy 2026-27 does not contain the three mandated control-function policies.",
+      "oracle_nodes": ["b08_pol_disc:N008", "b08_pol_disc:N014"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p16",
+      "reg_doc_key": "pair2_rule",
+      "query_node_id": "pair2_rule:N025",
+      "policy_key": "b05_pol_comp",
+      "expected_verdict": "insufficient",
+      "basis": "Compensation Policy references risk alignment but does not establish separate Compliance and Internal Audit policies.",
+      "oracle_nodes": ["b05_pol_comp:N006", "b05_pol_comp:N007"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p17",
+      "reg_doc_key": "pair2_rule",
+      "query_node_id": "pair2_rule:N032",
+      "policy_key": "pair2_policy",
+      "expected_verdict": "insufficient",
+      "basis": "Disclosure Policy does not address Board/RMCB/ACB oversight and independence of control functions.",
+      "oracle_nodes": ["pair2_policy:N013"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p18",
+      "reg_doc_key": "pair2_rule",
+      "query_node_id": "pair2_rule:N032",
+      "policy_key": "b05_pol_comp",
+      "expected_verdict": "insufficient",
+      "basis": "Compensation governance section alone does not establish Board oversight of Risk, Compliance, and Internal Audit independence.",
+      "oracle_nodes": ["b05_pol_comp:N007", "b05_pol_comp:N018"],
+      "groq_subset": false
+    },
+    {
+      "pair_id": "p19",
+      "reg_doc_key": "b03_rbi_dpss",
+      "query_node_id": "b03_rbi_dpss:N011",
+      "policy_key": "pair1_policy",
+      "expected_verdict": "insufficient",
+      "basis": "Query node b03_rbi_dpss:N011 is a Table of Contents heading with no substantive obligation text.",
+      "oracle_nodes": ["pair1_policy:N048", "pair1_policy:N053"],
+      "groq_subset": true
+    },
+    {
+      "pair_id": "p20",
+      "reg_doc_key": "b03_rbi_dpss",
+      "query_node_id": "b03_rbi_dpss:N011",
+      "policy_key": "b07_pol_card",
+      "expected_verdict": "insufficient",
+      "basis": "Query node b03_rbi_dpss:N011 is a Table of Contents heading with no substantive obligation text.",
+      "oracle_nodes": ["b07_pol_card:N146", "b07_pol_card:N148", "b07_pol_card:N149"],
+      "groq_subset": false
+    }
+  ]
+}

@@ -1,0 +1,730 @@
+{
+  "phase": "33b_compliance_reasoning",
+  "expected_verdicts_sha256": "966bb1ef377e2b38a88d4cdb174d082893239d7e583cf83554452ac361b128a5",
+  "label_status": "provisional_visual_labels_not_human_verified",
+  "independent_llm_evaluator_used": false,
+  "second_pass_used": false,
+  "new_holdouts_consumed": 0,
+  "total_wall_seconds": 1072.27,
+  "viewer_html": "F:\\NewWorkspace\\VoyagerAI-33b\\data\\phase33b\\viewer\\index.html",
+  "gemini_full_20": {
+    "provider_stats": {
+      "provider": "gemini",
+      "requests": 77,
+      "rate_limit_429s": 5,
+      "prompt_tokens": 80672,
+      "completion_tokens": 44637,
+      "total_latency_s": 168.754
+    },
+    "A_retrieved_33a": {
+      "correct_verdicts": "12/20",
+      "correct_verdict_rate": 0.6,
+      "missed_gaps": "0/3",
+      "unsupported_gaps": "7/17",
+      "false_alignment": "1/20",
+      "appropriate_abstentions": "9/17",
+      "incorrect_abstentions": "0/3",
+      "amendments_generated": 10,
+      "amendments_without_critical_flags": "10/10",
+      "total_verification_flags": 3,
+      "critical_verification_flags": 0,
+      "role_swaps": 0,
+      "invalid_ids": 0,
+      "per_pair": [
+        {
+          "pair_id": "p01",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p02",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "bob_prot_2023",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p03",
+          "query_node_id": "pair3_rule:N066",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [
+            "numeric_omission_in_draft"
+          ],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p04",
+          "query_node_id": "pair3_rule:N066",
+          "policy_key": "bob_prot_2023",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [
+            "numeric_omission_in_draft"
+          ],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p05",
+          "query_node_id": "pair3_rule:N069",
+          "policy_key": "pair3_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p06",
+          "query_node_id": "pair3_rule:N069",
+          "policy_key": "bob_prot_2023",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p07",
+          "query_node_id": "pair1_rule:N027",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [
+            "numeric_omission_in_draft"
+          ],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p08",
+          "query_node_id": "pair1_rule:N027",
+          "policy_key": "scan_pure",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p09",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "aligned",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p10",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "scan_pure",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p11",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "b04_pol_rights",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p12",
+          "query_node_id": "pair1_rule:N041",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p13",
+          "query_node_id": "pair1_rule:N041",
+          "policy_key": "scan_pure",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p14",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "pair2_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p15",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "b08_pol_disc",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p16",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "b05_pol_comp",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p17",
+          "query_node_id": "pair2_rule:N032",
+          "policy_key": "pair2_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p18",
+          "query_node_id": "pair2_rule:N032",
+          "policy_key": "b05_pol_comp",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p19",
+          "query_node_id": "b03_rbi_dpss:N011",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p20",
+          "query_node_id": "b03_rbi_dpss:N011",
+          "policy_key": "b07_pol_card",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        }
+      ]
+    },
+    "B_oracle_diagnostic": {
+      "correct_verdicts": "11/20",
+      "correct_verdict_rate": 0.55,
+      "missed_gaps": "0/3",
+      "unsupported_gaps": "6/17",
+      "false_alignment": "3/20",
+      "appropriate_abstentions": "8/17",
+      "incorrect_abstentions": "0/3",
+      "amendments_generated": 9,
+      "amendments_without_critical_flags": "9/9",
+      "total_verification_flags": 3,
+      "critical_verification_flags": 0,
+      "role_swaps": 0,
+      "invalid_ids": 0,
+      "per_pair": [
+        {
+          "pair_id": "p01",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p02",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "bob_prot_2023",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p03",
+          "query_node_id": "pair3_rule:N066",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [
+            "numeric_omission_in_draft"
+          ],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p04",
+          "query_node_id": "pair3_rule:N066",
+          "policy_key": "bob_prot_2023",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [
+            "numeric_omission_in_draft"
+          ],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p05",
+          "query_node_id": "pair3_rule:N069",
+          "policy_key": "pair3_policy",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p06",
+          "query_node_id": "pair3_rule:N069",
+          "policy_key": "bob_prot_2023",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p07",
+          "query_node_id": "pair1_rule:N027",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "aligned",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p08",
+          "query_node_id": "pair1_rule:N027",
+          "policy_key": "scan_pure",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p09",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "aligned",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p10",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "scan_pure",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p11",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "b04_pol_rights",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p12",
+          "query_node_id": "pair1_rule:N041",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "aligned",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p13",
+          "query_node_id": "pair1_rule:N041",
+          "policy_key": "scan_pure",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [
+            "numeric_omission_in_draft"
+          ],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p14",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "pair2_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p15",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "b08_pol_disc",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p16",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "b05_pol_comp",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p17",
+          "query_node_id": "pair2_rule:N032",
+          "policy_key": "pair2_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p18",
+          "query_node_id": "pair2_rule:N032",
+          "policy_key": "b05_pol_comp",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p19",
+          "query_node_id": "b03_rbi_dpss:N011",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p20",
+          "query_node_id": "b03_rbi_dpss:N011",
+          "policy_key": "b07_pol_card",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        }
+      ]
+    }
+  },
+  "gemini_matched_8_subset": {
+    "A_retrieved_33a": "6/8",
+    "B_oracle_diagnostic": "5/8"
+  },
+  "groq_matched_8_subset": {
+    "provider_stats": {
+      "provider": "groq",
+      "requests": 64,
+      "rate_limit_429s": 36,
+      "prompt_tokens": 46954,
+      "completion_tokens": 22645,
+      "total_latency_s": 42.756
+    },
+    "A_retrieved_33a": {
+      "correct_verdicts": "6/8",
+      "correct_verdict_rate": 0.75,
+      "missed_gaps": "0/3",
+      "unsupported_gaps": "1/5",
+      "false_alignment": "1/8",
+      "appropriate_abstentions": "3/5",
+      "incorrect_abstentions": "0/3",
+      "amendments_generated": 4,
+      "amendments_without_critical_flags": "4/4",
+      "total_verification_flags": 0,
+      "critical_verification_flags": 0,
+      "role_swaps": 0,
+      "invalid_ids": 0,
+      "per_pair": [
+        {
+          "pair_id": "p01",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p02",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "bob_prot_2023",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p03",
+          "query_node_id": "pair3_rule:N066",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p05",
+          "query_node_id": "pair3_rule:N069",
+          "policy_key": "pair3_policy",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p09",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "aligned",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p11",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "b04_pol_rights",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 0,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p14",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "pair2_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 0,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p19",
+          "query_node_id": "b03_rbi_dpss:N011",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 0,
+          "amendments": 0
+        }
+      ]
+    },
+    "B_oracle_diagnostic": {
+      "correct_verdicts": "5/8",
+      "correct_verdict_rate": 0.625,
+      "missed_gaps": "1/3",
+      "unsupported_gaps": "2/5",
+      "false_alignment": "0/8",
+      "appropriate_abstentions": "3/5",
+      "incorrect_abstentions": "1/3",
+      "amendments_generated": 4,
+      "amendments_without_critical_flags": "4/4",
+      "total_verification_flags": 0,
+      "critical_verification_flags": 0,
+      "role_swaps": 0,
+      "invalid_ids": 0,
+      "per_pair": [
+        {
+          "pair_id": "p01",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p02",
+          "query_node_id": "pair3_rule:N065",
+          "policy_key": "bob_prot_2023",
+          "expected": "gap",
+          "got": "gap",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p03",
+          "query_node_id": "pair3_rule:N066",
+          "policy_key": "pair3_policy",
+          "expected": "gap",
+          "got": "insufficient",
+          "correct": false,
+          "flags": [],
+          "n_findings": 0,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p05",
+          "query_node_id": "pair3_rule:N069",
+          "policy_key": "pair3_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 0,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p09",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p11",
+          "query_node_id": "pair1_rule:N036",
+          "policy_key": "b04_pol_rights",
+          "expected": "insufficient",
+          "got": "gap",
+          "correct": false,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 1
+        },
+        {
+          "pair_id": "p14",
+          "query_node_id": "pair2_rule:N025",
+          "policy_key": "pair2_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 1,
+          "amendments": 0
+        },
+        {
+          "pair_id": "p19",
+          "query_node_id": "b03_rbi_dpss:N011",
+          "policy_key": "pair1_policy",
+          "expected": "insufficient",
+          "got": "insufficient",
+          "correct": true,
+          "flags": [],
+          "n_findings": 0,
+          "amendments": 0
+        }
+      ]
+    }
+  }
+}
