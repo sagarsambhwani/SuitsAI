@@ -1,0 +1,765 @@
+{
+  "manifest_commit": "b36f71b",
+  "manifest_total": 60,
+  "extra_non_manifest_pdfs_on_disk": 60,
+  "counts": {
+    "exposed_30_31b": 9,
+    "exposed_31c_blind": 10,
+    "untouched_holdout": 41
+  },
+  "untouched_by_group": {
+    "later": 7,
+    "older": 20,
+    "rbi": 14
+  },
+  "reconciliation": {
+    "why_31b_said_40": "benchmark/phase31a/PAIRS.md Section 3 printed only 40 of the 51 untouched Phase 23 manifest PDFs, omitting 11 manifest PDFs (10 older + 1 rbi: de9cb4a51487.pdf).",
+    "why_31c_said_41": "Phase 31C selected 10 PDFs from all 51 untouched manifest PDFs (6 from PAIRS.md's 40 + 4 from the 11 omitted: 17a2de1b5e8c.pdf, 259f02badbbb.pdf, d540f7cdf79c.pdf, f373ab6fb68b.pdf). 51 - 10 = 41 untouched manifest PDFs remaining.",
+    "omitted_from_pairs_md_count": 11,
+    "omitted_from_pairs_md_files": [
+      "17a2de1b5e8c.pdf",
+      "259f02badbbb.pdf",
+      "d540f7cdf79c.pdf",
+      "f373ab6fb68b.pdf",
+      "011f336fcd7c.pdf",
+      "0aeee4dfdce5.pdf",
+      "0cf2ee3b6ed5.pdf",
+      "1dd977f91f00.pdf",
+      "40f8e9fefa69.pdf",
+      "431237a21f6b.pdf",
+      "de9cb4a51487.pdf"
+    ],
+    "phase31d_new_holdouts_consumed": 0
+  },
+  "documents": [
+    {
+      "file": "a237106721d1.pdf",
+      "id": "a2371",
+      "group": "later",
+      "pages": 14,
+      "date": "20260707",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "048d4ab70e8f.pdf",
+      "id": "048d4",
+      "group": "older",
+      "pages": 69,
+      "date": "20250326",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "6132acb3ef34.pdf",
+      "id": "6132a",
+      "group": "older",
+      "pages": 15,
+      "date": "20240306",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "774a81f55479.pdf",
+      "id": "774a8",
+      "group": "older",
+      "pages": 9,
+      "date": "20230808",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "30",
+        "30B",
+        "31P"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "8a36b5164927.pdf",
+      "id": "8a36b",
+      "group": "older",
+      "pages": 18,
+      "date": "20230418",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "958e1a7a4199.pdf",
+      "id": "958e1",
+      "group": "older",
+      "pages": 43,
+      "date": "20250405",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "0ed790586208.pdf",
+      "id": "0ed79",
+      "group": "rbi",
+      "pages": 9,
+      "date": "20261224",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "198461dac1f0.pdf",
+      "id": "19846",
+      "group": "rbi",
+      "pages": 14,
+      "date": "20260625",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "30",
+        "30B",
+        "31P",
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "8ed427e18c04.pdf",
+      "id": "8ed42",
+      "group": "rbi",
+      "pages": 13,
+      "date": "20261223",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_30_31b",
+      "phases": [
+        "31A",
+        "31B",
+        "31D_regression"
+      ],
+      "doc_key_31c": null
+    },
+    {
+      "file": "b908d0e7e0ad.pdf",
+      "id": "b908d",
+      "group": "later",
+      "pages": 7,
+      "date": "20261027",
+      "in_pairs_md_reserved_40": true,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b10_scan_csr"
+    },
+    {
+      "file": "df749cb7f868.pdf",
+      "id": "df749",
+      "group": "later",
+      "pages": 65,
+      "date": "20260602",
+      "in_pairs_md_reserved_40": true,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b08_pol_disc"
+    },
+    {
+      "file": "17a2de1b5e8c.pdf",
+      "id": "17a2d",
+      "group": "older",
+      "pages": 10,
+      "date": "20241221",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b04_pol_rights"
+    },
+    {
+      "file": "259f02badbbb.pdf",
+      "id": "259f0",
+      "group": "older",
+      "pages": 12,
+      "date": "20230304",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b06_pol_sdbr"
+    },
+    {
+      "file": "b76031083825.pdf",
+      "id": "b7603",
+      "group": "older",
+      "pages": 54,
+      "date": "20250110",
+      "in_pairs_md_reserved_40": true,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b07_pol_card"
+    },
+    {
+      "file": "d540f7cdf79c.pdf",
+      "id": "d540f",
+      "group": "older",
+      "pages": 5,
+      "date": "20230103",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b09_scan_hr"
+    },
+    {
+      "file": "f373ab6fb68b.pdf",
+      "id": "f373a",
+      "group": "older",
+      "pages": 9,
+      "date": "20240424",
+      "in_pairs_md_reserved_40": false,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b05_pol_comp"
+    },
+    {
+      "file": "47815258a39e.pdf",
+      "id": "47815",
+      "group": "rbi",
+      "pages": 10,
+      "date": "20261210",
+      "in_pairs_md_reserved_40": true,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b01_rbi_conc"
+    },
+    {
+      "file": "4d6aa3b02d5a.pdf",
+      "id": "4d6aa",
+      "group": "rbi",
+      "pages": 22,
+      "date": "20261222",
+      "in_pairs_md_reserved_40": true,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b02_rbi_fmrd"
+    },
+    {
+      "file": "54baf0b1c4fb.pdf",
+      "id": "54baf",
+      "group": "rbi",
+      "pages": 33,
+      "date": "20261226",
+      "in_pairs_md_reserved_40": true,
+      "status": "exposed_31c_blind",
+      "phases": [
+        "31C_blind",
+        "31D_regression"
+      ],
+      "doc_key_31c": "b03_rbi_dpss"
+    },
+    {
+      "file": "1023144e46a1.pdf",
+      "id": "10231",
+      "group": "later",
+      "pages": 17,
+      "date": "20260402",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "238ec5394ac5.pdf",
+      "id": "238ec",
+      "group": "later",
+      "pages": 24,
+      "date": "20260502",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "28c28ae5e1e5.pdf",
+      "id": "28c28",
+      "group": "later",
+      "pages": 24,
+      "date": "20260311",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "3df8daf80ced.pdf",
+      "id": "3df8d",
+      "group": "later",
+      "pages": 8,
+      "date": "20260203",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "75217596bf41.pdf",
+      "id": "75217",
+      "group": "later",
+      "pages": 13,
+      "date": "20260404",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "80f9f7f6ab67.pdf",
+      "id": "80f9f",
+      "group": "later",
+      "pages": 30,
+      "date": "20260402",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "9b3ae353af91.pdf",
+      "id": "9b3ae",
+      "group": "later",
+      "pages": 10,
+      "date": "20260530",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "010edd44a648.pdf",
+      "id": "010ed",
+      "group": "older",
+      "pages": 23,
+      "date": "20240305",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "011f336fcd7c.pdf",
+      "id": "011f3",
+      "group": "older",
+      "pages": 4,
+      "date": "20230103",
+      "in_pairs_md_reserved_40": false,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "0aeee4dfdce5.pdf",
+      "id": "0aeee",
+      "group": "older",
+      "pages": 9,
+      "date": "20250116",
+      "in_pairs_md_reserved_40": false,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "0cf2ee3b6ed5.pdf",
+      "id": "0cf2e",
+      "group": "older",
+      "pages": 12,
+      "date": "20250509",
+      "in_pairs_md_reserved_40": false,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "1424023edb71.pdf",
+      "id": "14240",
+      "group": "older",
+      "pages": 16,
+      "date": "20240706",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "1dd977f91f00.pdf",
+      "id": "1dd97",
+      "group": "older",
+      "pages": 6,
+      "date": "20241105",
+      "in_pairs_md_reserved_40": false,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "21f6e37be510.pdf",
+      "id": "21f6e",
+      "group": "older",
+      "pages": 22,
+      "date": "20251020",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "2656f8d18ccb.pdf",
+      "id": "2656f",
+      "group": "older",
+      "pages": 24,
+      "date": "20241113",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "2f425c9673fe.pdf",
+      "id": "2f425",
+      "group": "older",
+      "pages": 16,
+      "date": "20250407",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "40f8e9fefa69.pdf",
+      "id": "40f8e",
+      "group": "older",
+      "pages": 14,
+      "date": "20250407",
+      "in_pairs_md_reserved_40": false,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "431237a21f6b.pdf",
+      "id": "43123",
+      "group": "older",
+      "pages": 11,
+      "date": "20230313",
+      "in_pairs_md_reserved_40": false,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "461adb692392.pdf",
+      "id": "461ad",
+      "group": "older",
+      "pages": 18,
+      "date": "20250424",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "64010e2ab976.pdf",
+      "id": "64010",
+      "group": "older",
+      "pages": 30,
+      "date": "20230419",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "83d6d8bd71dd.pdf",
+      "id": "83d6d",
+      "group": "older",
+      "pages": 14,
+      "date": "20250416",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "88aab3163ae9.pdf",
+      "id": "88aab",
+      "group": "older",
+      "pages": 20,
+      "date": "20250404",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "9e1984e61812.pdf",
+      "id": "9e198",
+      "group": "older",
+      "pages": 112,
+      "date": "20230328",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "affe56ffb268.pdf",
+      "id": "affe5",
+      "group": "older",
+      "pages": 35,
+      "date": "20250116",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "b068cd5e86bf.pdf",
+      "id": "b068c",
+      "group": "older",
+      "pages": 18,
+      "date": "20250218",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "b4de79ffaebf.pdf",
+      "id": "b4de7",
+      "group": "older",
+      "pages": 14,
+      "date": "20231207",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "ee9fe766c8a6.pdf",
+      "id": "ee9fe",
+      "group": "older",
+      "pages": 23,
+      "date": "20250508",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "46c50a673b43.pdf",
+      "id": "46c50",
+      "group": "rbi",
+      "pages": 2,
+      "date": "20261229",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "4925403d6ef2.pdf",
+      "id": "49254",
+      "group": "rbi",
+      "pages": 13,
+      "date": "20261222",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "52dfb4ad0c47.pdf",
+      "id": "52dfb",
+      "group": "rbi",
+      "pages": 17,
+      "date": "20261216",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "684d58cc3666.pdf",
+      "id": "684d5",
+      "group": "rbi",
+      "pages": 1,
+      "date": "20261229",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "84392050a38d.pdf",
+      "id": "84392",
+      "group": "rbi",
+      "pages": 2,
+      "date": "20261229",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "88dba0d53a00.pdf",
+      "id": "88dba",
+      "group": "rbi",
+      "pages": 2,
+      "date": "20261229",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "9e478b60b3d8.pdf",
+      "id": "9e478",
+      "group": "rbi",
+      "pages": 19,
+      "date": "20261216",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "a31e2f0fbcb6.pdf",
+      "id": "a31e2",
+      "group": "rbi",
+      "pages": 13,
+      "date": "20261222",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "ccce2a7ba209.pdf",
+      "id": "ccce2",
+      "group": "rbi",
+      "pages": 12,
+      "date": "20261223",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "de9cb4a51487.pdf",
+      "id": "de9cb",
+      "group": "rbi",
+      "pages": 11,
+      "date": "20261216",
+      "in_pairs_md_reserved_40": false,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "f01ba245d36e.pdf",
+      "id": "f01ba",
+      "group": "rbi",
+      "pages": 15,
+      "date": "20261224",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "f0b97775081c.pdf",
+      "id": "f0b97",
+      "group": "rbi",
+      "pages": 12,
+      "date": "20261223",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "f9da376134b3.pdf",
+      "id": "f9da3",
+      "group": "rbi",
+      "pages": 18,
+      "date": "20261216",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    },
+    {
+      "file": "fe14811c60b5.pdf",
+      "id": "fe148",
+      "group": "rbi",
+      "pages": 2,
+      "date": "20261229",
+      "in_pairs_md_reserved_40": true,
+      "status": "untouched_holdout",
+      "phases": [],
+      "doc_key_31c": null
+    }
+  ]
+}

@@ -122,3 +122,15 @@ The Phase 31 prototype (`recovery/31-proto-structured` @ `c7b71a6`) demonstrated
 **Production vs. prototype status (explicit distinction):**
 - **Production / deployed today:** Vercel SuitsAI UI (`apps/web`), Cloudflare D1-only Worker (`apps/api`), outbound Python poller (`apps/worker`) wrapping unchanged **Phase 28** (`pypdf` char windows).
 - **Prototype / experimental only (NOT production):** `benchmark/phase31p/` (tested on 1 digital document pair with `gemini-3.1-flash-lite` for both reasoner and evaluator, no OCR implementation yet, no second-pass loop yet, no multi-policy catalogue, no automated redline revalidation). Generalization and reconstruction quality must be audited (Phase 31A+) before moving components into production services.
+
+### Phase 31D reconstruction service decision (`services/reconstruction`)
+
+Following Phase 31B (`0684244`) and blind Phase 31C validation (`d75e72c`, conditional GO on 10 unseen PDFs / 227 pages), deterministic LLM-free document reconstruction is promoted into **`services/reconstruction/`** as the reusable application service foundation:
+
+- **Interface & outputs:** `reconstruct_document(pdf_path, ...)` (plus `reconstruct_document_async` thread wrapper for background OCR) returns canonical structured JSON (`canonical.json`, schema 3), derived hierarchical Markdown (`document.md`), structural graph (`graph.json`), flat provenance-bound `evidence_spans`, quality report (`quality.json`), `warnings`, and `unresolved_regions`. Zero generative LLM calls.
+- **Three Phase 31C blockers fixed generically:** (1) line-level (not block-level) table-overlap exclusion preserving adjacent prose with tight bboxes; (2) separate internal `section` vs. `clause` targets plus external statutory reference classification (`reason='external_reference'`); (3) explicit `scanned_tables_not_extracted` warning, digit-normalized repeating OCR header/footer deduplication, and background-ready async OCR execution reusing `services/extraction/models.py` (`RapidOCR`).
+- **Local caching:** Content-addressed under `data/reconstruction_cache/` by `SHA-256(pdf) + RECONSTRUCTION_VERSION + SHA-256(config)`. No new database or infrastructure service.
+- **CLI & visual inspector:** `python -m services.reconstruction <pdf> [--viewer]` generates artifacts and the side-by-side local HTML inspector.
+- **Holdout inventory reconciled:** `benchmark/phase31d/HOLDOUT_LEDGER.md` reconciles why 31B cited `40` (`PAIRS.md` §3 omitted `11` manifest PDFs) vs. 31C's `41` remaining (`60` manifest - `9` seen in 30–31B - `10` consumed in 31C = `41` untouched; `0` consumed in 31D).
+- **Production status unchanged:** Deployed SuitsAI UI, D1 Worker, and outbound poller continue wrapping unchanged **Phase 28**. Integration of `services/reconstruction/` into the live pipeline remains gated on Codex review and subsequent phases.
+

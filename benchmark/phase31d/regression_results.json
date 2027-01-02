@@ -1,0 +1,1697 @@
+{
+  "phase": "31d_regression_verification",
+  "note": "Post-fix regression results on already-exposed 31B (8) + 31C (10) PDFs. NOT blind results.",
+  "new_holdouts_consumed": 0,
+  "llm_calls": 0,
+  "total_wall_seconds": 572.01,
+  "rss_mb": 291.2,
+  "peak_rss_mb": 728.1,
+  "cache_check": {
+    "exact_repeat_cache_hit": true,
+    "config_change_cache_hit": false,
+    "different_artifact_dir": true
+  },
+  "viewer_html": "F:\\NewWorkspace\\VoyagerAI-31d\\data\\phase31d\\viewer\\index.html",
+  "legal_tokens_31c_regression": {
+    "amounts_currencies": {
+      "kept": 47,
+      "raw": 47,
+      "rate": 1.0
+    },
+    "percentages_decimals": {
+      "kept": 368,
+      "raw": 392,
+      "rate": 0.9388
+    },
+    "deadlines_time_units": {
+      "kept": 109,
+      "raw": 110,
+      "rate": 0.9909
+    },
+    "dates": {
+      "kept": 85,
+      "raw": 93,
+      "rate": 0.914
+    },
+    "negations": {
+      "kept": 81,
+      "raw": 81,
+      "rate": 1.0
+    },
+    "exceptions_conditions": {
+      "kept": 132,
+      "raw": 132,
+      "rate": 1.0
+    }
+  },
+  "documents": [
+    {
+      "suite": "31B",
+      "doc_key": "pair1_rule",
+      "file": "0ed790586208.pdf",
+      "pages": 9,
+      "native_pages": 9,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 1.0,
+      "missing_raw_tokens": 0,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 0,
+      "tables_total": 4,
+      "footnotes": 0,
+      "cross_page": 2,
+      "ref_resolved": 2,
+      "ref_unresolved": 4,
+      "ref_external": 3,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 0.851,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 67,
+        "spans_total": 121,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 10,
+          "kept": 10,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 32,
+          "kept": 32,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 21,
+          "kept": 16,
+          "missed": 5,
+          "rate": 0.7619,
+          "missed_samples": [
+            [
+              "5 days",
+              3
+            ],
+            [
+              "1 day",
+              2
+            ]
+          ]
+        },
+        "dates": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 2,
+          "kept": 2,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31B",
+      "doc_key": "pair1_policy",
+      "file": "6132acb3ef34.pdf",
+      "pages": 15,
+      "native_pages": 15,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9263,
+      "missing_raw_tokens": 421,
+      "suppressed_meta_tables": 14,
+      "suppressed_margin_lines": 14,
+      "tables_total": 5,
+      "footnotes": 0,
+      "cross_page": 7,
+      "ref_resolved": 0,
+      "ref_unresolved": 2,
+      "ref_external": 1,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 2.018,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 74,
+        "spans_total": 210,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 20,
+          "kept": 20,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 37,
+          "kept": 11,
+          "missed": 26,
+          "rate": 0.2973,
+          "missed_samples": [
+            [
+              "1.4",
+              26
+            ]
+          ]
+        },
+        "deadlines_time_units": {
+          "raw": 36,
+          "kept": 36,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 7,
+          "kept": 7,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 3,
+          "kept": 3,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 7,
+          "kept": 7,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31B",
+      "doc_key": "pair2_rule",
+      "file": "8ed427e18c04.pdf",
+      "pages": 13,
+      "native_pages": 13,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9969,
+      "missing_raw_tokens": 12,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 12,
+      "tables_total": 2,
+      "footnotes": 0,
+      "cross_page": 6,
+      "ref_resolved": 6,
+      "ref_unresolved": 18,
+      "ref_external": 2,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 0.843,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 99,
+        "spans_total": 189,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 2,
+          "kept": 2,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 6,
+          "kept": 6,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 9,
+          "kept": 9,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31B",
+      "doc_key": "pair2_policy",
+      "file": "048d4ab70e8f.pdf",
+      "pages": 69,
+      "native_pages": 69,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9706,
+      "missing_raw_tokens": 542,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 135,
+      "tables_total": 50,
+      "footnotes": 0,
+      "cross_page": 10,
+      "ref_resolved": 23,
+      "ref_unresolved": 119,
+      "ref_external": 4,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 8.271,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 290,
+        "spans_total": 571,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 120,
+          "kept": 119,
+          "missed": 1,
+          "rate": 0.9917,
+          "missed_samples": [
+            [
+              "10.2",
+              1
+            ]
+          ]
+        },
+        "deadlines_time_units": {
+          "raw": 48,
+          "kept": 48,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 17,
+          "kept": 17,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 23,
+          "kept": 23,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31B",
+      "doc_key": "pair3_rule",
+      "file": "198461dac1f0.pdf",
+      "pages": 14,
+      "native_pages": 14,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9968,
+      "missing_raw_tokens": 13,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 13,
+      "tables_total": 2,
+      "footnotes": 1,
+      "cross_page": 7,
+      "ref_resolved": 8,
+      "ref_unresolved": 24,
+      "ref_external": 2,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 1.077,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 128,
+        "spans_total": 191,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 44,
+          "kept": 44,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 3,
+          "kept": 3,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 6,
+          "kept": 6,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 2,
+          "kept": 2,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31B",
+      "doc_key": "pair3_policy",
+      "file": "a237106721d1.pdf",
+      "pages": 14,
+      "native_pages": 14,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 1.0,
+      "missing_raw_tokens": 0,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 0,
+      "tables_total": 9,
+      "footnotes": 0,
+      "cross_page": 5,
+      "ref_resolved": 7,
+      "ref_unresolved": 0,
+      "ref_external": 0,
+      "warnings": [],
+      "elapsed_seconds": 1.347,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 78,
+        "spans_total": 156,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 4,
+          "kept": 4,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 20,
+          "kept": 20,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 4,
+          "kept": 4,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 3,
+          "kept": 3,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 3,
+          "kept": 3,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31B",
+      "doc_key": "scan_pure",
+      "file": "8a36b5164927.pdf",
+      "pages": 18,
+      "native_pages": 0,
+      "ocr_ran_pages": 18,
+      "unreadable_pages": 1,
+      "uncertain_regions": 31,
+      "cov_raw_native": null,
+      "missing_raw_tokens": 0,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 12,
+      "tables_total": 0,
+      "footnotes": 0,
+      "cross_page": 9,
+      "ref_resolved": 0,
+      "ref_unresolved": 8,
+      "ref_external": 0,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "unreadable_pages",
+        "low_ocr_confidence_regions"
+      ],
+      "elapsed_seconds": 176.478,
+      "ocr_seconds": 172.066,
+      "audit": {
+        "nodes_total": 78,
+        "spans_total": 291,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {}
+    },
+    {
+      "suite": "31B",
+      "doc_key": "scan_hybrid",
+      "file": "958e1a7a4199.pdf",
+      "pages": 43,
+      "native_pages": 19,
+      "ocr_ran_pages": 24,
+      "unreadable_pages": 0,
+      "uncertain_regions": 5,
+      "cov_raw_native": 0.9858,
+      "missing_raw_tokens": 114,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 80,
+      "tables_total": 1,
+      "footnotes": 1,
+      "cross_page": 32,
+      "ref_resolved": 0,
+      "ref_unresolved": 70,
+      "ref_external": 24,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions",
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 181.617,
+      "ocr_seconds": 176.531,
+      "audit": {
+        "nodes_total": 315,
+        "spans_total": 614,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 3
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 3,
+          "kept": 3,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 14,
+          "kept": 14,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 13,
+          "kept": 11,
+          "missed": 2,
+          "rate": 0.8462,
+          "missed_samples": [
+            [
+              "11th november 2024",
+              1
+            ],
+            [
+              "31st december 2024",
+              1
+            ]
+          ]
+        },
+        "negations": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 17,
+          "kept": 17,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b01_rbi_conc",
+      "file": "47815258a39e.pdf",
+      "pages": 10,
+      "native_pages": 10,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9776,
+      "missing_raw_tokens": 61,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 17,
+      "tables_total": 2,
+      "footnotes": 0,
+      "cross_page": 4,
+      "ref_resolved": 0,
+      "ref_unresolved": 16,
+      "ref_external": 3,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 1.093,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 86,
+        "spans_total": 161,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 20,
+          "kept": 20,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 7,
+          "kept": 7,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 19,
+          "kept": 19,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 21,
+          "kept": 21,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b02_rbi_fmrd",
+      "file": "4d6aa3b02d5a.pdf",
+      "pages": 22,
+      "native_pages": 22,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9963,
+      "missing_raw_tokens": 21,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 21,
+      "tables_total": 4,
+      "footnotes": 0,
+      "cross_page": 3,
+      "ref_resolved": 5,
+      "ref_unresolved": 18,
+      "ref_external": 12,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 2.663,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 210,
+        "spans_total": 387,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 4,
+          "kept": 4,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 39,
+          "kept": 39,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 44,
+          "kept": 44,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 16,
+          "kept": 16,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      },
+      "ref_edges_sample": [
+        {
+          "ref": "Annex I",
+          "from": "b02_rbi_fmrd:N016",
+          "to": "b02_rbi_fmrd:N167",
+          "kind": "annex"
+        },
+        {
+          "ref": "paragraph 4",
+          "from": "b02_rbi_fmrd:N047",
+          "to": "b02_rbi_fmrd:N028",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraph 12",
+          "from": "b02_rbi_fmrd:N073",
+          "to": "b02_rbi_fmrd:N069",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraph 37",
+          "from": "b02_rbi_fmrd:N095",
+          "to": "b02_rbi_fmrd:N122",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "Annex I",
+          "from": "b02_rbi_fmrd:N167",
+          "to": "b02_rbi_fmrd:N016",
+          "kind": "annex"
+        }
+      ],
+      "external_refs_sample": [
+        {
+          "ref": "section 45W",
+          "from": "b02_rbi_fmrd:N018",
+          "kind": "section"
+        },
+        {
+          "ref": "section 45U",
+          "from": "b02_rbi_fmrd:N018",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 5",
+          "from": "b02_rbi_fmrd:N030",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 56",
+          "from": "b02_rbi_fmrd:N030",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 2",
+          "from": "b02_rbi_fmrd:N032",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 2",
+          "from": "b02_rbi_fmrd:N033",
+          "kind": "section"
+        },
+        {
+          "ref": "paragraph 2",
+          "from": "b02_rbi_fmrd:N035",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraph 2",
+          "from": "b02_rbi_fmrd:N036",
+          "kind": "paragraph"
+        }
+      ]
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b03_rbi_dpss",
+      "file": "54baf0b1c4fb.pdf",
+      "pages": 33,
+      "native_pages": 33,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 1.0,
+      "missing_raw_tokens": 0,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 0,
+      "tables_total": 4,
+      "footnotes": 0,
+      "cross_page": 20,
+      "ref_resolved": 11,
+      "ref_unresolved": 19,
+      "ref_external": 16,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 3.827,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 142,
+        "spans_total": 327,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 72,
+          "kept": 72,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 13,
+          "kept": 13,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 13,
+          "kept": 13,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 11,
+          "kept": 11,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      },
+      "ref_edges_sample": [
+        {
+          "ref": "paragraph 6.4",
+          "from": "b03_rbi_dpss:N075",
+          "to": "b03_rbi_dpss:N073",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraphs 6.4",
+          "from": "b03_rbi_dpss:N077",
+          "to": "b03_rbi_dpss:N073",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraphs 6.4",
+          "from": "b03_rbi_dpss:N079",
+          "to": "b03_rbi_dpss:N073",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraph 6.4",
+          "from": "b03_rbi_dpss:N080",
+          "to": "b03_rbi_dpss:N073",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraph 7.5",
+          "from": "b03_rbi_dpss:N093",
+          "to": "b03_rbi_dpss:N088",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "paragraph 7.5",
+          "from": "b03_rbi_dpss:N095",
+          "to": "b03_rbi_dpss:N088",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "Annexure-1",
+          "from": "b03_rbi_dpss:N105",
+          "to": "b03_rbi_dpss:N123",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure-2",
+          "from": "b03_rbi_dpss:N106",
+          "to": "b03_rbi_dpss:N130",
+          "kind": "annex"
+        },
+        {
+          "ref": "paragraph 8.1",
+          "from": "b03_rbi_dpss:N115",
+          "to": "b03_rbi_dpss:N104",
+          "kind": "paragraph"
+        },
+        {
+          "ref": "Annex-1",
+          "from": "b03_rbi_dpss:N115",
+          "to": "b03_rbi_dpss:N123",
+          "kind": "annex"
+        }
+      ],
+      "external_refs_sample": [
+        {
+          "ref": "Section 18",
+          "from": "b03_rbi_dpss:N016",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 10",
+          "from": "b03_rbi_dpss:N016",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 23",
+          "from": "b03_rbi_dpss:N016",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 24",
+          "from": "b03_rbi_dpss:N016",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 2",
+          "from": "b03_rbi_dpss:N027",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 23",
+          "from": "b03_rbi_dpss:N070",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 23",
+          "from": "b03_rbi_dpss:N072",
+          "kind": "section"
+        },
+        {
+          "ref": "Section 10",
+          "from": "b03_rbi_dpss:N072",
+          "kind": "section"
+        }
+      ]
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b04_pol_rights",
+      "file": "17a2de1b5e8c.pdf",
+      "pages": 10,
+      "native_pages": 10,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9137,
+      "missing_raw_tokens": 260,
+      "suppressed_meta_tables": 8,
+      "suppressed_margin_lines": 18,
+      "tables_total": 1,
+      "footnotes": 0,
+      "cross_page": 2,
+      "ref_resolved": 0,
+      "ref_unresolved": 0,
+      "ref_external": 0,
+      "warnings": [],
+      "elapsed_seconds": 1.735,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 125,
+        "spans_total": 201,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 5
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 27,
+          "kept": 3,
+          "missed": 24,
+          "rate": 0.1111,
+          "missed_samples": [
+            [
+              "1.2",
+              16
+            ],
+            [
+              "12.12",
+              8
+            ]
+          ]
+        },
+        "deadlines_time_units": {
+          "raw": 4,
+          "kept": 4,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 11,
+          "kept": 3,
+          "missed": 8,
+          "rate": 0.2727,
+          "missed_samples": [
+            [
+              "12.12.2024",
+              8
+            ]
+          ]
+        },
+        "negations": {
+          "raw": 4,
+          "kept": 4,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 7,
+          "kept": 7,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b05_pol_comp",
+      "file": "f373ab6fb68b.pdf",
+      "pages": 9,
+      "native_pages": 8,
+      "ocr_ran_pages": 1,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 1.0,
+      "missing_raw_tokens": 0,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 0,
+      "tables_total": 0,
+      "footnotes": 5,
+      "cross_page": 5,
+      "ref_resolved": 4,
+      "ref_unresolved": 3,
+      "ref_external": 1,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 4.629,
+      "ocr_seconds": 3.174,
+      "audit": {
+        "nodes_total": 33,
+        "spans_total": 185,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 18,
+          "kept": 18,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 10,
+          "kept": 10,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      },
+      "ref_edges_sample": [
+        {
+          "ref": "Annexure 1",
+          "from": "b05_pol_comp:N014",
+          "to": "b05_pol_comp:N026",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure 2",
+          "from": "b05_pol_comp:N016",
+          "to": "b05_pol_comp:N031",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure 1",
+          "from": "b05_pol_comp:N017",
+          "to": "b05_pol_comp:N026",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure 1",
+          "from": "b05_pol_comp:N020",
+          "to": "b05_pol_comp:N026",
+          "kind": "annex"
+        }
+      ],
+      "external_refs_sample": [
+        {
+          "ref": "Section 20",
+          "from": "b05_pol_comp:N019",
+          "kind": "section"
+        }
+      ]
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b06_pol_sdbr",
+      "file": "259f02badbbb.pdf",
+      "pages": 12,
+      "native_pages": 11,
+      "ocr_ran_pages": 1,
+      "unreadable_pages": 0,
+      "uncertain_regions": 2,
+      "cov_raw_native": 0.964,
+      "missing_raw_tokens": 143,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 22,
+      "tables_total": 5,
+      "footnotes": 0,
+      "cross_page": 4,
+      "ref_resolved": 0,
+      "ref_unresolved": 7,
+      "ref_external": 2,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions",
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 7.155,
+      "ocr_seconds": 3.942,
+      "audit": {
+        "nodes_total": 74,
+        "spans_total": 164,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 42,
+          "kept": 42,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 2,
+          "kept": 2,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 0,
+          "kept": 0,
+          "missed": 0,
+          "rate": null,
+          "missed_samples": []
+        }
+      }
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b07_pol_card",
+      "file": "b76031083825.pdf",
+      "pages": 54,
+      "native_pages": 54,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9836,
+      "missing_raw_tokens": 323,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 108,
+      "tables_total": 45,
+      "footnotes": 1,
+      "cross_page": 25,
+      "ref_resolved": 0,
+      "ref_unresolved": 12,
+      "ref_external": 0,
+      "warnings": [],
+      "elapsed_seconds": 13.019,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 228,
+        "spans_total": 741,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 21,
+          "kept": 21,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 50,
+          "kept": 50,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 40,
+          "kept": 40,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "dates": {
+          "raw": 8,
+          "kept": 8,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 30,
+          "kept": 30,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 44,
+          "kept": 44,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      },
+      "b07_targeted_checks": {
+        "has_01_10_2022_p29": true,
+        "has_30_days_p29": true,
+        "has_25pct_p7_a": false,
+        "has_25pct_p7_b": true,
+        "count_01_10_2022": 2,
+        "count_25pct": 5,
+        "count_30_days": 12
+      }
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b08_pol_disc",
+      "file": "df749cb7f868.pdf",
+      "pages": 65,
+      "native_pages": 65,
+      "ocr_ran_pages": 0,
+      "unreadable_pages": 0,
+      "uncertain_regions": 0,
+      "cov_raw_native": 0.9779,
+      "missing_raw_tokens": 412,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 127,
+      "tables_total": 51,
+      "footnotes": 0,
+      "cross_page": 5,
+      "ref_resolved": 22,
+      "ref_unresolved": 119,
+      "ref_external": 4,
+      "warnings": [
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 10.414,
+      "ocr_seconds": 0.0,
+      "audit": {
+        "nodes_total": 327,
+        "spans_total": 588,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {
+        "amounts_currencies": {
+          "raw": 1,
+          "kept": 1,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "percentages_decimals": {
+          "raw": 137,
+          "kept": 137,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "deadlines_time_units": {
+          "raw": 51,
+          "kept": 50,
+          "missed": 1,
+          "rate": 0.9804,
+          "missed_samples": [
+            [
+              "61 hours",
+              1
+            ]
+          ]
+        },
+        "dates": {
+          "raw": 17,
+          "kept": 17,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "negations": {
+          "raw": 5,
+          "kept": 5,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        },
+        "exceptions_conditions": {
+          "raw": 23,
+          "kept": 23,
+          "missed": 0,
+          "rate": 1.0,
+          "missed_samples": []
+        }
+      },
+      "ref_edges_sample": [
+        {
+          "ref": "Annexures",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N216",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure-I",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N218",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure-II",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N226",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure-III",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N263",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure-IV",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N270",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure-VI",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N300",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure-VII",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N306",
+          "kind": "annex"
+        },
+        {
+          "ref": "Appendix I",
+          "from": "b08_pol_disc:N005",
+          "to": "b08_pol_disc:N281",
+          "kind": "appendix"
+        },
+        {
+          "ref": "Annexures",
+          "from": "b08_pol_disc:N144",
+          "to": "b08_pol_disc:N216",
+          "kind": "annex"
+        },
+        {
+          "ref": "Annexure - I",
+          "from": "b08_pol_disc:N145",
+          "to": "b08_pol_disc:N218",
+          "kind": "annex"
+        }
+      ],
+      "external_refs_sample": [
+        {
+          "ref": "Section 29",
+          "from": "b08_pol_disc:N020",
+          "kind": "section"
+        },
+        {
+          "ref": "section 131",
+          "from": "b08_pol_disc:N096",
+          "kind": "section"
+        },
+        {
+          "ref": "section 130",
+          "from": "b08_pol_disc:N098",
+          "kind": "section"
+        },
+        {
+          "ref": "paragraph 5.16.1",
+          "from": "b08_pol_disc:N237",
+          "kind": "paragraph"
+        }
+      ]
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b09_scan_hr",
+      "file": "d540f7cdf79c.pdf",
+      "pages": 5,
+      "native_pages": 0,
+      "ocr_ran_pages": 5,
+      "unreadable_pages": 0,
+      "uncertain_regions": 9,
+      "cov_raw_native": null,
+      "missing_raw_tokens": 0,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 0,
+      "tables_total": 0,
+      "footnotes": 0,
+      "cross_page": 2,
+      "ref_resolved": 0,
+      "ref_unresolved": 0,
+      "ref_external": 0,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions"
+      ],
+      "elapsed_seconds": 39.148,
+      "ocr_seconds": 38.008,
+      "audit": {
+        "nodes_total": 20,
+        "spans_total": 78,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {}
+    },
+    {
+      "suite": "31C",
+      "doc_key": "b10_scan_csr",
+      "file": "b908d0e7e0ad.pdf",
+      "pages": 7,
+      "native_pages": 0,
+      "ocr_ran_pages": 7,
+      "unreadable_pages": 0,
+      "uncertain_regions": 14,
+      "cov_raw_native": null,
+      "missing_raw_tokens": 0,
+      "suppressed_meta_tables": 0,
+      "suppressed_margin_lines": 88,
+      "tables_total": 0,
+      "footnotes": 0,
+      "cross_page": 6,
+      "ref_resolved": 0,
+      "ref_unresolved": 15,
+      "ref_external": 3,
+      "warnings": [
+        "scanned_tables_not_extracted",
+        "low_ocr_confidence_regions",
+        "external_references_unlinked"
+      ],
+      "elapsed_seconds": 93.679,
+      "ocr_seconds": 92.498,
+      "audit": {
+        "nodes_total": 69,
+        "spans_total": 185,
+        "parity_ok": true,
+        "provenance_ok": true,
+        "dangling_edges": 0,
+        "page_order_inversions": 0,
+        "malformed_tables": 0,
+        "dup_body_nodes": 0
+      },
+      "legal_tokens": {}
+    }
+  ]
+}
