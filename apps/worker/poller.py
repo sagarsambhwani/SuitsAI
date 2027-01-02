@@ -147,7 +147,7 @@ class ApiClient:
         body: bytes | None = None,
         headers: dict[str, str] | None = None,
     ) -> tuple[int, bytes, dict[str, str]]:
-        hdrs = {"Authorization": f"Bearer {self.cfg.worker_token}"}
+        hdrs = {"Authorization": f"Bearer {self.cfg.worker_token}", "User-Agent": "SuitsAI-Poller/1.0"}
         if headers:
             hdrs.update(headers)
         req = Request(self.cfg.api_url + path, data=body, headers=hdrs, method=method)
