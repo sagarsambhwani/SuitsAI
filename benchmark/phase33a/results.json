@@ -1,0 +1,447 @@
+{
+  "phase": "33a_intelligent_discovery",
+  "judgments_sha256": "015cc365da97c4133a4d86257e0bab91fe27149aee25b5ff20e53d1a826c7e41",
+  "label_status": "provisional_visual_labels_not_human_verified",
+  "matched_clauses": [
+    "pair3_rule:N065",
+    "pair1_rule:N027",
+    "pair1_rule:N036",
+    "pair2_rule:N025"
+  ],
+  "lfm3_subset_clauses": [
+    "pair3_rule:N065",
+    "pair1_rule:N036"
+  ],
+  "stage1_top_m": 3,
+  "per_policy_k": 4,
+  "final_token_budget": 2000,
+  "policy_families_after_strict_rule": {},
+  "new_holdouts_consumed": 0,
+  "compliance_verdicts_generated": 0,
+  "total_wall_seconds": 1057.9,
+  "viewer_html": "F:\\NewWorkspace\\VoyagerAI-33a\\data\\phase33a\\viewer\\index.html",
+  "models": {
+    "gemini": {
+      "provider_stats": {
+        "provider": "gemini",
+        "requests": 44,
+        "rate_limit_429s": 3,
+        "prompt_tokens": 53187,
+        "completion_tokens": 26392,
+        "total_latency_s": 101.113
+      },
+      "pipelines": {
+        "A_32b_two_stage_graph": {
+          "section_recall_budget_2k": "5/26",
+          "section_recall_rate": 0.1923,
+          "section_precision": "5/55",
+          "section_precision_rate": 0.0909,
+          "policy_recall_from_selected": "3/12",
+          "policy_recall_rate": 0.25,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 4,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1979.2
+        },
+        "B_per_policy_det": {
+          "section_recall_budget_2k": "6/26",
+          "section_recall_rate": 0.2308,
+          "section_precision": "6/63",
+          "section_precision_rate": 0.0952,
+          "policy_recall_from_selected": "4/12",
+          "policy_recall_rate": 0.3333,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 3,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1987.2
+        },
+        "C_per_policy_rerank": {
+          "section_recall_budget_2k": "7/26",
+          "section_recall_rate": 0.2692,
+          "section_precision": "7/31",
+          "section_precision_rate": 0.2258,
+          "policy_recall_from_selected": "4/12",
+          "policy_recall_rate": 0.3333,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 3,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1514.0
+        },
+        "D_llm_plan_rerank": {
+          "section_recall_budget_2k": "13/26",
+          "section_recall_rate": 0.5,
+          "section_precision": "13/37",
+          "section_precision_rate": 0.3514,
+          "policy_recall_from_selected": "6/12",
+          "policy_recall_rate": 0.5,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 2,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 6,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1291.5
+        },
+        "E_llm_plan_followup": {
+          "section_recall_budget_2k": "11/26",
+          "section_recall_rate": 0.4231,
+          "section_precision": "11/42",
+          "section_precision_rate": 0.2619,
+          "policy_recall_from_selected": "6/12",
+          "policy_recall_rate": 0.5,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 2,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 6,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1441.2
+        }
+      }
+    },
+    "groq": {
+      "provider_stats": {
+        "provider": "groq",
+        "requests": 77,
+        "rate_limit_429s": 38,
+        "prompt_tokens": 57294,
+        "completion_tokens": 29421,
+        "total_latency_s": 56.621
+      },
+      "pipelines": {
+        "A_32b_two_stage_graph": {
+          "section_recall_budget_2k": "5/26",
+          "section_recall_rate": 0.1923,
+          "section_precision": "5/55",
+          "section_precision_rate": 0.0909,
+          "policy_recall_from_selected": "3/12",
+          "policy_recall_rate": 0.25,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 4,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1979.2
+        },
+        "B_per_policy_det": {
+          "section_recall_budget_2k": "6/26",
+          "section_recall_rate": 0.2308,
+          "section_precision": "6/63",
+          "section_precision_rate": 0.0952,
+          "policy_recall_from_selected": "4/12",
+          "policy_recall_rate": 0.3333,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 3,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1987.2
+        },
+        "C_per_policy_rerank": {
+          "section_recall_budget_2k": "7/26",
+          "section_recall_rate": 0.2692,
+          "section_precision": "7/36",
+          "section_precision_rate": 0.1944,
+          "policy_recall_from_selected": "4/12",
+          "policy_recall_rate": 0.3333,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 3,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1427.2
+        },
+        "D_llm_plan_rerank": {
+          "section_recall_budget_2k": "10/26",
+          "section_recall_rate": 0.3846,
+          "section_precision": "10/37",
+          "section_precision_rate": 0.2703,
+          "policy_recall_from_selected": "5/12",
+          "policy_recall_rate": 0.4167,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 2,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 4,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1401.0
+        },
+        "E_llm_plan_followup": {
+          "section_recall_budget_2k": "8/26",
+          "section_recall_rate": 0.3077,
+          "section_precision": "8/42",
+          "section_precision_rate": 0.1905,
+          "policy_recall_from_selected": "5/12",
+          "policy_recall_rate": 0.4167,
+          "complete_obligation_coverage": "0/4",
+          "false_positive_policies": 1,
+          "relevant_discarded_by_llm": 1,
+          "recovered_vs_b": 3,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1522.0
+        }
+      }
+    },
+    "lfm3": {
+      "provider_stats": {
+        "provider": "lfm3",
+        "requests": 14,
+        "rate_limit_429s": 0,
+        "prompt_tokens": 15455,
+        "completion_tokens": 17600,
+        "total_latency_s": 345.84
+      },
+      "pipelines": {
+        "A_32b_two_stage_graph": {
+          "section_recall_budget_2k": "2/13",
+          "section_recall_rate": 0.1538,
+          "section_precision": "2/25",
+          "section_precision_rate": 0.08,
+          "policy_recall_from_selected": "1/6",
+          "policy_recall_rate": 0.1667,
+          "complete_obligation_coverage": "0/2",
+          "false_positive_policies": 2,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1997.0
+        },
+        "B_per_policy_det": {
+          "section_recall_budget_2k": "2/13",
+          "section_recall_rate": 0.1538,
+          "section_precision": "2/30",
+          "section_precision_rate": 0.0667,
+          "policy_recall_from_selected": "2/6",
+          "policy_recall_rate": 0.3333,
+          "complete_obligation_coverage": "0/2",
+          "false_positive_policies": 1,
+          "relevant_discarded_by_llm": 0,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 1991.5
+        },
+        "C_per_policy_rerank": {
+          "section_recall_budget_2k": "0/13",
+          "section_recall_rate": 0.0,
+          "section_precision": "0/0",
+          "section_precision_rate": 0.0,
+          "policy_recall_from_selected": "0/6",
+          "policy_recall_rate": 0.0,
+          "complete_obligation_coverage": "0/2",
+          "false_positive_policies": 0,
+          "relevant_discarded_by_llm": 4,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 0.0
+        },
+        "D_llm_plan_rerank": {
+          "section_recall_budget_2k": "0/13",
+          "section_recall_rate": 0.0,
+          "section_precision": "0/0",
+          "section_precision_rate": 0.0,
+          "policy_recall_from_selected": "0/6",
+          "policy_recall_rate": 0.0,
+          "complete_obligation_coverage": "0/2",
+          "false_positive_policies": 0,
+          "relevant_discarded_by_llm": 4,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 0.0
+        },
+        "E_llm_plan_followup": {
+          "section_recall_budget_2k": "0/13",
+          "section_recall_rate": 0.0,
+          "section_precision": "0/0",
+          "section_precision_rate": 0.0,
+          "policy_recall_from_selected": "0/6",
+          "policy_recall_rate": 0.0,
+          "complete_obligation_coverage": "0/2",
+          "false_positive_policies": 0,
+          "relevant_discarded_by_llm": 4,
+          "recovered_vs_b": 0,
+          "unsupported_evidence_ids": 0,
+          "avg_final_tokens": 0.0
+        }
+      }
+    }
+  },
+  "unlabeled_potentially_valid_sample": {
+    "gemini:pair3_rule:N065": [
+      {
+        "evidence_id": "pair3_policy:N051",
+        "label": "directly_relevant",
+        "explanation": "This directly addresses the reversal timeline requirement for zero liability, which is a core component of Duty 001."
+      },
+      {
+        "evidence_id": "pair3_policy:N047",
+        "label": "supporting_context",
+        "explanation": "Provides context on fraud scenarios (Bank negligence), which helps distinguish from the third-party breach scenario in Duty 001."
+      },
+      {
+        "evidence_id": "pair3_policy:N049",
+        "label": "supporting_context",
+        "explanation": "Explicitly defines the 'Third Party Breach' scenario, which is the specific trigger for Duty 001."
+      },
+      {
+        "evidence_id": "pair3_policy:N022",
+        "label": "directly_relevant",
+        "explanation": "Provides the specific liability caps (Table-2), which is critical for determining customer liability under Duty 002."
+      },
+      {
+        "evidence_id": "pair3_policy:N019",
+        "label": "supporting_context",
+        "explanation": "Provides the structural context for the guidelines on determining liability."
+      }
+    ],
+    "gemini:pair1_rule:N027": [
+      {
+        "evidence_id": "pair1_policy:N052",
+        "label": "directly_relevant",
+        "explanation": "Contains specific TAT and compensation details for failed transactions (e.g., beneficiary credit delays), directly addressing both DUTY_RBI_DIGITAL_PAY_001 and DUTY_RBI_DIGITAL_PAY_002."
+      },
+      {
+        "evidence_id": "pair1_policy:N051",
+        "label": "directly_relevant",
+        "explanation": "Provides specific TAT and compensation metrics for card-to-card transfers and PoS transactions, directly relevant to both obligations."
+      },
+      {
+        "evidence_id": "pair1_policy:N049",
+        "label": "supporting_context",
+        "explanation": "Provides minor contextual phrasing regarding the use of authorized payment systems."
+      },
+      {
+        "evidence_id": "pair1_policy:N054",
+        "label": "directly_relevant",
+        "explanation": "Details the process for crediting the customer account upon successful chargeback, including compensation, directly relevant to DUTY_RBI_DIGITAL_PAY_002."
+      },
+      {
+        "evidence_id": "pair1_policy:N055",
+        "label": "directly_relevant",
+        "explanation": "Specifies compensation for delays in processing the reversal after receiving funds from the acquirer, directly relevant to DUTY_RBI_DIGITAL_PAY_002."
+      }
+    ],
+    "gemini:pair1_rule:N036": [
+      {
+        "evidence_id": "pair1_policy:N036",
+        "label": "directly_relevant",
+        "explanation": "Explicitly states that interest for delayed collection shall be paid 'without any demand from customers', which aligns with the 'suo moto' requirement of the obligation."
+      },
+      {
+        "evidence_id": "pair1_policy:N037",
+        "label": "supporting_context",
+        "explanation": "Provides the heading for the compensation policy regarding lost instruments."
+      },
+      {
+        "evidence_id": "pair1_policy:N062",
+        "label": "supporting_context",
+        "explanation": "Provides the heading for instant credit and RTGS/NEFT transactions."
+      },
+      {
+        "evidence_id": "pair1_policy:N035",
+        "label": "supporting_context",
+        "explanation": "Provides the heading for delayed collection of outstation cheques."
+      },
+      {
+        "evidence_id": "pair1_policy:N032",
+        "label": "supporting_context",
+        "explanation": "Provides the heading for payment of cheques after stop payment instructions."
+      }
+    ],
+    "groq:pair3_rule:N065": [
+      {
+        "evidence_id": "pair3_policy:N051",
+        "label": "directly_relevant",
+        "explanation": "Specifies the reversal timeline for zero liability cases, directly addressing the bank's obligation to reverse unauthorized transactions when the customer is eligible."
+      },
+      {
+        "evidence_id": "pair3_policy:N020",
+        "label": "directly_relevant",
+        "explanation": "Defines zero liability for customers in third\u2011party breach situations and requires notification within a short period, matching the duty to provide zero liability and reversal when reported promptly."
+      },
+      {
+        "evidence_id": "pair3_policy:N066",
+        "label": "supporting_context",
+        "explanation": "Describes mechanisms for reporting unauthorized transactions and education, providing context for how the bank obtains the required complaint evidence."
+      },
+      {
+        "evidence_id": "pair3_policy:N054",
+        "label": "supporting_context",
+        "explanation": "Lists the documents and information required for a claim, aligning with the evidence_required items (complaint timestamp, transaction details, etc.)."
+      },
+      {
+        "evidence_id": "pair3_policy:N059",
+        "label": "supporting_context",
+        "explanation": "Provides the investigation timeline (T+7 working days) for unauthorized transactions, offering procedural context for the bank's response."
+      }
+    ],
+    "groq:pair1_rule:N027": [
+      {
+        "evidence_id": "pair1_policy:N052",
+        "label": "directly_relevant",
+        "explanation": "Provides a table with specific TAT (T+1 day) and compensation rate (\u20b9100 per day) for delayed crediting, matching the obligation to resolve failed transactions and pay compensation."
+      },
+      {
+        "evidence_id": "pair1_policy:N051",
+        "label": "directly_relevant",
+        "explanation": "Lists card\u2011to\u2011card transfer failures with reversal timelines (T+1 day) and compensation rates, which are examples of failed transactions covered by the obligation."
+      },
+      {
+        "evidence_id": "scan_pure:N001",
+        "label": "supporting_context",
+        "explanation": "Provides general background on the bank's compensation policy but does not contain the specific TAT or failed\u2011transaction details required."
+      }
+    ],
+    "groq:pair1_rule:N036": [
+      {
+        "evidence_id": "pair1_policy:N038",
+        "label": "directly_relevant",
+        "explanation": "Specifies that the bank shall immediately credit the customer's account when it becomes aware of loss of instrument, matching the proactive compensation duty."
+      },
+      {
+        "evidence_id": "pair1_policy:N027",
+        "label": "supporting_context",
+        "explanation": "Describes the overall scope of compensation for financial losses, providing context but not the specific proactive credit mechanism."
+      },
+      {
+        "evidence_id": "pair1_policy:N037",
+        "label": "supporting_context",
+        "explanation": "Parent clause heading for compensation for loss of instrument, giving structural context."
+      },
+      {
+        "evidence_id": "scan_pure:N001",
+        "label": "supporting_context",
+        "explanation": "Provides general introduction to the bank's compensation policy but does not contain specific transaction or decision details."
+      },
+      {
+        "evidence_id": "scan_pure:N032",
+        "label": "directly_relevant",
+        "explanation": "Specifies that compensation will be credited to the customer's account, directly addressing the required action."
+      }
+    ],
+    "groq:pair2_rule:N025": [
+      {
+        "evidence_id": "b08_pol_disc:N213",
+        "label": "supporting_context",
+        "explanation": "Shows that the Disclosure Policy is reviewed annually, which demonstrates a periodic review process but does not address the required Risk Management, Compliance, or Internal Audit policies."
+      },
+      {
+        "evidence_id": "b08_pol_disc:N212",
+        "label": "supporting_context",
+        "explanation": "Header indicating a review section; confirms that a review mechanism exists in the policy but is unrelated to the specific policies mandated by the obligation."
+      },
+      {
+        "evidence_id": "pair2_policy:N185",
+        "label": "supporting_context",
+        "explanation": "Describes an annual review of the Disclosure Policy, which is relevant to the obligation's periodic review requirement but does not demonstrate board approval or specific Risk Management/Compliance/Internal Audit policies."
+      },
+      {
+        "evidence_id": "pair2_policy:N184",
+        "label": "supporting_context",
+        "explanation": "Parent clause indicating a \"Review of Policy\" section, relevant to the periodic review aspect but does not show actual review logs or board approval."
+      }
+    ]
+  }
+}

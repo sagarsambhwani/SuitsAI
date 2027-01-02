@@ -346,15 +346,9 @@ class DocumentCatalogue:
                 ib = b["institution"].lower()
                 if ta != tb:
                     continue
-                # Conflicting known institutions are distinct banks, NEVER merged.
-                if ia != "unknown" and ib != "unknown" and ia != ib:
+                # Fail closed: require established, matching institutions before grouping policy versions.
+                if ia == "unknown" or ib == "unknown" or ia != ib:
                     continue
-                if ia == "unknown" and ib == "unknown":
-                    toc_b = {re.sub(r"\W+", " ", (t.get("title") or "").lower()).strip() for t in b["toc"] if t.get("title")}
-                    if toc_a and toc_b:
-                        jacc = len(toc_a & toc_b) / max(1, len(toc_a | toc_b))
-                        if jacc < 0.50:
-                            continue
                 group_members.append(b["doc_key"])
             if len(group_members) >= 2:
                 fam_id = f"family:{ta.replace(' ', '_')[:40]}"
