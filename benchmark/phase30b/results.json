@@ -1,0 +1,881 @@
+{
+  "subset_counts": {
+    "total": 27,
+    "extraction_rule": 12,
+    "extraction_policy": 3,
+    "compare": 12
+  },
+  "extraction_lfm3_baseline": {
+    "rule": {
+      "windows": 12,
+      "raw_items": 39,
+      "accepted_items": 6,
+      "rejected_items": 33,
+      "accept_rate": 0.1538,
+      "non_obligation_raw_items": 6,
+      "cross_page_raw_items": 12,
+      "cross_page_accepted_items": 0
+    },
+    "policy": {
+      "windows": 3,
+      "raw_items": 9,
+      "accepted_items": 1,
+      "rejected_items": 8,
+      "accept_rate": 0.1111,
+      "non_obligation_raw_items": 0,
+      "cross_page_raw_items": 0,
+      "cross_page_accepted_items": 0
+    }
+  },
+  "compare_lfm3_1024": {
+    "label": "lfm3_1024_baseline",
+    "calls": 12,
+    "done_reasons": {
+      "length": 4,
+      "stop": 8
+    },
+    "invalid_calls": 4,
+    "truncation_rate": 0.3333,
+    "total_findings": 13,
+    "proposed_status": {
+      "gap": 12,
+      "aligned": 1
+    },
+    "rule_quote_valid": "5/13",
+    "policy_quote_valid": "2/13",
+    "rule_quote_valid_rate": 0.3846,
+    "policy_quote_valid_rate": 0.1538,
+    "role_swapped_findings": 8,
+    "role_swap_rate": 0.6154,
+    "naira_currency_corruptions": 1,
+    "non_obligation_false_gaps": 5,
+    "per_call": [
+      {
+        "short": "4e6f20a8",
+        "category": "numeric_conflict",
+        "rule_page": 7,
+        "done_reason": "length",
+        "valid_json": false,
+        "findings_count": null,
+        "tokens": {
+          "in_tok": 834,
+          "out_tok": 1024,
+          "sec": 25.98
+        },
+        "raw_len": 4877,
+        "items": []
+      },
+      {
+        "short": "a4bd68ec",
+        "category": "numeric_conflict",
+        "rule_page": 7,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 971,
+          "out_tok": 535,
+          "sec": 13.43
+        },
+        "raw_len": 2530,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": " timeline  shall not exceed 45 calendar days from the date of receipt of the complaint by the bank in case of a complaint arising out of dom",
+            "policy_quote": "Customer Protection Policy Page 5 of 9 Updated: June 2023 ... 5. Process for Shadow reversal of unauthorised electronic banking in customer\u2019",
+            "reason": "The rule sets two different timelines (45 calendar days for domestic fraud, 60 calendar days for cross-border fraud) and a separate 90-day resolution period for",
+            "draft": "Customer Protection Policy: For unauthorized EBT complaints, bank must resolve within 45 calendar days for domestic fraud or 60 calendar days for cross-border fraud. If customer ne"
+          }
+        ]
+      },
+      {
+        "short": "2b48e607",
+        "category": "numeric_conflict",
+        "rule_page": 7,
+        "done_reason": "length",
+        "valid_json": false,
+        "findings_count": null,
+        "tokens": {
+          "in_tok": 794,
+          "out_tok": 1024,
+          "sec": 28.66
+        },
+        "raw_len": 5053,
+        "items": []
+      },
+      {
+        "short": "34cbebbc",
+        "category": "numeric_conflict",
+        "rule_page": 8,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 943,
+          "out_tok": 689,
+          "sec": 20.16
+        },
+        "raw_len": 3274,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(1.00>0.42)"
+            ],
+            "has_naira": true,
+            "rule_quote": "a sole proprietor, and having lodged a complaint involving gross loss of an amount up to \u20a650,000, on account of fraudulent EBT(s) covered un",
+            "policy_quote": "Explanation: In case of joint account(s), only one of the account holders may submit a claim for compensation. The customer availing compens",
+            "reason": "The rule specifies compensation for a sole proprietor (proprietor) and requires reporting within five calendar days, but the policy excerpt mentions joint accou",
+            "draft": "Customer Right \u2013 In such cases where customer has suffered loss due to Contributory fraud / negligence / deficiency of system on the part of Bank\u2019s system/Branch/ Contact Center, e"
+          }
+        ]
+      },
+      {
+        "short": "f581ef06",
+        "category": "aligned_duty",
+        "rule_page": 5,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 801,
+          "out_tok": 417,
+          "sec": 11.39
+        },
+        "raw_len": 1965,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(1.00>0.48)"
+            ],
+            "has_naira": false,
+            "rule_quote": "5 (4) appropriate measures to mitigate the risks and protect themselves against the liabilities arising therefrom; and (5) a system of conti",
+            "policy_quote": "A bank shall ask its customer, availing the facility of EBTs (other than ATM cash withdrawals), to mandatorily provide her / his mobile numb",
+            "reason": "The rule requires the bank to ask customers (other than ATM cash withdrawals) to provide mobile number and email address at onboarding and at pre-defined interv",
+            "draft": "The bank shall ask its customer, availing the facility of EBTs (other than ATM cash withdrawals), to mandatorily provide her / his mobile number and wherever available, email addre"
+          }
+        ]
+      },
+      {
+        "short": "aa5910c1",
+        "category": "aligned_duty",
+        "rule_page": 6,
+        "done_reason": "length",
+        "valid_json": false,
+        "findings_count": null,
+        "tokens": {
+          "in_tok": 760,
+          "out_tok": 1024,
+          "sec": 26.29
+        },
+        "raw_len": 4850,
+        "items": []
+      },
+      {
+        "short": "e22e3928",
+        "category": "insufficient_evidence",
+        "rule_page": 6,
+        "done_reason": "length",
+        "valid_json": false,
+        "findings_count": null,
+        "tokens": {
+          "in_tok": 943,
+          "out_tok": 1024,
+          "sec": 24.33
+        },
+        "raw_len": 5119,
+        "items": []
+      },
+      {
+        "short": "4af0efb2",
+        "category": "insufficient_evidence",
+        "rule_page": 11,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 828,
+          "out_tok": 472,
+          "sec": 10.69
+        },
+        "raw_len": 2413,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(0.98>0.37)"
+            ],
+            "has_naira": false,
+            "rule_quote": "76U. The compensation shall be payable for losses incurred on fraudulent EBTs occurring up to one year from the effective date of these D ir",
+            "policy_quote": "DA.6 Monitoring mechanism 76V. A bank shall put in place a suitable mechanism and structure for periodic reporting of complaints involving f",
+            "reason": "Rule 76U addresses compensation for losses on fraudulent EBTs payable up to one year from effective date and retention of records for two years. Policy DA.6 (76",
+            "draft": "A bank shall put in place a suitable mechanism and structure for periodic reporting of complaints regarding loss from fraudulent Electronic Bank Transfer (EBT) transactions occurri"
+          }
+        ]
+      },
+      {
+        "short": "b0e73007",
+        "category": "insufficient_evidence",
+        "rule_page": 11,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 3,
+        "tokens": {
+          "in_tok": 729,
+          "out_tok": 921,
+          "sec": 21.94
+        },
+        "raw_len": 4552,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(0.96>0.46)"
+            ],
+            "has_naira": false,
+            "rule_quote": "le mechanism and structure for periodic reporting of complaints involving fraudulent EBTs to the Board or one of its Committees identified f",
+            "policy_quote": "In Chapter IV on \u2018Customer Guidance and Protection\u2019, paragraph 85 shall be substituted by the following, namely: \u201cA bank shall not levy any ",
+            "reason": "The rule requires periodic reporting of fraudulent EBT complaints including volume, aggregate value, distribution categories (card present, card not present, in",
+            "draft": "A bank shall not levy any charges on its customers for SMS sent in compliance with extant regulations or those sent for promotion purposes."
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.39)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Electronic Banking Transactions generally covers transactions through following modes- i) Remote/ Online Payment Transaction (e.g. Mobile Ba",
+            "policy_quote": "Bank is also using various modes for educating our customers such as Print / Social/ Electronic Media, Person alized SMS, Email, Push notifi",
+            "reason": "The electronic banking transaction modes (remote/online, face-to-face, etc.) are listed in policy but no reporting duty on fraudulent EBTs is tied to them. The ",
+            "draft": "Electronic banking transactions include remote/online (mobile banking, card not present, internet banking, pre-paid), face-to-face/proximity (ATM, POS, QR code), and other electron"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "The Board or its Committee shall periodically review the fraudulent EBT s reported by customers, the action taken thereon, functioning of th",
+            "policy_quote": "Page 7 of 9 Updated: June 2023 Customer Protection Policy ... Facility of Electronic transaction to such customers which have not registered",
+            "reason": "The rule mandates periodic review by Board/Committee on fraudulent EBT complaints and actions. The policy mentions electronic transaction access restrictions fo",
+            "draft": "The board shall periodically review reported fraudulent EBT cases, actions taken, grievance redressal and compensation, and improve systems."
+          }
+        ]
+      },
+      {
+        "short": "515b0f45",
+        "category": "non_obligation",
+        "rule_page": 1,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 2,
+        "tokens": {
+          "in_tok": 888,
+          "out_tok": 476,
+          "sec": 12.72
+        },
+        "raw_len": 2164,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": true,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "RBI/2026-27/167 DOR.MCS.REC.No.130/01-01-032/2026-27 June 24, 2026",
+            "policy_quote": "The banks may not offer facility of electronic transactions, other than ATM cash withdrawals, to customers who do not provide mobile numbers",
+            "reason": "Policy states banks cannot offer electronic transaction facilities to customers lacking registered mobile numbers. Rule (to be extracted) mentions 'Facility of ",
+            "draft": "Banks must not offer electronic banking transactions, except ATM cash withdrawals, to customers who have not registered their mobile numbers. Shadow credit for unauthorized electro"
+          },
+          {
+            "status": "aligned",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(0.97>0.24)"
+            ],
+            "has_naira": false,
+            "rule_quote": "i) If customer negligence been observed, then Bank will treat such cases as 100% customer liability and shadow credit in customer\u2019s account ",
+            "policy_quote": "Process for Shadow reversal of unauthorised electronic banking in customer\u2019s account: i) If customer negligence been observed, then Bank wil",
+            "reason": "Both rule and policy describe identical scenarios for negligence vs limited liability, including 100% customer liability when negligence observed and shadow cre",
+            "draft": ""
+          }
+        ]
+      },
+      {
+        "short": "1f68b1a1",
+        "category": "non_obligation",
+        "rule_page": 13,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 973,
+          "out_tok": 522,
+          "sec": 12.2
+        },
+        "raw_len": 2294,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": true,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "(A) No. of customers compensated (B) Total amount involved in the complaints (in Rs) (C) Amount of compensation paid (in Rs) (D) Amount rece",
+            "policy_quote": "3. Scope/Coverage: Electronic Banking Transactions generally covers transactions through following modes- i) Remote/ Online Payment Transact",
+            "reason": "The rule references a compensation calculation involving customers, total amount involved in complaints, compensation paid, receivable from RBI, and percentages",
+            "draft": "Electronic Banking Transactions may involve unauthorized debits; if negligence observed, customer bears 100% liability and shadow credit not given. If limited liability case (scena"
+          }
+        ]
+      },
+      {
+        "short": "43c6f11a",
+        "category": "non_obligation",
+        "rule_page": 14,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 3,
+        "tokens": {
+          "in_tok": 706,
+          "out_tok": 954,
+          "sec": 22.25
+        },
+        "raw_len": 4557,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.13)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Bank will not be under obligation and responsible for loss to the customers due to customer\u2019s carelessness in keeping cards, Use ID, login I",
+            "policy_quote": "Bank will try to pass the customer claim through Bank\u2019s Insurance Agency/NPCI Chargeback process for that channel if available on best effor",
+            "reason": "The rule states Bank is not liable due to customer carelessness and must be notified before liability; it does not specify a timeline or mechanism for passing c",
+            "draft": "If customer negligence is observed, Bank treats such cases as 100% customer liability and will not give shadow credit in customer\u2019s account. If limited liability case (scenario 2 a"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.05)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Customer is required to check the SMS / Email alert/ account statement and approach the Bank as soon as the customer becomes aware of the un",
+            "policy_quote": "If customer negligence been observed, then Bank will treat such cases as 100% customer liability and shadow credit in customer\u2019s account wil",
+            "reason": "The rule focuses on customer's obligation to check statements and lodge complaints, but does not align with policy's specific timeline (8 working days for shado",
+            "draft": "Customer must check SMS/Email alerts and account statements immediately upon awareness of unauthorized debit. Mandatorily lodge complaint under unauthorized transaction category wi"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "(Veena Srivastava) Chief General Manager",
+            "policy_quote": "Customer Protection Policy Page 5 of 9 Updated: June 2023 ... 5. Process for Shadow reversal of unauthorised electronic banking in customer\u2019",
+            "reason": "The rule text is a signature block and does not contain any binding duty related to unauthorized transactions. The policy passage (policy_quote) contains detail",
+            "draft": ""
+          }
+        ]
+      }
+    ],
+    "compute": {
+      "total_in_tok": 10170,
+      "total_out_tok": 9082,
+      "avg_out_tok": 756.8,
+      "total_server_sec": 230.0,
+      "avg_server_sec": 19.17
+    }
+  },
+  "compare_lfm3_2048": {
+    "label": "lfm3_2048_controlled",
+    "calls": 12,
+    "done_reasons": {
+      "length": 3,
+      "stop": 9
+    },
+    "invalid_calls": 3,
+    "truncation_rate": 0.25,
+    "total_findings": 18,
+    "proposed_status": {
+      "gap": 16,
+      "aligned": 2
+    },
+    "rule_quote_valid": "6/18",
+    "policy_quote_valid": "2/18",
+    "rule_quote_valid_rate": 0.3333,
+    "policy_quote_valid_rate": 0.1111,
+    "role_swapped_findings": 11,
+    "role_swap_rate": 0.6111,
+    "naira_currency_corruptions": 1,
+    "non_obligation_false_gaps": 5,
+    "per_call": [
+      {
+        "short": "4e6f20a8",
+        "category": "numeric_conflict",
+        "rule_page": 7,
+        "done_reason": "length",
+        "valid_json": false,
+        "findings_count": null,
+        "tokens": {
+          "in_tok": 1005,
+          "out_tok": 2048,
+          "sec": 31.19
+        },
+        "raw_len": 9574,
+        "items": []
+      },
+      {
+        "short": "a4bd68ec",
+        "category": "numeric_conflict",
+        "rule_page": 7,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 971,
+          "out_tok": 535,
+          "sec": 8.81
+        },
+        "raw_len": 2530,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": " timeline  shall not exceed 45 calendar days from the date of receipt of the complaint by the bank in case of a complaint arising out of dom",
+            "policy_quote": "Customer Protection Policy Page 5 of 9 Updated: June 2023 ... 5. Process for Shadow reversal of unauthorised electronic banking in customer\u2019",
+            "reason": "The rule sets two different timelines (45 calendar days for domestic fraud, 60 calendar days for cross-border fraud) and a separate 90-day resolution period for",
+            "draft": "Customer Protection Policy: For unauthorized EBT complaints, bank must resolve within 45 calendar days for domestic fraud or 60 calendar days for cross-border fraud. If customer ne"
+          }
+        ]
+      },
+      {
+        "short": "2b48e607",
+        "category": "numeric_conflict",
+        "rule_page": 7,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 5,
+        "tokens": {
+          "in_tok": 794,
+          "out_tok": 1375,
+          "sec": 20.92
+        },
+        "raw_len": 6706,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "76R. In cases where the bank is required to reverse a fraudulent EBT, it shall ensure that the reversal is value dated to its original date ",
+            "policy_quote": "Reverse the amount from customer\u2019s account or realize the shadow credited amount in customer account within 85 working days basis the ascert",
+            "reason": "The rule requires reversal to be value dated and no loss of interest for the customer, but policy only states reverse within 85 (or 8) working days without spec",
+            "draft": "If reversal is required, it must be value dated to original occurrence date and the bank must ensure the customer does not suffer loss of interest or additional burden of charges; "
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "Further, in case of a complaint arising out of fraudulent EBT(s) in a credit card, a bank shall provide shadow reversal 'shadow credit'.",
+            "policy_quote": "If customer negligence was observed, then Bank will treat such cases as 100% customer liability and shadow credit in customer\u2019s account will",
+            "reason": "Rule mandates providing shadow reversal; policy only says if negligence observed, no shadow credit. For limited liability cases (2 and 3), it requires giving sh",
+            "draft": "For fraudulent EBT/credit card: if customer negligence observed \u2192 no shadow credit (100% liability). If limited liability case \u2192 provide shadow credit within 8 working days from no"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.26)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Customer has to bear the entire loss of the transaction amount until he/she reports the unauthorized electronic banking transaction to the B",
+            "policy_quote": "Customer Right \u2013 Customer has to bear the entire loss of the transaction amount up to the value dated transaction amount occurring after rep",
+            "reason": "Rule states customer bears entire loss until reporting; policy says customer must report immediately and approach bank. No explicit timing or condition on who b",
+            "draft": "Customer bears full loss amount until they report unauthorized electronic banking transaction to Bank/Contact Center/Branch. If negligence lies with customer (e.g., failed to block"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.26)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Any loss (up to the value dated transaction amount) occurring after the reporting of the unauthorized electronic banking transaction to the ",
+            "policy_quote": "Customer Right \u2013 In such cases where customer has suffered loss due to Contributory fraud / negligence / deficiency of system on the part of",
+            "reason": "Rule states loss after reporting is borne by the Bank if no block/action; policy says customer bears entire loss until report, then possibly bank gets compensat",
+            "draft": "If no block or no bank action after reporting \u2192 customer bears loss; if bank blocks/acts \u2192 compensation limited to value date transaction amount up to RBI circular, but details mis"
+          },
+          {
+            "status": "aligned",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.26)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Customer Obligation \u2013 Customer to minimize his loss is required to approach the Bank/Contact Center/Branch as soon as aware about unauthoriz",
+            "policy_quote": "Customer Obligation \u2013 Customer to minimize his loss is required to approach the Bank/ Contact Center/ Branch, etc., as soon as customer is a",
+            "reason": "Both state the same obligation: approach bank/contact center/branch immediately upon awareness, lodge complaint under unauthorized. No conflict; terms match exa",
+            "draft": ""
+          }
+        ]
+      },
+      {
+        "short": "34cbebbc",
+        "category": "numeric_conflict",
+        "rule_page": 8,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 943,
+          "out_tok": 689,
+          "sec": 11.16
+        },
+        "raw_len": 3274,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(1.00>0.42)"
+            ],
+            "has_naira": true,
+            "rule_quote": "a sole proprietor, and having lodged a complaint involving gross loss of an amount up to \u20a650,000, on account of fraudulent EBT(s) covered un",
+            "policy_quote": "Explanation: In case of joint account(s), only one of the account holders may submit a claim for compensation. The customer availing compens",
+            "reason": "The rule specifies compensation for a sole proprietor (proprietor) and requires reporting within five calendar days, but the policy excerpt mentions joint accou",
+            "draft": "Customer Right \u2013 In such cases where customer has suffered loss due to Contributory fraud / negligence / deficiency of system on the part of Bank\u2019s system/Branch/ Contact Center, e"
+          }
+        ]
+      },
+      {
+        "short": "f581ef06",
+        "category": "aligned_duty",
+        "rule_page": 5,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 801,
+          "out_tok": 417,
+          "sec": 7.6
+        },
+        "raw_len": 1965,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(1.00>0.48)"
+            ],
+            "has_naira": false,
+            "rule_quote": "5 (4) appropriate measures to mitigate the risks and protect themselves against the liabilities arising therefrom; and (5) a system of conti",
+            "policy_quote": "A bank shall ask its customer, availing the facility of EBTs (other than ATM cash withdrawals), to mandatorily provide her / his mobile numb",
+            "reason": "The rule requires the bank to ask customers (other than ATM cash withdrawals) to provide mobile number and email address at onboarding and at pre-defined interv",
+            "draft": "The bank shall ask its customer, availing the facility of EBTs (other than ATM cash withdrawals), to mandatorily provide her / his mobile number and wherever available, email addre"
+          }
+        ]
+      },
+      {
+        "short": "aa5910c1",
+        "category": "aligned_duty",
+        "rule_page": 6,
+        "done_reason": "length",
+        "valid_json": false,
+        "findings_count": null,
+        "tokens": {
+          "in_tok": 760,
+          "out_tok": 2048,
+          "sec": 33.26
+        },
+        "raw_len": 9829,
+        "items": []
+      },
+      {
+        "short": "e22e3928",
+        "category": "insufficient_evidence",
+        "rule_page": 6,
+        "done_reason": "length",
+        "valid_json": false,
+        "findings_count": null,
+        "tokens": {
+          "in_tok": 943,
+          "out_tok": 2048,
+          "sec": 33.45
+        },
+        "raw_len": 10322,
+        "items": []
+      },
+      {
+        "short": "4af0efb2",
+        "category": "insufficient_evidence",
+        "rule_page": 11,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 828,
+          "out_tok": 472,
+          "sec": 8.12
+        },
+        "raw_len": 2413,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(0.98>0.37)"
+            ],
+            "has_naira": false,
+            "rule_quote": "76U. The compensation shall be payable for losses incurred on fraudulent EBTs occurring up to one year from the effective date of these D ir",
+            "policy_quote": "DA.6 Monitoring mechanism 76V. A bank shall put in place a suitable mechanism and structure for periodic reporting of complaints involving f",
+            "reason": "Rule 76U addresses compensation for losses on fraudulent EBTs payable up to one year from effective date and retention of records for two years. Policy DA.6 (76",
+            "draft": "A bank shall put in place a suitable mechanism and structure for periodic reporting of complaints regarding loss from fraudulent Electronic Bank Transfer (EBT) transactions occurri"
+          }
+        ]
+      },
+      {
+        "short": "b0e73007",
+        "category": "insufficient_evidence",
+        "rule_page": 11,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 3,
+        "tokens": {
+          "in_tok": 729,
+          "out_tok": 921,
+          "sec": 15.69
+        },
+        "raw_len": 4552,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "policy_quote_is_rule(0.96>0.46)"
+            ],
+            "has_naira": false,
+            "rule_quote": "le mechanism and structure for periodic reporting of complaints involving fraudulent EBTs to the Board or one of its Committees identified f",
+            "policy_quote": "In Chapter IV on \u2018Customer Guidance and Protection\u2019, paragraph 85 shall be substituted by the following, namely: \u201cA bank shall not levy any ",
+            "reason": "The rule requires periodic reporting of fraudulent EBT complaints including volume, aggregate value, distribution categories (card present, card not present, in",
+            "draft": "A bank shall not levy any charges on its customers for SMS sent in compliance with extant regulations or those sent for promotion purposes."
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.39)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Electronic Banking Transactions generally covers transactions through following modes- i) Remote/ Online Payment Transaction (e.g. Mobile Ba",
+            "policy_quote": "Bank is also using various modes for educating our customers such as Print / Social/ Electronic Media, Person alized SMS, Email, Push notifi",
+            "reason": "The electronic banking transaction modes (remote/online, face-to-face, etc.) are listed in policy but no reporting duty on fraudulent EBTs is tied to them. The ",
+            "draft": "Electronic banking transactions include remote/online (mobile banking, card not present, internet banking, pre-paid), face-to-face/proximity (ATM, POS, QR code), and other electron"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "The Board or its Committee shall periodically review the fraudulent EBT s reported by customers, the action taken thereon, functioning of th",
+            "policy_quote": "Page 7 of 9 Updated: June 2023 Customer Protection Policy ... Facility of Electronic transaction to such customers which have not registered",
+            "reason": "The rule mandates periodic review by Board/Committee on fraudulent EBT complaints and actions. The policy mentions electronic transaction access restrictions fo",
+            "draft": "The board shall periodically review reported fraudulent EBT cases, actions taken, grievance redressal and compensation, and improve systems."
+          }
+        ]
+      },
+      {
+        "short": "515b0f45",
+        "category": "non_obligation",
+        "rule_page": 1,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 2,
+        "tokens": {
+          "in_tok": 717,
+          "out_tok": 476,
+          "sec": 8.93
+        },
+        "raw_len": 2164,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": true,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "RBI/2026-27/167 DOR.MCS.REC.No.130/01-01-032/2026-27 June 24, 2026",
+            "policy_quote": "The banks may not offer facility of electronic transactions, other than ATM cash withdrawals, to customers who do not provide mobile numbers",
+            "reason": "Policy states banks cannot offer electronic transaction facilities to customers lacking registered mobile numbers. Rule (to be extracted) mentions 'Facility of ",
+            "draft": "Banks must not offer electronic banking transactions, except ATM cash withdrawals, to customers who have not registered their mobile numbers. Shadow credit for unauthorized electro"
+          },
+          {
+            "status": "aligned",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(0.97>0.24)"
+            ],
+            "has_naira": false,
+            "rule_quote": "i) If customer negligence been observed, then Bank will treat such cases as 100% customer liability and shadow credit in customer\u2019s account ",
+            "policy_quote": "Process for Shadow reversal of unauthorised electronic banking in customer\u2019s account: i) If customer negligence been observed, then Bank wil",
+            "reason": "Both rule and policy describe identical scenarios for negligence vs limited liability, including 100% customer liability when negligence observed and shadow cre",
+            "draft": ""
+          }
+        ]
+      },
+      {
+        "short": "1f68b1a1",
+        "category": "non_obligation",
+        "rule_page": 13,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 1,
+        "tokens": {
+          "in_tok": 973,
+          "out_tok": 522,
+          "sec": 10.23
+        },
+        "raw_len": 2294,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": true,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "(A) No. of customers compensated (B) Total amount involved in the complaints (in Rs) (C) Amount of compensation paid (in Rs) (D) Amount rece",
+            "policy_quote": "3. Scope/Coverage: Electronic Banking Transactions generally covers transactions through following modes- i) Remote/ Online Payment Transact",
+            "reason": "The rule references a compensation calculation involving customers, total amount involved in complaints, compensation paid, receivable from RBI, and percentages",
+            "draft": "Electronic Banking Transactions may involve unauthorized debits; if negligence observed, customer bears 100% liability and shadow credit not given. If limited liability case (scena"
+          }
+        ]
+      },
+      {
+        "short": "43c6f11a",
+        "category": "non_obligation",
+        "rule_page": 14,
+        "done_reason": "stop",
+        "valid_json": true,
+        "findings_count": 3,
+        "tokens": {
+          "in_tok": 706,
+          "out_tok": 954,
+          "sec": 17.59
+        },
+        "raw_len": 4557,
+        "items": [
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.13)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Bank will not be under obligation and responsible for loss to the customers due to customer\u2019s carelessness in keeping cards, Use ID, login I",
+            "policy_quote": "Bank will try to pass the customer claim through Bank\u2019s Insurance Agency/NPCI Chargeback process for that channel if available on best effor",
+            "reason": "The rule states Bank is not liable due to customer carelessness and must be notified before liability; it does not specify a timeline or mechanism for passing c",
+            "draft": "If customer negligence is observed, Bank treats such cases as 100% customer liability and will not give shadow credit in customer\u2019s account. If limited liability case (scenario 2 a"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": false,
+            "policy_quote_valid": false,
+            "role_swapped": true,
+            "swap_why": [
+              "rule_quote_is_policy(1.00>0.05)"
+            ],
+            "has_naira": false,
+            "rule_quote": "Customer is required to check the SMS / Email alert/ account statement and approach the Bank as soon as the customer becomes aware of the un",
+            "policy_quote": "If customer negligence been observed, then Bank will treat such cases as 100% customer liability and shadow credit in customer\u2019s account wil",
+            "reason": "The rule focuses on customer's obligation to check statements and lodge complaints, but does not align with policy's specific timeline (8 working days for shado",
+            "draft": "Customer must check SMS/Email alerts and account statements immediately upon awareness of unauthorized debit. Mandatorily lodge complaint under unauthorized transaction category wi"
+          },
+          {
+            "status": "gap",
+            "rule_quote_valid": true,
+            "policy_quote_valid": false,
+            "role_swapped": false,
+            "swap_why": [],
+            "has_naira": false,
+            "rule_quote": "(Veena Srivastava) Chief General Manager",
+            "policy_quote": "Customer Protection Policy Page 5 of 9 Updated: June 2023 ... 5. Process for Shadow reversal of unauthorised electronic banking in customer\u2019",
+            "reason": "The rule text is a signature block and does not contain any binding duty related to unauthorized transactions. The policy passage (policy_quote) contains detail",
+            "draft": ""
+          }
+        ]
+      }
+    ],
+    "compute": {
+      "total_in_tok": 10170,
+      "total_out_tok": 12505,
+      "avg_out_tok": 1042.1,
+      "total_server_sec": 206.9,
+      "avg_server_sec": 17.25
+    }
+  }
+}

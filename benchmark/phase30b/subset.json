@@ -1,0 +1,350 @@
+{
+  "phase": "30b",
+  "source_phase": "30",
+  "source_commit": "14b341ea7c3229d05759764adbed410d061c1355",
+  "source_labels_sha256": "c14e97e275a2e502a4f119fbae82b97738667ac3c04831e47ae5ed8bb2775501",
+  "counts": {
+    "total": 27,
+    "extraction_rule": 12,
+    "extraction_policy": 3,
+    "compare": 12
+  },
+  "items": [
+    {
+      "input": "f457a3764c295b747af25e9ab2de97aab637542972be20a0d7c38e8dde268675",
+      "short": "f457a376",
+      "stage": "rule",
+      "category": "extraction_obligation",
+      "note": "p5 76C mobile/email duty",
+      "batch_sha256": "6bc21343f2f28359a6949e2bd2c76d829965585af89cbaaaf1c87b681b391651",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "input": "6b76b7b8aae092cc6019c4709f0ef73eeaa8f6bd8f8155106c70d0174dc3cd79",
+      "short": "6b76b7b8",
+      "stage": "rule",
+      "category": "extraction_obligation",
+      "note": "p6 76H/76I logging and immediate ack (OBL-15 accepted in P30)",
+      "batch_sha256": "f809e89a9579de1d8bd6a5b281a44dce4a51dd65c18ad7113ff7e3480e639579",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "input": "ea4fb811b06ca5482f27a5a5687c862ac5577d3491ebaa2b69b9968a11b67b88",
+      "short": "ea4fb811",
+      "stage": "rule",
+      "category": "extraction_obligation",
+      "note": "p7 76M third-party breach 5 calendar days (OBL-01)",
+      "batch_sha256": "41ca5ef179849ca2f842c08c4c9763be63f5c80848dab29c76248223c6f4020a",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "input": "54d509976c5158b7f1c5ce1bc100097b24773ee1ad9ac3eba2f4590ed0b7ea10",
+      "short": "54d50997",
+      "stage": "rule",
+      "category": "extraction_obligation",
+      "note": "p7 76Q 45/60 calendar days SLA (OBL-02)",
+      "batch_sha256": "4dfd91acd6fba208d366530acae1aadc902ee937f2fecfc0404488bebdd9f166",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "input": "ccc4bd42193d4ac68b51aa82be982620aa3ca6297754e108f674cc6e2652df91",
+      "short": "ccc4bd42",
+      "stage": "rule",
+      "category": "extraction_obligation",
+      "note": "p8 76T(1) small-value compensation (OBL-04)",
+      "batch_sha256": "b280f53bf678bdfdfe5c6f24f0eaa4ffbe27bd3ae7d2cd241c19c1c3d19ced40",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "input": "db5354ebec5304713e6b04de5dbd973a2384aaf86feaa6f53c7379d0f6bb08a0",
+      "short": "db5354eb",
+      "stage": "rule",
+      "category": "extraction_obligation",
+      "note": "p11 76U 2-year record retention (OBL-19)",
+      "batch_sha256": "b92265da481c1701b6bcca92c4e7d129fcf71b93e18cf91b310d7f80749f8757",
+      "pages": [
+        11
+      ]
+    },
+    {
+      "input": "1eccadce59c4fdba794b67ec2e9b31c9c631edab2ce33b4f33fef91697f31a14",
+      "short": "1eccadce",
+      "stage": "rule",
+      "category": "cross_page_duty",
+      "note": "p5-6 76G/76G(1) NCRP/1930 and 24x7 channels (OBL-11/24)",
+      "batch_sha256": "3dffd61fbe2ef2f35d77e2d631324f4c02edf8102df40ea7b1a41b168f6b192b",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "input": "ef635376b5b605aad800c17aafba758e9726ade032f8157f052399a7ceb32753",
+      "short": "ef635376",
+      "stage": "rule",
+      "category": "cross_page_duty",
+      "note": "p6-7 76L/76M bank negligence & third-party breach (OBL-01/21)",
+      "batch_sha256": "1407187d288a03a0b26b28417bfacd52cb60977cadcfa5e0e7c116864055185c",
+      "pages": [
+        6,
+        7
+      ]
+    },
+    {
+      "input": "4696cbadfccc78ad134fa9fee15e9eed222f856cce7b7b4a026bfd9fe2f89654",
+      "short": "4696cbad",
+      "stage": "rule",
+      "category": "cross_page_duty",
+      "note": "p7-8 76R shadow reversal 5 calendar days (OBL-03)",
+      "batch_sha256": "d655b8086fb5b17bc13d5d97de7ec060e0dc25b236b3b79a9c00f9a9ec6de585",
+      "pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "input": "0f2180bab3f72427a1966f69127f3c4b65bc8ea9e781a72bbe87d9aa0a65ab13",
+      "short": "0f2180ba",
+      "stage": "rule",
+      "category": "non_obligation",
+      "note": "p1 circular header and subject line",
+      "batch_sha256": "f3df502b4eb4c8afce1501888fabc3db7d942843b9cdb58f56c8e95380bbb797",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "input": "c180ef73643d40488911424f9d9c9b407a3620a4a3d710f6257af99d1b53dd1e",
+      "short": "c180ef73",
+      "stage": "rule",
+      "category": "non_obligation",
+      "note": "p13 Annex II(2) office-use form header",
+      "batch_sha256": "ad858310a455e3d068897c7e829fd9d3d703b6aba5067a73989386d5a8d3ec9f",
+      "pages": [
+        13
+      ]
+    },
+    {
+      "input": "e3955e8c36168c8e28cd39329879e600112a21201030e2b5b80d021e17e078ab",
+      "short": "e3955e8c",
+      "stage": "rule",
+      "category": "non_obligation",
+      "note": "p14 certification and signature block",
+      "batch_sha256": "4b5c42d3c7d0c0840336817c2e634deb95fcf381dcda4a4a6bc2c0520f366b3e",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "input": "8134f8e71d9140d747be6dfb9cf121f2ebd82bfb340b43fe68b712717afd7679",
+      "short": "8134f8e7",
+      "stage": "policy",
+      "category": "extraction_policy",
+      "note": "p4 third-party breach policy clause",
+      "batch_sha256": "510f05fdefc15ffafb68996e42236d3d8eee3c75d1198935f196cf6b4cfb10ea",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "input": "4a14718f92480642c93a4ec2bd4fb631ca470916fd9eb619a587c969264cc724",
+      "short": "4a14718f",
+      "stage": "policy",
+      "category": "extraction_policy",
+      "note": "p5 shadow reversal 8/85 working days & 90-day SLA",
+      "batch_sha256": "85f98fb54b818602dd801cab668a8a4e55861a192407ddc4f5c427eb12458cbe",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "input": "af356df5c2194ca1e70abe6db112e7ff1816cd1719081f7c1f2051751609c710",
+      "short": "af356df5",
+      "stage": "policy",
+      "category": "extraction_policy",
+      "note": "p9 Table-3/Table-4 channels",
+      "batch_sha256": "fe47fdf367891e1205c884b9074fa663619a7d6392ac5f7096cac5343ddb85dd",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "input": "4e6f20a8ebb39a638c0803658b3b7a1d7b629f34aae2bc1478a16624020572f0",
+      "short": "4e6f20a8",
+      "stage": "compare",
+      "category": "numeric_conflict",
+      "note": "p7 OBL-01 76M 5 cal vs 3 work days (P30 truncated)",
+      "batch_sha256": "d0ac24f02c2138eb7e8d5d53f0a04a238a56f40dcf4f5fa593f348920d7e53c7",
+      "rule_page": 7,
+      "policy_pages": [
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "input": "a4bd68ec1f9cf4f9401736aed12766ca798615f1c3644fb325d4b2f4088823bc",
+      "short": "a4bd68ec",
+      "stage": "compare",
+      "category": "numeric_conflict",
+      "note": "p7 OBL-02 76Q 45/60 cal vs 90 days (P30 stop, closest catch)",
+      "batch_sha256": "3b7862968ad71be905c6cec55e7240bea148e6dce111f54e32001ec7fbcfa3b8",
+      "rule_page": 7,
+      "policy_pages": [
+        3,
+        5,
+        5
+      ]
+    },
+    {
+      "input": "2b48e6074b8157557c87f1aa033c829a87b894c4bc640cc1972ea57de38a4bb6",
+      "short": "2b48e607",
+      "stage": "compare",
+      "category": "numeric_conflict",
+      "note": "p7 OBL-03 76R 5 cal credit card vs 8/85 work days (P30 truncated)",
+      "batch_sha256": "671b70cbef0ac337944eb94acc1202cf113bdcacef053b70feddc95d490aefd6",
+      "rule_page": 7,
+      "policy_pages": [
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "input": "34cbebbc476b4f7f524c6fa02de767c2d5b7c3ce2aa5ac1eaf318d528f405088",
+      "short": "34cbebbc",
+      "stage": "compare",
+      "category": "numeric_conflict",
+      "note": "p8 OBL-04 76T(1) 85%/Rs 25k vs 100% liability (P30 stop, Rs->NGN)",
+      "batch_sha256": "032cee29f89082a153603ecac4e30f6e2cfa5162f81ebcd72cb8b1c37a6e205c",
+      "rule_page": 8,
+      "policy_pages": [
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "input": "f581ef061857ffc14b010f6bb6918e429ba44df3b1344fd4e3866e52bf915266",
+      "short": "f581ef06",
+      "stage": "compare",
+      "category": "aligned_duty",
+      "note": "p5 OBL-09 76C mobile registration + OBL-10 verify (P30 stop)",
+      "batch_sha256": "3ea1da1c777336a85aa4371b1bcf942ce35262c8410fee07ca2905453e2cc1cc",
+      "rule_page": 5,
+      "policy_pages": [
+        7,
+        2,
+        6
+      ]
+    },
+    {
+      "input": "aa5910c1ae15bd7ecabaf80eca45aa0a7e7e6c29df8c73b806f431637ec2f8a1",
+      "short": "aa5910c1",
+      "stage": "compare",
+      "category": "aligned_duty",
+      "note": "p6 OBL-21 76L bank negligence + OBL-23 76J prompt blocking (P30 truncated)",
+      "batch_sha256": "77f560ec3d3a93bd275ef0366bfd3847a74ec5a863ae55105b02c3edcdf57f0b",
+      "rule_page": 6,
+      "policy_pages": [
+        3,
+        4,
+        4
+      ]
+    },
+    {
+      "input": "e22e3928dd1720cb54b658d8409942ee125d0e1ee5bae45383661cb1a0ba4150",
+      "short": "e22e3928",
+      "stage": "compare",
+      "category": "insufficient_evidence",
+      "note": "p6 OBL-14 76H logging + OBL-15 76I ack (P30 truncated)",
+      "batch_sha256": "c7553c9e433234adcf072de767c17534b23c75182f3b632ee844f606f8b36370",
+      "rule_page": 6,
+      "policy_pages": [
+        5,
+        6,
+        3
+      ]
+    },
+    {
+      "input": "4af0efb2e2e976910fc37ed24ed5eb263383be292e3fe2a371b79ca835eea68b",
+      "short": "4af0efb2",
+      "stage": "compare",
+      "category": "insufficient_evidence",
+      "note": "p11 OBL-19 76U 2-yr record retention (P30 stop, role swap)",
+      "batch_sha256": "77d9b9dde418f931f4b8336645e9483e1daa7ed259f20b8bfc9687c3e09bc07e",
+      "rule_page": 11,
+      "policy_pages": [
+        6,
+        3,
+        2
+      ]
+    },
+    {
+      "input": "b0e73007402f4bf6766c8cd55ab80ad25043c9207aac442a265f47331d416238",
+      "short": "b0e73007",
+      "stage": "compare",
+      "category": "insufficient_evidence",
+      "note": "p11 OBL-20 76V Board reporting (P30 stop, role swap)",
+      "batch_sha256": "00346d662f1fa1bc145bd55a6549db38cae1a62574057909b21506a15d7a77cc",
+      "rule_page": 11,
+      "policy_pages": [
+        2,
+        7,
+        6
+      ]
+    },
+    {
+      "input": "515b0f4504b203bf1d597bce922d6857b1dcfda26d770ec3f2645b4bb708e020",
+      "short": "515b0f45",
+      "stage": "compare",
+      "category": "non_obligation",
+      "note": "p1 circular header (P30 stop, false gap)",
+      "batch_sha256": "f93bf0d04b97d58b6082106c605b3f7d4fc4a4a6f74e0779ffbd185e2cc850f9",
+      "rule_page": 1,
+      "policy_pages": [
+        7,
+        2,
+        5
+      ]
+    },
+    {
+      "input": "1f68b1a1639996c03905ca3b1445255110f7e69953649483970cba28dcae6b88",
+      "short": "1f68b1a1",
+      "stage": "compare",
+      "category": "non_obligation",
+      "note": "p13 Annex II(2) table headers (P30 stop)",
+      "batch_sha256": "7b720570ad5a07fd40589879420620aba088e5022d077115ac7f2fb6bd7eae53",
+      "rule_page": 13,
+      "policy_pages": [
+        2,
+        5,
+        2
+      ]
+    },
+    {
+      "input": "43c6f11ae4d2c9a203ef81d7d9325059833bb27df3333272263ded4443bc031d",
+      "short": "43c6f11a",
+      "stage": "compare",
+      "category": "non_obligation",
+      "note": "p14 certification/signature block (P30 stop, false gap)",
+      "batch_sha256": "d8a08ea105575540a2f2a03e40b9abbfd3bbe48fb12dc7f73cac30396296f30e",
+      "rule_page": 14,
+      "policy_pages": [
+        6,
+        4,
+        5
+      ]
+    }
+  ]
+}

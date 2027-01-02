@@ -1,0 +1,730 @@
+{
+  "combined": {
+    "total_raw_items": 340,
+    "accepted_items": 41,
+    "rejected_items": 299,
+    "item_buckets": {
+      "formatting_difference": 40,
+      "ambiguous_match": 146,
+      "incorrect_actor_or_action_identification": 23,
+      "paraphrase": 83,
+      "genuine_hallucination": 7
+    },
+    "field_subcauses_total": {
+      "formatting_difference": 96,
+      "ambiguous_match": 261,
+      "word_boundary_clip": 19,
+      "paraphrase": 97,
+      "genuine_hallucination": 7,
+      "incorrect_actor_or_action_identification": 7
+    },
+    "actor_failed_while_action_valid": 143,
+    "actor_only_failures": 117,
+    "action_only_failures": 29,
+    "items_recoverable_by_formatting_norm_only": 40
+  },
+  "by_side": {
+    "rule": {
+      "total_raw_items": 212,
+      "accepted_items": 24,
+      "rejected_items": 188,
+      "item_buckets": {
+        "formatting_difference": 32,
+        "ambiguous_match": 81,
+        "incorrect_actor_or_action_identification": 17,
+        "paraphrase": 54,
+        "genuine_hallucination": 4
+      },
+      "field_subcauses_total": {
+        "formatting_difference": 69,
+        "ambiguous_match": 155,
+        "word_boundary_clip": 16,
+        "paraphrase": 67,
+        "genuine_hallucination": 4,
+        "incorrect_actor_or_action_identification": 3
+      },
+      "field_failures_by_name": {
+        "actor": 166,
+        "deadline": 16,
+        "action": 91,
+        "exception": 11,
+        "condition": 30
+      },
+      "field_subcauses_by_name": {
+        "actor": {
+          "formatting_difference": 33,
+          "ambiguous_match": 122,
+          "word_boundary_clip": 5,
+          "paraphrase": 4,
+          "incorrect_actor_or_action_identification": 2
+        },
+        "action": {
+          "word_boundary_clip": 8,
+          "formatting_difference": 20,
+          "paraphrase": 39,
+          "ambiguous_match": 20,
+          "genuine_hallucination": 3,
+          "incorrect_actor_or_action_identification": 1
+        },
+        "deadline": {
+          "ambiguous_match": 8,
+          "paraphrase": 4,
+          "formatting_difference": 4
+        },
+        "condition": {
+          "paraphrase": 12,
+          "formatting_difference": 12,
+          "word_boundary_clip": 2,
+          "ambiguous_match": 4
+        },
+        "exception": {
+          "word_boundary_clip": 1,
+          "genuine_hallucination": 1,
+          "paraphrase": 8,
+          "ambiguous_match": 1
+        }
+      },
+      "actor_only_failures": 73,
+      "action_only_failures": 16,
+      "actor_and_action_failures": 75,
+      "actor_failed_while_action_valid": 91,
+      "items_recoverable_by_formatting_norm_only": 32
+    },
+    "policy": {
+      "total_raw_items": 128,
+      "accepted_items": 17,
+      "rejected_items": 111,
+      "item_buckets": {
+        "ambiguous_match": 65,
+        "paraphrase": 29,
+        "incorrect_actor_or_action_identification": 6,
+        "formatting_difference": 8,
+        "genuine_hallucination": 3
+      },
+      "field_subcauses_total": {
+        "ambiguous_match": 106,
+        "paraphrase": 30,
+        "incorrect_actor_or_action_identification": 4,
+        "formatting_difference": 27,
+        "genuine_hallucination": 3,
+        "word_boundary_clip": 3
+      },
+      "field_failures_by_name": {
+        "actor": 87,
+        "action": 58,
+        "condition": 8,
+        "deadline": 13,
+        "exception": 7
+      },
+      "field_subcauses_by_name": {
+        "actor": {
+          "ambiguous_match": 76,
+          "formatting_difference": 10,
+          "word_boundary_clip": 1
+        },
+        "action": {
+          "paraphrase": 24,
+          "incorrect_actor_or_action_identification": 3,
+          "ambiguous_match": 19,
+          "formatting_difference": 9,
+          "word_boundary_clip": 1,
+          "genuine_hallucination": 2
+        },
+        "deadline": {
+          "genuine_hallucination": 1,
+          "formatting_difference": 2,
+          "paraphrase": 3,
+          "word_boundary_clip": 1,
+          "ambiguous_match": 6
+        },
+        "condition": {
+          "paraphrase": 3,
+          "formatting_difference": 4,
+          "incorrect_actor_or_action_identification": 1
+        },
+        "exception": {
+          "ambiguous_match": 5,
+          "formatting_difference": 2
+        }
+      },
+      "actor_only_failures": 44,
+      "action_only_failures": 13,
+      "actor_and_action_failures": 35,
+      "actor_failed_while_action_valid": 52,
+      "items_recoverable_by_formatting_norm_only": 8
+    }
+  },
+  "samples": {
+    "rule": {
+      "formatting_difference": [
+        {
+          "pages": [
+            1
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "formatting_difference",
+              "note": "matches after removing whitespace/punct (pypdf mid-word split or spacing)",
+              "value": "Reserve Bank of India (Commercial Banks)"
+            }
+          ],
+          "action": "issues"
+        },
+        {
+          "pages": [
+            1
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "formatting_difference",
+              "note": "matches after removing whitespace/punct (pypdf mid-word split or spacing)",
+              "value": "Reserve Bank of India (Commercial Banks)"
+            }
+          ],
+          "action": "consolidated in the"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "formatting_difference",
+              "note": "matches after case/quote/slash/hyphen/trailing-punct norm",
+              "value": "Paragraph 4"
+            }
+          ],
+          "action": "In paragraph 4, the following definition shall be inserted after sub- paragraph 4(10C)"
+        }
+      ],
+      "ambiguous_match": [
+        {
+          "pages": [
+            1
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Reserve Bank"
+            }
+          ],
+          "action": "issues"
+        },
+        {
+          "pages": [
+            1
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct)"
+            }
+          ],
+          "action": "issues"
+        },
+        {
+          "pages": [
+            1
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct)"
+            }
+          ],
+          "action": "shall be called"
+        }
+      ],
+      "incorrect_actor_or_action_identification": [
+        {
+          "pages": [
+            1
+          ],
+          "failing_fields": [
+            {
+              "field": "action",
+              "sub_cause": "word_boundary_clip",
+              "note": "verbatim substring clipped mid-word (whole_words failed)",
+              "value": "e the same meaning as given in the Reserve Bank of India (Authentication M echanisms for D igital Payment Transactions) "
+            }
+          ],
+          "action": "e the same meaning as given in the Reserve Bank of India (Authentication M echanisms for D igital Payment Transactions) "
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "bank"
+            },
+            {
+              "field": "action",
+              "sub_cause": "word_boundary_clip",
+              "note": "verbatim substring clipped mid-word (whole_words failed)",
+              "value": "system malfunctions / security breaches / interna"
+            }
+          ],
+          "action": "system malfunctions / security breaches / interna"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "EBT"
+            },
+            {
+              "field": "action",
+              "sub_cause": "word_boundary_clip",
+              "note": "verbatim substring clipped mid-word (whole_words failed)",
+              "value": "ety and security of EBTs"
+            }
+          ],
+          "action": "ety and security of EBTs"
+        }
+      ],
+      "paraphrase": [
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "EBT"
+            },
+            {
+              "field": "action",
+              "sub_cause": "paraphrase",
+              "note": "token_containment=1.00 (non-contiguous splice or light rewording)",
+              "value": "or not sending mandatory alerts for EBTs"
+            }
+          ],
+          "action": "or not sending mandatory alerts for EBTs"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "EBT"
+            },
+            {
+              "field": "action",
+              "sub_cause": "paraphrase",
+              "note": "token_containment=1.00 (non-contiguous splice or light rewording)",
+              "value": "or not providing 24x7 channels for reporting of fraudulent EBTs or loss of debit / credit card"
+            }
+          ],
+          "action": "or not providing 24x7 channels for reporting of fraudulent EBTs or loss of debit / credit card"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "EBT"
+            },
+            {
+              "field": "action",
+              "sub_cause": "paraphrase",
+              "note": "token_containment=1.00 (non-contiguous splice or light rewording)",
+              "value": "or not acting diligently upon a customer notification regarding unauthorised EBT(s) or loss of debit / credit card"
+            }
+          ],
+          "action": "or not acting diligently upon a customer notification regarding unauthorised EBT(s) or loss of debit / credit card"
+        }
+      ],
+      "genuine_hallucination": [
+        {
+          "pages": [
+            6
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "A customer"
+            },
+            {
+              "field": "action",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "shall be entitled"
+            },
+            {
+              "field": "exception",
+              "sub_cause": "genuine_hallucination",
+              "note": "no content tokens",
+              "value": "\""
+            }
+          ],
+          "action": "shall be entitled"
+        },
+        {
+          "pages": [
+            7
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "bank"
+            },
+            {
+              "field": "action",
+              "sub_cause": "genuine_hallucination",
+              "note": "token_containment=0.00 (mostly absent from window)",
+              "value": "receive"
+            },
+            {
+              "field": "condition",
+              "sub_cause": "formatting_difference",
+              "note": "matches after case/quote/slash/hyphen/trailing-punct norm",
+              "value": "in cases of third- party breach reported to the bank after five calendar days"
+            },
+            {
+              "field": "exception",
+              "sub_cause": "paraphrase",
+              "note": "token_containment=0.89 (non-contiguous splice or light rewording)",
+              "value": "fraudulent EBT may be waived by a bank at its discretion"
+            }
+          ],
+          "action": "receive"
+        },
+        {
+          "pages": [
+            8,
+            9
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Reserve Bank"
+            },
+            {
+              "field": "action",
+              "sub_cause": "genuine_hallucination",
+              "note": "token_containment=0.00 (mostly absent from window)",
+              "value": "shall bear"
+            },
+            {
+              "field": "condition",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "in case of a complaint arising out of domestic fraudulent EBT(s)"
+            },
+            {
+              "field": "exception",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "whereas in case of a complaint arising out of cross-border fraudulent EBT(s)"
+            }
+          ],
+          "action": "shall bear"
+        }
+      ]
+    },
+    "policy": {
+      "ambiguous_match": [
+        {
+          "pages": [
+            1
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Customer Protection Policy"
+            }
+          ],
+          "action": "Unauthorized Electronic Banking Transactions"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Bank"
+            },
+            {
+              "field": "action",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "negligence"
+            }
+          ],
+          "action": "negligence"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "customers"
+            }
+          ],
+          "action": "rights and obligations"
+        }
+      ],
+      "paraphrase": [
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "action",
+              "sub_cause": "paraphrase",
+              "note": "token_containment=0.71 (moderate paraphrase)",
+              "value": "To provide customer awareness on the risks and responsibilities"
+            }
+          ],
+          "action": "To provide customer awareness on the risks and responsibilities"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "action",
+              "sub_cause": "paraphrase",
+              "note": "token_containment=0.86 (non-contiguous splice or light rewording)",
+              "value": "To inform customers about unauthorized debits to their accounts knowing to customer negligence / Bank negligence / banki"
+            }
+          ],
+          "action": "To inform customers about unauthorized debits to their accounts knowing to customer negligence / Bank negligence / banki"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "action",
+              "sub_cause": "incorrect_actor_or_action_identification",
+              "note": "phrase exists elsewhere in document, not in supplied window",
+              "value": "To ensure"
+            },
+            {
+              "field": "condition",
+              "sub_cause": "paraphrase",
+              "note": "token_containment=0.92 (non-contiguous splice or light rewording)",
+              "value": "knowing to customer negligence / Bank negligence / banking system frauds / third party breaches"
+            }
+          ],
+          "action": "To ensure"
+        }
+      ],
+      "incorrect_actor_or_action_identification": [
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "action",
+              "sub_cause": "incorrect_actor_or_action_identification",
+              "note": "phrase exists elsewhere in document, not in supplied window",
+              "value": "To provide"
+            }
+          ],
+          "action": "To provide"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "word_boundary_clip",
+              "note": "verbatim substring clipped mid-word (whole_words failed)",
+              "value": "ng transactions"
+            }
+          ],
+          "action": "which helps to increase the trust in Digital payments"
+        },
+        {
+          "pages": [
+            5
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "formatting_difference",
+              "note": "matches after removing whitespace/punct (pypdf mid-word split or spacing)",
+              "value": "Respective Digital Group Channel team of Bank"
+            },
+            {
+              "field": "deadline",
+              "sub_cause": "word_boundary_clip",
+              "note": "verbatim substring clipped mid-word (whole_words failed)",
+              "value": "within 85 working days basis the ascertaining of the evidences of the transa"
+            }
+          ],
+          "action": "will reverse the amount from customer\u2019s account or realize the shadow credited amount in customer account"
+        }
+      ],
+      "formatting_difference": [
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "formatting_difference",
+              "note": "matches after removing whitespace/punct (pypdf mid-word split or spacing)",
+              "value": "customer protection-Limiting Liability of customers in unauthorized Electronic Banking Transactions"
+            }
+          ],
+          "action": "policy was prepared"
+        },
+        {
+          "pages": [
+            4
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "formatting_difference",
+              "note": "matches after case/quote/slash/hyphen/trailing-punct norm",
+              "value": "Bank/ Contact Center / Branch"
+            },
+            {
+              "field": "action",
+              "sub_cause": "formatting_difference",
+              "note": "matches after case/quote/slash/hyphen/trailing-punct norm",
+              "value": "register/lodge"
+            }
+          ],
+          "action": "register/lodge"
+        },
+        {
+          "pages": [
+            5
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "formatting_difference",
+              "note": "matches after removing whitespace/punct (pypdf mid-word split or spacing)",
+              "value": "Respective Digital Group Channel team of Bank"
+            }
+          ],
+          "action": "will reverse the amount from customer\u2019s account or realize the shadow credited amount in customer account"
+        }
+      ],
+      "genuine_hallucination": [
+        {
+          "pages": [
+            2
+          ],
+          "failing_fields": [
+            {
+              "field": "action",
+              "sub_cause": "formatting_difference",
+              "note": "matches after removing whitespace/punct (pypdf mid-word split or spacing)",
+              "value": "protection-Limiting Liability of customers"
+            },
+            {
+              "field": "deadline",
+              "sub_cause": "genuine_hallucination",
+              "note": "token_containment=0.33 (mostly absent from window)",
+              "value": "2017-06-06"
+            }
+          ],
+          "action": "protection-Limiting Liability of customers"
+        },
+        {
+          "pages": [
+            6
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Customer"
+            },
+            {
+              "field": "action",
+              "sub_cause": "genuine_hallucination",
+              "note": "token_containment=0.33 (mostly absent from window)",
+              "value": "should not act fraudulently and \""
+            }
+          ],
+          "action": "should not act fraudulently and \""
+        },
+        {
+          "pages": [
+            7
+          ],
+          "failing_fields": [
+            {
+              "field": "actor",
+              "sub_cause": "ambiguous_match",
+              "note": "matches >1 position in window",
+              "value": "Bank"
+            },
+            {
+              "field": "action",
+              "sub_cause": "genuine_hallucination",
+              "note": "token_containment=0.00 (mostly absent from window)",
+              "value": "preventing"
+            },
+            {
+              "field": "condition",
+              "sub_cause": "formatting_difference",
+              "note": "matches after removing whitespace/punct (pypdf mid-word split or spacing)",
+              "value": "portation etc. which are beyond the control of the Bank"
+            }
+          ],
+          "action": "preventing"
+        }
+      ]
+    }
+  }
+}
