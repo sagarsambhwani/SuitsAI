@@ -98,3 +98,12 @@ Use Vercel, Cloudflare and the owner's laptop for the first deployed version. Ta
 - Keep confidential local-only material off cloud storage and hosted model APIs. Public demos use sanitized data.
 
 Build the visible frontend first, then cloud persistence and the worker connection. This is a plan, not a deployment status.
+
+### Phase 29B hosting revision (D1-only, zero billing)
+
+This decision supersedes the earlier R2 and Queues assumptions in the product deployment plan while keeping the same reliability and privacy goals.
+
+- Use **Cloudflare D1 only** (`suitsai-jobs-db`, bound as `JOBS_DB`) for job state, temporary chunked PDFs, and chunked `review.json` reports. Do **not** enable R2 (requires a billing profile/card on file) or a separate Queue for v1.
+- Enforce zero-billing free-tier limits: `8 MB` per PDF, `16 MB` combined per job, `200` pages, `500,000` extracted characters, `512 KiB` chunk rows, `2 MB` chunked report cap, `250 MB` active PDF budget (atomic reservation, max `15` full-sized concurrent jobs), separate `150 MB` report budget, and `72-hour` temporary PDF retention with cleanup on completion, expiry, and `scheduled()` cron.
+- Keep `benchmark/phase28/` unchanged behind an outbound-only laptop Python poller (`apps/worker/poller.py`). No inbound laptop endpoint. Approved public or synthetic pairs only; confidential PDFs stay strictly local.
+- Enforce fail-closed bearer-token authentication (`AUTH_TOKENS_SHA256_JSON` Worker secret with distinct `client`/`worker` roles and owner isolation), lease renewal, and fencing by `lease_token_hash` and `attempts`. Never expose credentials in Git, logs, prompts, or client code.
