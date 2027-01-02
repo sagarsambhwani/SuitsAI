@@ -1,0 +1,72 @@
+{
+  "label_status": "provisional_visual_labels_not_human_verified",
+  "money_regex_fixed": {
+    "kept": 47,
+    "raw": 47,
+    "by_doc": {
+      "b01_rbi_conc": {
+        "kept": 20,
+        "raw": 20
+      },
+      "b02_rbi_fmrd": {
+        "kept": 4,
+        "raw": 4
+      },
+      "b03_rbi_dpss": {
+        "kept": 0,
+        "raw": 0
+      },
+      "b04_pol_rights": {
+        "kept": 0,
+        "raw": 0
+      },
+      "b05_pol_comp": {
+        "kept": 1,
+        "raw": 1
+      },
+      "b06_pol_sdbr": {
+        "kept": 0,
+        "raw": 0
+      },
+      "b07_pol_card": {
+        "kept": 21,
+        "raw": 21
+      },
+      "b08_pol_disc": {
+        "kept": 1,
+        "raw": 1
+      }
+    }
+  },
+  "scores": [
+    {
+      "doc_key": "b09_scan_hr",
+      "page": 1,
+      "region": "cover title",
+      "ref_chars": 34,
+      "ref_words": 6,
+      "cer": 0.5,
+      "wer": 0.5,
+      "sliced_preview": "Bank of Baroda VIJAYA DENA HUMAN",
+      "legal_checks": {}
+    },
+    {
+      "doc_key": "b10_scan_csr",
+      "page": 1,
+      "region": "clause 1 items i-iii (incl. Rs.5 lakh, one percent, negation, 21st Dec 2005)",
+      "ref_chars": 345,
+      "ref_words": 60,
+      "cer": 0.0,
+      "wer": 0.0,
+      "sliced_preview": "i. The profit-making Banks may make donations during a financial year aggregating up to one percent of the published pro",
+      "legal_checks": {
+        "Rs.5 lakh": true,
+        "one percent": true,
+        "should not be carried forward": true,
+        "21": true,
+        "2005": true,
+        "Annexure-C": true
+      }
+    }
+  ]
+}
