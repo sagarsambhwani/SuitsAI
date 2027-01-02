@@ -107,3 +107,18 @@ This decision supersedes the earlier R2 and Queues assumptions in the product de
 - Enforce zero-billing free-tier limits: `8 MB` per PDF, `16 MB` combined per job, `200` pages, `500,000` extracted characters, `512 KiB` chunk rows, `2 MB` chunked report cap, `250 MB` active PDF budget (atomic reservation, max `15` full-sized concurrent jobs), separate `150 MB` report budget, and `72-hour` temporary PDF retention with cleanup on completion, expiry, and `scheduled()` cron.
 - Keep `benchmark/phase28/` unchanged behind an outbound-only laptop Python poller (`apps/worker/poller.py`). No inbound laptop endpoint. Approved public or synthetic pairs only; confidential PDFs stay strictly local.
 - Enforce fail-closed bearer-token authentication (`AUTH_TOKENS_SHA256_JSON` Worker secret with distinct `client`/`worker` roles and owner isolation), lease renewal, and fencing by `lease_token_hash` and `attempts`. Never expose credentials in Git, logs, prompts, or client code.
+
+### Six-layer deterministic-first architecture decision (Phase 31 direction)
+
+The Phase 31 prototype (`recovery/31-proto-structured` @ `c7b71a6`) demonstrated clear gains over the Phase 28 `pypdf` char-window pipeline on the RBI 2026 vs. Bank of Baroda 2023 pair. We are adopting the **six-layer deterministic-first architecture** as SuitsAI's intended product direction:
+
+1. **Layer 1 — Document reconstruction (deterministic + selective OCR, no LLM):** Layout-aware digital extraction + table extraction + selective OCR only for scanned/difficult regions. Canonical representation is structured JSON; Markdown is a derived human-readable view.
+2. **Layer 2 — Document ontology & structural graph (deterministic, no Neo4j yet):** Headings, numbered clauses/sub-clauses, footnotes, tables, `CONTAINS`, `CONTINUES_ON`, `REFERENCES`, and disjoint immutable span IDs (`R-*` vs. `P-*`). Plain JSON and relational tables (no graph database until justified).
+3. **Layer 3 — Regulatory impact discovery:** ToC/section matching, BM25/keyword/embedding retrieval, metadata/applicability, and explicit cross-reference expansion to map regulations across multiple affected bank policies.
+4. **Layer 4 — Evidence-grounded compliance reasoning:** Reasoning LLM operates on reconstructed clauses, exceptions, and tables using disjoint span IDs (`R-*` / `P-*`) rather than verbatim quote reproduction.
+5. **Layer 5 — Deterministic verification & independent evaluation:** Deterministic checks (IDs, scope, currency, amounts, day units, bounds) plus an independent evaluator (`supported` / `uncertain` / `rejected`, no uncalibrated LLM confidence percentages). Genuinely unresolved items remain visible for human review.
+6. **Layer 6 — Human approval, drafting, redlining & end-to-end revalidation:** Proposed amendments require human approval, followed by deterministic + evaluator rechecking of the patched policy before final sign-off.
+
+**Production vs. prototype status (explicit distinction):**
+- **Production / deployed today:** Vercel SuitsAI UI (`apps/web`), Cloudflare D1-only Worker (`apps/api`), outbound Python poller (`apps/worker`) wrapping unchanged **Phase 28** (`pypdf` char windows).
+- **Prototype / experimental only (NOT production):** `benchmark/phase31p/` (tested on 1 digital document pair with `gemini-3.1-flash-lite` for both reasoner and evaluator, no OCR implementation yet, no second-pass loop yet, no multi-policy catalogue, no automated redline revalidation). Generalization and reconstruction quality must be audited (Phase 31A+) before moving components into production services.

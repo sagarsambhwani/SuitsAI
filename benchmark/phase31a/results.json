@@ -1,0 +1,1707 @@
+{
+  "phase": "31a_generalization",
+  "base_commit": "c7b71a688411adfb3beb2e9f271f2311edc3266e",
+  "reconstruction_v1_baseline": [
+    {
+      "tag": "pair1_rule",
+      "file": "0ed790586208.pdf",
+      "seen_status": "unseen",
+      "description": "RBI DPSS Digital Payments Customer Protection 2026 (9p)",
+      "pages": 9,
+      "raw_nonws": 12181,
+      "recon_nonws": 12959,
+      "text_coverage_ratio": 1.0639,
+      "node_counts": {
+        "paragraph": 8,
+        "heading": 24,
+        "clause": 32,
+        "caption": 1,
+        "table": 4
+      },
+      "edge_counts": {
+        "CONTAINS": 61,
+        "CONTINUES_ON": 2,
+        "REFERENCES": 21
+      },
+      "total_spans": 121,
+      "clauses_detected": 32,
+      "sample_clause_labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3"
+      ],
+      "sample_headings": [
+        "Reserve Bank of India (Digital Payments \u2013 Customer Protection) Di",
+        "2026",
+        "Table of Contents Chapter I - Preliminary",
+        "Introduction",
+        "Chapter I - Preliminary",
+        "1. Short Title and Commencement"
+      ],
+      "tables_found": 4,
+      "empty_cell_tables_gt45pct": 4,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 2,
+      "cross_page_sample": [
+        [
+          null,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          "7",
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        3,
+        4,
+        8
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair1_policy",
+      "file": "6132acb3ef34.pdf",
+      "seen_status": "unseen",
+      "description": "Nainital Bank Customer Compensation Policy v1.4 (15p)",
+      "pages": 15,
+      "raw_nonws": 31028,
+      "recon_nonws": 31756,
+      "text_coverage_ratio": 1.0235,
+      "node_counts": {
+        "table": 19,
+        "heading": 24,
+        "paragraph": 35,
+        "clause": 26
+      },
+      "edge_counts": {
+        "CONTAINS": 98
+      },
+      "total_spans": 236,
+      "clauses_detected": 26,
+      "sample_clause_labels": [
+        "1",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "11",
+        "14",
+        "17",
+        "2",
+        "4",
+        "10"
+      ],
+      "sample_headings": [
+        "Table of Contents",
+        "3. Payment of Cheques after Stop Payment Instructions: ..........",
+        "5. Payment of interest for delayed Collection of Outstation Chequ",
+        "7. Issuance of duplicate Draft and Compensation for delays: .....",
+        "9. Transaction of \u201cat par instruments\u201d of Co-operative Banks by C",
+        "12. General Instructions covering the Turn Around Time (TAT): ..."
+      ],
+      "tables_found": 19,
+      "empty_cell_tables_gt45pct": 2,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 0,
+      "cross_page_sample": [],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 17,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        8,
+        9,
+        10
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair2_rule",
+      "file": "8ed427e18c04.pdf",
+      "seen_status": "unseen",
+      "description": "RBI DOR Commercial Banks Governance 2nd Amendment 2026 (13p)",
+      "pages": 13,
+      "raw_nonws": 20838,
+      "recon_nonws": 21084,
+      "text_coverage_ratio": 1.0118,
+      "node_counts": {
+        "paragraph": 27,
+        "heading": 17,
+        "clause": 8,
+        "table": 2
+      },
+      "edge_counts": {
+        "CONTAINS": 43,
+        "CONTINUES_ON": 9,
+        "REFERENCES": 5
+      },
+      "total_spans": 162,
+      "clauses_detected": 8,
+      "sample_clause_labels": [
+        "2",
+        "3",
+        "33A",
+        "33B",
+        "33C",
+        "33E",
+        "33F",
+        "33H"
+      ],
+      "sample_headings": [
+        "Reserve Bank of India (Commercial Banks - Governance) Second Amen",
+        "Directions, 2026",
+        "\u201cE. Control Functions: Risk Management, Compliance and Internal A",
+        "E1. General",
+        "33D. The above-mentioned control functions shall:",
+        "E2. Terms of appointment of the CRO / CCO / HIA"
+      ],
+      "tables_found": 2,
+      "empty_cell_tables_gt45pct": 2,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 8,
+      "cross_page_sample": [
+        [
+          "3",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "33E",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          null,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          null,
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          null,
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        9,
+        11
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair2_policy",
+      "file": "048d4ab70e8f.pdf",
+      "seen_status": "unseen",
+      "description": "Union Bank Disclosure Policy 2025-26 (69p)",
+      "pages": 69,
+      "raw_nonws": 100047,
+      "recon_nonws": 100582,
+      "text_coverage_ratio": 1.0053,
+      "node_counts": {
+        "heading": 56,
+        "paragraph": 50,
+        "table": 50,
+        "clause": 66
+      },
+      "edge_counts": {
+        "CONTAINS": 212,
+        "CONTINUES_ON": 9,
+        "REFERENCES": 28
+      },
+      "total_spans": 545,
+      "clauses_detected": 66,
+      "sample_clause_labels": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "6",
+        "8"
+      ],
+      "sample_headings": [
+        "Disclosure Policy 2025-26",
+        "\u2013 An Inclusive One",
+        "TABLE OF CONTENTS",
+        "ABBREVIATIONS",
+        "DISCLOSURE POLICY",
+        "3. OBJECTIVES OF THE POLICY:"
+      ],
+      "tables_found": 50,
+      "empty_cell_tables_gt45pct": 20,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 9,
+      "cross_page_sample": [
+        [
+          "1",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "8",
+          [
+            10,
+            11
+          ]
+        ],
+        [
+          null,
+          [
+            12,
+            13
+          ]
+        ],
+        [
+          null,
+          [
+            19,
+            20
+          ]
+        ],
+        [
+          null,
+          [
+            21,
+            22
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 1,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 7,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        14,
+        15,
+        18,
+        39,
+        60,
+        61,
+        62,
+        67
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair3_rule",
+      "file": "198461dac1f0.pdf",
+      "seen_status": "seen",
+      "description": "RBI DOR EBT Liability 3rd Amendment 2026 (14p)",
+      "pages": 14,
+      "raw_nonws": 21523,
+      "recon_nonws": 21697,
+      "text_coverage_ratio": 1.0081,
+      "node_counts": {
+        "paragraph": 28,
+        "heading": 37,
+        "clause": 29,
+        "table": 2
+      },
+      "edge_counts": {
+        "CONTAINS": 80,
+        "CONTINUES_ON": 9,
+        "REFERENCES": 25
+      },
+      "total_spans": 173,
+      "clauses_detected": 29,
+      "sample_clause_labels": [
+        "2",
+        "3",
+        "4",
+        "76A",
+        "76B",
+        "76C",
+        "76D",
+        "76E",
+        "76F",
+        "76G",
+        "76H",
+        "76I"
+      ],
+      "sample_headings": [
+        "Reserve Bank of India (Commercial Banks - Responsible Business Co",
+        "Third Amendment Directions, 2026",
+        "\u201c4(15A) Fraudulent electronic banking transaction (Fraudulent EBT",
+        "\u201c4(26B) Unauthorised electronic banking transaction (Unauthorised",
+        "Liability of Customers in Unauthorised Electronic Banking Transac",
+        "\u201cDA. Customer Protection in Fraudulent Electronic Banking Transac"
+      ],
+      "tables_found": 2,
+      "empty_cell_tables_gt45pct": 2,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 9,
+      "cross_page_sample": [
+        [
+          null,
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          null,
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "76B",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          "76G",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "76M",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 1,
+      "footnotes_kept": 1,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        13,
+        14
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair3_policy",
+      "file": "a237106721d1.pdf",
+      "seen_status": "unseen",
+      "description": "Nainital Bank Customer Protection Policy 2026 (14p)",
+      "pages": 14,
+      "raw_nonws": 22733,
+      "recon_nonws": 23077,
+      "text_coverage_ratio": 1.0151,
+      "node_counts": {
+        "heading": 25,
+        "table": 9,
+        "paragraph": 32,
+        "clause": 21
+      },
+      "edge_counts": {
+        "CONTAINS": 79,
+        "CONTINUES_ON": 5
+      },
+      "total_spans": 161,
+      "clauses_detected": 21,
+      "sample_clause_labels": [
+        "2",
+        "3",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "1",
+        "2"
+      ],
+      "sample_headings": [
+        "Customer Protection Policy \u2013 Limiting Liability of Customers in U",
+        "Electronic Banking Transactions",
+        "THE NAINITAL BANK LIMITED Regd. Office: G.B. Pant Road, Nainital.",
+        "Uttarakhand",
+        "Table of Contents",
+        "1. Preamble"
+      ],
+      "tables_found": 9,
+      "empty_cell_tables_gt45pct": 0,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 5,
+      "cross_page_sample": [
+        [
+          null,
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "3",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          null,
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          null,
+          [
+            11,
+            12
+          ]
+        ],
+        [
+          "10",
+          [
+            12,
+            13
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 9,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        9
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "scan_pure",
+      "file": "8a36b5164927.pdf",
+      "seen_status": "unseen_difficult",
+      "description": "Compensation Policy 2023-24 PURE SCANNED (18p)",
+      "pages": 18,
+      "raw_nonws": 0,
+      "recon_nonws": 0,
+      "text_coverage_ratio": 0.0,
+      "node_counts": {},
+      "edge_counts": {},
+      "total_spans": 0,
+      "clauses_detected": 0,
+      "sample_clause_labels": [],
+      "sample_headings": [],
+      "tables_found": 0,
+      "empty_cell_tables_gt45pct": 0,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 0,
+      "cross_page_sample": [],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [],
+      "true_ocr_needed_pages_count": 18,
+      "detected_ocr_needed_pages_count": 18,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "scan_hybrid",
+      "file": "958e1a7a4199.pdf",
+      "seen_status": "unseen_difficult",
+      "description": "Materiality Policy HYBRID digital+scanned (43p)",
+      "pages": 43,
+      "raw_nonws": 41890,
+      "recon_nonws": 41736,
+      "text_coverage_ratio": 0.9963,
+      "node_counts": {
+        "paragraph": 25,
+        "table": 1,
+        "clause": 48,
+        "heading": 1
+      },
+      "edge_counts": {
+        "CONTINUES_ON": 11,
+        "CONTAINS": 65,
+        "REFERENCES": 8
+      },
+      "total_spans": 201,
+      "clauses_detected": 48,
+      "sample_clause_labels": [
+        "1",
+        "2",
+        "3",
+        "1",
+        "3",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "5A",
+        "6"
+      ],
+      "sample_headings": [
+        "2. Definitions:"
+      ],
+      "tables_found": 1,
+      "empty_cell_tables_gt45pct": 0,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 9,
+      "cross_page_sample": [
+        [
+          "1",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          null,
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          null,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          null,
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "4",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 1,
+      "footnotes_kept": 1,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [],
+      "true_ocr_needed_pages_count": 24,
+      "detected_ocr_needed_pages_count": 24,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    }
+  ],
+  "reconstruction_v2_fixed": [
+    {
+      "tag": "pair1_rule",
+      "file": "0ed790586208.pdf",
+      "seen_status": "unseen",
+      "description": "RBI DPSS Digital Payments Customer Protection 2026 (9p)",
+      "pages": 9,
+      "raw_nonws": 12181,
+      "recon_nonws": 12959,
+      "text_coverage_ratio": 1.0639,
+      "node_counts": {
+        "paragraph": 8,
+        "heading": 24,
+        "clause": 32,
+        "caption": 1,
+        "table": 4
+      },
+      "edge_counts": {
+        "CONTAINS": 60,
+        "CONTINUES_ON": 2,
+        "REFERENCES": 8
+      },
+      "total_spans": 121,
+      "clauses_detected": 32,
+      "sample_clause_labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "1.1",
+        "2.1",
+        "3.1",
+        "3.2",
+        "3.3"
+      ],
+      "sample_headings": [
+        "Reserve Bank of India (Digital Payments \u2013 Customer Protection) Di",
+        "2026",
+        "Table of Contents Chapter I - Preliminary",
+        "Introduction",
+        "Chapter I - Preliminary",
+        "1. Short Title and Commencement"
+      ],
+      "tables_found": 4,
+      "empty_cell_tables_gt45pct": 4,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 2,
+      "cross_page_sample": [
+        [
+          null,
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          "7.2",
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        3,
+        4,
+        8
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair1_policy",
+      "file": "6132acb3ef34.pdf",
+      "seen_status": "unseen",
+      "description": "Nainital Bank Customer Compensation Policy v1.4 (15p)",
+      "pages": 15,
+      "raw_nonws": 31028,
+      "recon_nonws": 31756,
+      "text_coverage_ratio": 1.0235,
+      "node_counts": {
+        "table": 19,
+        "heading": 24,
+        "paragraph": 35,
+        "clause": 26
+      },
+      "edge_counts": {
+        "CONTAINS": 98,
+        "REFERENCES": 5
+      },
+      "total_spans": 236,
+      "clauses_detected": 26,
+      "sample_clause_labels": [
+        "1",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "11",
+        "14",
+        "17",
+        "2",
+        "4",
+        "10"
+      ],
+      "sample_headings": [
+        "Table of Contents",
+        "3. Payment of Cheques after Stop Payment Instructions: ..........",
+        "5. Payment of interest for delayed Collection of Outstation Chequ",
+        "7. Issuance of duplicate Draft and Compensation for delays: .....",
+        "9. Transaction of \u201cat par instruments\u201d of Co-operative Banks by C",
+        "12. General Instructions covering the Turn Around Time (TAT): ..."
+      ],
+      "tables_found": 19,
+      "empty_cell_tables_gt45pct": 2,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 0,
+      "cross_page_sample": [],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 17,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        8,
+        9,
+        10
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair2_rule",
+      "file": "8ed427e18c04.pdf",
+      "seen_status": "unseen",
+      "description": "RBI DOR Commercial Banks Governance 2nd Amendment 2026 (13p)",
+      "pages": 13,
+      "raw_nonws": 20838,
+      "recon_nonws": 21084,
+      "text_coverage_ratio": 1.0118,
+      "node_counts": {
+        "paragraph": 18,
+        "heading": 17,
+        "clause": 78,
+        "table": 2
+      },
+      "edge_counts": {
+        "CONTAINS": 104,
+        "CONTINUES_ON": 5,
+        "REFERENCES": 7
+      },
+      "total_spans": 193,
+      "clauses_detected": 78,
+      "sample_clause_labels": [
+        "2",
+        "3",
+        "3(1)",
+        "3(2)",
+        "3(3)",
+        "3(1)",
+        "3(2)",
+        "3(3)",
+        "3(2a)",
+        "3(2b)",
+        "3(4)",
+        "3(6a)"
+      ],
+      "sample_headings": [
+        "Reserve Bank of India (Commercial Banks - Governance) Second Amen",
+        "Directions, 2026",
+        "\u201cE. Control Functions: Risk Management, Compliance and Internal A",
+        "E1. General",
+        "33D. The above-mentioned control functions shall:",
+        "E2. Terms of appointment of the CRO / CCO / HIA"
+      ],
+      "tables_found": 2,
+      "empty_cell_tables_gt45pct": 2,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 5,
+      "cross_page_sample": [
+        [
+          "33E",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "(6)",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          "(i)",
+          [
+            8,
+            9
+          ]
+        ],
+        [
+          null,
+          [
+            10,
+            11
+          ]
+        ],
+        [
+          "(11)",
+          [
+            12,
+            13
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        9,
+        11
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair2_policy",
+      "file": "048d4ab70e8f.pdf",
+      "seen_status": "unseen",
+      "description": "Union Bank Disclosure Policy 2025-26 (69p)",
+      "pages": 69,
+      "raw_nonws": 100047,
+      "recon_nonws": 100582,
+      "text_coverage_ratio": 1.0053,
+      "node_counts": {
+        "heading": 73,
+        "paragraph": 50,
+        "table": 50,
+        "clause": 114
+      },
+      "edge_counts": {
+        "CONTAINS": 272,
+        "CONTINUES_ON": 9,
+        "REFERENCES": 1347
+      },
+      "total_spans": 560,
+      "clauses_detected": 114,
+      "sample_clause_labels": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "1.9",
+        "1.10",
+        "1.11",
+        "1.12"
+      ],
+      "sample_headings": [
+        "Disclosure Policy 2025-26",
+        "\u2013 An Inclusive One",
+        "TABLE OF CONTENTS",
+        "ABBREVIATIONS",
+        "DISCLOSURE POLICY",
+        "1. PREAMBLE:"
+      ],
+      "tables_found": 50,
+      "empty_cell_tables_gt45pct": 20,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 9,
+      "cross_page_sample": [
+        [
+          "1.8",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "8.1",
+          [
+            10,
+            11
+          ]
+        ],
+        [
+          null,
+          [
+            12,
+            13
+          ]
+        ],
+        [
+          null,
+          [
+            19,
+            20
+          ]
+        ],
+        [
+          null,
+          [
+            21,
+            22
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 1,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 7,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        14,
+        15,
+        18,
+        39,
+        60,
+        61,
+        62,
+        67
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair3_rule",
+      "file": "198461dac1f0.pdf",
+      "seen_status": "seen",
+      "description": "RBI DOR EBT Liability 3rd Amendment 2026 (14p)",
+      "pages": 14,
+      "raw_nonws": 21523,
+      "recon_nonws": 21697,
+      "text_coverage_ratio": 1.0081,
+      "node_counts": {
+        "paragraph": 29,
+        "heading": 37,
+        "clause": 66,
+        "table": 2
+      },
+      "edge_counts": {
+        "CONTAINS": 104,
+        "CONTINUES_ON": 7,
+        "REFERENCES": 120
+      },
+      "total_spans": 194,
+      "clauses_detected": 66,
+      "sample_clause_labels": [
+        "2",
+        "3",
+        "3(1)",
+        "3(2)",
+        "4",
+        "4(1)",
+        "4(2)",
+        "4(3)",
+        "(4)",
+        "(i)",
+        "(v)",
+        "(i)"
+      ],
+      "sample_headings": [
+        "Reserve Bank of India (Commercial Banks - Responsible Business Co",
+        "Third Amendment Directions, 2026",
+        "\u201c4(15A) Fraudulent electronic banking transaction (Fraudulent EBT",
+        "\u201c4(26B) Unauthorised electronic banking transaction (Unauthorised",
+        "Liability of Customers in Unauthorised Electronic Banking Transac",
+        "\u201cDA. Customer Protection in Fraudulent Electronic Banking Transac"
+      ],
+      "tables_found": 2,
+      "empty_cell_tables_gt45pct": 2,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 7,
+      "cross_page_sample": [
+        [
+          "(i)",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "76G(1)",
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "76M",
+          [
+            6,
+            7
+          ]
+        ],
+        [
+          "76R",
+          [
+            7,
+            8
+          ]
+        ],
+        [
+          "76T(b)",
+          [
+            8,
+            9
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 1,
+      "footnotes_kept": 1,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        13,
+        14
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "pair3_policy",
+      "file": "a237106721d1.pdf",
+      "seen_status": "unseen",
+      "description": "Nainital Bank Customer Protection Policy 2026 (14p)",
+      "pages": 14,
+      "raw_nonws": 22733,
+      "recon_nonws": 23077,
+      "text_coverage_ratio": 1.0151,
+      "node_counts": {
+        "heading": 24,
+        "table": 9,
+        "paragraph": 31,
+        "clause": 23
+      },
+      "edge_counts": {
+        "CONTAINS": 79,
+        "CONTINUES_ON": 5
+      },
+      "total_spans": 160,
+      "clauses_detected": 23,
+      "sample_clause_labels": [
+        "2",
+        "3",
+        "(b)",
+        "(c)",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "sample_headings": [
+        "Customer Protection Policy \u2013 Limiting Liability of Customers in U",
+        "Electronic Banking Transactions",
+        "THE NAINITAL BANK LIMITED Regd. Office: G.B. Pant Road, Nainital.",
+        "Uttarakhand",
+        "Table of Contents",
+        "1. Preamble"
+      ],
+      "tables_found": 9,
+      "empty_cell_tables_gt45pct": 0,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 5,
+      "cross_page_sample": [
+        [
+          null,
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          "3",
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          null,
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          null,
+          [
+            11,
+            12
+          ]
+        ],
+        [
+          "10",
+          [
+            12,
+            13
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 9,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [
+        9
+      ],
+      "true_ocr_needed_pages_count": 0,
+      "detected_ocr_needed_pages_count": 0,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "scan_pure",
+      "file": "8a36b5164927.pdf",
+      "seen_status": "unseen_difficult",
+      "description": "Compensation Policy 2023-24 PURE SCANNED (18p)",
+      "pages": 18,
+      "raw_nonws": 0,
+      "recon_nonws": 0,
+      "text_coverage_ratio": 0.0,
+      "node_counts": {},
+      "edge_counts": {},
+      "total_spans": 0,
+      "clauses_detected": 0,
+      "sample_clause_labels": [],
+      "sample_headings": [],
+      "tables_found": 0,
+      "empty_cell_tables_gt45pct": 0,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 0,
+      "cross_page_sample": [],
+      "footnotes_raw_probe": 0,
+      "footnotes_kept": 0,
+      "duplicate_text_nodes": 0,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [],
+      "true_ocr_needed_pages_count": 18,
+      "detected_ocr_needed_pages_count": 18,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    },
+    {
+      "tag": "scan_hybrid",
+      "file": "958e1a7a4199.pdf",
+      "seen_status": "unseen_difficult",
+      "description": "Materiality Policy HYBRID digital+scanned (43p)",
+      "pages": 43,
+      "raw_nonws": 41890,
+      "recon_nonws": 41736,
+      "text_coverage_ratio": 0.9963,
+      "node_counts": {
+        "paragraph": 25,
+        "table": 1,
+        "clause": 120,
+        "heading": 4
+      },
+      "edge_counts": {
+        "CONTINUES_ON": 7,
+        "CONTAINS": 139,
+        "REFERENCES": 42
+      },
+      "total_spans": 266,
+      "clauses_detected": 120,
+      "sample_clause_labels": [
+        "1",
+        "2",
+        "3",
+        "1",
+        "i)",
+        "(1)",
+        "(2)",
+        "(3)",
+        "(i)",
+        "(v)",
+        "3",
+        "1"
+      ],
+      "sample_headings": [
+        "2. Definitions:",
+        "section 2 of the Companies Act, 2013",
+        "9. Resolution plan/ Restructuring in relation to loans/borrowings",
+        "2. Any of the following events pertaining to the listed entity:"
+      ],
+      "tables_found": 1,
+      "empty_cell_tables_gt45pct": 0,
+      "suspicious_prose_captions": [],
+      "cross_page_stitched": 7,
+      "cross_page_sample": [
+        [
+          "1",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "i)",
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          null,
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          null,
+          [
+            5,
+            6
+          ]
+        ],
+        [
+          "4",
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "footnotes_raw_probe": 1,
+      "footnotes_kept": 1,
+      "duplicate_text_nodes": 8,
+      "dangling_edges": 0,
+      "self_ref_edges": 0,
+      "multicol_suspect_pages": [],
+      "true_ocr_needed_pages_count": 24,
+      "detected_ocr_needed_pages_count": 24,
+      "ocr_missed_pages_count": 0,
+      "ocr_engine_implemented": false
+    }
+  ],
+  "eval_v1_baseline": {
+    "variant": "v1_baseline",
+    "gemini_model": "gemini-3.1-flash-lite",
+    "groq_model": "openai/gpt-oss-120b",
+    "hardcoded_phase31p_hits": {
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 18
+    },
+    "pairs": {
+      "pair1": {
+        "rule_file": "0ed790586208.pdf",
+        "policy_file": "6132acb3ef34.pdf",
+        "hardcoded_phase31p_hits": 0,
+        "generic_clauses_tested": 8,
+        "compare_calls": 8,
+        "evaluator_calls": 8,
+        "total_findings": 8,
+        "proposed_status": {
+          "insufficient": 6,
+          "gap": 2
+        },
+        "evaluator_verdicts": {
+          "rejected": 7,
+          "supported": 1
+        },
+        "det_flags": {},
+        "valid_rule_ids": "8/8",
+        "valid_policy_ids": "8/8",
+        "compute": {
+          "cmp_s": 8.91,
+          "eval_s": 8.66,
+          "in_tok": 16542,
+          "out_tok": 2341,
+          "rs_tok": 1761
+        }
+      },
+      "pair2": {
+        "rule_file": "8ed427e18c04.pdf",
+        "policy_file": "048d4ab70e8f.pdf",
+        "hardcoded_phase31p_hits": 0,
+        "generic_clauses_tested": 8,
+        "compare_calls": 8,
+        "evaluator_calls": 15,
+        "total_findings": 15,
+        "proposed_status": {
+          "insufficient": 15
+        },
+        "evaluator_verdicts": {
+          "rejected": 11,
+          "supported": 4
+        },
+        "det_flags": {},
+        "valid_rule_ids": "15/15",
+        "valid_policy_ids": "15/15",
+        "compute": {
+          "cmp_s": 12.28,
+          "eval_s": 16.16,
+          "in_tok": 25228,
+          "out_tok": 4244,
+          "rs_tok": 2457
+        }
+      },
+      "pair3": {
+        "rule_file": "198461dac1f0.pdf",
+        "policy_file": "a237106721d1.pdf",
+        "hardcoded_phase31p_hits": 18,
+        "generic_clauses_tested": 8,
+        "compare_calls": 8,
+        "evaluator_calls": 13,
+        "total_findings": 13,
+        "proposed_status": {
+          "insufficient": 10,
+          "aligned": 2,
+          "gap": 1
+        },
+        "evaluator_verdicts": {
+          "rejected": 9,
+          "supported": 4
+        },
+        "det_flags": {},
+        "valid_rule_ids": "13/13",
+        "valid_policy_ids": "13/13",
+        "compute": {
+          "cmp_s": 11.34,
+          "eval_s": 13.55,
+          "in_tok": 16336,
+          "out_tok": 3553,
+          "rs_tok": 2299
+        }
+      }
+    },
+    "groq_subset": [
+      {
+        "pair": "pair1",
+        "rule_node": "R-N016",
+        "rule_label": "1",
+        "finish": "stop",
+        "elapsed": 0.628,
+        "in_tok": 1751,
+        "out_tok": 58,
+        "findings": 0,
+        "status_counts": {},
+        "valid_r_ids": 0,
+        "valid_p_ids": 0,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair1",
+        "rule_node": "R-N021",
+        "rule_label": "3",
+        "finish": "stop",
+        "elapsed": 0.461,
+        "in_tok": 2253,
+        "out_tok": 69,
+        "findings": 0,
+        "status_counts": {},
+        "valid_r_ids": 0,
+        "valid_p_ids": 0,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair2",
+        "rule_node": "R-N010",
+        "rule_label": "33A",
+        "finish": "stop",
+        "elapsed": 0.687,
+        "in_tok": 1298,
+        "out_tok": 205,
+        "findings": 1,
+        "status_counts": {
+          "insufficient": 1
+        },
+        "valid_r_ids": 1,
+        "valid_p_ids": 1,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair2",
+        "rule_node": "R-N014",
+        "rule_label": null,
+        "finish": "stop",
+        "elapsed": 1.5,
+        "in_tok": 2529,
+        "out_tok": 848,
+        "findings": 6,
+        "status_counts": {
+          "insufficient": 6
+        },
+        "valid_r_ids": 6,
+        "valid_p_ids": 6,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair3",
+        "rule_node": "R-N008",
+        "rule_label": "4",
+        "finish": "stop",
+        "elapsed": 0.543,
+        "in_tok": 1435,
+        "out_tok": 50,
+        "findings": 0,
+        "status_counts": {},
+        "valid_r_ids": 0,
+        "valid_p_ids": 0,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair3",
+        "rule_node": "R-N015",
+        "rule_label": null,
+        "finish": "stop",
+        "elapsed": 0.902,
+        "in_tok": 1660,
+        "out_tok": 332,
+        "findings": 1,
+        "status_counts": {
+          "insufficient": 1
+        },
+        "valid_r_ids": 1,
+        "valid_p_ids": 1,
+        "det_flagged": 0
+      }
+    ]
+  },
+  "eval_v2_fixed": {
+    "variant": "v2_fixed",
+    "gemini_model": "gemini-3.1-flash-lite",
+    "groq_model": "openai/gpt-oss-120b",
+    "hardcoded_phase31p_hits": {
+      "pair1": 0,
+      "pair2": 0,
+      "pair3": 18
+    },
+    "pairs": {
+      "pair1": {
+        "rule_file": "0ed790586208.pdf",
+        "policy_file": "6132acb3ef34.pdf",
+        "hardcoded_phase31p_hits": 0,
+        "generic_clauses_tested": 8,
+        "compare_calls": 8,
+        "evaluator_calls": 8,
+        "total_findings": 8,
+        "proposed_status": {
+          "insufficient": 7,
+          "gap": 1
+        },
+        "evaluator_verdicts": {
+          "supported": 8
+        },
+        "det_flags": {},
+        "valid_rule_ids": "8/8",
+        "valid_policy_ids": "8/8",
+        "compute": {
+          "cmp_s": 9.73,
+          "eval_s": 9.36,
+          "in_tok": 16173,
+          "out_tok": 1967,
+          "rs_tok": 1673
+        }
+      },
+      "pair2": {
+        "rule_file": "8ed427e18c04.pdf",
+        "policy_file": "048d4ab70e8f.pdf",
+        "hardcoded_phase31p_hits": 0,
+        "generic_clauses_tested": 8,
+        "compare_calls": 8,
+        "evaluator_calls": 8,
+        "total_findings": 8,
+        "proposed_status": {
+          "insufficient": 8
+        },
+        "evaluator_verdicts": {
+          "supported": 8
+        },
+        "det_flags": {},
+        "valid_rule_ids": "8/8",
+        "valid_policy_ids": "8/8",
+        "compute": {
+          "cmp_s": 10.58,
+          "eval_s": 7.87,
+          "in_tok": 18129,
+          "out_tok": 2098,
+          "rs_tok": 1774
+        }
+      },
+      "pair3": {
+        "rule_file": "198461dac1f0.pdf",
+        "policy_file": "a237106721d1.pdf",
+        "hardcoded_phase31p_hits": 18,
+        "generic_clauses_tested": 8,
+        "compare_calls": 8,
+        "evaluator_calls": 9,
+        "total_findings": 9,
+        "proposed_status": {
+          "insufficient": 5,
+          "aligned": 1,
+          "gap": 3
+        },
+        "evaluator_verdicts": {
+          "supported": 9
+        },
+        "det_flags": {},
+        "valid_rule_ids": "9/9",
+        "valid_policy_ids": "9/9",
+        "compute": {
+          "cmp_s": 11.36,
+          "eval_s": 9.63,
+          "in_tok": 13627,
+          "out_tok": 2135,
+          "rs_tok": 2245
+        }
+      }
+    },
+    "groq_subset": [
+      {
+        "pair": "pair1",
+        "rule_node": "R-N016",
+        "rule_label": "1.1",
+        "finish": "stop",
+        "elapsed": 0.438,
+        "in_tok": 1786,
+        "out_tok": 65,
+        "findings": 0,
+        "status_counts": {},
+        "valid_r_ids": 0,
+        "valid_p_ids": 0,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair1",
+        "rule_node": "R-N021",
+        "rule_label": "3.2",
+        "finish": "stop",
+        "elapsed": 0.752,
+        "in_tok": 2288,
+        "out_tok": 60,
+        "findings": 0,
+        "status_counts": {},
+        "valid_r_ids": 0,
+        "valid_p_ids": 0,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair2",
+        "rule_node": "R-N008",
+        "rule_label": "3(1)",
+        "finish": "stop",
+        "elapsed": 0.528,
+        "in_tok": 1272,
+        "out_tok": 51,
+        "findings": 0,
+        "status_counts": {},
+        "valid_r_ids": 0,
+        "valid_p_ids": 0,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair2",
+        "rule_node": "R-N018",
+        "rule_label": "3(5)",
+        "finish": "stop",
+        "elapsed": 0.684,
+        "in_tok": 1774,
+        "out_tok": 162,
+        "findings": 1,
+        "status_counts": {
+          "insufficient": 1
+        },
+        "valid_r_ids": 1,
+        "valid_p_ids": 1,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair3",
+        "rule_node": "R-N008",
+        "rule_label": "3(1)",
+        "finish": "stop",
+        "elapsed": 0.588,
+        "in_tok": 1284,
+        "out_tok": 53,
+        "findings": 0,
+        "status_counts": {},
+        "valid_r_ids": 0,
+        "valid_p_ids": 0,
+        "det_flagged": 0
+      },
+      {
+        "pair": "pair3",
+        "rule_node": "R-N015",
+        "rule_label": null,
+        "finish": "stop",
+        "elapsed": 0.736,
+        "in_tok": 1306,
+        "out_tok": 207,
+        "findings": 1,
+        "status_counts": {
+          "aligned": 1
+        },
+        "valid_r_ids": 1,
+        "valid_p_ids": 1,
+        "det_flagged": 0
+      }
+    ]
+  },
+  "approved_fixes_only": [
+    "consistent_reasoner_evaluator_verdict_definitions",
+    "generic_subclause_segmentation",
+    "standalone_table_caption_association"
+  ],
+  "known_new_bug_found": "reconstruct_v2 RE_REF_ANNEX substring match caused Annex s / Annex I fanout (1,347 edges) on 69p pair2_policy"
+}
