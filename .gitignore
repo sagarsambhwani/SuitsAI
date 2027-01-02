@@ -53,3 +53,10 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Product workspace
+node_modules/
+.vercel/
+data/*
+!data/README.md
+apps/web/test-results/

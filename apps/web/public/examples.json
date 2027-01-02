@@ -1,0 +1,1985 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "id": "local-1",
+      "title": "Account closure",
+      "model": "LFM3",
+      "sources": [],
+      "pages": {
+        "rule": [
+          "The bank must refund the closing balance within 7 days after account closure."
+        ],
+        "policy": [
+          "The bank must refund the closing balance within 21 days after account closure."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "9a1b6632ea95a6942dde62b661ad656b14e898dc1557da04a342fb02797fcdfb",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "3e738639e6cb0777a7edece692e017228432376950432981e523208a6a6301a4"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 9,
+                "end": 20,
+                "text": "must refund"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 8,
+                      "text": "The bank"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 9,
+                      "end": 20,
+                      "text": "must refund"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 76,
+                      "text": "within 7 days after account closure"
+                    }
+                  },
+                  "windows": [
+                    "3e738639e6cb0777a7edece692e017228432376950432981e523208a6a6301a4"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "a67e368f1696e625395d8c7beb771f2fde7354c31dfcb561a2fe712423a68179",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "a9dc628f249c939d1b1efe96d648176f358b8527c49e1e8d6e2f79e3fa4abb0a"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 9,
+                "end": 20,
+                "text": "must refund"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 8,
+                      "text": "The bank"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 9,
+                      "end": 20,
+                      "text": "must refund"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 77,
+                      "text": "within 21 days after account closure"
+                    }
+                  },
+                  "windows": [
+                    "a9dc628f249c939d1b1efe96d648176f358b8527c49e1e8d6e2f79e3fa4abb0a"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "e955fca1407f68d723d1519e47e7a6ac132e0e1a2c94cb09313b4b84c936d093",
+            "page": 1,
+            "policy_pages": [
+              1
+            ],
+            "count": 2
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "gap",
+            "status": "gap",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 77,
+                "text": "The bank must refund the closing balance within 7 days after account closure."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 78,
+                "text": "The bank must refund the closing balance within 21 days after account closure."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [],
+            "reason": "The rule requires a 7-day refund period, while the policy specifies a 21-day period. These are explicitly incompatible promises on the same duty (refund timing after account closure). The rule's promise is stronger (shorter time) but contradicts the policy.",
+            "draft": "The bank must refund the closing balance within 7 days after account closure.",
+            "input": "e955fca1407f68d723d1519e47e7a6ac132e0e1a2c94cb09313b4b84c936d093",
+            "page": 1
+          },
+          {
+            "proposed": "gap",
+            "status": "review",
+            "quotes": {
+              "rule": null,
+              "policy": null
+            },
+            "links": {
+              "rule": [],
+              "policy": []
+            },
+            "flags": [
+              "rule quote missing or ambiguous",
+              "rule action missing or ambiguous",
+              "policy quote missing or ambiguous",
+              "policy action missing or ambiguous",
+              "Missing draft"
+            ],
+            "reason": "No binding duty identified for this rule/policy pair; both texts address refund timing but with conflicting durations. The absence of a matching duty in policy or rule is insufficient to confirm alignment.",
+            "draft": "",
+            "input": "e955fca1407f68d723d1519e47e7a6ac132e0e1a2c94cb09313b4b84c936d093",
+            "page": 1
+          }
+        ],
+        "uncovered": [],
+        "review_required": true
+      }
+    },
+    {
+      "id": "local-2",
+      "title": "Dispute handling",
+      "model": "LFM3",
+      "sources": [],
+      "pages": {
+        "rule": [
+          "The issuer shall acknowledge the dispute within 3 business days.",
+          "The issuer must retain dispute records for at least 5 years."
+        ],
+        "policy": [
+          "The issuer must retain dispute records for at least 2 years.",
+          "The issuer shall acknowledge the dispute within 3 business days."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "89ad96173f1c0617e965611bcfaa66dfcfa57e0f946ea49e4fea970c9967e05b",
+          "status": "unreviewed_candidates",
+          "pages": 2,
+          "covered_pages": 2,
+          "unseen_by_page": [
+            0,
+            0
+          ],
+          "available": 3,
+          "selected": 3,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "e9ac71438f4383799559174877dc1b8fa2b33ac596372d0e1b51482f41b83ffc",
+            "e9ac71438f4383799559174877dc1b8fa2b33ac596372d0e1b51482f41b83ffc"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 17,
+                "end": 28,
+                "text": "acknowledge"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 4,
+                      "end": 10,
+                      "text": "issuer"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 17,
+                      "end": 28,
+                      "text": "acknowledge"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 63,
+                      "text": "within 3 business days"
+                    }
+                  },
+                  "windows": [
+                    "402dea42395e72d6602025d349053a0cd0b96bd6923f25c61ff136e278bcb4cc"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            },
+            {
+              "action": {
+                "page": 2,
+                "start": 11,
+                "end": 38,
+                "text": "must retain dispute records"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 2,
+                      "start": 4,
+                      "end": 10,
+                      "text": "issuer"
+                    },
+                    "action": {
+                      "page": 2,
+                      "start": 11,
+                      "end": 38,
+                      "text": "must retain dispute records"
+                    },
+                    "deadline": {
+                      "page": 2,
+                      "start": 43,
+                      "end": 59,
+                      "text": "at least 5 years"
+                    }
+                  },
+                  "windows": [
+                    "53a593866bb448d58776ff6b28a7415203881bb0422e96afd74277c5f61e7389"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "608c254cd40cf548974ff0181c3b4cc78ce2f51c840c0b7fcfdc096cc0c17b34",
+          "status": "unreviewed_candidates",
+          "pages": 2,
+          "covered_pages": 2,
+          "unseen_by_page": [
+            0,
+            0
+          ],
+          "available": 3,
+          "selected": 3,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "dffd337dc985d702741b57afb953e99e0b039eaa543ab1aa0585b2fad9c3b50a",
+            "dffd337dc985d702741b57afb953e99e0b039eaa543ab1aa0585b2fad9c3b50a"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 11,
+                "end": 22,
+                "text": "must retain"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 4,
+                      "end": 10,
+                      "text": "issuer"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 11,
+                      "end": 22,
+                      "text": "must retain"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 43,
+                      "end": 59,
+                      "text": "at least 2 years"
+                    }
+                  },
+                  "windows": [
+                    "36532ce11c0eefb562aef41d4916c7aa3bb6c64c2880a9df38f02f07e081f341"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            },
+            {
+              "action": {
+                "page": 2,
+                "start": 17,
+                "end": 28,
+                "text": "acknowledge"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 2,
+                      "start": 4,
+                      "end": 10,
+                      "text": "issuer"
+                    },
+                    "action": {
+                      "page": 2,
+                      "start": 17,
+                      "end": 28,
+                      "text": "acknowledge"
+                    },
+                    "deadline": {
+                      "page": 2,
+                      "start": 41,
+                      "end": 63,
+                      "text": "within 3 business days"
+                    }
+                  },
+                  "windows": [
+                    "40bd4b58e309e3e1bff6bc1912d375ee995eaab1e3c0cd529c10721926af8559"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "ebb5458a93db6edae1a96e9b0ccb65c197ee897cd4e3f072d5f10326e813b7a8",
+            "page": 1,
+            "policy_pages": [
+              2,
+              1
+            ],
+            "count": 3
+          },
+          {
+            "input": "6153b9989842327c24d906134584abdd863091ae11f8cb5091bd367cfc8bf965",
+            "page": 2,
+            "policy_pages": [
+              1,
+              2
+            ],
+            "count": 3
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "aligned",
+            "status": "aligned",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 64,
+                "text": "The issuer shall acknowledge the dispute within 3 business days."
+              },
+              "policy": {
+                "page": 2,
+                "start": 0,
+                "end": 64,
+                "text": "The issuer shall acknowledge the dispute within 3 business days."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                1
+              ]
+            },
+            "flags": [],
+            "reason": "Both rule and policy explicitly state the same duty: acknowledgement of a dispute must occur within 3 business days. Scope, trigger (dispute), action (acknowledge), timing (within 3 business days) are identical.",
+            "draft": "",
+            "input": "ebb5458a93db6edae1a96e9b0ccb65c197ee897cd4e3f072d5f10326e813b7a8",
+            "page": 1
+          },
+          {
+            "proposed": "gap",
+            "status": "review",
+            "quotes": {
+              "rule": null,
+              "policy": {
+                "page": 2,
+                "start": 0,
+                "end": 64,
+                "text": "The issuer shall acknowledge the dispute within 3 business days."
+              }
+            },
+            "links": {
+              "rule": [],
+              "policy": [
+                1
+              ]
+            },
+            "flags": [
+              "rule quote missing or ambiguous",
+              "rule action missing or ambiguous"
+            ],
+            "reason": "Policy includes an additional duty: retain dispute records for at least 2 years. The rule does not mention record retention, so there is no explicit alignment on this aspect.",
+            "draft": "",
+            "input": "ebb5458a93db6edae1a96e9b0ccb65c197ee897cd4e3f072d5f10326e813b7a8",
+            "page": 1
+          },
+          {
+            "proposed": "gap",
+            "status": "review",
+            "quotes": {
+              "rule": null,
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 60,
+                "text": "The issuer must retain dispute records for at least 2 years."
+              }
+            },
+            "links": {
+              "rule": [],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [
+              "rule quote missing or ambiguous",
+              "rule action missing or ambiguous",
+              "Missing draft"
+            ],
+            "reason": "No rule duty addresses record retention. The rule only covers acknowledgement timing.",
+            "draft": "",
+            "input": "ebb5458a93db6edae1a96e9b0ccb65c197ee897cd4e3f072d5f10326e813b7a8",
+            "page": 1
+          },
+          {
+            "proposed": "gap",
+            "status": "gap",
+            "quotes": {
+              "rule": {
+                "page": 2,
+                "start": 0,
+                "end": 60,
+                "text": "The issuer must retain dispute records for at least 5 years."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 60,
+                "text": "The issuer must retain dispute records for at least 2 years."
+              }
+            },
+            "links": {
+              "rule": [
+                1
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [],
+            "reason": "The rule requires a longer retention period (5 years) than the policy specifies (2 years). The policy is insufficient because it does not meet or align with the stronger requirement of the rule. Evidence shows explicit incompatibility: 2 years < 5 years.",
+            "draft": "The issuer must retain dispute records for at least 5 years.",
+            "input": "6153b9989842327c24d906134584abdd863091ae11f8cb5091bd367cfc8bf965",
+            "page": 2
+          },
+          {
+            "proposed": "aligned",
+            "status": "review",
+            "quotes": {
+              "rule": null,
+              "policy": {
+                "page": 2,
+                "start": 0,
+                "end": 64,
+                "text": "The issuer shall acknowledge the dispute within 3 business days."
+              }
+            },
+            "links": {
+              "rule": [],
+              "policy": [
+                1
+              ]
+            },
+            "flags": [
+              "rule quote missing or ambiguous",
+              "rule action missing or ambiguous"
+            ],
+            "reason": "Both the rule and policy specify acknowledgment within 3 business days. This is equivalent and meets the requirement without conflict.",
+            "draft": "",
+            "input": "6153b9989842327c24d906134584abdd863091ae11f8cb5091bd367cfc8bf965",
+            "page": 2
+          },
+          {
+            "proposed": "gap",
+            "status": "review",
+            "quotes": {
+              "rule": null,
+              "policy": null
+            },
+            "links": {
+              "rule": [],
+              "policy": []
+            },
+            "flags": [
+              "rule quote missing or ambiguous",
+              "rule action missing or ambiguous",
+              "policy quote missing or ambiguous",
+              "policy action missing or ambiguous"
+            ],
+            "reason": "No binding duty appears in the rule to compare; only a policy clause about acknowledgment is present. The rule lacks any mention of acknowledging disputes or retention periods, so there is no aligned duty to evaluate.",
+            "draft": "",
+            "input": "6153b9989842327c24d906134584abdd863091ae11f8cb5091bd367cfc8bf965",
+            "page": 2
+          }
+        ],
+        "uncovered": [],
+        "review_required": true
+      }
+    },
+    {
+      "id": "local-3",
+      "title": "Different duties",
+      "model": "LFM3",
+      "sources": [],
+      "pages": {
+        "rule": [
+          "The lender must return the signed contract within 14 days of settlement."
+        ],
+        "policy": [
+          "The customer must collect the payment receipt within 14 days of settlement."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "b3172b757529f2516275e920b35df32426c89d5966ae48f197ff4d271c0baf04",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 16,
+                "end": 42,
+                "text": "return the signed contract"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 4,
+                      "end": 10,
+                      "text": "lender"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 16,
+                      "end": 42,
+                      "text": "return the signed contract"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 43,
+                      "end": 71,
+                      "text": "within 14 days of settlement"
+                    }
+                  },
+                  "windows": [
+                    "75f8c892f3bf7b67a1008daaa4569ee21769f1c20603634a39795decbf9cf321"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "fb82a2e5c7082c694722e132b6c4b861a8dd46024b1b69e39dcca249628eb1f6",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "0f0450012bd9eebfa790ea46135d790a9d332f431e5a98493d70fada4a4e87a8"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 18,
+                "end": 25,
+                "text": "collect"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 4,
+                      "end": 12,
+                      "text": "customer"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 18,
+                      "end": 25,
+                      "text": "collect"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 46,
+                      "end": 74,
+                      "text": "within 14 days of settlement"
+                    }
+                  },
+                  "windows": [
+                    "0f0450012bd9eebfa790ea46135d790a9d332f431e5a98493d70fada4a4e87a8"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "39f571d555d6f56b04c979e97f40283e1d4009ae228dfe54492da68a6b292192",
+            "page": 1,
+            "policy_pages": [
+              1
+            ],
+            "count": 1
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "gap",
+            "status": "review",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 72,
+                "text": "The lender must return the signed contract within 14 days of settlement."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 75,
+                "text": "The customer must collect the payment receipt within 14 days of settlement."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [
+              "Responsible parties differ or are unconfirmed. Check equivalence."
+            ],
+            "reason": "The rule assigns the obligation to a 'lender' returning a 'signed contract', while the policy assigns the obligation to a 'customer' collecting a 'payment receipt'. The parties (lender vs. customer), the object (contract vs. payment receipt), and the trigger (settlement) are aligned but the duties are different roles and different documents.",
+            "draft": "",
+            "input": "39f571d555d6f56b04c979e97f40283e1d4009ae228dfe54492da68a6b292192",
+            "page": 1
+          }
+        ],
+        "uncovered": [
+          0
+        ],
+        "review_required": true
+      }
+    },
+    {
+      "id": "local-4",
+      "title": "Borrower consent",
+      "model": "LFM3",
+      "sources": [
+        "https://rbi.org.in/notifications/master-direction-reserve-bank-india-regulatory-framework-microfinance-loans-directions-2022-updated-july-17-2025-12256",
+        "https://www.kakinadatown.bank.in/customer-corner"
+      ],
+      "pages": {
+        "rule": [
+          "The lender must obtain explicit borrower consent before charging a fee omitted from the KFS during the loan term."
+        ],
+        "policy": [
+          "Fees or charges not disclosed in the KFS shall not be imposed during the loan tenure without the explicit consent of the borrower."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "6223e3c8e413667a2cbb43a94b00e83e906658d8d0441f4b37d40f469112b7f9",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "af92ada6d1e5aa350c991c627ee435236ea3626cb521787058d72c9dcfa44758"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 11,
+                "end": 22,
+                "text": "must obtain"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 4,
+                      "end": 10,
+                      "text": "lender"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 11,
+                      "end": 22,
+                      "text": "must obtain"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 49,
+                      "end": 112,
+                      "text": "before charging a fee omitted from the KFS during the loan term"
+                    }
+                  },
+                  "windows": [
+                    "af92ada6d1e5aa350c991c627ee435236ea3626cb521787058d72c9dcfa44758"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "996ad748e8a8967319a07cdb0314f82a278f7e39b569c30f73b9bb6cb49b2c8b",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 41,
+                "end": 61,
+                "text": "shall not be imposed"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 37,
+                      "end": 40,
+                      "text": "KFS"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 61,
+                      "text": "shall not be imposed"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 62,
+                      "end": 84,
+                      "text": "during the loan tenure"
+                    },
+                    "condition": {
+                      "page": 1,
+                      "start": 85,
+                      "end": 129,
+                      "text": "without the explicit consent of the borrower"
+                    }
+                  },
+                  "windows": [
+                    "10fc5c99bcb4d9244485e5623e1d879a58e5900099cb61d5673525245236ce6d"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "db5edce49f5d2f5a9c95da2b5c33579d5395b58d883f26324bbd020c3e1f8c02",
+            "page": 1,
+            "policy_pages": [
+              1
+            ],
+            "count": 1
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "aligned",
+            "status": "review",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 113,
+                "text": "The lender must obtain explicit borrower consent before charging a fee omitted from the KFS during the loan term."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 130,
+                "text": "Fees or charges not disclosed in the KFS shall not be imposed during the loan tenure without the explicit consent of the borrower."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [
+              "Responsible parties differ or are unconfirmed. Check equivalence."
+            ],
+            "reason": "Both require explicit borrower consent before charging any fee omitted from the KFS (or not disclosed) during the loan term/tenure. The rule specifies 'during the loan term' and the policy says 'during the loan tenure'. These are equivalent scopes for the period of the loan.",
+            "draft": "",
+            "input": "db5edce49f5d2f5a9c95da2b5c33579d5395b58d883f26324bbd020c3e1f8c02",
+            "page": 1
+          }
+        ],
+        "uncovered": [
+          0
+        ],
+        "review_required": true
+      }
+    },
+    {
+      "id": "groq-1",
+      "title": "Account closure",
+      "model": "openai/gpt-oss-120b",
+      "sources": [],
+      "pages": {
+        "rule": [
+          "The bank must refund the closing balance within 7 days after account closure."
+        ],
+        "policy": [
+          "The bank must refund the closing balance within 21 days after account closure."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "9a1b6632ea95a6942dde62b661ad656b14e898dc1557da04a342fb02797fcdfb",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 9,
+                "end": 40,
+                "text": "must refund the closing balance"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 8,
+                      "text": "The bank"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 9,
+                      "end": 40,
+                      "text": "must refund the closing balance"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 76,
+                      "text": "within 7 days after account closure"
+                    }
+                  },
+                  "windows": [
+                    "3e738639e6cb0777a7edece692e017228432376950432981e523208a6a6301a4"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "a67e368f1696e625395d8c7beb771f2fde7354c31dfcb561a2fe712423a68179",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 9,
+                "end": 40,
+                "text": "must refund the closing balance"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 8,
+                      "text": "The bank"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 9,
+                      "end": 40,
+                      "text": "must refund the closing balance"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 77,
+                      "text": "within 21 days after account closure"
+                    }
+                  },
+                  "windows": [
+                    "a9dc628f249c939d1b1efe96d648176f358b8527c49e1e8d6e2f79e3fa4abb0a"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "e955fca1407f68d723d1519e47e7a6ac132e0e1a2c94cb09313b4b84c936d093",
+            "page": 1,
+            "policy_pages": [
+              1
+            ],
+            "count": 1
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "insufficient",
+            "status": "review",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 77,
+                "text": "The bank must refund the closing balance within 7 days after account closure."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 78,
+                "text": "The bank must refund the closing balance within 21 days after account closure."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [
+              "Possible numeric conflict despite insufficient verdict. Check scope."
+            ],
+            "reason": "The policy permits a refund period of 21 days, which is longer than the rule's required 7 days, making it insufficient to meet the rule's duty.",
+            "draft": "",
+            "input": "e955fca1407f68d723d1519e47e7a6ac132e0e1a2c94cb09313b4b84c936d093",
+            "page": 1
+          }
+        ],
+        "uncovered": [
+          0
+        ],
+        "review_required": true
+      }
+    },
+    {
+      "id": "groq-2",
+      "title": "Dispute handling",
+      "model": "openai/gpt-oss-120b",
+      "sources": [],
+      "pages": {
+        "rule": [
+          "The issuer shall acknowledge the dispute within 3 business days.",
+          "The issuer must retain dispute records for at least 5 years."
+        ],
+        "policy": [
+          "The issuer must retain dispute records for at least 2 years.",
+          "The issuer shall acknowledge the dispute within 3 business days."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "89ad96173f1c0617e965611bcfaa66dfcfa57e0f946ea49e4fea970c9967e05b",
+          "status": "unreviewed_candidates",
+          "pages": 2,
+          "covered_pages": 2,
+          "unseen_by_page": [
+            0,
+            0
+          ],
+          "available": 3,
+          "selected": 3,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "e9ac71438f4383799559174877dc1b8fa2b33ac596372d0e1b51482f41b83ffc",
+            "e9ac71438f4383799559174877dc1b8fa2b33ac596372d0e1b51482f41b83ffc"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 17,
+                "end": 40,
+                "text": "acknowledge the dispute"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 10,
+                      "text": "The issuer"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 17,
+                      "end": 40,
+                      "text": "acknowledge the dispute"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 63,
+                      "text": "within 3 business days"
+                    }
+                  },
+                  "windows": [
+                    "402dea42395e72d6602025d349053a0cd0b96bd6923f25c61ff136e278bcb4cc"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            },
+            {
+              "action": {
+                "page": 2,
+                "start": 11,
+                "end": 38,
+                "text": "must retain dispute records"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 2,
+                      "start": 0,
+                      "end": 10,
+                      "text": "The issuer"
+                    },
+                    "action": {
+                      "page": 2,
+                      "start": 11,
+                      "end": 38,
+                      "text": "must retain dispute records"
+                    },
+                    "deadline": {
+                      "page": 2,
+                      "start": 39,
+                      "end": 59,
+                      "text": "for at least 5 years"
+                    }
+                  },
+                  "windows": [
+                    "53a593866bb448d58776ff6b28a7415203881bb0422e96afd74277c5f61e7389"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "608c254cd40cf548974ff0181c3b4cc78ce2f51c840c0b7fcfdc096cc0c17b34",
+          "status": "unreviewed_candidates",
+          "pages": 2,
+          "covered_pages": 2,
+          "unseen_by_page": [
+            0,
+            0
+          ],
+          "available": 3,
+          "selected": 3,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [
+            "dffd337dc985d702741b57afb953e99e0b039eaa543ab1aa0585b2fad9c3b50a",
+            "dffd337dc985d702741b57afb953e99e0b039eaa543ab1aa0585b2fad9c3b50a"
+          ],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 11,
+                "end": 38,
+                "text": "must retain dispute records"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 10,
+                      "text": "The issuer"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 11,
+                      "end": 38,
+                      "text": "must retain dispute records"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 39,
+                      "end": 59,
+                      "text": "for at least 2 years"
+                    }
+                  },
+                  "windows": [
+                    "36532ce11c0eefb562aef41d4916c7aa3bb6c64c2880a9df38f02f07e081f341"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            },
+            {
+              "action": {
+                "page": 2,
+                "start": 17,
+                "end": 40,
+                "text": "acknowledge the dispute"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 2,
+                      "start": 0,
+                      "end": 10,
+                      "text": "The issuer"
+                    },
+                    "action": {
+                      "page": 2,
+                      "start": 17,
+                      "end": 40,
+                      "text": "acknowledge the dispute"
+                    },
+                    "deadline": {
+                      "page": 2,
+                      "start": 41,
+                      "end": 63,
+                      "text": "within 3 business days"
+                    }
+                  },
+                  "windows": [
+                    "40bd4b58e309e3e1bff6bc1912d375ee995eaab1e3c0cd529c10721926af8559"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "ebb5458a93db6edae1a96e9b0ccb65c197ee897cd4e3f072d5f10326e813b7a8",
+            "page": 1,
+            "policy_pages": [
+              2,
+              1
+            ],
+            "count": 1
+          },
+          {
+            "input": "6153b9989842327c24d906134584abdd863091ae11f8cb5091bd367cfc8bf965",
+            "page": 2,
+            "policy_pages": [
+              1,
+              2
+            ],
+            "count": 1
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "aligned",
+            "status": "aligned",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 64,
+                "text": "The issuer shall acknowledge the dispute within 3 business days."
+              },
+              "policy": {
+                "page": 2,
+                "start": 0,
+                "end": 64,
+                "text": "The issuer shall acknowledge the dispute within 3 business days."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                1
+              ]
+            },
+            "flags": [],
+            "reason": "Policy contains an identical clause matching the rule's actor, action, scope, trigger, timing, and units.",
+            "draft": "",
+            "input": "ebb5458a93db6edae1a96e9b0ccb65c197ee897cd4e3f072d5f10326e813b7a8",
+            "page": 1
+          },
+          {
+            "proposed": "insufficient",
+            "status": "review",
+            "quotes": {
+              "rule": {
+                "page": 2,
+                "start": 0,
+                "end": 60,
+                "text": "The issuer must retain dispute records for at least 5 years."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 60,
+                "text": "The issuer must retain dispute records for at least 2 years."
+              }
+            },
+            "links": {
+              "rule": [
+                1
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [
+              "Possible numeric conflict despite insufficient verdict. Check scope."
+            ],
+            "reason": "Policy requires a shorter retention period (2 years) than the rule's 5-year requirement, so it does not meet the rule's duty.",
+            "draft": "",
+            "input": "6153b9989842327c24d906134584abdd863091ae11f8cb5091bd367cfc8bf965",
+            "page": 2
+          }
+        ],
+        "uncovered": [
+          1
+        ],
+        "review_required": true
+      }
+    },
+    {
+      "id": "groq-3",
+      "title": "Different duties",
+      "model": "openai/gpt-oss-120b",
+      "sources": [],
+      "pages": {
+        "rule": [
+          "The lender must return the signed contract within 14 days of settlement."
+        ],
+        "policy": [
+          "The customer must collect the payment receipt within 14 days of settlement."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "b3172b757529f2516275e920b35df32426c89d5966ae48f197ff4d271c0baf04",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 16,
+                "end": 42,
+                "text": "return the signed contract"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 10,
+                      "text": "The lender"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 16,
+                      "end": 42,
+                      "text": "return the signed contract"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 43,
+                      "end": 71,
+                      "text": "within 14 days of settlement"
+                    }
+                  },
+                  "windows": [
+                    "75f8c892f3bf7b67a1008daaa4569ee21769f1c20603634a39795decbf9cf321"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "fb82a2e5c7082c694722e132b6c4b861a8dd46024b1b69e39dcca249628eb1f6",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 18,
+                "end": 45,
+                "text": "collect the payment receipt"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 12,
+                      "text": "The customer"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 18,
+                      "end": 45,
+                      "text": "collect the payment receipt"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 46,
+                      "end": 74,
+                      "text": "within 14 days of settlement"
+                    }
+                  },
+                  "windows": [
+                    "0f0450012bd9eebfa790ea46135d790a9d332f431e5a98493d70fada4a4e87a8"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "39f571d555d6f56b04c979e97f40283e1d4009ae228dfe54492da68a6b292192",
+            "page": 1,
+            "policy_pages": [
+              1
+            ],
+            "count": 1
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "insufficient",
+            "status": "insufficient",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 72,
+                "text": "The lender must return the signed contract within 14 days of settlement."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 75,
+                "text": "The customer must collect the payment receipt within 14 days of settlement."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [],
+            "reason": "The policy addresses a different actor (customer) and action (collect receipt) than the rule (lender returning contract), so it does not cover the same duty.",
+            "draft": "",
+            "input": "39f571d555d6f56b04c979e97f40283e1d4009ae228dfe54492da68a6b292192",
+            "page": 1
+          }
+        ],
+        "uncovered": [],
+        "review_required": true
+      }
+    },
+    {
+      "id": "groq-4",
+      "title": "Borrower consent",
+      "model": "openai/gpt-oss-120b",
+      "sources": [
+        "https://rbi.org.in/notifications/master-direction-reserve-bank-india-regulatory-framework-microfinance-loans-directions-2022-updated-july-17-2025-12256",
+        "https://www.kakinadatown.bank.in/customer-corner"
+      ],
+      "pages": {
+        "rule": [
+          "The lender must obtain explicit borrower consent before charging a fee omitted from the KFS during the loan term."
+        ],
+        "policy": [
+          "Fees or charges not disclosed in the KFS shall not be imposed during the loan tenure without the explicit consent of the borrower."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "6223e3c8e413667a2cbb43a94b00e83e906658d8d0441f4b37d40f469112b7f9",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 16,
+                "end": 112,
+                "text": "obtain explicit borrower consent before charging a fee omitted from the KFS during the loan term"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 4,
+                      "end": 10,
+                      "text": "lender"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 16,
+                      "end": 112,
+                      "text": "obtain explicit borrower consent before charging a fee omitted from the KFS during the loan term"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 49,
+                      "end": 112,
+                      "text": "before charging a fee omitted from the KFS during the loan term"
+                    }
+                  },
+                  "windows": [
+                    "af92ada6d1e5aa350c991c627ee435236ea3626cb521787058d72c9dcfa44758"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "996ad748e8a8967319a07cdb0314f82a278f7e39b569c30f73b9bb6cb49b2c8b",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 41,
+                "end": 61,
+                "text": "shall not be imposed"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 40,
+                      "text": "Fees or charges not disclosed in the KFS"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 61,
+                      "text": "shall not be imposed"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 62,
+                      "end": 84,
+                      "text": "during the loan tenure"
+                    },
+                    "condition": {
+                      "page": 1,
+                      "start": 85,
+                      "end": 129,
+                      "text": "without the explicit consent of the borrower"
+                    }
+                  },
+                  "windows": [
+                    "10fc5c99bcb4d9244485e5623e1d879a58e5900099cb61d5673525245236ce6d"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "db5edce49f5d2f5a9c95da2b5c33579d5395b58d883f26324bbd020c3e1f8c02",
+            "page": 1,
+            "policy_pages": [
+              1
+            ],
+            "count": 1
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "aligned",
+            "status": "review",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 113,
+                "text": "The lender must obtain explicit borrower consent before charging a fee omitted from the KFS during the loan term."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 130,
+                "text": "Fees or charges not disclosed in the KFS shall not be imposed during the loan tenure without the explicit consent of the borrower."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [
+              "Responsible parties differ or are unconfirmed. Check equivalence."
+            ],
+            "reason": "Both texts require explicit borrower consent before imposing any fee not disclosed in the KFS for the duration of the loan.",
+            "draft": "",
+            "input": "db5edce49f5d2f5a9c95da2b5c33579d5395b58d883f26324bbd020c3e1f8c02",
+            "page": 1
+          }
+        ],
+        "uncovered": [
+          0
+        ],
+        "review_required": true
+      }
+    },
+    {
+      "id": "gemini-1",
+      "title": "Account closure",
+      "model": "gemini-4-hydrogen",
+      "sources": [],
+      "pages": {
+        "rule": [
+          "The bank must refund the closing balance within 7 days after account closure."
+        ],
+        "policy": [
+          "The bank must refund the closing balance within 21 days after account closure."
+        ]
+      },
+      "review": {
+        "rule": {
+          "source": "9a1b6632ea95a6942dde62b661ad656b14e898dc1557da04a342fb02797fcdfb",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 14,
+                "end": 40,
+                "text": "refund the closing balance"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 8,
+                      "text": "The bank"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 14,
+                      "end": 40,
+                      "text": "refund the closing balance"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 76,
+                      "text": "within 7 days after account closure"
+                    }
+                  },
+                  "windows": [
+                    "3e738639e6cb0777a7edece692e017228432376950432981e523208a6a6301a4"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "policy": {
+          "source": "a67e368f1696e625395d8c7beb771f2fde7354c31dfcb561a2fe712423a68179",
+          "status": "unreviewed_candidates",
+          "pages": 1,
+          "covered_pages": 1,
+          "unseen_by_page": [
+            0
+          ],
+          "available": 1,
+          "selected": 1,
+          "skipped": 0,
+          "invalid": [],
+          "empty": [],
+          "rejected": [],
+          "duplicates": 0,
+          "disagreements": 0,
+          "sites": [
+            {
+              "action": {
+                "page": 1,
+                "start": 9,
+                "end": 40,
+                "text": "must refund the closing balance"
+              },
+              "variants": [
+                {
+                  "fields": {
+                    "actor": {
+                      "page": 1,
+                      "start": 0,
+                      "end": 8,
+                      "text": "The bank"
+                    },
+                    "action": {
+                      "page": 1,
+                      "start": 9,
+                      "end": 40,
+                      "text": "must refund the closing balance"
+                    },
+                    "deadline": {
+                      "page": 1,
+                      "start": 41,
+                      "end": 77,
+                      "text": "within 21 days after account closure"
+                    }
+                  },
+                  "windows": [
+                    "a9dc628f249c939d1b1efe96d648176f358b8527c49e1e8d6e2f79e3fa4abb0a"
+                  ]
+                }
+              ],
+              "overlaps": [],
+              "disagreement": false
+            }
+          ]
+        },
+        "comparisons": [
+          {
+            "input": "e955fca1407f68d723d1519e47e7a6ac132e0e1a2c94cb09313b4b84c936d093",
+            "page": 1,
+            "policy_pages": [
+              1
+            ],
+            "count": 1
+          }
+        ],
+        "findings": [
+          {
+            "proposed": "gap",
+            "status": "gap",
+            "quotes": {
+              "rule": {
+                "page": 1,
+                "start": 0,
+                "end": 77,
+                "text": "The bank must refund the closing balance within 7 days after account closure."
+              },
+              "policy": {
+                "page": 1,
+                "start": 0,
+                "end": 78,
+                "text": "The bank must refund the closing balance within 21 days after account closure."
+              }
+            },
+            "links": {
+              "rule": [
+                0
+              ],
+              "policy": [
+                0
+              ]
+            },
+            "flags": [],
+            "reason": "The policy allows 21 days to refund the closing balance, which is longer than the 7-day limit required by the rule.",
+            "draft": "The bank must refund the closing balance within 7 days after account closure.",
+            "input": "e955fca1407f68d723d1519e47e7a6ac132e0e1a2c94cb09313b4b84c936d093",
+            "page": 1
+          }
+        ],
+        "uncovered": [],
+        "review_required": true
+      }
+    }
+  ]
+}
