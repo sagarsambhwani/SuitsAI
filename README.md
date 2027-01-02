@@ -1,3 +1,5 @@
+[Phase 29A workspace and local report guide](docs/product/WORKSPACE.md)
+
 # Recovery preview · release blocked
 
 [VoyagerAI product board](PRODUCT_BOARD.md) · [Evidence isolation results](benchmark/SCOPE.md)
