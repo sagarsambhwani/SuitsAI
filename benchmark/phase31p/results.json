@@ -1,0 +1,328 @@
+{
+  "phase": "31p_prototype",
+  "model": "gemini-3.1-flash-lite",
+  "label_status": "provisional_analyst_derived_not_human_verified",
+  "labels_sha256": "c14e97e275a2e502a4f119fbae82b97738667ac3c04831e47ae5ed8bb2775501",
+  "reconstruction_zero_llm": {
+    "rule": {
+      "pages": 14,
+      "ocr_needed_pages": [],
+      "tables_found": 2,
+      "node_counts": {
+        "paragraph": 28,
+        "heading": 37,
+        "clause": 29,
+        "table": 2
+      },
+      "edge_counts": {
+        "CONTAINS": 80,
+        "CONTINUES_ON": 9,
+        "REFERENCES": 25
+      },
+      "total_spans": 173,
+      "cross_page_nodes": [
+        {
+          "id": "R-N010",
+          "label": null,
+          "pages": [
+            1,
+            2
+          ],
+          "preview": "4(6.1B) Card Present transaction shall have the same meaning as given in the Reserve Bank of India (Authentica"
+        },
+        {
+          "id": "R-N015",
+          "label": null,
+          "pages": [
+            2,
+            3
+          ],
+          "preview": "4(20C) Negligence by a customer inter alia includes the following actions by the customer: (i) failing to exer"
+        },
+        {
+          "id": "R-N026",
+          "label": "76B",
+          "pages": [
+            4,
+            5
+          ],
+          "preview": "76B. A bank shall design its systems and procedures to make customers feel safe about carrying out EBTs. To ac"
+        },
+        {
+          "id": "R-N033",
+          "label": "76G",
+          "pages": [
+            5,
+            6
+          ],
+          "preview": "76G. A bank shall, from time to time, advise its customers to report any fraudulent EBT to the bank and also l"
+        },
+        {
+          "id": "R-N041",
+          "label": "76M",
+          "pages": [
+            6,
+            7
+          ],
+          "preview": "76M. A customer shall be entitled to zero liability and reversal of the transaction in cases of third-party br"
+        },
+        {
+          "id": "R-N046",
+          "label": "76R",
+          "pages": [
+            7,
+            8
+          ],
+          "preview": "76R. In cases where the bank is required to reverse a fraudulent EBT, it shall ensure that the reversal is val"
+        },
+        {
+          "id": "R-N049",
+          "label": "76T",
+          "pages": [
+            8,
+            9
+          ],
+          "preview": "76T. (1) A bona fide victim, being an individual person, including a sole proprietor, and having lodged a comp"
+        },
+        {
+          "id": "R-N051",
+          "label": null,
+          "pages": [
+            9,
+            10
+          ],
+          "preview": "To customer \u2013 \u20b915,000 To Reserve Bank - \u20b919,118 To customer\u2019s bank and beneficiary bank \u2013 \u20b92,941 each Illustra"
+        },
+        {
+          "id": "R-N062",
+          "label": null,
+          "pages": [
+            11,
+            12
+          ],
+          "preview": "______________________ Bank ______________________Branch Madam/ Dear Sir,"
+        }
+      ]
+    },
+    "policy": {
+      "pages": 9,
+      "ocr_needed_pages": [],
+      "tables_found": 5,
+      "node_counts": {
+        "heading": 15,
+        "clause": 14,
+        "paragraph": 3,
+        "caption": 5,
+        "table": 5
+      },
+      "edge_counts": {
+        "CONTAINS": 39,
+        "CONTINUES_ON": 1,
+        "REFERENCES": 40
+      },
+      "total_spans": 72,
+      "cross_page_nodes": [
+        {
+          "id": "P-N010",
+          "label": "ii) Scenario 2:",
+          "pages": [
+            3,
+            4
+          ],
+          "preview": "ii) Scenario 2: Bank\u2019s Negligence \u2013 Unauthorized Electronic Banking Transaction happened due to Contributory f"
+        }
+      ]
+    }
+  },
+  "layer3_checks": {
+    "targets": 19,
+    "76M_retrieved_table2": true,
+    "76Q_retrieved_6iii_90d": true,
+    "76R_retrieved_5ii_8wd": true,
+    "76T_retrieved_Scenario1": true
+  },
+  "metrics": {
+    "compare_calls": 19,
+    "evaluator_calls": 31,
+    "total_findings": 31,
+    "proposed_status": {
+      "aligned": 5,
+      "insufficient": 21,
+      "gap": 5
+    },
+    "final_disposition": {
+      "rejected": 20,
+      "verified": 11
+    },
+    "evaluator_verdicts": {
+      "rejected": 20,
+      "supported": 11
+    },
+    "det_flag_counts": {},
+    "rule_span_id_valid": "31/31",
+    "policy_span_id_valid": "31/31",
+    "role_swaps": 0,
+    "truncations": 0,
+    "currency_errors": 0,
+    "compute": {
+      "compare_seconds": 29.62,
+      "evaluator_seconds": 32.36,
+      "total_api_seconds": 61.98,
+      "total_in_tokens": 48670,
+      "total_out_tokens": 8306,
+      "total_reasoning_tokens": 7693
+    }
+  },
+  "evaluator_rejection_breakdown": {
+    "insufficient_vs_gap_rubric_mismatch": 15,
+    "false_aligned_correctly_caught": 4,
+    "direction_error_on_76M_lenient_rule": 1,
+    "other": 0
+  },
+  "obligations_scorecard": [
+    {
+      "id": "OBL-01",
+      "clause": "76M",
+      "expected": "gap",
+      "prototype_outcome": "caught_gap_vs_Table2 (evaluator reversed direction!)"
+    },
+    {
+      "id": "OBL-02",
+      "clause": "76Q",
+      "expected": "gap",
+      "prototype_outcome": "verified_gap (45/60 cal vs 90d, clean draft)"
+    },
+    {
+      "id": "OBL-03",
+      "clause": "76R",
+      "expected": "gap",
+      "prototype_outcome": "verified_gap (5 cal credit card vs 8 work, cross-page stitched!)"
+    },
+    {
+      "id": "OBL-04",
+      "clause": "76T(1)/76N",
+      "expected": "gap",
+      "prototype_outcome": "verified_missing_comp (76T) + eval caught false-aligned on 76N"
+    },
+    {
+      "id": "OBL-05",
+      "clause": "76T(5)",
+      "expected": "insufficient",
+      "prototype_outcome": "note: 76T(5) payout SLA inside R-N049 \u2014 not split as separate finding"
+    },
+    {
+      "id": "OBL-06",
+      "clause": "76D",
+      "expected": "insufficient",
+      "prototype_outcome": "verified_insufficient (>\u20b9500 instant SMS, clean draft)"
+    },
+    {
+      "id": "OBL-07",
+      "clause": "76E",
+      "expected": "insufficient",
+      "prototype_outcome": "caught_missing (eval rubric mismatch: insufficient vs gap)"
+    },
+    {
+      "id": "OBL-08",
+      "clause": "85",
+      "expected": "insufficient",
+      "prototype_outcome": "verified_insufficient (zero-charge SMS, clean draft)"
+    },
+    {
+      "id": "OBL-09",
+      "clause": "76C core",
+      "expected": "aligned",
+      "prototype_outcome": "reasoner=aligned (eval nitpicked ask vs register)"
+    },
+    {
+      "id": "OBL-10",
+      "clause": "76C verify",
+      "expected": "insufficient",
+      "prototype_outcome": "verified_insufficient (onboarding/periodic verify, clean draft)"
+    },
+    {
+      "id": "OBL-11",
+      "clause": "76G/76J",
+      "expected": "insufficient",
+      "prototype_outcome": "caught_missing (eval rubric mismatch: insufficient vs gap)"
+    },
+    {
+      "id": "OBL-12",
+      "clause": "76G(2)",
+      "expected": "insufficient",
+      "prototype_outcome": "inside R-N033 (not split separately)"
+    },
+    {
+      "id": "OBL-13",
+      "clause": "76G(3)",
+      "expected": "insufficient",
+      "prototype_outcome": "inside R-N033 (not split separately)"
+    },
+    {
+      "id": "OBL-14",
+      "clause": "76H",
+      "expected": "insufficient",
+      "prototype_outcome": "caught_missing (eval rubric mismatch: insufficient vs gap)"
+    },
+    {
+      "id": "OBL-15",
+      "clause": "76I",
+      "expected": "insufficient",
+      "prototype_outcome": "caught_missing (eval rubric mismatch: insufficient vs gap)"
+    },
+    {
+      "id": "OBL-16",
+      "clause": "76K",
+      "expected": "insufficient",
+      "prototype_outcome": "caught_missing (eval rubric mismatch) + eval caught false-aligned on classify"
+    },
+    {
+      "id": "OBL-17",
+      "clause": "76S",
+      "expected": "insufficient",
+      "prototype_outcome": "verified_insufficient (rejection reasons/details, clean draft)"
+    },
+    {
+      "id": "OBL-18",
+      "clause": "76T(6)-(7)",
+      "expected": "insufficient",
+      "prototype_outcome": "inside R-N049 (not split separately)"
+    },
+    {
+      "id": "OBL-19",
+      "clause": "76U",
+      "expected": "insufficient",
+      "prototype_outcome": "caught_missing (eval rubric mismatch: insufficient vs gap)"
+    },
+    {
+      "id": "OBL-20",
+      "clause": "76V",
+      "expected": "insufficient",
+      "prototype_outcome": "verified_insufficient (Board reporting, clean draft)"
+    },
+    {
+      "id": "OBL-21",
+      "clause": "76L",
+      "expected": "aligned",
+      "prototype_outcome": "verified_aligned (bank negligence zero liability)"
+    },
+    {
+      "id": "OBL-22",
+      "clause": "76O",
+      "expected": "aligned_nuance",
+      "prototype_outcome": "reasoner=aligned + eval caught qualifying proviso!"
+    },
+    {
+      "id": "OBL-23",
+      "clause": "76J",
+      "expected": "aligned_nuance",
+      "prototype_outcome": "verified_gap (omits under advice to customer)"
+    },
+    {
+      "id": "OBL-24",
+      "clause": "76G(1)",
+      "expected": "aligned_nuance",
+      "prototype_outcome": "verified_gap (cross-page p.5-6 stitched, missing SMS/IM/email)"
+    }
+  ]
+}
