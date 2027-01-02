@@ -21,7 +21,7 @@ import time
 from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 MAX_PDF_BYTES = 8_000_000
 MAX_REPORT_BYTES = 2_000_000
@@ -127,6 +127,14 @@ def validate_report_bytes(raw: bytes, rule_sha: str, policy_sha: str) -> tuple[b
     return raw, sha256(raw).hexdigest()
 
 
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = build_opener(_NoRedirect)
+
+
 class ApiClient:
     def __init__(self, cfg: Config):
         self.cfg = cfg
@@ -144,9 +152,11 @@ class ApiClient:
             hdrs.update(headers)
         req = Request(self.cfg.api_url + path, data=body, headers=hdrs, method=method)
         try:
-            with urlopen(req, timeout=self.cfg.request_timeout) as resp:
+            with _OPENER.open(req, timeout=self.cfg.request_timeout) as resp:
                 return resp.status, resp.read(), {k.lower(): v for k, v in resp.headers.items()}
         except HTTPError as exc:
+            if 300 <= exc.code < 400:
+                raise PollerError("runner_error", f"Refused HTTP redirect ({exc.code}) from job API.", retryable=False)
             data = exc.read() if exc.fp else b""
             return exc.code, data, {k.lower(): v for k, v in (exc.headers or {}).items()}
         except (URLError, TimeoutError, OSError) as exc:
@@ -319,43 +329,47 @@ def process_one(
     hb.start()
     try:
         client.heartbeat(job_id, lease_token, job["attempts"], "ingesting")
-        with TemporaryDirectory(prefix="suitsai-job-") as work:
-            work_path = Path(work)
-            rule_path = work_path / "rule.pdf"
-            policy_path = work_path / "policy.pdf"
-            rule_path.write_bytes(client.download_pdf(job, "rule", lease_token))
-            policy_path.write_bytes(client.download_pdf(job, "policy", lease_token))
-            if lease_lost.is_set():
-                raise LeaseLostError()
+        # Retain verified source PDFs alongside review output under ignored local data/runs/.
+        attempt_dir = runs_dir / f"{job_id}-a{job['attempts']}"
+        sources_dir = attempt_dir / "sources"
+        sources_dir.mkdir(parents=True, exist_ok=True)
+        rule_path = sources_dir / "rule.pdf"
+        policy_path = sources_dir / "policy.pdf"
+        for side, target in (("rule", rule_path), ("policy", policy_path)):
+            with TemporaryDirectory(dir=sources_dir, prefix=f".{side}-") as staging:
+                staged = Path(staging) / f"{side}.pdf"
+                staged.write_bytes(client.download_pdf(job, side, lease_token))
+                os.replace(staged, target)
+        if lease_lost.is_set():
+            raise LeaseLostError()
 
-            set_stage("comparing")
-            client.heartbeat(job_id, lease_token, job["attempts"], "comparing")
-            dest = runs_dir / f"{job_id}-a{job['attempts']}"
-            runs_dir.mkdir(parents=True, exist_ok=True)
-            try:
-                runner(rule_path, policy_path, dest)
-            except PollerError:
-                raise
-            except Exception as exc:
-                raise _classify_runner_error(exc)
+        set_stage("comparing")
+        client.heartbeat(job_id, lease_token, job["attempts"], "comparing")
+        dest = attempt_dir / "output"
+        try:
+            runner(rule_path, policy_path, dest)
+        except PollerError:
+            raise
+        except Exception as exc:
+            raise _classify_runner_error(exc)
 
-            if lease_lost.is_set():
-                raise LeaseLostError()
+        if lease_lost.is_set():
+            raise LeaseLostError()
 
-            set_stage("uploading_report")
-            client.heartbeat(job_id, lease_token, job["attempts"], "uploading_report")
-            review_file = dest / "review.json"
-            if not review_file.is_file():
-                raise PollerError("report_invalid", "Runner did not produce review.json.", retryable=False)
-            report_bytes, report_sha = validate_report_bytes(
-                review_file.read_bytes(),
-                job["rule"]["sha256"],
-                job["policy"]["sha256"],
-            )
-            chunk_count = client.upload_report(job, lease_token, report_bytes, report_sha)
-            if lease_lost.is_set():
-                raise LeaseLostError()
-            client.complete(job, lease_token, len(report_bytes), report_sha, chunk_count)
+        set_stage("uploading_report")
+        client.heartbeat(job_id, lease_token, job["attempts"], "uploading_report")
+        review_file = dest / "review.json"
+        if not review_file.is_file():
+            raise PollerError("report_invalid", "Runner did not produce review.json.", retryable=False)
+        report_bytes, report_sha = validate_report_bytes(
+            review_file.read_bytes(),
+            job["rule"]["sha256"],
+            job["policy"]["sha256"],
+        )
+        chunk_count = client.upload_report(job, lease_token, report_bytes, report_sha)
+        if lease_lost.is_set():
+            raise LeaseLostError()
+        client.complete(job, lease_token, len(report_bytes), report_sha, chunk_count)
     except LeaseLostError:
         # Lease already expired or replaced by a newer attempt; do not call fail.
         return True

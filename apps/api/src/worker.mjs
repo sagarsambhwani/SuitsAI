@@ -1,6 +1,12 @@
 // SuitsAI Phase 29B Job Bridge Worker (Cloudflare Workers ES module, zero dependencies).
 // Binding: JOBS_DB -> suitsai-jobs-db (D1 only; no R2, no Queue, no billing).
-// Auth secret: AUTH_TOKENS_SHA256_JSON = {"<sha256-hex>":{"owner":"<owner>","role":"client"|"worker"}}
+// Auth secret: AUTH_TOKENS_SHA256_JSON = {
+//   "<sha256-hex>": { "owner": "<owner>", "role": "client" }
+//                 | { "owner": "<worker-owner>", "role": "worker", "scope": "global" }
+//                 | { "owner": "<worker-owner>", "role": "worker", "owners": ["<owner>"] }
+// }
+// Worker entries MUST explicitly declare either scope:"global" (trusted single-operator
+// laptop worker across approved public/synthetic jobs) or a non-empty owners allowlist.
 
 export const LIMITS = Object.freeze({
   MAX_PDF_BYTES: 8_000_000,
@@ -127,6 +133,23 @@ function sanitizeText(value, maxLen) {
   return value.replace(/[\r\n\t\x00-\x1f\x7f]+/g, ' ').trim().slice(0, maxLen)
 }
 
+function parseWorkerScope(entry) {
+  if (entry.scope === 'global') return { scope: 'global', owners: null }
+  if (
+    Array.isArray(entry.owners) &&
+    entry.owners.length > 0 &&
+    entry.owners.every((o) => typeof o === 'string' && o.trim().length > 0)
+  ) {
+    return { scope: 'owners', owners: [...new Set(entry.owners.map((o) => o.trim()))] }
+  }
+  return null
+}
+
+function workerCanAccessOwner(auth, owner) {
+  if (auth.scope === 'global') return true
+  return Array.isArray(auth.owners) && auth.owners.includes(owner)
+}
+
 async function authenticate(req, env) {
   const rawMap = env?.AUTH_TOKENS_SHA256_JSON
   if (!rawMap) return { status: 503, code: 'auth_not_configured', message: 'Authentication is not configured.' }
@@ -152,7 +175,13 @@ async function authenticate(req, env) {
     if (!HEX64.test(key) || !entry || typeof entry !== 'object') continue
     if (entry.role !== 'client' && entry.role !== 'worker') continue
     if (typeof entry.owner !== 'string' || !entry.owner.trim()) continue
-    if (timingSafeEqualHex(digest, key)) match = { owner: entry.owner.trim(), role: entry.role }
+    if (entry.role === 'worker') {
+      const ws = parseWorkerScope(entry)
+      if (!ws) continue
+      if (timingSafeEqualHex(digest, key)) match = { owner: entry.owner.trim(), role: 'worker', ...ws }
+    } else if (timingSafeEqualHex(digest, key)) {
+      match = { owner: entry.owner.trim(), role: 'client', scope: 'owner', owners: [entry.owner.trim()] }
+    }
   }
   if (!match) return { status: 401, code: 'unauthorized', message: 'Invalid bearer token.' }
   return { ok: true, ...match }
@@ -184,11 +213,55 @@ function publicJob(row) {
   }
 }
 
+// Streams request body while enforcing maxBytes even when Content-Length is missing or spoofed.
+async function readStreamBounded(req, maxBytes, allowEmpty = false) {
+  const lenHeader = req.headers.get('Content-Length')
+  if (lenHeader !== null) {
+    const declared = Number(lenHeader)
+    if (!Number.isInteger(declared) || declared < 0 || declared > maxBytes) {
+      return { error: 'Body size out of range.' }
+    }
+  }
+  if (!req.body) {
+    return allowEmpty ? { bytes: new Uint8Array(0) } : { error: 'Body is empty.' }
+  }
+  const reader = req.body.getReader()
+  const parts = []
+  let total = 0
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      const chunk = value instanceof Uint8Array ? value : new Uint8Array(value)
+      total += chunk.byteLength
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {})
+        return { error: 'Body exceeds maximum allowed size.' }
+      }
+      if (chunk.byteLength > 0) parts.push(chunk)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  if (!allowEmpty && total < 1) return { error: 'Body is empty.' }
+  const merged = new Uint8Array(total)
+  let off = 0
+  for (const p of parts) {
+    merged.set(p, off)
+    off += p.byteLength
+  }
+  return { bytes: merged }
+}
+
 async function readJsonBody(req, maxBytes = 64_000) {
-  const len = Number(req.headers.get('Content-Length') || 0)
-  if (len > maxBytes) return { error: 'Body too large.' }
-  const text = await req.text()
-  if (text.length > maxBytes) return { error: 'Body too large.' }
+  const read = await readStreamBounded(req, maxBytes, false)
+  if (read.error) return { error: read.error }
+  let text
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(read.bytes)
+  } catch {
+    return { error: 'Body must be valid UTF-8.' }
+  }
   try {
     const value = JSON.parse(text)
     if (!value || typeof value !== 'object' || Array.isArray(value)) return { error: 'Expected JSON object.' }
@@ -199,18 +272,9 @@ async function readJsonBody(req, maxBytes = 64_000) {
 }
 
 async function readBinaryBody(req, maxBytes) {
-  const lenHeader = req.headers.get('Content-Length')
-  if (lenHeader !== null) {
-    const declared = Number(lenHeader)
-    if (!Number.isInteger(declared) || declared < 0 || declared > maxBytes) {
-      return { error: 'Chunk size out of range.' }
-    }
-  }
-  const bytes = new Uint8Array(await req.arrayBuffer())
-  if (bytes.byteLength < 1 || bytes.byteLength > maxBytes) {
-    return { error: 'Chunk size out of range.' }
-  }
-  return { bytes }
+  const read = await readStreamBounded(req, maxBytes, false)
+  if (read.error) return { error: read.error }
+  return { bytes: read.bytes }
 }
 
 async function createDigestRunner() {
@@ -227,7 +291,6 @@ async function createDigestRunner() {
       },
     }
   }
-  // Fallback for Node test environments without Cloudflare's DigestStream extension.
   const parts = []
   let total = 0
   return {
@@ -282,38 +345,99 @@ async function verifyStoredPdfSide(db, jobId, side, expectedSize, expectedSha, e
   return { ok: true }
 }
 
+// --- Exact apps/web/src/data.ts review schema mirror ---
+const isPlainObj = (v) => Boolean(v && typeof v === 'object' && !Array.isArray(v))
+const isNonNegInt = (v) => Number.isInteger(v) && v >= 0
+const isPosInt = (v) => Number.isInteger(v) && v >= 1
+const isStringArray = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string')
+const isNonNegIntArray = (v) => Array.isArray(v) && v.every(isNonNegInt)
+
+function validateQuote(q) {
+  if (!isPlainObj(q)) return 'Quote must be an object.'
+  if (!isPosInt(q.page) || !isNonNegInt(q.start) || !isNonNegInt(q.end)) return 'Invalid quote offsets.'
+  if (typeof q.text !== 'string') return 'Quote text must be a string.'
+  return null
+}
+
+function validateSite(site) {
+  if (!isPlainObj(site)) return 'Site must be an object.'
+  const actionErr = validateQuote(site.action)
+  if (actionErr) return `site.action: ${actionErr}`
+  if (!Array.isArray(site.variants)) return 'site.variants must be an array.'
+  for (const v of site.variants) {
+    if (!isPlainObj(v) || !isPlainObj(v.fields) || !isStringArray(v.windows)) {
+      return 'Invalid site variant.'
+    }
+    for (const [fk, fv] of Object.entries(v.fields)) {
+      if (typeof fk !== 'string') return 'Invalid site variant field key.'
+      const fe = validateQuote(fv)
+      if (fe) return `site.variant.fields.${fk}: ${fe}`
+    }
+  }
+  if (typeof site.disagreement !== 'boolean') return 'site.disagreement must be a boolean.'
+  if (!isNonNegIntArray(site.overlaps)) return 'site.overlaps must be non-negative integers.'
+  return null
+}
+
 function validateExtraction(ext, expectedSource) {
-  if (!ext || typeof ext !== 'object' || Array.isArray(ext)) return 'Extraction object missing.'
-  if (ext.source !== expectedSource) return 'Report source SHA-256 does not match uploaded PDF.'
+  if (!isPlainObj(ext)) return 'Extraction object missing.'
+  if (typeof ext.source !== 'string' || !HEX64.test(ext.source) || ext.source !== expectedSource) {
+    return 'Report source SHA-256 does not match uploaded PDF.'
+  }
   if (ext.status !== 'unreviewed_candidates') return 'Unexpected extraction status.'
-  if (!Number.isInteger(ext.pages) || ext.pages < 1 || ext.pages > LIMITS.MAX_PAGES) {
-    return 'Report page count out of bounds.'
+  if (!isPosInt(ext.pages) || ext.pages > LIMITS.MAX_PAGES) return 'Report page count out of bounds.'
+  for (const key of ['covered_pages', 'available', 'selected', 'skipped', 'duplicates', 'disagreements']) {
+    if (!isNonNegInt(ext[key])) return `Extraction ${key} must be a non-negative integer.`
   }
-  if (!Array.isArray(ext.unseen_by_page) || ext.unseen_by_page.length !== ext.pages) {
-    return 'Extraction unseen_by_page does not match page count.'
+  if (!isNonNegIntArray(ext.unseen_by_page) || ext.unseen_by_page.length !== ext.pages) {
+    return 'Extraction unseen_by_page must match page count.'
   }
-  if (!Array.isArray(ext.sites) || !Array.isArray(ext.invalid) || !Array.isArray(ext.rejected)) {
-    return 'Extraction arrays missing.'
+  for (const key of ['invalid', 'empty', 'rejected']) {
+    if (!isStringArray(ext[key])) return `Extraction ${key} must be a string array.`
+  }
+  if (!Array.isArray(ext.sites)) return 'Extraction sites must be an array.'
+  for (const s of ext.sites) {
+    const se = validateSite(s)
+    if (se) return se
   }
   return null
 }
 
-function validateReviewReport(obj, job) {
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 'Report must be a JSON object.'
+export function validateReviewReport(obj, job) {
+  if (!isPlainObj(obj)) return 'Report must be a JSON object.'
   if (obj.review_required !== true) return 'Report must preserve review_required=true.'
   const ruleErr = validateExtraction(obj.rule, job.rule_sha256)
   if (ruleErr) return `rule: ${ruleErr}`
   const policyErr = validateExtraction(obj.policy, job.policy_sha256)
   if (policyErr) return `policy: ${policyErr}`
-  if (!Array.isArray(obj.uncovered) || !Array.isArray(obj.findings) || !Array.isArray(obj.comparisons)) {
-    return 'Report missing findings, comparisons, or uncovered arrays.'
+  if (!isNonNegIntArray(obj.uncovered)) return 'Report uncovered must be non-negative integers.'
+  if (!Array.isArray(obj.comparisons)) return 'Report comparisons must be an array.'
+  for (const c of obj.comparisons) {
+    if (!isPlainObj(c)) return 'Invalid comparison entry.'
+    if (typeof c.input !== 'string' || !isNonNegInt(c.page) || !isNonNegIntArray(c.policy_pages)) {
+      return 'Invalid comparison fields.'
+    }
+    if (c.count !== null && !isNonNegInt(c.count)) return 'Invalid comparison count.'
   }
+  if (!Array.isArray(obj.findings)) return 'Report findings must be an array.'
   for (const f of obj.findings) {
-    if (!f || typeof f !== 'object') return 'Invalid finding entry.'
+    if (!isPlainObj(f)) return 'Invalid finding entry.'
+    if (!isPosInt(f.page) || typeof f.input !== 'string') return 'Finding page or input invalid.'
     if (!['gap', 'aligned', 'insufficient', 'review'].includes(f.status)) return 'Invalid finding status.'
     if (!['gap', 'aligned', 'insufficient'].includes(f.proposed)) return 'Invalid finding proposed verdict.'
-    if (!Array.isArray(f.flags) || typeof f.draft !== 'string' || typeof f.reason !== 'string') {
-      return 'Finding missing flags, draft, or reason.'
+    if (typeof f.reason !== 'string' || typeof f.draft !== 'string' || !isStringArray(f.flags)) {
+      return 'Finding missing reason, draft, or flags.'
+    }
+    if (!isPlainObj(f.links) || !isNonNegIntArray(f.links.rule) || !isNonNegIntArray(f.links.policy)) {
+      return 'Finding links invalid.'
+    }
+    if (!isPlainObj(f.quotes)) return 'Finding quotes missing.'
+    for (const side of ['rule', 'policy']) {
+      if (!(side in f.quotes)) return `Finding quotes.${side} missing.`
+      if (f.quotes[side] !== null) {
+        const qe = validateQuote(f.quotes[side])
+        if (qe) return `finding.quotes.${side}: ${qe}`
+      }
     }
     if ((f.status !== 'gap' || f.flags.length > 0) && f.draft !== '') {
       return 'Unverified or non-gap finding cannot contain a draft.'
@@ -322,57 +446,78 @@ function validateReviewReport(obj, job) {
   return null
 }
 
-async function expireJobRow(db, jobId, nextState, code, message, now, fence = null) {
-  // Atomically release reserved PDF bytes only if the job is still in a releasable state (and optional lease fence matches).
-  const fenceSql = fence ? ' AND lease_token_hash = ? AND attempts = ?' : ''
-  const fenceArgs = fence ? [fence.leaseTokenHash, fence.attempt] : []
+// Atomically transition an active job to a terminal non-completed state ('expired' or 'failed').
+// Updates storage_budget and jobs FIRST, then deletes chunks ONLY if the transition actually succeeded.
+// Completed jobs can NEVER match the state predicates, so their report_chunks and budgets are safe.
+async function terminateActiveJob(db, jobId, nextState, code, message, now, { states = ['uploading', 'queued', 'leased', 'running'], extraWhere = '', extraArgs = [] } = {}) {
+  const stateList = states.map((s) => `'${s}'`).join(', ')
+  const pred = `id = ? AND state IN (${stateList})${extraWhere}`
+  const predArgs = [jobId, ...extraArgs]
   const res = await db.batch([
     db
       .prepare(
         `UPDATE storage_budget
          SET active_pdf_bytes = MAX(0, active_pdf_bytes - COALESCE((
-               SELECT reserved_pdf_bytes FROM jobs
-               WHERE id = ? AND reserved_pdf_bytes > 0
-                 AND state IN ('uploading', 'queued', 'leased', 'running')${fenceSql}
+               SELECT reserved_pdf_bytes FROM jobs WHERE ${pred} AND reserved_pdf_bytes > 0
              ), 0)),
              active_pdf_jobs = MAX(0, active_pdf_jobs - CASE WHEN EXISTS (
-               SELECT 1 FROM jobs
-               WHERE id = ? AND reserved_pdf_bytes > 0
-                 AND state IN ('uploading', 'queued', 'leased', 'running')${fenceSql}
+               SELECT 1 FROM jobs WHERE ${pred} AND reserved_pdf_bytes > 0
              ) THEN 1 ELSE 0 END),
              updated_at = ?
-         WHERE id = 1`
+         WHERE id = 1 AND EXISTS (SELECT 1 FROM jobs WHERE ${pred})`
       )
-      .bind(jobId, ...fenceArgs, jobId, ...fenceArgs, now),
-    db
-      .prepare(
-        `DELETE FROM pdf_chunks
-         WHERE job_id = ?
-           AND EXISTS (
-             SELECT 1 FROM jobs WHERE id = ? AND state IN ('uploading', 'queued', 'leased', 'running')${fenceSql}
-           )`
-      )
-      .bind(jobId, jobId, ...fenceArgs),
-    db
-      .prepare(
-        `DELETE FROM report_chunks
-         WHERE job_id = ?
-           AND EXISTS (
-             SELECT 1 FROM jobs WHERE id = ? AND state IN ('uploading', 'queued', 'leased', 'running')${fenceSql}
-           )`
-      )
-      .bind(jobId, jobId, ...fenceArgs),
+      .bind(...predArgs, ...predArgs, now, ...predArgs),
     db
       .prepare(
         `UPDATE jobs
          SET state = ?, stage = NULL, reserved_pdf_bytes = 0,
              lease_token_hash = NULL, lease_expires_at = NULL,
              error_code = ?, error_message = ?, updated_at = ?
-         WHERE id = ? AND state IN ('uploading', 'queued', 'leased', 'running')${fenceSql}`
+         WHERE changes() = 1 AND ${pred}`
       )
-      .bind(nextState, code, message, now, jobId, ...fenceArgs),
+      .bind(nextState, code, message, now, ...predArgs),
+    db
+      .prepare(
+        `DELETE FROM pdf_chunks
+         WHERE job_id = ?
+           AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = ?)`
+      )
+      .bind(jobId, jobId, nextState),
+    db
+      .prepare(
+        `DELETE FROM report_chunks
+         WHERE job_id = ?
+           AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = ?)`
+      )
+      .bind(jobId, jobId, nextState),
   ])
-  return (res[3]?.meta?.changes ?? 0) === 1
+  return (res[1]?.meta?.changes ?? 0) === 1
+}
+
+// Atomically requeue an expired lease only while still active, expired, under max_attempts, and inside 72h TTL.
+// Deletes report_chunks for that exact abandoned attempt ONLY after the UPDATE succeeds (never before!).
+async function requeueExpiredLease(db, jobId, attempt, now) {
+  const res = await db.batch([
+    db
+      .prepare(
+        `UPDATE jobs
+         SET state = 'queued', stage = NULL, worker_id = NULL,
+             lease_token_hash = NULL, lease_expires_at = NULL,
+             error_code = 'lease_lost', error_message = 'Worker lease expired; job re-queued.',
+             updated_at = ?
+         WHERE id = ? AND state IN ('leased', 'running')
+           AND lease_expires_at <= ? AND expires_at > ? AND attempts = ? AND attempts < max_attempts`
+      )
+      .bind(now, jobId, now, now, attempt),
+    db
+      .prepare(
+        `DELETE FROM report_chunks
+         WHERE changes() = 1 AND job_id = ? AND attempt = ?
+           AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = 'queued' AND attempts = ?)`
+      )
+      .bind(jobId, attempt, jobId, attempt),
+  ])
+  return (res[0]?.meta?.changes ?? 0) === 1
 }
 
 export async function runCleanup(env, now = Date.now()) {
@@ -382,26 +527,28 @@ export async function runCleanup(env, now = Date.now()) {
 
   // 1. Expire abandoned uploads past upload_expires_at.
   const staleUploads = await db
-    .prepare(
-      `SELECT id FROM jobs WHERE state = 'uploading' AND upload_expires_at <= ? LIMIT 50`
-    )
+    .prepare(`SELECT id FROM jobs WHERE state = 'uploading' AND upload_expires_at <= ? LIMIT 50`)
     .bind(now)
     .all()
   for (const row of staleUploads.results || []) {
-    await expireJobRow(db, row.id, 'expired', 'expired', 'Upload timed out before finalization.', now)
-    expiredCount++
+    const ok = await terminateActiveJob(
+      db, row.id, 'expired', 'expired', 'Upload timed out before finalization.', now,
+      { states: ['uploading'], extraWhere: ' AND upload_expires_at <= ?', extraArgs: [now] }
+    )
+    if (ok) expiredCount++
   }
 
   // 2. Expire queued/leased/running jobs past 72h PDF retention TTL.
   const ttlExpired = await db
-    .prepare(
-      `SELECT id FROM jobs WHERE state IN ('queued', 'leased', 'running') AND expires_at <= ? LIMIT 50`
-    )
+    .prepare(`SELECT id FROM jobs WHERE state IN ('queued', 'leased', 'running') AND expires_at <= ? LIMIT 50`)
     .bind(now)
     .all()
   for (const row of ttlExpired.results || []) {
-    await expireJobRow(db, row.id, 'expired', 'expired', 'Temporary PDFs expired after 72 hours.', now)
-    expiredCount++
+    const ok = await terminateActiveJob(
+      db, row.id, 'expired', 'expired', 'Temporary PDFs expired after 72 hours.', now,
+      { states: ['queued', 'leased', 'running'], extraWhere: ' AND expires_at <= ?', extraArgs: [now] }
+    )
+    if (ok) expiredCount++
   }
 
   // 3. Requeue or fail expired leases still within 72h TTL.
@@ -415,32 +562,17 @@ export async function runCleanup(env, now = Date.now()) {
     .all()
   for (const row of staleLeases.results || []) {
     if (row.attempts < row.max_attempts) {
-      await db.batch([
-        db
-          .prepare('DELETE FROM report_chunks WHERE job_id = ? AND attempt = ?')
-          .bind(row.id, row.attempts),
-        db
-          .prepare(
-            `UPDATE jobs
-             SET state = 'queued', stage = NULL, worker_id = NULL,
-                 lease_token_hash = NULL, lease_expires_at = NULL,
-                 error_code = 'lease_lost', error_message = 'Worker lease expired; job re-queued.',
-                 updated_at = ?
-             WHERE id = ? AND state IN ('leased', 'running') AND lease_expires_at <= ? AND attempts = ?`
-          )
-          .bind(now, row.id, now, row.attempts),
-      ])
-      requeuedCount++
+      if (await requeueExpiredLease(db, row.id, row.attempts, now)) requeuedCount++
     } else {
-      await expireJobRow(
-        db,
-        row.id,
-        'failed',
-        'max_attempts',
-        'Maximum processing attempts exceeded after lease expiry.',
-        now
+      const ok = await terminateActiveJob(
+        db, row.id, 'failed', 'max_attempts', 'Maximum processing attempts exceeded after lease expiry.', now,
+        {
+          states: ['leased', 'running'],
+          extraWhere: ' AND lease_expires_at <= ? AND attempts = ? AND attempts >= max_attempts',
+          extraArgs: [now, row.attempts],
+        }
       )
-      expiredCount++
+      if (ok) expiredCount++
     }
   }
 
@@ -550,7 +682,10 @@ async function handleUploadPdfChunk(req, env, auth, jobId, side, chunkIdx, now) 
   if (!job) return err(404, 'not_found', 'Job not found.', env, req)
   if (job.state !== 'uploading') return err(409, 'invalid_state', 'Job is not accepting uploads.', env, req)
   if (job.upload_expires_at <= now) {
-    await expireJobRow(env.JOBS_DB, jobId, 'expired', 'expired', 'Upload timed out before finalization.', now)
+    await terminateActiveJob(
+      env.JOBS_DB, jobId, 'expired', 'expired', 'Upload timed out before finalization.', now,
+      { states: ['uploading'], extraWhere: ' AND upload_expires_at <= ?', extraArgs: [now] }
+    )
     return err(410, 'expired', 'Upload window has expired.', env, req)
   }
 
@@ -584,14 +719,17 @@ async function handleUploadPdfChunk(req, env, auth, jobId, side, chunkIdx, now) 
     return err(409, 'chunk_conflict', 'Chunk already uploaded with different content.', env, req)
   }
 
-  await env.JOBS_DB
+  const ins = await env.JOBS_DB
     .prepare(
       `INSERT INTO pdf_chunks (job_id, side, chunk_index, size_bytes, sha256, data, created_at)
        SELECT ?, ?, ?, ?, ?, ?, ?
-       WHERE EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = 'uploading' AND upload_expires_at > ?)`
+       WHERE EXISTS (SELECT 1 FROM jobs WHERE id = ? AND owner = ? AND state = 'uploading' AND upload_expires_at > ?)`
     )
-    .bind(jobId, side, chunkIdx, bytes.byteLength, chunkSha, bytes, now, jobId, now)
+    .bind(jobId, side, chunkIdx, bytes.byteLength, chunkSha, bytes, now, jobId, auth.owner, now)
     .run()
+  if ((ins?.meta?.changes ?? 0) !== 1) {
+    return err(409, 'invalid_state', 'Job is no longer accepting uploads.', env, req)
+  }
 
   return json(200, { ok: true, chunk_index: chunkIdx, size_bytes: bytes.byteLength, sha256: chunkSha }, env, req)
 }
@@ -605,7 +743,10 @@ async function handleFinalizeJob(req, env, auth, jobId, now) {
   if (job.state === 'queued') return json(200, { job: publicJob(job), idempotent_replay: true }, env, req)
   if (job.state !== 'uploading') return err(409, 'invalid_state', 'Job cannot be finalized.', env, req)
   if (job.upload_expires_at <= now) {
-    await expireJobRow(env.JOBS_DB, jobId, 'expired', 'expired', 'Upload timed out before finalization.', now)
+    await terminateActiveJob(
+      env.JOBS_DB, jobId, 'expired', 'expired', 'Upload timed out before finalization.', now,
+      { states: ['uploading'], extraWhere: ' AND upload_expires_at <= ?', extraArgs: [now] }
+    )
     return err(410, 'expired', 'Upload window has expired.', env, req)
   }
 
@@ -622,9 +763,9 @@ async function handleFinalizeJob(req, env, auth, jobId, now) {
   const finUpdate = await env.JOBS_DB
     .prepare(
       `UPDATE jobs SET state = 'queued', updated_at = ?
-       WHERE id = ? AND state = 'uploading' AND upload_expires_at > ?`
+       WHERE id = ? AND owner = ? AND state = 'uploading' AND upload_expires_at > ?`
     )
-    .bind(now, jobId, now)
+    .bind(now, jobId, auth.owner, now)
     .run()
   if ((finUpdate?.meta?.changes ?? 0) !== 1) {
     const fresh = await env.JOBS_DB.prepare('SELECT * FROM jobs WHERE id = ? AND owner = ?').bind(jobId, auth.owner).first()
@@ -672,13 +813,7 @@ async function handleGetReport(env, req, auth, jobId) {
 }
 
 async function handleDeleteJob(env, req, auth, jobId, now) {
-  const job = await env.JOBS_DB
-    .prepare('SELECT id FROM jobs WHERE id = ? AND owner = ?')
-    .bind(jobId, auth.owner)
-    .first()
-  if (!job) return err(404, 'not_found', 'Job not found.', env, req)
-
-  await env.JOBS_DB.batch([
+  const res = await env.JOBS_DB.batch([
     env.JOBS_DB
       .prepare(
         `UPDATE storage_budget
@@ -686,50 +821,80 @@ async function handleDeleteJob(env, req, auth, jobId, now) {
              active_pdf_jobs = MAX(0, active_pdf_jobs - CASE WHEN EXISTS (SELECT 1 FROM jobs WHERE id = ? AND owner = ? AND reserved_pdf_bytes > 0) THEN 1 ELSE 0 END),
              used_report_bytes = MAX(0, used_report_bytes - COALESCE((SELECT report_bytes_charged FROM jobs WHERE id = ? AND owner = ?), 0)),
              updated_at = ?
-         WHERE id = 1`
+         WHERE id = 1 AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND owner = ?)`
       )
-      .bind(jobId, auth.owner, jobId, auth.owner, jobId, auth.owner, now),
-    env.JOBS_DB.prepare('DELETE FROM pdf_chunks WHERE job_id = ?').bind(jobId),
-    env.JOBS_DB.prepare('DELETE FROM report_chunks WHERE job_id = ?').bind(jobId),
-    env.JOBS_DB.prepare('DELETE FROM jobs WHERE id = ? AND owner = ?').bind(jobId, auth.owner),
+      .bind(jobId, auth.owner, jobId, auth.owner, jobId, auth.owner, now, jobId, auth.owner),
+    env.JOBS_DB
+      .prepare(
+        `DELETE FROM pdf_chunks
+         WHERE changes() = 1 AND job_id = ? AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND owner = ?)`
+      )
+      .bind(jobId, jobId, auth.owner),
+    env.JOBS_DB
+      .prepare(
+        `DELETE FROM report_chunks
+         WHERE job_id = ? AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND owner = ?)`
+      )
+      .bind(jobId, jobId, auth.owner),
+    env.JOBS_DB
+      .prepare(`DELETE FROM jobs WHERE id = ? AND owner = ?`)
+      .bind(jobId, auth.owner),
   ])
+  if ((res[3]?.meta?.changes ?? 0) !== 1) {
+    return err(404, 'not_found', 'Job not found.', env, req)
+  }
   return json(200, { ok: true, deleted: jobId }, env, req)
 }
 
-async function verifyWorkerLease(db, jobId, leaseToken, attempt, now) {
+async function verifyWorkerLease(db, auth, jobId, leaseToken, attempt, now, env, req) {
   if (typeof leaseToken !== 'string' || !HEX64.test(leaseToken) || !Number.isInteger(attempt) || attempt < 1) {
-    return { error: err(400, 'bad_lease', 'Valid lease_token and attempt are required.') }
+    return { error: err(400, 'bad_lease', 'Valid lease_token and attempt are required.', env, req) }
   }
   const job = await db.prepare('SELECT * FROM jobs WHERE id = ?').bind(jobId).first()
-  if (!job) return { error: err(404, 'not_found', 'Job not found.') }
+  if (!job || !workerCanAccessOwner(auth, job.owner)) {
+    return { error: err(404, 'not_found', 'Job not found.', env, req) }
+  }
   if (!['leased', 'running'].includes(job.state) || !job.lease_token_hash || job.attempts !== attempt) {
-    return { error: err(409, 'stale_lease', 'Lease is no longer active.') }
+    return { error: err(409, 'stale_lease', 'Lease is no longer active.', env, req) }
   }
   if (job.lease_expires_at <= now || job.expires_at <= now) {
-    return { error: err(409, 'stale_lease', 'Lease has expired.') }
+    return { error: err(409, 'stale_lease', 'Lease has expired.', env, req) }
   }
   const presentedHash = await sha256Text(leaseToken)
   if (!timingSafeEqualHex(presentedHash, job.lease_token_hash)) {
-    return { error: err(409, 'stale_lease', 'Lease token does not match active attempt.') }
+    return { error: err(409, 'stale_lease', 'Lease token does not match active attempt.', env, req) }
   }
   return { job, leaseTokenHash: presentedHash }
 }
 
-async function handleWorkerClaim(req, env, now) {
+async function handleWorkerClaim(req, env, auth, now) {
   await runCleanup(env, now)
   const parsed = await readJsonBody(req)
   if (parsed.error) return err(400, 'bad_request', parsed.error, env, req)
   const workerId = sanitizeText(parsed.value.worker_id, 64)
   if (!workerId) return err(400, 'bad_request', 'worker_id is required.', env, req)
 
-  const candidate = await env.JOBS_DB
-    .prepare(
-      `SELECT id, attempts FROM jobs
-       WHERE state = 'queued' AND expires_at > ? AND attempts < max_attempts
-       ORDER BY created_at ASC LIMIT 1`
-    )
-    .bind(now)
-    .first()
+  let candidate
+  if (auth.scope === 'global') {
+    candidate = await env.JOBS_DB
+      .prepare(
+        `SELECT id, attempts FROM jobs
+         WHERE state = 'queued' AND expires_at > ? AND attempts < max_attempts
+         ORDER BY created_at ASC LIMIT 1`
+      )
+      .bind(now)
+      .first()
+  } else {
+    const placeholders = auth.owners.map(() => '?').join(', ')
+    candidate = await env.JOBS_DB
+      .prepare(
+        `SELECT id, attempts FROM jobs
+         WHERE state = 'queued' AND expires_at > ? AND attempts < max_attempts AND owner IN (${placeholders})
+         ORDER BY created_at ASC LIMIT 1`
+      )
+      .bind(now, ...auth.owners)
+      .first()
+  }
   if (!candidate) return json(200, { job: null }, env, req)
 
   const leaseToken = randomHex(32)
@@ -752,12 +917,12 @@ async function handleWorkerClaim(req, env, now) {
   return json(200, { job: publicJob(claimed), lease_token: leaseToken }, env, req)
 }
 
-async function handleWorkerComplete(req, env, jobId, now) {
+async function handleWorkerComplete(req, env, auth, jobId, now) {
   const parsed = await readJsonBody(req)
   if (parsed.error) return err(400, 'bad_request', parsed.error, env, req)
   const { lease_token: leaseToken, attempt, report_size: reportSize, report_sha256: reportSha, chunk_count: chunkCount } = parsed.value
 
-  const lease = await verifyWorkerLease(env.JOBS_DB, jobId, leaseToken, attempt, now)
+  const lease = await verifyWorkerLease(env.JOBS_DB, auth, jobId, leaseToken, attempt, now, env, req)
   if (lease.error) return lease.error
   const job = lease.job
 
@@ -791,6 +956,14 @@ async function handleWorkerComplete(req, env, jobId, now) {
     merged.set(bytes, off)
     off += bytes.byteLength
   }
+  const extraChunks = await env.JOBS_DB
+    .prepare('SELECT COUNT(*) AS n FROM report_chunks WHERE job_id = ? AND attempt = ?')
+    .bind(jobId, attempt)
+    .first()
+  if ((extraChunks?.n ?? 0) !== wantChunks) {
+    return err(422, 'report_invalid', 'Unexpected report chunk count.', env, req)
+  }
+
   const actualSha = await sha256Bytes(merged)
   if (actualSha !== reportSha) {
     return err(422, 'hash_mismatch', 'Report SHA-256 mismatch.', env, req)
@@ -805,39 +978,26 @@ async function handleWorkerComplete(req, env, jobId, now) {
   const schemaErr = validateReviewReport(reportObj, job)
   if (schemaErr) return err(422, 'report_invalid', schemaErr, env, req)
 
-  // Atomic budget charge + fencing check + completion + PDF cleanup.
+  // Atomic budget charge + fencing check + completion + PDF cleanup + prior-attempt chunk cleanup.
+  const activeFence = `id = ? AND state IN ('leased', 'running') AND lease_token_hash = ? AND attempts = ? AND lease_expires_at > ? AND expires_at > ?`
+  const fenceArgs = [jobId, lease.leaseTokenHash, attempt, now, now]
   const results = await env.JOBS_DB.batch([
     env.JOBS_DB
       .prepare(
         `UPDATE storage_budget
          SET used_report_bytes = used_report_bytes + ?,
              active_pdf_bytes = MAX(0, active_pdf_bytes - COALESCE((
-               SELECT reserved_pdf_bytes FROM jobs
-               WHERE id = ? AND state IN ('leased', 'running')
-                 AND lease_token_hash = ? AND attempts = ? AND lease_expires_at > ?
+               SELECT reserved_pdf_bytes FROM jobs WHERE ${activeFence}
              ), 0)),
              active_pdf_jobs = MAX(0, active_pdf_jobs - CASE WHEN EXISTS (
-               SELECT 1 FROM jobs
-               WHERE id = ? AND state IN ('leased', 'running')
-                 AND lease_token_hash = ? AND attempts = ? AND lease_expires_at > ?
+               SELECT 1 FROM jobs WHERE ${activeFence}
              ) THEN 1 ELSE 0 END),
              updated_at = ?
          WHERE id = 1
            AND used_report_bytes + ? <= max_report_bytes
-           AND EXISTS (
-             SELECT 1 FROM jobs
-             WHERE id = ? AND state IN ('leased', 'running')
-               AND lease_token_hash = ? AND attempts = ? AND lease_expires_at > ?
-           )`
+           AND EXISTS (SELECT 1 FROM jobs WHERE ${activeFence})`
       )
-      .bind(
-        reportSize,
-        jobId, lease.leaseTokenHash, attempt, now,
-        jobId, lease.leaseTokenHash, attempt, now,
-        now,
-        reportSize,
-        jobId, lease.leaseTokenHash, attempt, now
-      ),
+      .bind(reportSize, ...fenceArgs, ...fenceArgs, now, reportSize, ...fenceArgs),
     env.JOBS_DB
       .prepare(
         `UPDATE jobs
@@ -845,13 +1005,9 @@ async function handleWorkerComplete(req, env, jobId, now) {
              lease_token_hash = NULL, lease_expires_at = NULL,
              report_size = ?, report_sha256 = ?, report_chunks = ?, report_bytes_charged = ?,
              error_code = NULL, error_message = NULL, completed_at = ?, updated_at = ?
-         WHERE changes() = 1 AND id = ? AND state IN ('leased', 'running')
-           AND lease_token_hash = ? AND attempts = ? AND lease_expires_at > ?`
+         WHERE changes() = 1 AND ${activeFence}`
       )
-      .bind(
-        reportSize, reportSha, wantChunks, reportSize, now, now,
-        jobId, lease.leaseTokenHash, attempt, now
-      ),
+      .bind(reportSize, reportSha, wantChunks, reportSize, now, now, ...fenceArgs),
     env.JOBS_DB
       .prepare(
         `DELETE FROM pdf_chunks
@@ -867,7 +1023,9 @@ async function handleWorkerComplete(req, env, jobId, now) {
   ])
 
   if ((results[1]?.meta?.changes ?? 0) !== 1) {
-    const budget = await env.JOBS_DB.prepare('SELECT used_report_bytes, max_report_bytes FROM storage_budget WHERE id = 1').first()
+    const budget = await env.JOBS_DB
+      .prepare('SELECT used_report_bytes, max_report_bytes FROM storage_budget WHERE id = 1')
+      .first()
     if (budget && budget.used_report_bytes + reportSize > budget.max_report_bytes) {
       return err(507, 'report_storage_full', 'Report storage budget is full. Delete old reports and retry.', env, req)
     }
@@ -878,12 +1036,12 @@ async function handleWorkerComplete(req, env, jobId, now) {
   return json(200, { job: publicJob(completed) }, env, req)
 }
 
-async function handleWorkerFail(req, env, jobId, now) {
+async function handleWorkerFail(req, env, auth, jobId, now) {
   const parsed = await readJsonBody(req)
   if (parsed.error) return err(400, 'bad_request', parsed.error, env, req)
   const { lease_token: leaseToken, attempt, error_code: rawCode, error_message: rawMsg, retryable } = parsed.value
 
-  const lease = await verifyWorkerLease(env.JOBS_DB, jobId, leaseToken, attempt, now)
+  const lease = await verifyWorkerLease(env.JOBS_DB, auth, jobId, leaseToken, attempt, now, env, req)
   if (lease.error) return lease.error
   const job = lease.job
 
@@ -892,8 +1050,8 @@ async function handleWorkerFail(req, env, jobId, now) {
   const willRetry = retryable === true && job.attempts < job.max_attempts && job.expires_at > now
 
   if (willRetry) {
-    await env.JOBS_DB.batch([
-      env.JOBS_DB.prepare('DELETE FROM report_chunks WHERE job_id = ? AND attempt = ?').bind(jobId, attempt),
+    // Transition job FIRST, then delete this attempt's report_chunks ONLY if the UPDATE succeeded.
+    const res = await env.JOBS_DB.batch([
       env.JOBS_DB
         .prepare(
           `UPDATE jobs
@@ -901,14 +1059,28 @@ async function handleWorkerFail(req, env, jobId, now) {
                lease_token_hash = NULL, lease_expires_at = NULL,
                error_code = ?, error_message = ?, updated_at = ?
            WHERE id = ? AND state IN ('leased', 'running')
-             AND lease_token_hash = ? AND attempts = ?`
+             AND lease_token_hash = ? AND attempts = ? AND lease_expires_at > ? AND expires_at > ?`
         )
-        .bind(code, message, now, jobId, lease.leaseTokenHash, attempt),
+        .bind(code, message, now, jobId, lease.leaseTokenHash, attempt, now, now),
+      env.JOBS_DB
+        .prepare(
+          `DELETE FROM report_chunks
+           WHERE changes() = 1 AND job_id = ? AND attempt = ?
+             AND EXISTS (SELECT 1 FROM jobs WHERE id = ? AND state = 'queued' AND attempts = ?)`
+        )
+        .bind(jobId, attempt, jobId, attempt),
     ])
+    if ((res[0]?.meta?.changes ?? 0) !== 1) {
+      return err(409, 'stale_lease', 'Lease is no longer active.', env, req)
+    }
   } else {
-    const fenced = await expireJobRow(
+    const fenced = await terminateActiveJob(
       env.JOBS_DB, jobId, 'failed', code, message, now,
-      { leaseTokenHash: lease.leaseTokenHash, attempt }
+      {
+        states: ['leased', 'running'],
+        extraWhere: ' AND lease_token_hash = ? AND attempts = ? AND lease_expires_at > ?',
+        extraArgs: [lease.leaseTokenHash, attempt, now],
+      }
     )
     if (!fenced) return err(409, 'stale_lease', 'Lease is no longer active.', env, req)
   }
@@ -917,49 +1089,53 @@ async function handleWorkerFail(req, env, jobId, now) {
 }
 
 export async function handleRequest(req, env, now = Date.now()) {
-  const url = new URL(req.url)
-  const path = url.pathname
-  const method = req.method
-
-  if (method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: { ...BASE_HEADERS, ...corsHeaders(env, req) } })
-  }
-  if (method === 'GET' && path === '/v1/health') {
-    return json(200, { ok: true, version: 1, mode: 'd1-only' }, env, req)
-  }
-  if (!path.startsWith('/v1/')) {
-    return err(404, 'not_found', 'Endpoint not found.', env, req)
-  }
-  if (!env?.JOBS_DB) {
-    return err(503, 'db_unavailable', 'Job database binding is unavailable.', env, req)
-  }
-
-  const auth = await authenticate(req, env)
-  if (!auth.ok) return err(auth.status, auth.code, auth.message, env, req)
-
   try {
+    const url = new URL(req.url)
+    const path = url.pathname
+    const method = req.method
+
+    if (method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: { ...BASE_HEADERS, ...corsHeaders(env, req) } })
+    }
+    if (method === 'GET' && path === '/v1/health') {
+      return json(200, { ok: true, version: 1, mode: 'd1-only' }, env, req)
+    }
+    if (!path.startsWith('/v1/')) {
+      return err(404, 'not_found', 'Endpoint not found.', env, req)
+    }
+    if (!env?.JOBS_DB) {
+      return err(503, 'db_unavailable', 'Job database binding is unavailable.', env, req)
+    }
+
+    const auth = await authenticate(req, env)
+    if (!auth.ok) return err(auth.status, auth.code, auth.message, env, req)
+
     // --- Worker routes ---
     if (path.startsWith('/v1/worker/')) {
       if (auth.role !== 'worker') return err(403, 'forbidden', 'Worker role required.', env, req)
 
       if (method === 'POST' && path === '/v1/worker/claim') {
-        return handleWorkerClaim(req, env, now)
+        return await handleWorkerClaim(req, env, auth, now)
       }
       const hb = path.match(/^\/v1\/worker\/jobs\/([^/]+)\/heartbeat$/)
       if (method === 'POST' && hb && ID_RE.test(hb[1])) {
         const parsed = await readJsonBody(req)
         if (parsed.error) return err(400, 'bad_request', parsed.error, env, req)
-        const lease = await verifyWorkerLease(env.JOBS_DB, hb[1], parsed.value.lease_token, parsed.value.attempt, now)
+        const lease = await verifyWorkerLease(env.JOBS_DB, auth, hb[1], parsed.value.lease_token, parsed.value.attempt, now, env, req)
         if (lease.error) return lease.error
         const stage = SAFE_STAGE.has(parsed.value.stage) ? parsed.value.stage : lease.job.stage
         const nextExpiry = Math.min(now + LIMITS.LEASE_MS, lease.job.expires_at)
-        await env.JOBS_DB
+        const hbUpd = await env.JOBS_DB
           .prepare(
             `UPDATE jobs SET state = 'running', stage = ?, lease_expires_at = ?, updated_at = ?
-             WHERE id = ? AND lease_token_hash = ? AND attempts = ? AND state IN ('leased', 'running')`
+             WHERE id = ? AND lease_token_hash = ? AND attempts = ?
+               AND state IN ('leased', 'running') AND lease_expires_at > ? AND expires_at > ?`
           )
-          .bind(stage, nextExpiry, now, hb[1], lease.leaseTokenHash, parsed.value.attempt)
+          .bind(stage, nextExpiry, now, hb[1], lease.leaseTokenHash, parsed.value.attempt, now, now)
           .run()
+        if ((hbUpd?.meta?.changes ?? 0) !== 1) {
+          return err(409, 'stale_lease', 'Lease is no longer active.', env, req)
+        }
         const updated = await env.JOBS_DB.prepare('SELECT * FROM jobs WHERE id = ?').bind(hb[1]).first()
         return json(200, { job: publicJob(updated) }, env, req)
       }
@@ -967,7 +1143,7 @@ export async function handleRequest(req, env, now = Date.now()) {
       if (method === 'GET' && dl && ID_RE.test(dl[1])) {
         const leaseToken = (req.headers.get('X-Lease-Token') || '').trim()
         const attempt = Number(req.headers.get('X-Job-Attempt'))
-        const lease = await verifyWorkerLease(env.JOBS_DB, dl[1], leaseToken, attempt, now)
+        const lease = await verifyWorkerLease(env.JOBS_DB, auth, dl[1], leaseToken, attempt, now, env, req)
         if (lease.error) return lease.error
         const chunkIdx = Number(dl[3])
         const row = await env.JOBS_DB
@@ -988,7 +1164,7 @@ export async function handleRequest(req, env, now = Date.now()) {
       if (method === 'PUT' && rptPut && ID_RE.test(rptPut[1])) {
         const leaseToken = (req.headers.get('X-Lease-Token') || '').trim()
         const attempt = Number(req.headers.get('X-Job-Attempt'))
-        const lease = await verifyWorkerLease(env.JOBS_DB, rptPut[1], leaseToken, attempt, now)
+        const lease = await verifyWorkerLease(env.JOBS_DB, auth, rptPut[1], leaseToken, attempt, now, env, req)
         if (lease.error) return lease.error
         const chunkIdx = Number(rptPut[2])
         if (!Number.isInteger(chunkIdx) || chunkIdx < 0 || chunkIdx >= expectedChunkCount(LIMITS.MAX_REPORT_BYTES)) {
@@ -1012,22 +1188,34 @@ export async function handleRequest(req, env, now = Date.now()) {
           }
           return err(409, 'chunk_conflict', 'Report chunk already uploaded with different content.', env, req)
         }
-        await env.JOBS_DB
+        const ins = await env.JOBS_DB
           .prepare(
             `INSERT INTO report_chunks (job_id, attempt, chunk_index, size_bytes, sha256, data, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?)`
+             SELECT ?, ?, ?, ?, ?, ?, ?
+             WHERE EXISTS (
+               SELECT 1 FROM jobs
+               WHERE id = ? AND state IN ('leased', 'running')
+                 AND lease_token_hash = ? AND attempts = ?
+                 AND lease_expires_at > ? AND expires_at > ?
+             )`
           )
-          .bind(rptPut[1], attempt, chunkIdx, bytes.byteLength, chunkSha, bytes, now)
+          .bind(
+            rptPut[1], attempt, chunkIdx, bytes.byteLength, chunkSha, bytes, now,
+            rptPut[1], lease.leaseTokenHash, attempt, now, now
+          )
           .run()
+        if ((ins?.meta?.changes ?? 0) !== 1) {
+          return err(409, 'stale_lease', 'Lease is no longer active.', env, req)
+        }
         return json(200, { ok: true, chunk_index: chunkIdx, size_bytes: bytes.byteLength, sha256: chunkSha }, env, req)
       }
       const comp = path.match(/^\/v1\/worker\/jobs\/([^/]+)\/complete$/)
       if (method === 'POST' && comp && ID_RE.test(comp[1])) {
-        return handleWorkerComplete(req, env, comp[1], now)
+        return await handleWorkerComplete(req, env, auth, comp[1], now)
       }
       const fail = path.match(/^\/v1\/worker\/jobs\/([^/]+)\/fail$/)
       if (method === 'POST' && fail && ID_RE.test(fail[1])) {
-        return handleWorkerFail(req, env, fail[1], now)
+        return await handleWorkerFail(req, env, auth, fail[1], now)
       }
       return err(404, 'not_found', 'Worker endpoint not found.', env, req)
     }
@@ -1036,7 +1224,7 @@ export async function handleRequest(req, env, now = Date.now()) {
     if (auth.role !== 'client') return err(403, 'forbidden', 'Client role required.', env, req)
 
     if (method === 'POST' && path === '/v1/jobs') {
-      return handleCreateJob(req, env, auth, now)
+      return await handleCreateJob(req, env, auth, now)
     }
     if (method === 'GET' && path === '/v1/jobs') {
       await runCleanup(env, now)
@@ -1049,15 +1237,15 @@ export async function handleRequest(req, env, now = Date.now()) {
     }
     const up = path.match(/^\/v1\/jobs\/([^/]+)\/files\/(rule|policy)\/(\d+)$/)
     if (method === 'PUT' && up && ID_RE.test(up[1])) {
-      return handleUploadPdfChunk(req, env, auth, up[1], up[2], Number(up[3]), now)
+      return await handleUploadPdfChunk(req, env, auth, up[1], up[2], Number(up[3]), now)
     }
     const fin = path.match(/^\/v1\/jobs\/([^/]+)\/finalize$/)
     if (method === 'POST' && fin && ID_RE.test(fin[1])) {
-      return handleFinalizeJob(req, env, auth, fin[1], now)
+      return await handleFinalizeJob(req, env, auth, fin[1], now)
     }
     const rpt = path.match(/^\/v1\/jobs\/([^/]+)\/report$/)
     if (method === 'GET' && rpt && ID_RE.test(rpt[1])) {
-      return handleGetReport(env, req, auth, rpt[1])
+      return await handleGetReport(env, req, auth, rpt[1])
     }
     const single = path.match(/^\/v1\/jobs\/([^/]+)$/)
     if (single && ID_RE.test(single[1])) {
@@ -1071,7 +1259,7 @@ export async function handleRequest(req, env, now = Date.now()) {
         return json(200, { job: publicJob(job) }, env, req)
       }
       if (method === 'DELETE') {
-        return handleDeleteJob(env, req, auth, single[1], now)
+        return await handleDeleteJob(env, req, auth, single[1], now)
       }
     }
     return err(404, 'not_found', 'Endpoint not found.', env, req)

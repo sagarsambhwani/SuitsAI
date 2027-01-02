@@ -40,13 +40,21 @@ Remaining ~100 MB inside D1's 500 MB free per-DB cap absorbs SQLite overhead, me
 
 ## Authentication and authorization (fail-closed)
 
-- Single Worker secret: `AUTH_TOKENS_SHA256_JSON` mapping lowercase SHA-256 hex of each bearer token to `{"owner": "<owner-id>", "role": "client" | "worker"}`.
+- Single Worker secret: `AUTH_TOKENS_SHA256_JSON` mapping lowercase SHA-256 hex of each bearer token to:
+  - Client: `{"owner": "<owner-id>", "role": "client"}`
+  - Scoped worker: `{"owner": "<worker-id>", "role": "worker", "owners": ["<owner-id>"]}`
+  - Global single-operator laptop worker: `{"owner": "<worker-id>", "role": "worker", "scope": "global"}`
+- A `worker` entry **must** explicitly declare either `scope: "global"` or a non-empty `owners` allowlist; otherwise authentication rejects it (fail-closed). In the single-operator deployment, the owner's laptop worker uses `scope: "global"` across approved public/synthetic pairs only; multi-tenant deployments should use `owners` allowlists.
 - Raw tokens are never stored in D1, Git, prompts, or logs.
 - Missing or malformed secret returns `503 auth_not_configured` (never fails open).
 - Constant-time comparison iterates every configured token hash.
-- **Role isolation:** `client` tokens can only access `/v1/jobs*` scoped to their own `owner` (cross-owner lookups return `404`). `worker` tokens can only access `/v1/worker/*`.
-- **Lease fencing:** Only the SHA-256 hash of each opaque 256-bit `lease_token` is stored in D1. Every worker mutation checks active state, `lease_token_hash`, `attempts`, and `lease_expires_at > now`. Stale workers receive `409 stale_lease` and cannot overwrite newer attempts or completed jobs.
+- **Role isolation:** `client` tokens can only access `/v1/jobs*` scoped to their own `owner` (cross-owner lookups return `404`). `worker` tokens can only access `/v1/worker/*` within their declared `scope`/`owners`.
+- **Lease fencing:** Only the SHA-256 hash of each opaque 256-bit `lease_token` is stored in D1. Every worker mutation (heartbeat, PDF download, report chunk insert, complete, fail) atomically checks active state, `lease_token_hash`, `attempts`, `lease_expires_at > now`, and `expires_at > now`, and verifies affected row counts. All chunk deletions run **after** conditional state transitions succeed and never match `completed` jobs. Stale workers receive `409 stale_lease`.
+- **Streaming body bounds:** Request bodies (JSON and binary chunks) are bounded while streaming via `ReadableStream.getReader()`, even when `Content-Length` is missing or spoofed.
+- **No credential forwarding on redirects:** The Python poller disables HTTP redirects completely so bearer and lease tokens are never forwarded to another host.
 - **Report chunk isolation:** `report_chunks` primary key is `(job_id, attempt, chunk_index)`, preventing chunks from abandoned attempts from mixing with retries.
+- **Safe async error boundary:** All async route handlers are awaited inside `handleRequest`'s `try/catch`, returning `500 internal_error` with no stack trace, SQL, or token details.
+- **Report schema parity:** `validateReviewReport` enforces the full `apps/web/src/data.ts` `review` contract (extraction counts, sites/variants/quotes, comparisons, finding links/quotes, draft invariants, and exact `rule.source`/`policy.source` SHA-256 match) before marking `completed`.
 - **CORS:** Disabled by default; enabled strictly for exact `ALLOWED_ORIGIN` match when configured.
 - **Public health probe:** `GET /v1/health` returns `{ "ok": true, "version": 1, "mode": "d1-only" }` with no sensitive data.
 
@@ -100,7 +108,7 @@ python -m apps.worker.poller --once   # process at most one job
 python -m apps.worker.poller          # continuous outbound poll loop
 ```
 
-Downloads stay in a `TemporaryDirectory` deleted immediately after the run. Permanent output lands at `data/runs/<job_id>-a<attempt>/review.json`.
+Verified source PDFs are staged atomically and retained under ignored local `data/runs/<job_id>-a<attempt>/sources/{rule,policy}.pdf`, with Phase 28 outputs retained at `data/runs/<job_id>-a<attempt>/output/review.json` (and `review.html`). Unverified or corrupted downloads are discarded during staging.
 
 ## Verification commands
 

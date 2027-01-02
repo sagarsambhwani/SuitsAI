@@ -3,12 +3,14 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { createHash } from 'node:crypto'
-import { handleRequest, runCleanup, LIMITS } from '../src/worker.mjs'
+import { handleRequest, runCleanup, validateReviewReport, LIMITS } from '../src/worker.mjs'
 
 const MIGRATION = readFileSync(new URL('../migrations/0001_jobs.sql', import.meta.url), 'utf8')
 const CLIENT_A = 'client-a-secret-token-0000000001'
 const CLIENT_B = 'client-b-secret-token-0000000002'
 const WORKER_T = 'worker-secret-token-000000000003'
+const WORKER_SCOPED_A = 'worker-scoped-a-token-0000000004'
+const WORKER_UNSCOPED = 'worker-unscoped-token-0000000005'
 const sha = (buf) => createHash('sha256').update(buf).digest('hex')
 
 function makeEnv(overrides = {}) {
@@ -54,7 +56,9 @@ function makeEnv(overrides = {}) {
   const tokens = {
     [sha(CLIENT_A)]: { owner: 'owner-a', role: 'client' },
     [sha(CLIENT_B)]: { owner: 'owner-b', role: 'client' },
-    [sha(WORKER_T)]: { owner: 'laptop', role: 'worker' },
+    [sha(WORKER_T)]: { owner: 'laptop', role: 'worker', scope: 'global' },
+    [sha(WORKER_SCOPED_A)]: { owner: 'laptop-a', role: 'worker', owners: ['owner-a'] },
+    [sha(WORKER_UNSCOPED)]: { owner: 'laptop-bad', role: 'worker' },
   }
   return {
     raw,
@@ -430,4 +434,132 @@ test('lease expiry, stale worker fencing, max attempts, report schema check, and
   assert.equal(raw.prepare('SELECT state FROM jobs WHERE id = ?').get(qJob.id).state, 'expired')
   assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM pdf_chunks WHERE job_id = ?').get(qJob.id).n, 0)
   assert.equal(raw.prepare('SELECT active_pdf_jobs FROM storage_budget WHERE id = 1').get().active_pdf_jobs, 0)
+})
+
+test('real Phase 28 export round-trips through worker and malformed nested fields fail', async () => {
+  const examples = JSON.parse(readFileSync(new URL('../../web/public/examples.json', import.meta.url), 'utf8'))
+  const sample = examples.runs.find((x) => x.id === 'local-2')
+  assert.ok(sample)
+  const { env } = makeEnv()
+  const rule = makePdf('R', 512)
+  const policy = makePdf('P', 512)
+  const realReview = structuredClone(sample.review)
+  realReview.rule.source = sha(rule)
+  realReview.policy.source = sha(policy)
+
+  const job = await uploadFullJob(env, rule, policy)
+  assert.equal(validateReviewReport(realReview, { rule_sha256: sha(rule), policy_sha256: sha(policy) }), null)
+
+  // Reject missing nested viewer fields.
+  const mutations = [
+    (r) => { delete r.findings[0].links },
+    (r) => { delete r.findings[0].quotes },
+    (r) => { r.findings[0].quotes.rule = { page: 0, start: 0, end: 1, text: 'x' } },
+    (r) => { delete r.rule.duplicates },
+    (r) => { r.comparisons[0].count = -1 },
+    (r) => { r.rule.sites[0].disagreement = 'no' },
+    (r) => { r.findings[0].status = 'aligned'; r.findings[0].draft = 'should be empty' },
+  ]
+  for (const mutate of mutations) {
+    const broken = structuredClone(realReview)
+    mutate(broken)
+    assert.notEqual(validateReviewReport(broken, { rule_sha256: sha(rule), policy_sha256: sha(policy) }), null)
+  }
+
+  const { lease_token: lt } = await (await req(env, 'POST', '/v1/worker/claim', { token: WORKER_T, body: { worker_id: 'w' } })).json()
+  const reportBuf = Buffer.from(JSON.stringify(realReview), 'utf8')
+  const count = await uploadReportChunks(env, job.id, 1, lt, reportBuf, 1_700_000_000_000)
+  const comp = await req(env, 'POST', `/v1/worker/jobs/${job.id}/complete`, {
+    token: WORKER_T,
+    body: { lease_token: lt, attempt: 1, report_size: reportBuf.length, report_sha256: sha(reportBuf), chunk_count: count },
+  })
+  assert.equal(comp.status, 200)
+  const fetched = await (await req(env, 'GET', `/v1/jobs/${job.id}/report`, { token: CLIENT_A })).text()
+  assert.deepEqual(JSON.parse(fetched), realReview)
+})
+
+test('late requests after completion cannot erase report chunks or corrupt budgets', async () => {
+  const { env, raw } = makeEnv()
+  const t0 = 1_700_000_000_000
+  const rBuf = makePdf('R')
+  const pBuf = makePdf('P')
+  const job = await uploadFullJob(env, rBuf, pBuf, { now: t0 })
+  const { lease_token: lt } = await (await req(env, 'POST', '/v1/worker/claim', { token: WORKER_T, now: t0, body: { worker_id: 'w1' } })).json()
+  const reportBuf = Buffer.from(JSON.stringify(makeReport(sha(rBuf), sha(pBuf))), 'utf8')
+  const count = await uploadReportChunks(env, job.id, 1, lt, reportBuf, t0 + 100)
+  assert.equal((await req(env, 'POST', `/v1/worker/jobs/${job.id}/complete`, {
+    token: WORKER_T, now: t0 + 200,
+    body: { lease_token: lt, attempt: 1, report_size: reportBuf.length, report_sha256: sha(reportBuf), chunk_count: count },
+  })).status, 200)
+
+  // Late cleanup past lease and 72h TTL, late fail, late heartbeat, late report PUT, and late duplicate complete.
+  await runCleanup(env, t0 + LIMITS.PDF_TTL_MS + 1000)
+  assert.equal((await req(env, 'POST', `/v1/worker/jobs/${job.id}/heartbeat`, {
+    token: WORKER_T, now: t0 + 300, body: { lease_token: lt, attempt: 1, stage: 'comparing' },
+  })).status, 409)
+  assert.equal((await req(env, 'POST', `/v1/worker/jobs/${job.id}/fail`, {
+    token: WORKER_T, now: t0 + 300, body: { lease_token: lt, attempt: 1, error_code: 'runner_error', error_message: 'late', retryable: true },
+  })).status, 409)
+  assert.equal((await req(env, 'PUT', `/v1/worker/jobs/${job.id}/report/1`, {
+    token: WORKER_T, now: t0 + 300, body: Buffer.from('late'),
+    headers: { 'X-Lease-Token': lt, 'X-Job-Attempt': '1' },
+  })).status, 409)
+
+  // Completed report, chunks, and budgets must be untouched.
+  assert.equal(raw.prepare('SELECT state FROM jobs WHERE id = ?').get(job.id).state, 'completed')
+  assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM report_chunks WHERE job_id = ?').get(job.id).n, count)
+  const budget = raw.prepare('SELECT * FROM storage_budget WHERE id = 1').get()
+  assert.equal(budget.active_pdf_bytes, 0)
+  assert.equal(budget.active_pdf_jobs, 0)
+  assert.equal(budget.used_report_bytes, reportBuf.length)
+  assert.equal((await req(env, 'GET', `/v1/jobs/${job.id}/report`, { token: CLIENT_A, now: t0 + 400 })).status, 200)
+})
+
+test('streaming body limit without Content-Length, safe async error catch, and worker scope enforcement', async () => {
+  const { env } = makeEnv()
+  // Unscoped worker token fails closed (401).
+  assert.equal((await req(env, 'POST', '/v1/worker/claim', { token: WORKER_UNSCOPED, body: { worker_id: 'x' } })).status, 401)
+
+  // Scoped worker only sees owner-a jobs, never owner-b.
+  const jobB = await uploadFullJob(env, makePdf('1'), makePdf('2'), { token: CLIENT_B })
+  assert.equal((await (await req(env, 'POST', '/v1/worker/claim', { token: WORKER_SCOPED_A, body: { worker_id: 'wa' } })).json()).job, null)
+  const jobA = await uploadFullJob(env, makePdf('3'), makePdf('4'), { token: CLIENT_A })
+  const claimedA = (await (await req(env, 'POST', '/v1/worker/claim', { token: WORKER_SCOPED_A, body: { worker_id: 'wa' } })).json()).job
+  assert.equal(claimedA.id, jobA.id)
+  assert.notEqual(claimedA.id, jobB.id)
+
+  // Oversize streaming body WITHOUT Content-Length against an uploading job is rejected while streaming (400).
+  const streamJob = (await (await req(env, 'POST', '/v1/jobs', {
+    token: CLIENT_A,
+    body: {
+      approved_public_only: true,
+      rule: { size_bytes: LIMITS.CHUNK_BYTES, sha256: sha('s-rule') },
+      policy: { size_bytes: 512, sha256: sha('s-policy') },
+    },
+  })).json()).job
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(LIMITS.CHUNK_BYTES + 10))
+      controller.close()
+    },
+  })
+  const overReq = new Request(`https://api.example.test/v1/jobs/${streamJob.id}/files/rule/0`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${CLIENT_A}` },
+    body: stream,
+    duplex: 'half',
+  })
+  const overRes = await handleRequest(overReq, env, 1_700_000_000_000)
+  assert.equal(overRes.status, 400)
+  assert.equal((await overRes.json()).error.code, 'bad_chunk')
+
+  // Async error inside handler is caught safely with no leaked details.
+  const brokenDb = {
+    prepare() { throw new Error('SECRET SQL DETAILS') },
+    async batch() { throw new Error('SECRET SQL DETAILS') },
+  }
+  const errRes = await req({ ...env, JOBS_DB: brokenDb }, 'GET', '/v1/jobs', { token: CLIENT_A })
+  assert.equal(errRes.status, 500)
+  const errText = await errRes.text()
+  assert.ok(!errText.includes('SECRET SQL'))
 })

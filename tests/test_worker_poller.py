@@ -43,11 +43,12 @@ def _report(rule_sha: str, policy_sha: str, **extra) -> bytes:
 
 
 class _MockServer:
-    def __init__(self, rule_bytes: bytes, policy_bytes: bytes, *, tamper_rule: bool = False, lose_on_complete: bool = False):
+    def __init__(self, rule_bytes: bytes, policy_bytes: bytes, *, tamper_rule: bool = False, lose_on_complete: bool = False, redirect_claim: bool = False):
         self.rule = rule_bytes
         self.policy = policy_bytes
         self.tamper_rule = tamper_rule
         self.lose_on_complete = lose_on_complete
+        self.redirect_claim = redirect_claim
         self.job_id = "a" * 32
         self.lease = "b" * 64
         self.heartbeats: list[str] = []
@@ -73,6 +74,11 @@ class _MockServer:
                 length = int(self.headers.get("Content-Length", "0"))
                 body = json.loads(self.rfile.read(length)) if length else {}
                 if self.path == "/v1/worker/claim":
+                    if parent.redirect_claim:
+                        self.send_response(302)
+                        self.send_header("Location", "http://127.0.0.1:1/steal")
+                        self.end_headers()
+                        return
                     if parent.claimed:
                         return self._send_json(200, {"job": None})
                     parent.claimed = True
@@ -167,7 +173,20 @@ class PollerTests(unittest.TestCase):
             self.assertIsNotNone(srv.completed)
             self.assertEqual(srv.completed["chunk_count"], 2)
             self.assertIn("comparing", srv.heartbeats)
+            # Verified source PDFs and review output are retained locally.
+            attempt_dir = Path(tmp) / f"{srv.job_id}-a1"
+            self.assertEqual((attempt_dir / "sources" / "rule.pdf").read_bytes(), rule)
+            self.assertEqual((attempt_dir / "sources" / "policy.pdf").read_bytes(), policy)
+            self.assertTrue((attempt_dir / "output" / "review.json").is_file())
             self.assertFalse(process_one(client, Path(tmp), fake_runner))
+
+    def test_redirect_refused_without_forwarding_credentials(self):
+        rule, policy = _pdf(b"R"), _pdf(b"P")
+        with _MockServer(rule, policy, redirect_claim=True) as srv, TemporaryDirectory() as tmp:
+            cfg = Config(f"http://127.0.0.1:{srv.port}", "worker-token-0123456789", "test-laptop", Path(tmp), heartbeat_interval=5.0)
+            with self.assertRaises(Exception) as ctx:
+                ApiClient(cfg).claim()
+            self.assertIn("redirect", str(ctx.exception).lower())
 
     def test_bad_pdf_signature_fails_without_running_engine(self):
         rule, policy = _pdf(b"R"), _pdf(b"P")
@@ -178,6 +197,8 @@ class PollerTests(unittest.TestCase):
             self.assertEqual(called, [])
             self.assertEqual(srv.failed["error_code"], "invalid_pdf")
             self.assertFalse(srv.failed["retryable"])
+            # Unverified tampered PDF must NOT be retained at final path.
+            self.assertFalse((Path(tmp) / f"{srv.job_id}-a1" / "sources" / "rule.pdf").exists())
 
     def test_invalid_report_never_completes(self):
         rule, policy = _pdf(b"R"), _pdf(b"P")
