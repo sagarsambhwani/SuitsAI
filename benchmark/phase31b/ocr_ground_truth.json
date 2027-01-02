@@ -1,0 +1,19 @@
+{
+  "note": "Independent visual transcriptions of two sample scanned regions read directly from rendered PNGs (150 DPI).",
+  "samples": [
+    {
+      "doc_key": "scan_pure",
+      "file": "8a36b5164927.pdf",
+      "page": 1,
+      "region": "clause 1.3 (nested numbering)",
+      "reference_text": "1.3. It is imperative for all the branches/offices to note and ensure that 1.3.1. Prompt and efficient customer service is rendered to all the customers at all times. 1.3.2. The Cheques/instruments are collected within the stipulated time frame in accordance with the Cheques Collection Policy."
+    },
+    {
+      "doc_key": "scan_hybrid",
+      "file": "958e1a7a4199.pdf",
+      "page": 20,
+      "region": "clause 1.2 (list items a-f)",
+      "reference_text": "1.2. Amalgamation/ Merger: a) name of the entity(ies) forming part of the amalgamation/merger, details in brief such as, size, turnover etc.; b) whether the transaction would fall within related party transactions? If yes, whether the same is done at \"arm's length\"; c) area of business of the entity(ies); d) rationale for amalgamation/ merger; e) in case of cash consideration - amount or otherwise share exchange ratio; f) brief details of change in shareholding pattern (if any) of listed entity."
+    }
+  ]
+}
