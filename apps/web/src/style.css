@@ -1064,3 +1064,37 @@ pre {
   font-size: 13px;
   font-weight: 550;
 }
+
+.cloudMetaBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.workerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f1f4fa;
+  color: #53637c;
+}
+.workerPill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9aa7bd;
+}
+.workerPill.online {
+  background: #e3f7ef;
+  color: #107653;
+}
+.workerPill.online i {
+  background: #129971;
+}

@@ -874,6 +874,12 @@ async function handleWorkerClaim(req, env, auth, now) {
   if (parsed.error) return err(400, 'bad_request', parsed.error, env, req)
   const workerId = sanitizeText(parsed.value.worker_id, 64)
   if (!workerId) return err(400, 'bad_request', 'worker_id is required.', env, req)
+  // Lightweight worker presence stamp (fails silently if optional 0002 column is absent).
+  await env.JOBS_DB
+    .prepare('UPDATE storage_budget SET worker_last_seen_at = ? WHERE id = 1')
+    .bind(now)
+    .run()
+    .catch(() => {})
 
   let candidate
   if (auth.scope === 'global') {
@@ -1249,7 +1255,17 @@ export async function handleRequest(req, env, now = Date.now()) {
         .prepare('SELECT * FROM jobs WHERE owner = ? ORDER BY created_at DESC LIMIT ?')
         .bind(auth.owner, limit)
         .all()
-      return json(200, { jobs: (rows.results || []).map(publicJob) }, env, req)
+      let worker = { online: false, last_seen_at: null }
+      try {
+        const seen = await env.JOBS_DB
+          .prepare('SELECT worker_last_seen_at FROM storage_budget WHERE id = 1')
+          .first()
+        const ts = seen?.worker_last_seen_at ?? null
+        worker = { online: typeof ts === 'number' && now - ts < 35_000, last_seen_at: ts }
+      } catch {
+        // Optional 0002_worker_presence column not migrated yet.
+      }
+      return json(200, { jobs: (rows.results || []).map(publicJob), worker }, env, req)
     }
     const up = path.match(/^\/v1\/jobs\/([^/]+)\/files\/(rule|policy)\/(\d+)$/)
     if (method === 'PUT' && up && ID_RE.test(up[1])) {

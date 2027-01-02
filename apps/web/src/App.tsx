@@ -33,6 +33,7 @@ import {
   ApiError,
   type CloudConnection,
   type CloudJob,
+  type WorkerStatus,
   DEFAULT_API_URL,
   clearConnection,
   deleteJob,
@@ -83,6 +84,7 @@ export default function App({ runs }: { runs: Run[] }) {
   const [apiInput, setApiInput] = useState(() => loadConnection()?.apiUrl || DEFAULT_API_URL)
   const [tokInput, setTokInput] = useState('')
   const [cloudJobs, setCloudJobs] = useState<CloudJob[]>([])
+  const [workerStatus, setWorkerStatus] = useState<WorkerStatus>({ online: false, last_seen_at: null })
   const [activeJob, setActiveJob] = useState<CloudJob | null>(null)
   const [cloudBusy, setCloudBusy] = useState(false)
   const [cloudStatus, setCloudStatus] = useState('')
@@ -137,14 +139,16 @@ export default function App({ runs }: { runs: Run[] }) {
 
   const refreshCloud = useCallback(async (target: CloudConnection) => {
     try {
-      const jobs = await listJobs(target)
-      setCloudJobs(jobs)
+      const snap = await listJobs(target)
+      setCloudJobs(snap.jobs)
+      setWorkerStatus(snap.worker)
       setCloudError('')
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         clearConnection()
         setConn(null)
         setCloudJobs([])
+        setWorkerStatus({ online: false, last_seen_at: null })
         setActiveJob(null)
         setCloudError('Token was rejected (401). Reconnect with a valid client token.')
       } else {
@@ -235,12 +239,13 @@ export default function App({ runs }: { runs: Run[] }) {
       if (token.length < 16) throw new Error('Enter a valid client bearer token (min 16 characters).')
       const nextConn = { apiUrl, token }
       setCloudBusy(true)
-      const jobs = await listJobs(nextConn)
+      const snap = await listJobs(nextConn)
       saveConnection(nextConn)
       setConn(nextConn)
-      setCloudJobs(jobs)
+      setCloudJobs(snap.jobs)
+      setWorkerStatus(snap.worker)
       setTokInput('')
-      setCloudStatus(`Connected · ${jobs.length} saved job${jobs.length === 1 ? '' : 's'}.`)
+      setCloudStatus(`Connected · ${snap.jobs.length} saved job${snap.jobs.length === 1 ? '' : 's'}.`)
     } catch (err) {
       setCloudError(err instanceof Error ? err.message : 'Could not connect to cloud API.')
     } finally {
@@ -251,6 +256,7 @@ export default function App({ runs }: { runs: Run[] }) {
     clearConnection()
     setConn(null)
     setCloudJobs([])
+    setWorkerStatus({ online: false, last_seen_at: null })
     setActiveJob(null)
     setCloudError('')
     setCloudStatus('Disconnected. Token removed from this browser tab.')
@@ -379,8 +385,16 @@ export default function App({ runs }: { runs: Run[] }) {
           <div className="worker">
             <Monitor size={18} />
             <div>
-              Cloud bridge
-              <small>{conn ? (workerHint ? 'Job active' : 'Connected') : 'Not connected'}</small>
+              Laptop worker
+              <small>
+                {conn
+                  ? workerStatus.online
+                    ? 'Online'
+                    : workerHint
+                      ? 'Offline · job queued'
+                      : 'Offline'
+                  : 'Not connected'}
+              </small>
             </div>
           </div>
         </div>
@@ -416,6 +430,7 @@ export default function App({ runs }: { runs: Run[] }) {
                 </strong>
                 <small>
                   {formatStage(activeJob)}
+                  {activeJob.state === 'queued' && !workerStatus.online ? ' (offline)' : ''}
                   {activeJob.attempts > 0 ? ` · Attempt ${activeJob.attempts}/${activeJob.max_attempts}` : ''}
                   {ACTIVE_STATES.has(activeJob.state) ? ' · Checking every 5s' : ''}
                 </small>
@@ -643,8 +658,11 @@ export default function App({ runs }: { runs: Run[] }) {
                 </form>
               ) : (
                 <>
-                  <div className="line">
-                    <small className="hash">Connected to {conn.apiUrl}</small>
+                  <div className="cloudMetaBar">
+                    <span className={'workerPill' + (workerStatus.online ? ' online' : '')}>
+                      <i />
+                      Laptop worker: {workerStatus.online ? 'Online' : 'Offline'}
+                    </span>
                     <div className="buttons">
                       <button
                         className="link"
@@ -711,8 +729,9 @@ export default function App({ runs }: { runs: Run[] }) {
                           <div>
                             <strong>{job.title}</strong>
                             <small>
-                              <span className={'jobPill ' + job.state}>{job.state}</span>{' '}
-                              {formatStage(job)} · {new Date(job.created_at).toLocaleString()}
+                              <span className={'jobPill ' + job.state}>{job.state}</span>
+                              {job.state !== 'completed' ? ' ' + formatStage(job) : ''} ·{' '}
+                              {new Date(job.created_at).toLocaleString()}
                             </small>
                           </div>
                           <div className="buttons">

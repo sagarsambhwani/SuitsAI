@@ -143,10 +143,25 @@ async function apiFetch(
   return res
 }
 
-export async function listJobs(conn: CloudConnection): Promise<CloudJob[]> {
+export interface WorkerStatus {
+  online: boolean
+  last_seen_at: number | null
+}
+
+export interface JobsSnapshot {
+  jobs: CloudJob[]
+  worker: WorkerStatus
+}
+
+export async function listJobs(conn: CloudConnection): Promise<JobsSnapshot> {
   const res = await apiFetch(conn, 'GET', '/v1/jobs?limit=50')
   const data = await res.json()
-  return Array.isArray(data.jobs) ? data.jobs : []
+  return {
+    jobs: Array.isArray(data.jobs) ? data.jobs : [],
+    worker: data.worker && typeof data.worker.online === 'boolean'
+      ? { online: data.worker.online, last_seen_at: data.worker.last_seen_at ?? null }
+      : { online: false, last_seen_at: null },
+  }
 }
 
 export async function getJob(conn: CloudConnection, id: string): Promise<CloudJob> {

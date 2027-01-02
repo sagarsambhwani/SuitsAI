@@ -30,6 +30,7 @@ env/
 .env
 .env.local
 .env.*.local
+.env.worker
 
 # SQLite & Local DB files
 *.db
