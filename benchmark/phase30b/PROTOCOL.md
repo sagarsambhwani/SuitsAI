@@ -28,10 +28,9 @@ Separate **model capability limits** (local `LFM3`) from **pipeline design limit
 
 ## Provider Credential Check
 
-- Checked safely (boolean only, no values printed) across Process, User, and Machine env plus `.env*` search in `F:/NewWorkspace`:
-  - `GROQ_API_KEY`: **not set**
-  - `GEMINI_API_KEY` / `GOOGLE_API_KEY`: **not set**
-- Both hosted comparisons are therefore **blocked on missing local credentials**. The frozen 27-job subset (`subset.json`) is locked and ready for identical replay once keys are supplied locally (never in chat, Git, or logs).
+- Initially unset in Process, User, Machine env and `.env*` files. Subsequently supplied locally into gitignored `data/phase30b/.env.hosted` (never logged, printed, or committed; owner reminded to rotate keys).
+- Completed: Groq `openai/gpt-oss-120b` (`27/27`, `max_completion_tokens=4096`), Gemini `gemini-3.1-flash-lite` (`27/27`, `maxOutputTokens=4096`), Gemini `gemini-4-hydrogen` (partial `5/27`, cancelled due to `84s/call` latency), and local `LFM3` (`1024`, `2048`, and `-c 16384` / `4096` on the 4 previously-truncated calls).
+- `OpenRouter` probed `200` (`is_free_tier: True`) and was held unused because Groq and Gemini completed the full 27-job subset.
 
 ## Independent Local Experiments Executed
 

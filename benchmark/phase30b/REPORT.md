@@ -1,119 +1,117 @@
-# Phase 30B — Model Capability Isolation Report
+# Phase 30B — Model Capability Isolation Report (Updated with Hosted Runs & 16k Window)
 
 **Branch:** `recovery/30b-model-comparison` (from `recovery/30-real-world-baseline` @ `14b341ea7c3229d05759764adbed410d061c1355`)  
 **Phase 30 preserved unchanged?** Yes (`benchmark/phase30/*` untouched).  
 **Production engine modified?** **No** (`services/`, `benchmark/phase27*`, `benchmark/phase28/*`, `apps/*`, `recovery/product-v1`, `main` untouched).  
 **Subset lock:** [subset.json](subset.json) (27 frozen jobs from `data/phase30/batch.jsonl`, SHA-256 `0cdb794a6908e957c50ccc843fbe95830e174c82e3d0744c6c5186333b0c5c44`).
 
-> **Provisional labels notice:** Scoring reuses locked Phase 30 provisional labels ([labels.json](../phase30/labels.json), SHA-256 `c14e97e2…`), which are **analyst-derived provisional labels, NOT human-verified legal ground truth**.
+> **Provisional labels notice:** Scoring reuses locked Phase 30 provisional labels ([labels.json](../phase30/labels.json), SHA-256 `c14e97e2…`), which are **analyst-derived provisional labels, NOT human-verified legal ground truth**.  
+> **Credentials:** Hosted keys were loaded strictly from gitignored `data/phase30b/.env.hosted` — never logged, printed, or committed. Owner reminded to rotate any keys shared in chat.
 
 ---
 
 ## Executive Summary
 
-We can now cleanly separate **pipeline design defects** from **local `LFM3` capability limits**:
+Testing **local `LFM3` (`1024`, `2048`, `16k`)**, **Groq `openai/gpt-oss-120b`**, **`gemini-3.1-flash-lite`**, and **`gemini-4-hydrogen` (partial)** on the exact same frozen 27-job subset isolates **both** failure sources cleanly:
 
-1. **Extraction collapse (`87.9%` rejected across Phase 30: `299 / 340` items) is primarily a PIPELINE bug, not model hallucination.** Only **`7 / 299` (`2.3%`)** rejected items were genuine hallucinations. **`146 / 299` (`48.8%`)** failed solely on global substring uniqueness (`ambiguous_match`, e.g., `"bank"`/`"customer"` appearing twice in a 1,000-char window), and **`40 / 299` (`13.4%`)** failed purely on formatting/`pypdf` spacing differences. **`143 / 299` (`47.8%`)** had a valid `action` rejected only because `actor` failed `cite()`.
-2. **Compare collapse is primarily a MODEL reasoning defect — NOT just `max_tokens=1024`.** Doubling ONLY `max_tokens` from `1024 → 2048` on the 12 matched compare calls recovered only **`1 / 4`** truncated calls (`2b48e607` p.7 `76R`, stopped at `1,375` tokens). The other **`3 / 4`** still hit `2,048` tokens because LFM3 treated every sentence of the 3 retrieved **bank policy** passages as new "rule duties" and compared policy-against-policy! Role-swap rate stayed glued at **`61.5% → 61.1%`**, `insufficient` stayed at **`0`**, non-obligation false `gap`s stayed at **`5`**, and `₹ → ₦` persisted.
-3. **Hosted model comparison (`Groq GPT-OSS 120B`, `Gemini`) is BLOCKED on missing credentials.** `GROQ_API_KEY`, `GEMINI_API_KEY`, and `GOOGLE_API_KEY` are unset in Process, User, and Machine env (and absent from all `.env*` files under `F:/NewWorkspace`). The locked 27-job `subset.json` is ready to replay identically once local credentials are supplied.
-
----
-
-## 1. Comparative Scorecard (Predeclared 27-Job Matched Subset)
-
-| Metric | LFM3 `1024` (Phase 30 baseline) | LFM3 `2048` (controlled compare only) | Groq `GPT-OSS 120B` | Gemini (free tier) |
-|---|---:|---:|---|---|
-| **Status** | Completed | Completed | **Blocked** (no `GROQ_API_KEY`) | **Blocked** (no `GEMINI_API_KEY`) |
-| **Extraction acceptance (subset)** | Rule `6/39` (`15.4%`), Policy `1/9` (`11.1%`) | Same (0 extraction truncations in P30) | Blocked | Blocked |
-| **Cross-page extraction (`3` windows)** | `12` raw → **`0` accepted** | Same | Blocked | Blocked |
-| **Non-obligation extraction (`3` windows)** | `6` raw items emitted (headers/forms) | Same | Blocked | Blocked |
-| **Compare calls completed (`stop`)** | `8 / 12` (`66.7%`) | `9 / 12` (`75.0%`) | Blocked | Blocked |
-| **Compare truncated (`length`)** | **`4 / 12` (`33.3%`)** | **`3 / 12` (`25.0%`)** | Blocked | Blocked |
-| **Total emitted findings** | `13` (`12 gap`, `1 aligned`, `0 insufficient`) | `18` (`16 gap`, `2 aligned`, `0 insufficient`) | Blocked | Blocked |
-| **Rule quote valid (`cite()`)** | `5 / 13` (`38.5%`) | `6 / 18` (`33.3%`) | Blocked | Blocked |
-| **Policy quote valid (`cite()`)** | `2 / 13` (`15.4%`) | `2 / 18` (`11.1%`) | Blocked | Blocked |
-| **Role-swapped findings (`R↔P`)** | **`8 / 13` (`61.5%`)** | **`11 / 18` (`61.1%`)** | Blocked | Blocked |
-| **Non-obligation false `gap`s (`p.1/13/14`)** | **`5`** | **`5`** | Blocked | Blocked |
-| **`insufficient` abstentions emitted** | **`0`** (on 3 insufficient + 3 non-obl windows) | **`0`** | Blocked | Blocked |
-| **Numeric conflicts caught (prose)** | `OBL-02` only (contradictory draft); `OBL-04` (`₹→₦`); `OBL-01`/`03` truncated | `OBL-02` (identical) + `OBL-03` partial (`2b48e607` `[0],[1]`, then 3 policy-self swaps); `OBL-04` (`₹→₦`); `OBL-01` still `length` | Blocked | Blocked |
-| **Amendment / draft correctness** | `0` clean verified drafts (`OBL-02` kept *"90 days"*) | `0` clean verified drafts | Blocked | Blocked |
-| **Currency corruption (`₹` → `₦`)** | `1` (`34cbebbc`) | `1` (`34cbebbc`) | Blocked | Blocked |
-| **Tokens (12 compare calls)** | `10,170` in / `9,082` out (`avg 756.8`) | `10,170` in / `12,505` out (`avg 1,042.1`) | Blocked | Blocked |
-| **Latency (12 compare calls)** | `230.0s` server (`19.17 s/call`) | `206.9s` server (`17.25 s/call`), `238.8s` wall | Blocked | Blocked |
-| **Provider rate limits** | N/A (local offline Vulkan1) | N/A (local offline Vulkan1) | Blocked | Blocked |
-
-*Note on latency:* All 8 calls that stopped ≤1024 tokens were **byte-identical** in token count and output between `1024` and `2048` (`535`, `689`, `417`, `472`, `921`, `476`, `522`, `954`), confirming clean controlled isolation. (`2048` server time was slightly faster per token because the fresh llama-server had no prior 118-call thermal/cache run.)
-
-### Per-Call Outcome on the 4 Previously-Truncated Calls (`1024 → 2048`)
-
-| Window | Category | `1024` | `2048` | Evidence |
-|---|---|---|---|---|
-| `4e6f20a8` (p.7 `76M`) | `numeric_conflict` | `length` (1024 tok) | **`length` (2048 tok, 8 findings, 9,574 chars)** | Emitted verbose policy-passage findings until cap. |
-| `2b48e607` (p.7 `76R`) | `numeric_conflict` | `length` (1024 tok) | **`stop` (1,375 tok, 5 findings)** | `[0]` value-dated reversal + `[1]` credit-card shadow reversal, then **`[2],[3],[4]` swapped BoB Policy into `rule_quote`**! `0/5` policy quotes valid. |
-| `aa5910c1` (p.6 `76L/76J`) | `aligned_duty` | `length` (1024 tok) | **`length` (2048 tok, 7 findings, 9,829 chars)** | Policy-self-comparison sprawl until cap. |
-| `e22e3928` (p.6 `76H/76I`) | `insufficient_evidence` | `length` (1024 tok) | **`length` (2048 tok, 6 findings, 10,322 chars)** | Ended mid-way comparing BoB policy Table-3/alert registration against itself. |
+1. **Semantic reasoning, role swaps, truncation, and abstention are primarily a MODEL gap (`LFM3` vs. hosted models).** Moving from local `LFM3` to `Gemini 3.1 Flash Lite` or `Groq GPT-OSS 120B`:
+   - Cut role swaps (`R ↔ P`) from **`61.5% → 0.0%`**,
+   - Cut compare truncation from **`33.3% → 0.0%`**,
+   - Restored proper `insufficient` abstentions from **`0 → 11/25` (Groq) / `18/30` (Gemini 3.1 Flash Lite)**,
+   - Cut non-obligation false `gap`s from **`5 → 1` (Groq) / `0` (Gemini 3.1 Flash Lite)**,
+   - Cut compare latency by **12–17×** (`19.2 s/call → 1.12–1.55 s/call`),
+   - **AND** even with a **`16k` context window / `4096` output budget**, local `LFM3` still emitted **`26/28` `gap`, `0` `insufficient`, `35.7%` role swaps, and only `10.7%` valid policy quotes** on the 4 previously-truncated calls.
+2. **Extraction collapse is a PIPELINE design bug across *every* model.** Even frontier `openai/gpt-oss-120b` got only **`1/25` (`4.0%`) rule** and **`0/9` (`0.0%`) policy** accepted — **worse than LFM3**! All four models got **`0` accepted cross-page extractions**. Across all 299 Phase 30 rejections, only **`7/299` (`2.3%`)** were genuine hallucinations; **`146/299` (`48.8%`)** were `ambiguous_match` (repeated `"bank"`/`"customer"` in a window) and **`40/299` (`13.4%`)** were `formatting_difference` (`pypdf`/slash/hyphen spacing).
+3. **Deterministic verification remains non-negotiable even for frontier models.** On `OBL-04` (`34cbebbc`), **Groq `GPT-OSS 120B` hallucinated `₹250,000` instead of `₹25,000` (`10×` error!)** inside its amendment draft. On `OBL-03` (`2b48e607`), **`Gemini 3.1 Flash Lite`** marked credit-card shadow reversal `aligned` against policy's `8 working days` because the `5 calendar days` clause fell on page 8 (cross-page split).
 
 ---
 
-## 2. Classification of All 299 Saved Phase 30 Extraction Rejections
+## 1. Full Comparative Scorecard (Locked 27-Job Matched Subset)
 
-Source: [rejection_classification.json](rejection_classification.json) (all `340` raw items across `70` rule + `48` policy windows: `41` accepted, **`299` rejected**).
+Source: [results_all.json](results_all.json) (and earlier [results.json](results.json)).
 
-### Mutually-Exclusive Item-Level Primary Bucket
+| Metric | LFM3 `1024` (P30) | LFM3 `2048` (cmp) | LFM3 `16k`/4096 (4 calls) | Groq `openai/gpt-oss-120b` | `gemini-3.1-flash-lite` | `gemini-4-hydrogen` (5 ext only) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Status** | Completed (27/27) | Completed (12/12) | Completed (4/4) | Completed (27/27) | Completed (27/27) | Partial (5/27; cancelled, 84s/call) |
+| **Rule extract accept** | `6/39` (`15.4%`) | same | — | **`1/25` (`4.0%`)** | `6/32` (`18.8%`) | **`8/15` (`53.3%`)** |
+| **Policy extract accept** | `1/9` (`11.1%`) | same | — | **`0/9` (`0.0%`)** | `1/3` (`33.3%`) | — |
+| **Cross-page extract (3w)** | `0/12` | same | — | **`0/9`** | **`0/12`** | — |
+| **Non-obl extract empty (3w)** | `0/3` | same | — | **`3/3`** | `2/3` | — |
+| **Actor-fail / action-OK** | `23/33` | — | — | `12/33` | `15/28` | **`6/7`** |
+| **Compare `stop` / `length`** | `8/12` / `4` (`33.3%`) | `9/12` / `3` (`25.0%`) | `4/4` / `0` (`0%`) | **`12/12` / `0`** | **`12/12` / `0`** | — |
+| **Findings (`gap`/`aligned`/`insuff`)** | `12 / 1 / 0` (`13`) | `16 / 2 / 0` (`18`) | `26 / 2 / 0` (`28`) | `9 / 5 / 11` (`25`) | `5 / 7 / 18` (`30`) | — |
+| **Rule quote valid (`cite()`)** | `5/13` (`38.5%`) | `6/18` (`33.3%`) | `8/28` (`28.6%`) | `11/25` (`44.0%`) | **`27/30` (`90.0%`)** | — |
+| **Policy quote valid (`cite()`)** | `2/13` (`15.4%`) | `2/18` (`11.1%`) | `3/28` (`10.7%`) | `11/25` (`44.0%`) | **`28/30` (`93.3%`)** | — |
+| **Role swaps (`R ↔ P`)** | **`8/13` (`61.5%`)** | **`11/18` (`61.1%`)** | **`10/28` (`35.7%`)** | **`0/25` (`0.0%`)** | **`0/30` (`0.0%`)** | — |
+| **Non-obl false `gap`s (`p.1/13/14`)** | `5` | `5` | — | `1` (p.1 title) | **`0`** | — |
+| **`₹ → ₦` corruption** | `1` (`34cbebbc`) | `1` (`34cbebbc`) | `0` | `0` | `0` | — |
+| **Compare tokens (in / out / rs)** | `10,170 / 9,082 / 0` | `10,170 / 12,505 / 0` | `4,015 / 7,810 / 0` | `13,886 / 7,419 / 2,374` | `11,969 / 5,337 / 1,314` | — |
+| **Compare time (sum / avg)** | `230.0s / 19.17s` | `207.0s / 17.25s` | `126.1s / 31.51s` | **`13.5s / 1.12s`** | **`18.6s / 1.55s`** | *(ext: 28–119s/call)* |
+| **Rate limits (`429` retries)** | N/A | N/A | N/A | `5` (all recovered; `8,000` TPM, `100` RPD/req cap) | **`0`** | `0` |
 
-| Bucket | Rule (`188`) | Policy (`111`) | Combined (`299`) | % of Rejections |
+*Notes:*
+- `OpenRouter` key probed `200` (`is_free_tier: True`) but was not needed once Groq and Gemini completed the full 27-job subset.
+- `gemini-2.5-flash` and `gemini-2.5-flash-lite` returned `404` (deprecated on this API key); `gemini-4-hydrogen` succeeded `200` on 5/5 calls with `500–995` reasoning tokens and `28.4–119.4s` latency (avg `83.9s`), so it was cancelled after 5 calls in favor of `gemini-3.1-flash-lite` (`0.74–1.99s/call`).
+- **Groq & Gemini token window:** Both ran with `max_completion_tokens` / `maxOutputTokens = 4096` (zero truncations; Groq free-tier TPM cap is `8,000`, so `16,384` would cause immediate `429` TPM blocks without adding value since max actual output was `1,002` tokens). Local `LFM3` explicitly tested **`-c 16384`** with `max_tokens=4096`.
+
+---
+
+## 2. Key Numeric Conflicts & Amendment Quality Check
+
+| Window (Provisional Obl.) | LFM3 `1024` / `2048` / `16k` | Groq `openai/gpt-oss-120b` | `gemini-3.1-flash-lite` |
+|---|---|---|---|
+| `4e6f20a8` (p.7 `OBL-01` `76M`, 5 cal vs 3 work) | Truncated at `1024` & `2048`; stopped at `2,104` tok in `16k` with **9 noisy `gap`s**, `0/9` policy quotes valid | `gap` `5 cal` vs *"as soon as aware"* (missed Table-2 p.8 `3 work` — not in shortlist); `rQ=OK, pQ=XX` | `gap` `5 cal` vs *"as soon as aware"* (clean draft; missed Table-2 p.8 — not in shortlist); **`rQ=OK, pQ=OK`** |
+| `a4bd68ec` (p.7 `OBL-02` `76Q`, 45/60 cal vs 90 days) | Spotted `45/60` vs `90`, **contradictory draft kept *"90 days"***, `rQ=XX, pQ=XX` | **Caught BOTH `45` and `60` vs `90` days + value-dating + `insufficient` for `76T`**, clean drafts; `2/4 rQ`, `3/4 pQ` | **Caught `45` domestic & `60` cross-border vs `90` days**, clean draft, `3/4 rQ/pQ` |
+| `2b48e607` (p.7 `OBL-03` `76R`, 5 cal credit card vs 8/85 work) | Truncated at `1024`; `stop` at `1,375` tok (`2048`/`16k`) with `[0],[1]` real + **`[2],[3],[4]` policy-self swaps**, `0/5 pQ` | Caught value-dating/no-interest `gap` (also noted unconditional reversal); `rQ=OK, pQ=XX` | `insufficient` for value-dating (clean draft), **BUT marked credit-card shadow reversal `aligned`** — missed `5 cal days` on **p.8** (cross-page split!); `2/2 rQ/pQ` |
+| `34cbebbc` (p.8 `OBL-04` `76T(1)`, 85% / ₹25k vs 100%) | **Mangled `₹` → `₦`**, role-swapped `Explanation:` into `policy_quote`, `rQ=XX, pQ=XX` | Caught `gap`, **BUT draft wrote `₹250,000` instead of `₹25,000` (`10×` error!)**; `rQ=XX, pQ=OK` | **Caught BOTH NCRP/1930 + 5 cal days AND `85%` / `₹25,000` once per lifetime**, exact clean drafts; **`2/2 rQ/pQ`** |
+
+---
+
+## 3. Classification of All 299 Saved Phase 30 Extraction Rejections
+
+Source: [rejection_classification.json](rejection_classification.json) (all `340` raw Phase 30 `LFM3` items across `70` rule + `48` policy windows: `41` accepted, **`299` rejected**).
+
+| Primary Item Bucket (Mutually Exclusive) | Rule (`188`) | Policy (`111`) | Combined (`299`) | % of Rejections |
 |---|---:|---:|---:|---:|
 | **`ambiguous_match`** (duplicate substring in window) | 81 | 65 | **146** | **48.8%** |
 | **`paraphrase`** (non-contiguous splice / rewording) | 54 | 29 | **83** | **27.8%** |
 | **`formatting_difference`** (space/slash/hyphen/`pypdf` split) | 32 | 8 | **40** | **13.4%** |
 | **`incorrect_actor_or_action_identification`** (word-clip / wrong window) | 17 | 6 | **23** | **7.7%** |
 | **`genuine_hallucination`** (<45% content-token overlap) | 4 | 3 | **7** | **2.3%** |
-| **Total** | **188** | **111** | **299** | **100.0%** |
 
-### Key Field-Level Findings (Why Counts Are So High)
-- **`actor` uniqueness bug dominates:** `actor` failed `cite()` on `166` rule items (`122` **`ambiguous_match`**) and `87` policy items (`76` **`ambiguous_match`**). **`143 / 299` (`47.8%`)** items had a **valid `action`** and failed because `actor` failed (`117` failed on `actor` alone!).
-- **Honest nuance on `ambiguous_match`:** Not all 146 are good obligations — samples include repeated valid actors (`"Reserve Bank"`, `"bank"`, `"Customer"`) **and** weak/wrong role selections (`actor="EBT"`, `actor="Customer Protection Policy"`, `action="negligence"`). Allowing disambiguated duplicates alone would recover real duties *and* let some junk role labels through unless extraction role filtering also improves.
-- **`formatting_difference`:** `40` rejected items (`32` rule, `8` policy) are **100% recoverable** by normalizing case, smart quotes, hyphen/slash spacing (`third- party`, `register/lodge`), and `pypdf` mid-word splits (`EBT s`, `t he`, `M echanisms`).
-- **`word_boundary_clip` (`19` field hits, counted in `incorrect_actor_or_action_identification`):** Directly caused by character-offset sliding windows cutting mid-word (`"e the same meaning…"`, `"system malfunctions / security breaches / interna"`, `"ng transactions"`).
-- **`genuine_hallucination` (`7` items):** Real errors — e.g., wrong circular date `"2017-06-06"` (actual July 6, 2017), absent verb `"receive"`, stray quote `'"'`, `"should not act fraudulently and \""`.
+- **`143 / 299` (`47.8%`)** had a valid `action` rejected solely because `actor` failed `cite()` (`117` on `actor` alone).
+- Confirmed identical pattern on **hosted models**: Groq rejected `33/34` items (`12` `ambiguous_match`, `17` `paraphrase`, `2` `formatting_difference`, `1` `word_boundary_clip`, `1` `genuine_hallucination`); Gemini 3.1 Flash Lite rejected `28/35` (`15` `ambiguous_match`, `9` `paraphrase`, `2` `formatting_difference`, `2` `genuine_hallucination`); Gemini 4 Hydrogen rejected `7/15` (`6/7` had valid `action`, `5` `actor:ambiguous_match`).
+- *Honest nuance:* `ambiguous_match` contains both valid repeated actors (`"bank"`, `"customer"`, `"Reserve Bank"`) and some weak role choices (`"EBT"`, `"Customer Protection Policy"`).
 
 ---
 
-## 3. Span-ID Evidence Selection Assessment (Analysis Only)
+## 4. Span-ID Evidence Selection Assessment (Analysis Only)
 
-Question: *Could replacing verbatim quote strings with source span IDs eliminate quotation reproduction errors?*
-
-| Measured Failure Mode | Phase 30 / 30B Count | Eliminated by Span IDs? | Explanation |
-|---|---:|---|---|
-| Extraction `formatting_difference` (`pypdf`/slash/hyphen) | `40 / 299` items (`96` fields) | **Yes (100%)** | Code slices exact raw text from the chosen span ID. |
-| Extraction `ambiguous_match` (repeated `"bank"`/`"customer"`) | `146 / 299` items (`261` fields) | **Yes for uniqueness** (not role errors) | Span IDs disambiguate occurrence #1 vs #2 directly; model can still pick wrong role like `"EBT"`. |
-| Extraction `paraphrase` / splice | `83 / 299` items (`97` fields) | **Yes for reproduction** | Forces selecting contiguous source spans (or array of IDs for split duties). |
-| `word_boundary_clip` | `19` field hits | **Yes — if sentence/clause-aligned** | Requires replacing fixed char-offset slicing with sentence/clause segmentation. |
-| Compare near-verbatim quote misses (≥80% overlap, `...` splices, typos) | `30 / 39` policy, `7 / 33` rule | **Yes (100%)** | Eliminates verbatim reproduction errors completely. |
-| Currency corruption (`₹` → `₦`) | `1` finding (`34cbebbc`) | **Yes in quotes; NO in `draft`/`reason`** | Free-text drafts still need numeric/symbol verification. |
-| **Role swaps (`R ↔ P`)** | **`61.5%` (`1024`), `61.1%` (`2048`)** | **Structurally enforceable!** | Disjoint namespaces (`R-p07-c03` vs `P-p05-c02`) + schema validation reject cross-document IDs immediately (though won't stop picking the wrong `R-*` or `P-*` span). |
-| **Compare token bloat / truncation** | `34 / 57` (`1024`), `3 / 12` (`2048`) | **Substantial reduction** | Outputting short IDs instead of copying 400–800-char verbatim quotes sharply cuts decode tokens; still won't stop emitting 6–8 spurious findings without model/prompt fixes. |
-| **Reasoning errors** (`0` `insufficient`, p.1/14 false `gap`s, contradictory `OBL-02` draft) | Majority of findings | **NO** | Span IDs solve grounding and formatting, **not** legal judgment, abstention, or draft quality. |
-| **Multi-page window skipping** (`13` windows) | `OBL-01`, `OBL-03`, `OBL-24` | **NO (orthogonal)** | Requires cross-page clause segmentation before comparison. |
-
-**Bottom line:** Source span IDs are a **high-leverage pipeline upgrade** — especially with **disjoint `R-*` / `P-*` ID namespaces** and **sentence/clause-aligned chunking** — because they directly eliminate the `48.8%` `ambiguous_match` + `13.4%` `formatting_difference` + `37/72` near-verbatim quote failures + `19` mid-word window clips **and** structurally block `R ↔ P` role swaps. They do **not** fix semantic reasoning, abstention, or contradictory drafts; those require a stronger model and/or cleaner single-duty compare prompts.
+| Failure Mode (Measured) | Eliminated by Disjoint Span IDs (`R-*` / `P-*`)? | Notes |
+|---|---|---|
+| Extraction `formatting_difference` (`40/299` LFM3; `2` Groq; `2` Gemini) | **Yes (100%)** | Code slices exact unmodified text from span ID. |
+| Extraction `ambiguous_match` (`146/299` LFM3; `12` Groq; `15` Gemini) | **Yes for uniqueness** | Resolves duplicate `"bank"`/`"customer"` deterministically; still needs role filtering. |
+| Extraction `paraphrase` / splice (`83/299` LFM3; `17` Groq; `9` Gemini) | **Yes for reproduction** | Model picks discrete span IDs instead of rewording. |
+| `word_boundary_clip` (`19` LFM3 field hits) | **Yes — if sentence/clause-aligned** | Requires replacing fixed char-offset sliding windows. |
+| Compare quote misses (`56%` Groq, `7–10%` Gemini, `62–85%` LFM3) | **Yes (100%)** | Eliminates verbatim reproduction & `...` splice errors completely. |
+| Cross-doc role swaps (`61.5%` LFM3; `0%` Groq/Gemini) | **Structurally prevented** | Disjoint namespaces (`R-*` vs `P-*`) reject swaps at schema level. |
+| **Groq `₹250,000` vs `₹25,000` draft error / `OBL-02` *"90 days"* draft** | **NO** | Free-text drafts still require deterministic numeric/bounds/symbol guards. |
+| **Cross-page split (`OBL-03` p.7–8) & shortlist miss (`OBL-01` Table-2 p.8)** | **NO (orthogonal)** | Requires cross-page clause grouping and better retrieval (not just Jaccard top-3). |
 
 ---
 
-## 4. Recommended Fix Priority (Strictly Evidence-Backed)
+## 5. Recommended Fix Priority (Evidence-Backed)
 
-1. **Unblock hosted model comparison FIRST (`Groq GPT-OSS 120B` & `Gemini`) on locked [subset.json](subset.json)** — zero code changes; confirms whether a stronger model eliminates the `61%` role swap, `0` `insufficient` abstention, non-obligation false `gap`s, `₹ → ₦`, and contradictory drafts.
-2. **Replace fixed char-offset windows + verbatim quote copying with sentence/clause-aligned span IDs (`R-*` / `P-*` disjoint namespaces)** — fixes `ambiguous_match` (`48.8%`), `formatting_difference` (`13.4%`), `word_boundary_clip` (`19` hits), near-verbatim quote misses (`37` compare findings), structural `R ↔ P` role swaps, and slashes compare output tokens.
-3. **Decouple non-duty pages & cross-page clauses** — handle multi-page boundary duties (`13` skipped windows) and filter headers/signatures/forms before compare.
-4. **Fix numeric/currency/draft consistency checks** — catch contradictory drafts (like `OBL-02` retaining *"90 days"*) and currency symbol substitutions (`₹ → ₦`). *(Keep existing strict release guards intact throughout.)*
+1. **Adopt disjoint, sentence/clause-aligned source span IDs (`R-*` / `P-*`) for extraction & compare** — immediately fixes the #1 cross-model pipeline killer (`ambiguous_match` + `paraphrase` + `formatting_difference` + `word_boundary_clip`, where even `gpt-oss-120b` scored `4%` / `0%` extraction!).
+2. **Use `gemini-3.1-flash-lite` or `openai/gpt-oss-120b` (not local `LFM3`) as the default reasoning backend for real-world PDFs** — `0%` role swaps, `0%` truncation, `1.1–1.6s/call`, proper `insufficient` abstentions. *(Keep local `LFM3` optional for offline/private mode, with explicit disclaimer.)*
+3. **Add cross-page clause grouping + better retrieval for annex tables** — fixes both measured misses of the hosted models (`OBL-03` `5 cal days` split p.7→p.8; `OBL-01` Table-2 `3 working days` on p.8 missing from shortlist).
+4. **Keep & strengthen deterministic draft numeric/currency verification** — catches real frontier errors like Groq's `₹250,000` (vs `₹25,000`), LFM3's `₹ → ₦`, and LFM3's contradictory *"90 days"* draft.
 
 ---
 
-## 5. Reproduction Files
+## 6. Files Committed (`benchmark/phase30b/`)
 
-- Protocol & blocker log: [PROTOCOL.md](PROTOCOL.md)
-- Locked 27-job subset: [subset.json](subset.json)
-- Comparative scorecard: [results.json](results.json)
-- All-299 rejection classification: [rejection_classification.json](rejection_classification.json)
-- Scripts (engine unchanged): [classify_rejections.py](classify_rejections.py), [run_lfm3_2048.py](run_lfm3_2048.py), [score.py](score.py)
-- Raw local outputs (gitignored): `data/phase30b/{30b-lfm3-2048-local.jsonl,30b-lfm3-2048-local.log,lfm3_2048_timing.json}`
+- [PROTOCOL.md](PROTOCOL.md), [subset.json](subset.json) (SHA-256 `0cdb794a…`)
+- [rejection_classification.json](rejection_classification.json), [results.json](results.json) (1024 vs 2048), [results_all.json](results_all.json) (all models)
+- [classify_rejections.py](classify_rejections.py), [run_lfm3_2048.py](run_lfm3_2048.py), [run_lfm3_16k.py](run_lfm3_16k.py), [run_hosted.py](run_hosted.py), [score.py](score.py), [compare_all.py](compare_all.py)
+- Raw archives (gitignored): `data/phase30b/{30b-lfm3-2048-local.jsonl,30b-lfm3-16k-local.jsonl,30b-groq-gpt-oss-120b.jsonl,30b-gemini-gemini-3.1-flash-lite.jsonl,30b-gemini-gemini-4-hydrogen.jsonl}`
